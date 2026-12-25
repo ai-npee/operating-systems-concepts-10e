@@ -1,0 +1,22 @@
+\OSPage{27}
+\begin{wrapfigure}[12]{r}{.432\linewidth}\centering\vspace*{.65\baselineskip}\input{pages/figures/p051-fig23.tex}\OSFigCaption{1.23}{无集中式服务的对等系统}\end{wrapfigure}
+\noindent\hspace*{2.1em}\textbullet\enspace 另一种方法没有使用集中查询服务。作为客户机的节点，对网络的所有其他节点广播服务请求，以发现哪个节点可以提供所需服务。提供服务的节点（或多个节点）会响应客户机节点。为了支持这种方法，应提供一种发现协议（discovery protocol），以允许节点发现其他节点服务。图1.23展示了这种情况。\par
+
+提供文件共享服务的对等网络在20世纪90年代后期很受欢迎（如 Napster 和 Gnutella），它们可让对等节点互相交换文件。Napster 系统采用类似上述的第一种方法：一个集中服务器维护存储在 Napster 网络上对等节点的所有文件的索引，而对等节点之间进行文件交换。Gnutella 系统采用类似上述的第二种方法：一个客户机向系统的其他节点广播文件请求，能够服务请求的节点直接响应请求。对等网络可以用于传播有产权保护的资料（如音乐），而这些授权资料的传播是有法律限制的。值得一提的是，Napster 已陷入侵权案件，其服务也在2001年关停。因此，交换文件的未来仍然不确定。
+
+另一个对等计算的例子是 Skype。它采用了\textbf{IP 语音}（Voice Over IP，VoIP）技术，客户可以在 Internet 上进行语音通话、视频通话、发送文本消息等。Skype 采用了混合方式：它有集中登录服务器，也支持分散节点之间的通信。
+\OSSubsection{1.10.5}{云计算}
+\textbf{云计算}（cloud computing）可以通过网络提供计算、存储甚至应用程序等服务。从某些方面来看，它是虚拟化技术的延伸，因为它以虚拟化技术为基础来实现功能。例如，Amazon Elastic Compute Cloud（ec2）有数千个服务器，数百万个虚拟机，数千万亿字节的存储，可供任何 Internet 用户来使用。用户根据使用资源多少，按月付费。云计算实际上有许多类型，包括：
+\begin{OSBullets}
+\item \textbf{公有云}（public cloud）。只要愿意为服务付费就可以使用的云。
+\item \textbf{私有云}（private cloud）。公司自己使用自己的云。
+\item \textbf{混合云}（hybrid cloud）。有公有云部分也有私有云部分的云。
+\item \textbf{软件即服务}（Software as a Service，SaaS）。可通过 Internet 使用的应用程序（如文字处理程序或电子表格程序）。
+\item \textbf{平台即服务}（Platform as a Service，PaaS）。可通过 Internet 为应用程序（如数据库服务器）使用的软件堆栈。
+\item \textbf{基础设施即服务}（Infrastructure as a Service，IaaS）。可通过 Internet 使用的服务器或存储（如用于生产数据备份的存储）。
+\end{OSBullets}
+\noindent 这些云计算类型可以组合，这样一个云计算环境可以提供多种类型的服务。例如，一个公司可能同时提供 SaaS 和 IaaS 作为公共可用服务。
+
+当然，许多类型的云基础设施使用一些传统操作系统。除了这些，VMM 可以管理虚拟机，以供用户运行进程。在更高层，管理 VMM 本身有云管理工具，如 VMware vCloud Director 和开源 Eucalyptus 工具集。这些工具管理云内的资源，为云组件提供接口，这也提供一个好的理由，让其成为一种新的操作系统。图1.24为一个提供 IaaS 的公有云。注意：云服务与云用户的接口是用防火墙来保护的。
+\OSSubsection{1.10.6}{实时嵌入式系统}
+嵌入式计算机是目前最为普遍的计算机。从汽车引擎和制造机器人到光驱和微波炉，到处都可以找到它们的身影。它们往往具有特定任务，运行系统通常很简单，因此操作系统只

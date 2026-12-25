@@ -1,0 +1,22 @@
+\OSPage{74}
+\OSSubsection{3.2.1}{调度队列}
+当进程进入系统时，它们被放入\textbf{就绪队列}（ready queue），表示已准备好，并等待在 CPU 核上执行。这个队列通常用链表实现，其头节点有两个指针，用于指向链表的第一个和最后一个 PCB 块，每个 PCB 还包括一个指针，指向就绪队列的下一个 PCB。
+
+\noindent\begin{minipage}[t]{.421\linewidth}\vspace{0pt}\hspace*{2em}系统还有其他队列。当一个进程被分配了 CPU 核后，它执行一段时间，最终退出或被中断或等待特定事件发生（如 I/O 请求的完成）。假设进程向一个共享设备（如磁盘）发出 I/O 请求。由于设备运行速度明显慢于处理器，因此进程必须等待 I/O。等待某个事件发生的进程（例如 I/O 的完成）被放置在\textbf{等待队列}（wait queue）中（见图3.4）。
+
+进程调度通常用\textbf{队列图}（queueing diagram）来表示，如图3.5所示。这里具有两种队列：就绪队列和设备队列。圆圈表示服务队列的资源，箭头表示系统内的进程流向。
+\end{minipage}\hfill\begin{minipage}[t]{.551\linewidth}\vspace{.4ex}\centering\input{pages/figures/p098-fig04.tex}\OSFigCaption{3.4}{就绪队列和等待队列}\end{minipage}\par
+
+\noindent\begin{minipage}[t]{.421\linewidth}\vspace{0pt}\hspace*{2em}最初，新进程被加到就绪队列中，它在就绪队列中等待，直到被选中执行或被\textbf{分派}（dispatched）。当该进程分配到 CPU 核并执行时，以下事件可能发生：
+\begin{OSBullets}
+\item 进程可能发出 I/O 请求，并被放到 I/O 队列。
+\item 进程可能创建一个新的子进程，然后放回到等待队列并等待子进程终止。
+\item 进程可能由于中断或时间片到期而被强制释放 CPU 核，并被放回到就绪队列。
+\end{OSBullets}
+\end{minipage}\hfill\begin{minipage}[t]{.551\linewidth}\vspace{1ex}\centering\input{pages/figures/p098-fig05.tex}\OSFigCaption{3.5}{进程调度的队列图示}\end{minipage}\par
+
+对于前面两种情况，进程最终从等待状态切换到就绪状态，并放回到就绪队列。进程重复这一循环直到终止，然后它会从所有队列中删除，其 PCB 和资源也被释放。
+\OSSubsection{3.2.2}{CPU 调度}
+一个进程在整个生命周期中在就绪队列和各种等待队列之间迁移。\textbf{CPU 调度器}（CPU scheduler）的作用是从就绪队列的进程中进行选择，并为其中之一分配一个 CPU 核。CPU 调度器必须频繁地为 CPU 选择一个新进程。在等待 I/O 请求之前，I/O 密集型进程可能只执行几毫秒。尽管 CPU 密集型的进程需要 CPU 内核的持续时间更长，但调度程序不太可能长时间将内核授予某个进程。相反，它可能被设计为强制从一个进程中移除 CPU 并安排运行另一个进程。因此，CPU 调度程序至少每100毫秒执行一次，通常更加频繁。
+
+有些操作系统有一种中间形式的调度，称为\textbf{交换}（swapping），其主要思想是：有时从内存中（以及从 CPU 的活动争用中）删除一个进程可能有利，从而降低了多道程序的程度。稍后，该进程可以重新引入内存，并且可以从中断的地方继续执行。这种方案被称为交换，因

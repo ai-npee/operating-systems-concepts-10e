@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,semithick]
+\def\thread#1{\draw[line width=.8pt] (0,#1) sin ++(-.10,-.10) cos ++(.10,-.1) sin ++(.1,-.1) cos ++(-.1,-.1) sin ++(-.1,-.1) cos ++(.1,-.1) sin ++(.1,-.1) cos ++(-.1,-.1);}
+\thread{2.1}\thread{-.72}
+\draw(0,1.24)--(0,.68);\node[draw,minimum width=1.23cm,minimum height=.57cm] at (0,.34){LWP};\draw(0,-.04)--(0,-.60);
+\foreach \y/\lab in {1.7/用户线程,.34/轻量级进程,-1.13/内核线程}{\draw[<-] (.68,\y)--(2.1,\y) node[right]{\lab};}
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=9mm,y=8mm,every node/.style={font=\small,align=center,inner sep=1pt}]
+\draw(0,0)rectangle(13,4.65);\draw(0,2.12)--(13,2.12);
+\node[anchor=west] at(.13,4.34){用户模式};\node[anchor=west] at(.13,1.82){内核模式};
+\draw(4.05,2.42)rectangle(11.65,4.34);\node at(5.65,3.99){Linux 实例};
+\foreach \x/\w/\t in{.89/2.31/bash.exe,5.04/1.6/init,8.30/2.35/{/bin/bash}}{\draw[fill=gray!40](\x,2.72)rectangle(\x+\w,3.60);\node at(\x+\w*.5,3.16){\texttt{\t}};}
+\draw(1.17,.34)rectangle(5.17,1.36);\node at(3.17,.85){LXSS/LXCore};
+\draw(8.56,.34)rectangle(12.62,1.36);\node at(10.59,.85){Windows 内核};
+\draw[dashed,-Stealth](5.32,2.41)--(4.37,1.42);\node at(5.7,1.81){\texttt{fork()}};
+\draw[dashed,-Stealth](5.22,.85)--(8.52,.85);\node at(6.83,1.23){\texttt{CreateProcess()}};
+\end{tikzpicture}}

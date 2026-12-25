@@ -1,0 +1,12 @@
+{\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=6.8mm,font=\small,ptr/.style={draw,minimum height=.37cm,inner sep=.45pt},dat/.style={draw,inner sep=1.25pt},arr/.style={-{Stealth}}]
+\foreach \t/\a/\b in {{文件元数据}/5/6.25,{直接块}/3.17/5,{一级间接块}/2.3/3.17,{二级间接块}/1.42/2.3,{三级间接块}/.54/1.42}{\filldraw[fill=gray!30](0,\a) rectangle(3.8,\b);\node at(1.9,.5*\a+.5*\b){\t};}
+\foreach \y in {3.6,4.6}{\node[dat](D)at(5.2,\y){数据};\draw[arr](3.8,\y)--(D);}
+\node[ptr](s)at(4.95,2.75){$\vdots$};\draw[arr](3.8,2.75)--(s);
+\foreach \y in {2.36,3.15}{\node[dat](D)at(6.42,\y){数据};\draw[arr](s.east)|-(D);}
+\node[ptr](d)at(8.35,1.86){$\vdots$};\draw[arr](3.8,1.86)--(d);
+\foreach \n/\y in {0/2.59,1/1.13}{\node[ptr](s\n)at(9.45,\y){$\vdots$};\draw[arr](d.east)|-(s\n.west);\foreach \m/\dy in {0/.38,1/-.38}{\node[dat](dd\n\m)at(10.65,\y+\dy){数据};\draw[arr](s\n.east)|-(dd\n\m.west);}}
+\node[ptr](t)at(5.05,-1.18){$\vdots$};\draw[arr](3.8,.98)--(4.22,.98)|-(t);
+\foreach \n/\y in {0/.02,1/-2.48}{\node[ptr](tt\n)at(6.12,\y){$\vdots$};\draw[arr](t.east)|-(tt\n.west);
+\foreach \m/\dy in {0/.6,1/-.6}{\node[ptr](tt\n\m)at(7.21,\y+\dy){$\vdots$};\draw[arr](tt\n.east)|-(tt\n\m.west);
+\foreach \o/\ddy in {0/.28,1/-.28}{\node[dat](dto\n\m\o)at(8.48,\y+\dy+\ddy){数据};\draw[arr](tt\n\m.east)|-(dto\n\m\o.west);}}}
+\end{tikzpicture}}\par}

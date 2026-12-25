@@ -1,0 +1,36 @@
+\OSPage{137}
+\begingroup\emergencystretch=5em\relax
+\begin{OSBullets}
+\item 与许多其他操作系统不同，Linux 不区分进程和线程，而是将它们都称为任务。Linux 的系统调用 \texttt{clone()} 可用于创建行为更像进程或更像线程的任务。
+\end{OSBullets}
+\OSSection{4.9}{推荐读物}
+[Vahalia（1996）] 讨论了多个 UNIX 版本的线程。[McDougall and Mauro（2007）] 描述了 Solaris 内核线程化的发展。[Russinovich et al.（2017）] 讨论了 Windows 操作系统的线程。[Mauerer（2008）] 和 [Love（2010）] 解释了 Linux 如何处理线程，而 [Levin（2013）] 讨论了 macOS 和 iOS 的线程。[Herlihy and Shavit（2012）] 讨论了多核系统的并行问题。[Aubanel（2017）] 讨论了几种不同算法的并行问题。
+\OSSection{4.10}{参考文献}
+{\fontsize{8.5bp}{11bp}\selectfont\def\entry#1#2{\noindent\hangindent=2em\hangafter=1 [\textsf{#1}]\quad #2\par}
+\entry{Aubanel (2017)}{E. Aubanel, \textit{Elements of Parallel Computing}, CRC Press (2017).}
+\entry{Herlihy and Shavit (2012)}{M. Herlihy and N. Shavit, \textit{The Art of Multiprocessor Programming}, Revised First Edition, Morgan Kaufmann Publishers Inc. (2012).}
+\entry{Levin (2013)}{J. Levin, \textit{Mac OS X and iOS Internals to the Apple’s Core}, Wiley (2013).}
+\entry{Love (2010)}{R. Love, \textit{Linux Kernel Development}, Third Edition, Developer’s Library (2010).}
+\entry{Mauerer (2008)}{W. Mauerer, \textit{Professional Linux Kernel Architecture}, John Wileyand Sons (2008).}
+\entry{McDougall and Mauro (2007)}{R. McDougall and J. Mauro, \textit{Solaris Internals}, Second Edition, Prentice Hall (2007).}
+\entry{Russinovich et al. (2017)}{M. Russinovich, D. A. Solomon, and A. Ionescu, \textit{Windows Internals--Part 1}, Seventh Edition, Microsoft Press (2017).}
+\entry{Vahalia (1996)}{U. Vahalia, \textit{Unix Internals: The New Frontiers}, Prentice Hall (1996).}}
+\OSSection{4.11}{练习}
+\OSExercise{4.1}{提供三个编程示例，说明多线程可以提供比单线程解决方案更好的性能。}
+\OSExercise{4.2}{使用 Amdahl 定律，计算在以下情况下具有60\%并行部分的应用程序的加速增益。}
+\begin{enumerate}[label=\alph*.,leftmargin=4.7em,nosep]
+\item 两个处理核。\item 四个处理核。
+\end{enumerate}
+\OSExercise{4.3}{4.1节描述的多线程 Web 服务器是否表现出任务并行或数据并行？}
+\OSExercise{4.4}{用户级线程和内核级线程有什么区别？在什么情况下一种类型比另一种更好？}
+\OSExercise{4.5}{描述内核在内核级线程之间进行上下文切换所采取的操作。}
+\OSExercise{4.6}{创建线程时使用了哪些资源？它们与创建进程时所使用的资源有何不同？}
+\OSExercise{4.7}{假设操作系统使用多对多模型将用户级线程映射到内核，并且映射是通过 LWP 完成的。此外，该系统允许开发人员创建用于实时系统的实时线程。是否需要将实时线程绑定到 LWP？请给出解释。}
+\OSSection{4.12}{习题}
+\OSExercise{4.8}{举两个程序实例，其中多线程不比单线程具有更好的性能。}
+\OSExercise{4.9}{在什么情况下，采用多内核线程的多线程方法比单处理器系统的单线程提供更好的性能？}
+\OSExercise{4.10}{在同一进程的多线程之间，下列哪些程序状态会被共享？}
+\begin{enumerate}[label=\alph*.,leftmargin=4.7em,nosep]
+\item 寄存器值\item 堆内存
+\end{enumerate}
+\par\endgroup

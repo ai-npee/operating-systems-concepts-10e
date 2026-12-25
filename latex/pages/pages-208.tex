@@ -1,0 +1,16 @@
+\OSPage{208}
+\begingroup\emergencystretch=5em\relax
+\noindent\begin{minipage}[t]{.487\linewidth}\input{pages/figures/p232-fig01}\end{minipage}\hfill\begin{minipage}[t]{.487\linewidth}\input{pages/figures/p232-fig02}\end{minipage}\par
+为了确保不会出现这些问题，我们要求作者在写入数据库时具有共享数据库独占的访问权。这一同步问题称为\textbf{读者--作者问题}（reader-writer problem）。自从它被提出后，就一直用于测试几乎所有新的同步原语。
+\par 读者--作者问题有多个变体，都与优先级有关。最为简单的问题（通常称为第一读者--作者问题）要求读者不应保持等待，除非作者已获得权限使用共享对象。换句话说，没有读者应该因为某个作者等待而等待其他读者的完成。第二读者--作者问题要求一旦作者就绪，那么作者会尽可能快地执行。换句话说，如果有一个作者等待访问对象，那么不会有新的读者开始阅读。
+\par 这两个问题的解答都可能导致饥饿。对于第一种情况，作者可能饥饿；对于第二种情况，读者可能饥饿。由于这个原因，该问题的其他变体也被提出。这里我们介绍第一读者--作者问题的一个解答。关于读者--作者问题的不存在饥饿的解答，可参见本章末尾的参考读物。
+\par 对于第一读者--作者问题的解答，读者进程共享以下数据结构：
+\begin{OSCode}
+    semaphore rw_mutex = 1;
+    semaphore mutex = 1;
+    int read_count = 0;
+\end{OSCode}
+二进制信号量 \texttt{mutex} 和 \texttt{rw\_mutex} 初始化为 1；计数信号量 \texttt{read\_count} 初始化为 0。信号量 \texttt{rw\_mutex} 为读者和作者进程所共用。信号量 \texttt{mutex} 用于确保在更新变量 \texttt{read\_count} 时的互斥。变量 \texttt{read\_count} 用于跟踪多少进程正在读对象。信号量 \texttt{rw\_mutex} 供作者作为互斥信号量。它也为第一个进入临界区和最后一个离开临界区的读者所使用，但不被其他读者所使用。
+\par\noindent\begin{minipage}[t]{.56\linewidth}\hspace*{2em}作者进程的结构如图 7.3 所示，读者进程的结构如图 7.4 所示。注意，如果有一个作者进程在临界区内，且 $n$ 个读者处于等待状态，那么一个读者在 \texttt{rw\_mutex} 上等待，而 $n-1$ 个在 \texttt{mutex} 上等待。同时也要注意，当一个作者执行 \texttt{signal}（\texttt{rw\_mutex}）时，可以重新启动等待读者或作者的执行。这一选择由调度程序来完成。\end{minipage}\hfill\begin{minipage}[t]{.42\linewidth}\input{pages/figures/p232-fig03}\end{minipage}\par
+有些系统将读者--作者问题及其解答进行了抽象，从而提供\textbf{读写锁}（read-writer lock）。在获取读写锁时，需要指定锁的模式：究竟是读访问还是写访问。当一个进程只希望读共享数据时，可申请读模式的读写锁，当一个进程希望修改共享数据时，应申请写模式的读写锁。多个进程可允许并发获取读模式的读写锁，但是只有一个进程可获取写模式的读写锁，作者进程需要互斥的访问。
+\par\endgroup

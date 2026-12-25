@@ -1,0 +1,18 @@
+\OSPage{23}
+\noindent 响其他项的相对位置呢？对于这些情况，数组不如其他数据结构方便。
+
+在计算机科学中，除了数组，列表可能是最为重要的数据结构。不过，数组的项可以直接访问，而列表的项需要按特定次序来访问。即\textbf{列表}（list）将一组数据表示成序列。实现这种结构的最常用方法是\textbf{链表}（linked list），项与项是链接起来的。链表包括多个类型：
+\begin{OSBullets}\item 单向链表（singly linked list）的每项指向它的后继，如图1.17所示。\end{OSBullets}
+{\centering\input{pages/figures/p047-fig17.tex}\par}\OSFigCaption{1.17}{单向链表}
+\begin{OSBullets}\item 双向链表（doubly linked list）的每项指向它的前驱与后继，如图1.18所示。\end{OSBullets}
+{\centering\input{pages/figures/p047-fig18.tex}\par}\OSFigCaption{1.18}{双向链表}
+\begin{OSBullets}\item 循环链表（circularly linked list）的最后一项指向第一项（而不是设为 \texttt{null}），如图1.19所示。\end{OSBullets}
+{\centering\input{pages/figures/p047-fig19.tex}\par}\OSFigCaption{1.19}{循环链表}
+
+链表允许不同大小的项，各项的插入与删除也很方便。链表的使用有一个潜在缺点：在大小为 $n$ 的链表中，获得某一特定项的性能是线性的，即 $O(n)$。这是由于在最坏情况下需要遍历所有的 $n$ 个元素。列表有时直接用于内核算法，不过，更多的是用于构造更为强大的数据结构，如堆栈和队列等。
+
+\textbf{堆栈}（stack）作为有序数据结构，在增加和删除数据项时采用\textbf{后进先出}（Last In First Out，LIFO）的原则，即最后增加到堆栈的项是第一个被删除的。堆栈的项的插入和删除，分别称为压入（push）和弹出（pop）。操作系统在执行函数调用时，经常采用堆栈。当调用函数时，参数、局部变量及返回地址首先压入堆栈；当从函数调用返回时，会从堆栈上弹出这些项。
+
+相反，\textbf{队列}（queue）作为有序数据结构，采用\textbf{先进先出}（First In First Out，FIFO）的原则：删除队列的项的顺序与插入的顺序一致。日常生活的队列样例有很多，如商店客户排队等待结账和汽车排队等待信号灯。操作系统的队列也有很多，例如，送交打印机的作业通常按递交顺序来打印。正如第5章所述，等待 CPU 的任务通常按队列来组织。
+\OSSubsection{1.9.2}{树}
+\textbf{树}（tree）是一种数据结构，可以表示数据层次。树结构的数据值可按父-子关系连接起来。对于\textbf{一般树}（general tree），父结点可有多个子结点。对于\textbf{二叉树}（binary tree），父结点最多可有两个子结点，即\textbf{左子结点}（left child）和\textbf{右子结点}（right child）。\textbf{二叉查找树}（binary search tree）还要求对两个子结点进行排序，如左子结点$\leq$右子结点（\texttt{left\_child}

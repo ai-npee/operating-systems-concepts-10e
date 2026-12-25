@@ -1,0 +1,4 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=.7cm,y=.67cm,font=\scriptsize]
+\node[anchor=west] at(-.95,5.61){字节};
+\foreach \y/\h/\bytes/\pktlabel/\pktmeaning/\shade in {4.98/.4/7/前导——数据包的开始/每个字节格式10101010/22,4.58/.4/1/帧分隔符的开始/格式10101011/22,4.18/.4/2或6/目的地址/以太网地址或广播/22,3.78/.4/2或6/源地址/以太网地址/22,3.38/.4/2/数据段长度/字节长度/22,1.24/2.14/0--1500/数据/消息数据/0,.84/.4/0--46/填充（可选）/{消息长度必须$>$63字节}/22,.44/.4/4/帧校验和/用于错误检测/22}{\filldraw[fill=black!\shade](0,\y) rectangle(3.3,\y+\h);\node[anchor=east,inner sep=1pt] at(-.05,\y+\h/2){\bytes};\node at(1.65,\y+\h/2){\pktlabel};\node[anchor=west] at(3.35,\y+\h/2){\pktmeaning};}
+\end{tikzpicture}}

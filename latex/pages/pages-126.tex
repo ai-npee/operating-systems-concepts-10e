@@ -1,0 +1,45 @@
+\OSPage{126}
+\begingroup\emergencystretch=5em\relax
+图4.15所示的示例创建了一个缓存线程池，并使用 \texttt{execute()} 方法提交由池内线程所执行的任务。当调用 \texttt{shutdown()} 方法时，线程池拒绝额外的任务并在所有现有任务完成执行后关闭。
+\begin{OSCode}[frame=single,fontsize=\fontsize{8bp}{10bp}\selectfont,commandchars=~@?]
+import java.util.concurrent.*;
+
+public class ThreadPoolExample
+{
+public static void main(String[] args) {
+    int numTasks = Integer.parseInt(args[0].trim());
+
+    /* Create the thread pool */
+    ExecutorService pool = ~textbf@Executors.newCachedThreadPool?();
+
+    /* Run each task using a thread in the pool */
+    for (int i = 0; i < numTasks; i++)
+        pool.~textbf@execute?(new Task());
+
+    /* Shut down the pool once all threads have completed */
+    pool.~textbf@shutdown?();
+}
+\end{OSCode}
+\OSFigCaption{4.15}{在 Java 中创建线程池}
+\OSSubsection{4.5.2}{复刻加入}
+我们在4.4节介绍的线程创建策略通常被称为 \textbf{fork-join 模型}。回想一下，使用这种方法，\par
+\noindent\begin{minipage}[t]{.50\linewidth}主父线程创建（复刻，fork）一个或多个子线程，然后等待子线程终止并加入（join）它，此时可以检索并组合它们的结果。这种同步模型通常被描述为显式线程创建，但它也是隐式线程的一种很好的选择。在后一种情况下，线程不是在复刻阶段直接构造的，而是指定并行任务。该模型如图4.16所示。库管理着创建的线程数量，同时还负责将任务分配给线程。\end{minipage}\hfill\begin{minipage}[t]{.48\linewidth}\vspace{.6em}\centering
+\resizebox{\linewidth}{!}{\input{pages/figures/p150-fig01.tex}}
+\OSFigCaption{4.16}{fork-join 并行性}
+\end{minipage}\par\noindent
+在某些方面，这种 fork-join 模型是线程池的同步版本，其中库确定要创建的实际线程数，例如，通过使用4.5.1节中描述的启发式方法。
+
+\OSMark{4}{os.sss.4.5.2.1}{4.5.2.1　Java 的复刻连接}{\heiti\bfseries 4.5.2.1\quad Java 的复刻连接}\par
+Java API 的1.7版本引入了一个 fork-join 库，用于递归分治算法，例如快速排序和合并排序。当使用这个库实现分治算法时，在划分步骤中复刻不同的任务，并分配原始问题的较小子集。我们必须设计算法，使这些单独的任务可以同时执行。在某些时候，分配给任务的问题规模足够小，可以直接解决，并且不需要创建额外的任务。Java 的 fork-join 模型背后的通用递归算法如下所示：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+Task (problem)
+    if problem is small enough
+        solve the problem directly
+    else
+        subtask1 = fork(new Task(subset of problem))
+        subtask2 = fork(new Task(subset of problem))
+        result1 = join(subtask1)
+        result2 = join(subtask2)
+        return combined results
+\end{OSCode}
+\par\endgroup

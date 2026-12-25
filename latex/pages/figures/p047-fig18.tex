@@ -1,0 +1,7 @@
+\resizebox{.81\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\ttfamily\small,>=Stealth]
+\foreach \x in {0,2.75,5.5,9.35}{\draw(\x,.42)--(\x,0)--(\x+2.4,0)--(\x+2.4,.42);
+\foreach \s in {.8,1.6}{\draw(\x+\s,0)--(\x+\s,.20);}\node[font=\ttfamily\footnotesize] at (\x+.4,.5){data};}
+\node[font=\ttfamily\footnotesize] at (1.20,.50){null};\node[font=\ttfamily\footnotesize] at (11.35,.5){null};\node at (8.57,.08){$\cdots$};
+\foreach \f/\t in {2/3.23,4.75/5.9,7.5/8.15,9.0/10.55}{\draw[->](\f,-.14)--(\f,-.52)--(\t,-.52)--(\t,-.15);}
+\foreach \f/\t in {3.95/1.20,6.70/4.75,8.15/6.70,10.55/9.05}{\draw[->](\f,.7)--(\f,1.07)--(\t,1.07)--(\t,.72);}
+\end{tikzpicture}}

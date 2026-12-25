@@ -1,0 +1,41 @@
+\OSPage{185}
+\begingroup\emergencystretch=5em\relax
+\noindent 快，因为处于内核模式的进程在释放 CPU 之前不会运行任意长的时间。（当然，在内核模式下持续运行很长时间的风险可以通过设计内核代码来最小化。）再者，抢占式内核更适用于实时编程，因为它能允许实时进程抢占在内核模态下的其他运行进程。
+\OSSection{6.3}{Peterson 解决方案}
+下面我们介绍一个经典的基于软件的临界区问题的解决方案，称为 \textbf{Peterson 解决方案}。由于现代计算机体系结构执行基本机器语言指令（如 \texttt{load} 与 \texttt{store}）的方式不同，不能确保 Peterson 解决方案能够正确运行在这类机器上。然而，由于这一解决方案提供了解决临界区问题的一个很好的算法，并能说明满足互斥、进步、有限等待等要求的软件设计的复杂性，所以这里我们还是讨论一下这一解决方案。
+
+Peterson 解决方案适用于两个进程交替执行临界区与剩余区。两个进程为 $P_0$ 和 $P_1$。为了方便，当使用 $P_i$ 时，用 $P_j$ 来表示另一个进程，即 \texttt{j==1-i}。
+
+Peterson 解决方案要求两个进程共享两个数据项：
+\begin{OSCode}
+int turn;
+boolean flag[2];
+\end{OSCode}
+\noindent 变量 \texttt{turn} 表示哪个进程可以进入临界区。即如果 \texttt{turn==i}，那么进程 $P_i$ 可以在临界区内执行。数组 \texttt{flag} 表示哪个进程准备进入临界区。例如，如果 \texttt{flag[i]} 为 \texttt{true}，那么该值表\par
+\noindent\begin{minipage}[t]{.52\linewidth}\parindent=2em\noindent 示：进程 $P_i$ 准备进入临界区。在解释了这些数据结构后，就可以分析如图6.3所示的算法。
+
+为了进入临界区，进程 $P_i$ 首先设置 \texttt{flag[i]} 的值为 \texttt{true}；并且设置 \texttt{turn} 的值为 \texttt{j}，从而表示如果另一个进程 $P_j$ 希望进入临界区，那么 $P_j$ 能够进入。如果两个进程同时试图进入，那么 \texttt{turn} 会几乎在同时设置成 \texttt{i} 和 \texttt{j}。只有一个赋值语句的结果会保持，另一个也会设置，但会立即被重写。变量 \texttt{turn} 的最终值决定了哪个进程允许先进入临界区。
+
+现在我们证明这一解决方案是正确的。这需要证明：
+\end{minipage}\hfill\begin{minipage}[t]{.45\linewidth}\vspace{0pt}
+\begin{OSCode}[frame=single,framesep=3bp,fontsize=\fontsize{7.5bp}{9bp}\selectfont]
+while (true) {
+    flag[i] = true;
+    turn = j;
+    while (flag[j] && turn == j)
+        ;
+
+        /* critical section */
+
+    flag[i] = false;
+
+        /* remainder section */
+}
+\end{OSCode}
+\OSFigCaption{6.3}{Peterson 解决方案中的进程 $P_i$ 的结构}
+\end{minipage}\par
+\begin{enumerate}[nosep,leftmargin=3.5em]\item 互斥成立。\item 进步要求被满足。\item 有限等待要求被满足。\end{enumerate}
+为了证明第1点，应注意到，只有当 \texttt{flag[j]==false} 或者 \texttt{turn==i} 时，进程 $P_i$ 才能进入临界区。而且，如果两个进程同时在临界区内执行，那么 \texttt{flag[0]==flag[1]==true}。这两点意味着，$P_0$ 和 $P_1$ 不可能同时成功地执行它们的 \texttt{while} 语句，因为 \texttt{turn} 的值只可能为0或1，而不可能同时为两个值。因此，只有一个进程（如 $P_j$），能成功地执行完 \texttt{while} 语句，而进程 $P_i$ 应至少再一次执行语句（“\texttt{turn==j}”）。而且，只要 $P_j$ 在临界区内，\texttt{flag[j]==true} 和 \texttt{turn==j} 就同时成立。因此，互斥成立。
+
+为了证明第2点和第3点，应注意到，只有条件 \texttt{flag[j]==true} 和 \texttt{turn==j} 成立，进程 $P_i$ 才会陷入 \texttt{while} 循环语句，且 $P_i$ 就能被阻止进入临界区。如果 $P_j$ 不准备进入临界区，那么 \texttt{flag[j]==false}，$P_i$ 能进入临界区。如果 $P_j$ 已设置 \texttt{flag[j]} 为 \texttt{true} 且也在执行 \texttt{while} 语句，那么 \texttt{turn==j} 或 \texttt{turn==i}。如果 \texttt{turn==i}，那么 $P_i$ 进入临界区。如果 \texttt{turn==j}，那么 $P_j$ 进入临界区。然而，当 $P_j$ 退出临界区时，它会设置 \texttt{flag[j]} 为 \texttt{false}，以允许 $P_i$ 进入临界区。如果 $P_j$ 重新设置 \texttt{flag[j]} 为 \texttt{true}，那么它也应设置 \texttt{turn} 为 \texttt{i}。因此由于进程 $P_i$ 执行 \texttt{while} 语句时并不改变变量 \texttt{turn} 的值，所以 $P_i$ 会进入临界区（进步），
+\par\endgroup

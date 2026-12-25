@@ -1,0 +1,8 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\foreach \y/\h/\f/\n in {0/1.79/20/{},1.79/1.88/47/{系统（SYS）线程},3.67/2.51/23/{实时（RT）线程},6.18/.83/55/{中断线程}}{\draw[fill=gray!\f](0,\y) rectangle(2.64,\y+\h);\node at(1.32,\y+\h/2){\n};}
+\foreach \y/\n in {1.55/{公平共享（FS）线程},1.12/{固定优先级（FX）线程},.70/{分时（TS）线程},.26/{交互（IA）线程}}{\node at(1.32,\y){\n};}
+\foreach \y/\n in {.10/0,1.66/59,1.90/60,3.52/99,3.85/100,6.05/159,6.34/160,6.94/169}{\node[anchor=east] at(-.05,\y){\n};}
+\draw[{Stealth}-{Stealth}](-.72,.04)--(-.72,6.96);\draw[{Stealth}-{Stealth}](2.81,.04)--(2.81,6.96);
+\node[anchor=east]at(-.8,.06){最低};\node[anchor=east]at(-.8,6.81){最高};\node[above] at(-.4,7.1){全局优先级};
+\node[anchor=west]at(2.92,.06){最后};\node[anchor=west]at(2.92,6.81){首先};\node[above]at(2.86,7.1){调度顺序};
+\end{tikzpicture}}

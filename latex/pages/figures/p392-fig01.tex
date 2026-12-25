@@ -1,0 +1,10 @@
+{\centering\begin{tikzpicture}[x=1.04cm,y=6mm,font=\scriptsize]
+\draw (0,0)--(8.4,0) (0,0)--(0,4.7); \draw (.22,-.2) rectangle (3.13,5); \draw (3.5,1) rectangle (8.08,5);
+\node at(1.66,4.7){内存加载/保存};\node at(5.75,4.7){存储读/写};
+\foreach \x/\t in {.3/1,1.32/10,2.32/100,3.5/1,4.54/10,5.55/100,6.63/1,7.65/10}{\draw (\x,0)--++(0,-.1) node[below]{\t};}
+\foreach \y/\t in {.65/10,1.7/100,2.7/1,3.7/10}{\draw(0,\y)--++(-.08,0)node[left]{\t};}
+\node[rotate=90] at(-1,2.5){容量}; \foreach \y/\t in {1.25/GB,3.65/TB}{\draw[<->](-.7,\y-1.0)--(-.7,\y+1.0);\node[draw,fill=gray!35,rotate=90] at(-.7,\y){\t};}
+\node[draw,font=\tiny] at(.8,.3){CPU缓存};
+\foreach \x/\y/\w/\h/\t in {2/0.8/.41/.53/{DRAM\\DIMM},2.25/2/.70/.65/{DIMM\\NVM},4.05/2.8/.45/.89/{PCIe\\ /NVMe\\NVM},5.45/3.5/.41/.92/{PCIe\\ /NVMe\\SSD},6.12/3/.4/.86/{SAS\\SSD},7.57/2.6/.38/.88/{SAS\\HDD}}{\draw(\x,\y)ellipse[x radius=\w cm,y radius=\h*6mm];\node[align=center,font=\tiny] at(\x,\y){\t};}
+\filldraw[fill=gray!50] (3.52,0) rectangle(5.72,.55);\node at(4.62,.28){网络延迟};
+\foreach \a/\b/\t in {.3/3.46/ns,3.52/6.6/$\mu$s,6.64/8/ms}{\draw[<->](\a,-.83)--(\b,-.83)node[midway,fill=gray!25]{\t};}\node at(3.85,-1.3){延迟};\end{tikzpicture}\par}

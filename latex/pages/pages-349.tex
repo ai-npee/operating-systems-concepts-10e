@@ -1,0 +1,15 @@
+\OSPage{349}\noindent 但是如果等待时间太长，主机可能应该切换到另一任务。然而，主机如何知道控制器何时变为空闲？对于有些设备，主机应很快地处理设备请求，否则数据会丢失。例如，当数据是来自串口或键盘的数据流时，如果主机等待太久再来读取数据，则串口或键盘控制器的小缓冲器可能会溢出，数据会丢失。
+
+对于许多计算机体系结构，轮询设备只要使用三个 CPU 指令周期就足够了：读取（\texttt{read}）设备寄存器，通过逻辑 AND（\texttt{logical-and}）以提取状态位，根据是否为0进行跳转（\texttt{branch}）。显然，基本轮询操作还是高效的。但是如不断地重复轮询，主机很少发现就绪设备，同时其他需要使用处理器处理的工作又不能完成，轮询就低效了。在这种情况下，当设备准备好服务时通知处理器，而不是要求 CPU 重复轮询 I/O 完成，效率会更高。能够让设备通知 CPU 的硬件机制称为\textbf{中断}（interrupt）。
+\OSSubsection{12.2.3}{中断}
+基本中断机制的工作原理如下。CPU 硬件有一条线，称作\textbf{中断请求线}（Interrupt-Request Line，IRL），CPU 在执行完每条指令后，都会检测 IRL。当 CPU 检测到控制器已在 IRL 上发出了一个信号时，CPU 执行状态保存并且跳到内存固定位置的\textbf{中断处理程序}（interrupt-handler routine）。中断处理程序确定中断原因，执行必要处理，执行状态恢复，以及执行 \texttt{return from interrupt}（返回中断）指令以便 CPU 回到中断前的执行状态。我们说，设备控制器通过中断请求线发送信号而引起（raise）中断，CPU 捕获（catch）中断并且分派（dispatch）到中断处理程序，中断处理程序通过处理设备来清除（clear）中断。图12.3总结了中断驱动的 I/O 循环。
+
+本章强调中断管理，因为即使单用户的现代系统都会每秒管理数百个中断，而服务器每秒管理数十万个中断。例如，图12.4显示了 macOS 上的延迟命令输出，说明了在十多秒内，一台安静的台式计算机执行了近23\,000次中断。
+
+\begin{center}\begin{minipage}[b]{.47\linewidth}\centering\input{pages/figures/p373-fig01.tex}\OSFigCaption{12.3}{中断驱动的 I/O 周期}\end{minipage}\hfill\begin{minipage}[b]{.49\linewidth}\centering\input{pages/figures/p373-fig02.tex}\OSFigCaption{12.4}{macOS 上的 \texttt{latency} 命令}\end{minipage}\end{center}
+
+刚才描述的基本中断机制可以使 CPU 响应异步事件，例如使设备控制器处于就绪状态以便处理。然而，对于现代操作系统，我们需要更为复杂的中断处理功能。
+\begin{enumerate}[nosep,leftmargin=3.25em]
+\item 在关键处理过程中，我们需要能够延迟中断处理的能力。
+\item 我们需要一种有效的方式，以便分派中断到合适的中断处理程序，而无须首先轮询所有设备才能知道哪个引起了中断。
+\end{enumerate}

@@ -1,0 +1,16 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\scriptsize,x=7mm,y=7mm]
+\tikzset{pt/.style={draw,fill=black!52,circle,minimum size=2.1mm,inner sep=0pt}}
+\def\tri#1#2#3{\begin{scope}[shift={(#1,#2)}]\draw[fill=white](0,0)--(-.65,-1.07)--(.65,-1.07)--cycle;\begin{scope}\clip(0,0)--(-.65,-1.07)--(.65,-1.07)--cycle;#3\end{scope}\end{scope}}
+\def\vert{\foreach \x in {-.6,-.48,...,.6}{\draw[thin](\x,0)--(\x,-1.1);}}
+\def\horiz{\foreach \y in {-.1,-.22,...,-1.06}{\draw[thin](-.65,\y)--(.65,\y);}}
+\def\tiles{\foreach \x in {-.75,-.45,-.15,.15,.45,.75}{\foreach \y in {0,-.5,-1}{\fill[black!75](\x,\y)--++(-.15,-.25)--++(.3,0)--cycle;}}}
+\def\stripe{\foreach \y in {-.1,-.43,-.76,-1.09}{\fill[black!65](-.7,\y)rectangle(.7,\y-.24);}}
+\def\speck{\foreach \x in {-.6,-.4,-.2,0,.2,.4,.6}{\foreach \y in {-.2,-.55,-.9}{\draw[thin](\x,\y)--++(.08,-.03);}}}
+\draw(0,0)--(-.85,-1);\draw(0,0)--(.68,-1.1)--(-.25,-2.1);\draw(.68,-1.1)--(1.73,-2.1)--(2.45,-3.17);
+\tri{-.25}{-2.1}{\vert}\tri{1.73}{-2.1}{\speck}\tri{2.45}{-3.17}{\fill[black!15](-.65,0)rectangle(.65,-1.07);}
+\foreach \x/\y/\t/\pos in {0/0/{/}/above left,.68/-1.1/users/right,-.25/-2.1/bill/left,1.73/-2.1/fred/right,2.45/-3.17/help/right}\node[pt,label=\pos:\t]at(\x,\y){};
+\node at(1.2,-4.65){a）现有系统};\begin{scope}[shift={(5.13,-1.1)}]\draw(.87,0)--(-.03,-1)--(-.03,-1.05);\draw(.87,0)--(1.92,-1)--(1.22,-2.07);\draw(1.92,-1)--(2.63,-2.07);
+\tri{-.03}{-1}{\horiz}\tri{1.92}{-1}{\stripe}\tri{1.22}{-2.07}{\tiles}\tri{2.63}{-2.07}{\fill[black!70](-.65,0)rectangle(.65,-1.07);}
+\foreach \x/\y in {.87/0,-.03/-1,1.92/-1,1.22/-2.07,2.63/-2.07}\node[pt]at(\x,\y){};
+\node[left]at(-.06,-1){sue};\node[right]at(2,-1){jane};\node[right]at(2.7,-2.07){doc};\node at(1.94,-2.26){prog};
+\node at(1.55,-3.55){b）未挂载卷};\end{scope}\end{tikzpicture}}

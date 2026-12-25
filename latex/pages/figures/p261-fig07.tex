@@ -1,0 +1,20 @@
+\begingroup\setbox0=\vbox\bgroup\noindent\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\begin{OSCode}
+   void transaction(Account from,Account to,double amount)
+   {
+      mutex lock1, lock2;
+      lock1 = get_lock (from);
+      lock2 = get_lock (to);
+
+      acquire (lock1);
+         acquire (lock2);
+
+            withdraw (from,amount);
+            deposit (to,amount);
+
+         release (lock2);
+      release (lock1);
+   }
+\end{OSCode}
+\end{minipage}\egroup\wd0=\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax\noindent\fbox{\box0}\par\endgroup
+\OSFigCaption{8.7}{带锁排序的死锁示例}

@@ -1,0 +1,4 @@
+\begin{tikzpicture}[x=8mm,y=5.5mm,font=\scriptsize,>=Stealth]
+\foreach\x/\id/\tx in {0/cpu/CPU,3.05/seg/{分段\\单元},6.10/page/{分页\\单元},9.15/mem/{物理\\内存}}{\node[draw,fill=gray!30,align=center,minimum width=12mm,minimum height=6mm](\id)at(\x,0){\tx};}
+\draw[->](cpu)--node[above]{逻辑地址}(seg);\draw[->](seg)--node[above]{线性地址}(page);\draw[->](page)--node[above]{物理地址}(mem);
+\end{tikzpicture}

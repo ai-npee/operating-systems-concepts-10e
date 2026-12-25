@@ -1,0 +1,19 @@
+\OSPage{76}
+\noindent\colorbox{black!8}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+程序需要后台处理，那么这个应用程序必须使用\textbf{服务}（service），即为后台进程运行的、独立的应用程序组件。以音频流应用程序为例，如果应用程序移到后台运行，那么服务会为后台应用程序持续发送音频文件到音频设备驱动程序。事实上，即使后台应用程序挂起，服务仍将继续运行。服务没有用户界面，并且占用内存少，因此为移动环境提供了高效的多任务支持。
+\end{minipage}}\par
+\OSSection{3.3}{进程操作}
+大多数系统的进程能够并发执行，它们可以动态创建和删除。因此，操作系统必须提供机制来创建进程和终止进程。本节探讨进程创建机制，并且举例说明 UNIX 系统和 Windows 系统的进程创建。
+\OSSubsection{3.3.1}{进程创建}
+进程在执行过程中可能创建多个新的进程。正如前面所述，创建进程称为父进程，而新的进程称为子进程。每个新进程可以再创建其他进程，从而形成\textbf{进程树}（process tree）。
+
+大多数的操作系统（包括 UNIX、Linux 和 Windows）对进程的识别采用的是唯一的\textbf{进程标识符}（pid），这通常是一个整数值。系统内的每个进程都有一个唯一 pid，它可以用作索引，以便访问内核中进程的各种属性。
+
+图3.7演示了 Linux 操作系统的典型进程树，显示了每个进程的名称及其 pid。（在这种情况下，我们按习惯使用术语进程（process），不过在 Linux 中，有些人更喜欢使用术语任务（task）。）进程 \texttt{systemd}（其 pid 始终为1）充当所有用户进程的父进程，是系统启动时创建的第一个用户进程。系统启动后，进程 \texttt{systemd} 创建提供附加服务的进程，例如 Web 或打印服务器、\texttt{ssh} 服务器等。在图3.7中，我们看到了 \texttt{systemd} 的两个子进程：\texttt{logind} 和 \texttt{sshd}。进程 \texttt{logind} 负责管理直接登录系统的客户端，在此示例中，客户端已登录并正在使用 \texttt{bash} 壳，该壳已分配 pid 为8416。使用 \texttt{bash} 命令行界面，该用户创建了进程 \texttt{ps} 以及 \texttt{vim} 编辑器。进程 \texttt{sshd} 负责管理使用 \texttt{ssh}（secure 壳）连接到系统的客户端。
+
+\begin{center}\input{pages/figures/p100-fig07.tex}\OSFigCaption{3.7}{典型 Linux 系统的进程树}\end{center}
+
+对于 UNIX 和 Linux 系统，我们可以通过 \texttt{ps} 命令得到一个进程列表。例如，命令
+
+{\small\ttfamily\noindent\hspace*{2em}ps -el\par}
+\noindent 可以列出系统中的所有当前活动进程的完整信息。一个类似于图3.7所示的进程树可以通过递归地跟踪父进程一直到 \texttt{systemd} 进程来构建。此外，Linux 系统提供了 \texttt{pstree} 命令来显示系统中所有进程的树。

@@ -1,0 +1,20 @@
+\OSPage{300}
+\noindent 误率超过上限，则可为进程再分配一帧；如果实际缺页错误率低于下限，则可从进程中删除\par
+\noindent\begin{minipage}[t]{.49\linewidth}\vspace{0pt}\noindent 一帧。因此，我们可以直接测量和控制缺页错误率，以防止抖动。
+
+与工作集策略一样，我们也可能不得不换出一个进程。如果缺页错误率增加并且没有空闲帧可用，那么必须选择某个进程并将其交换到后备存储。然后，再将释放的帧分配给具有高缺页错误率的进程。
+\OSSubsection{10.6.4}{当前做法}
+实际上，抖动和由此产生的交换对性能有很大的影响。当前实现计算机系统的最佳实践是尽可能包含足够的物理内存，以避免抖动和交换。从智能手机到大型服务器，都
+\end{minipage}\hfill\begin{minipage}[t]{.49\linewidth}\vspace{0pt}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p324-fig23.tex}}\OSFigCaption{10.23}{缺页错误频率}\end{minipage}\par
+\noindent 提供了足够的内存以将所有工作集同时保存在内存中，除了在极端条件下，这种做法提供了最佳的用户体验。
+\OSSection{10.7}{内存压缩}
+分页的一种替代方法是\textbf{内存压缩}（memory compression）\footnote{memory compaction 也常称为内存压缩。——译者注。}。这里，与其将修改过的帧通过按页面调出到交换空间，我们可将几个帧压缩成一个帧，使系统能够减少内存使用，而无须求助于交换页面。
+
+\noindent\begin{minipage}[t]{.38\linewidth}\vspace{0pt}
+在图10.24中，空闲帧列表包含六个帧。假设此空闲帧数低于触发页面替换的某个阈值。替换算法（例如，LRU 近似算法）选择四个帧（15、3、35和26）放置在空闲帧列表中。它首先将这些帧放在修改后的帧列表中。通常，修改后的帧列表接下来将被写入交换空间，以使这些帧可用于空闲帧列表。另一种策略是压缩多个帧（例如三个）并将其压缩版本存储
+\end{minipage}\hfill\begin{minipage}[t]{.60\linewidth}\vspace{0pt}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p324-fig24.tex}}\OSFigCaption{10.24}{压缩前的空闲帧列表}\end{minipage}\par
+\noindent 在单个页帧中。
+
+在图10.25中，第7帧从空闲帧列表中删除。第15帧、第3帧和第35帧被压缩并存储在第7帧中，然后将其存储在压缩帧列表中。现在可以将第15帧、第3帧和第35帧移动到空闲帧列表中。如果稍后引用了三个压缩帧之一，则会发生页面错误，并且压缩帧被解压缩，从而在内存中恢复三个页面（15、3和35）。
+
+正如我们所指出的，移动系统通常不支持标准交换或交换页面。因此，内存压缩是大多数移动操作系统（包括 Android 和 iOS）内存管理策略的一个组成部分。此外，Windows 10 和 macOS 都支持内存压缩。对于 Windows 10，微软开发了通用 Windows 平台（Universal Windows Platform，UWP）架构，它为运行 Windows 10 的设备（包括移动设备）提供了一个通用应用平台。在移动设备上运行的 UWP 应用是内存压缩的候选对象。macOS 在10.9版本的操作系统中首次支持内存压缩，当空闲内存不足时首先压缩 LRU 页面，然后如果不能解决问题则进行分页。性能测试表明，即使在笔记本电脑和台式机 macOS 系统上，内存压缩也比分页到%

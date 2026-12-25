@@ -1,0 +1,27 @@
+\OSPage{176}
+\begingroup\emergencystretch=5em\relax
+\noindent\hspace*{2.4em}准则等等。\par
+\noindent\hspace*{2.4em}因此，这些算法实际上是算法集（例如，所有时间配额的 RR 算法集等）。一组算法可能包括另一组算法（例如，FCFS 算法是具有无限时间配额的 RR 算法）。（如果有的话）以下几对算法集之间有什么关系？
+\begin{enumerate}[label=\alph*.,nosep,leftmargin=3.6em]
+\item 优先级和 SJF
+\item 多级反馈队列和 FCFS
+\item 优先级和 FCFS
+\item RR 和 SJF
+\end{enumerate}
+\OSExercise{5.8}{假设 CPU 调度算法偏爱那些最近使用最少处理器时间的进程。为什么这个算法会偏爱 I/O 密集型程序，但不会永久闲置 CPU 密集型程序？}
+\OSExercise{5.9}{区分 PCS 和 SCS 调度。}
+\OSExercise{5.10}{传统的 UNIX 调度程序在优先级编号和优先级之间强制执行反向关系：数字越大，优先级越低。调度程序使用以下函数每秒重新计算一次进程优先级：}
+\begin{center}优先级 =（最近 CPU 利用率 $/2$）+ 基数\end{center}
+\noindent\hspace*{2.4em}其中基数=60和最近 CPU 利用率是指一个值，该值表示自上次重新计算优先级以来进程使用 CPU 的频率。假设最近进程 $P_1$ 的 CPU 利用率为40，进程 $P_2$ 为18，进程 $P_3$ 为10。当重新计算优先级时，这三个进程的新优先级是什么？根据这些信息，UNIX 传统调度程序是提高还是降低 CPU 密集型进程的相对优先级？
+\OSSection{5.13}{习题}
+\OSExercise{5.11}{对于以下两类程序：}
+\begin{enumerate}[label=\alph*.,nosep,leftmargin=3.6em]\item I/O 密集型\item CPU 密集型\end{enumerate}
+\noindent\hspace*{2.4em}哪种更有可能具有自愿的上下文切换，哪种更有可能发生非自愿的上下文切换？请解释你的答案。
+\OSExercise{5.12}{讨论下列几对调度准则在某些情况下如何冲突：}
+\begin{enumerate}[label=\alph*.,nosep,leftmargin=3.6em]\item CPU 利用率和响应时间\item 平均周转时间和最大等待时间\item I/O 设备利用率和 CPU 利用率\end{enumerate}
+\OSExercise{5.13}{实现\textbf{彩票调度}（lottery scheduling）的一种技术工作如下：进程分得一个彩票，用于分配 CPU 时间。当需要做出调度时，随机选择一个彩票，持有该彩票的进程获得 CPU。操作系统 BTV 采用了彩票调度：每秒抽50次彩票，每个彩票的中奖者获得20ms的 CPU 时间（$20\mathrm{ms}\times50=1\mathrm{s}$）。请描述 BTV 调度程序如何能够确保更高优先级的线程比较低优先级的线程得到更多的 CPU 关注。}
+\OSExercise{5.14}{大多数调度算法采用一个\textbf{运行队列}（run queue），用于维护可在处理器上运行的进程。对多核系统，有两个常用选择：每个处理核都有各自的运行队列或所有处理核共享一个运行队列。这些方法的优点和缺点是什么？}
+\OSExercise{5.15}{假设采用指数平均公式来预测下个 CPU 突发的长度。当采用如下参数数值时，该算法的含义是什么？}
+\begin{enumerate}[label=\alph*.,nosep,leftmargin=3.6em]\item $\alpha=0$ 和 $\tau_0=100\mathrm{ms}$\item $\alpha=0.99$ 和 $\tau_0=10\mathrm{ms}$\end{enumerate}
+\OSExercise{5.16}{RR 调度程序的一个变种是\textbf{回归轮转}（regressive round-robin）调度程序。这个调度程序为每个进程分配时间配额和优先级。时间配额的初值为50ms。然而，如果一个进程获得 CPU 并用完它的整个时间配额（不会因 I/O 而阻塞），那么它的时间配额会增加}
+\par\endgroup

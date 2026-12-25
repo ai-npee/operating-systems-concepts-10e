@@ -1,0 +1,9 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=.68cm,y=.64cm,font=\scriptsize,>=stealth]
+\filldraw[fill=black!20](0,2.9) rectangle (2.0,4.5);\node at(1,4.73){站点 A};\filldraw[fill=white](.16,3.49) rectangle(.53,4.2);\draw[<-](.59,3.98)--(.96,3.98);\node at (1.45,3.98){服务器};
+\draw (5.09,2.65) rectangle(7.18,4.5);\node at (6.15,4.74){站点 C};
+\foreach \x in {5.32,6.63}{\foreach \y in {3.34,3.91}{\draw(\x,\y) rectangle (\x+.37,\y+.37);}\draw[->](\x+.18,2.83)--(\x+.18,3.28);}\node at (6.15,2.86){资源};
+\draw (2.55,.40) rectangle(4.67,1.6);\node at(3.58,.13){站点 B};\filldraw[fill=black!22](2.75,.6) rectangle(3.15,1.35);\draw[<-](3.20,1.09)--(3.61,1.09);\node at (4.13,1.09){客户端};
+\draw[<->](.53,3.49)--(2.80,1.35);\node at(1.53,2.09){通信};
+\draw[rounded corners=3pt] (2.82,3.30)--(3.05,3.58)--(3.27,3.68)--(3.50,3.92)--(3.78,3.84)--(4.13,3.84)--(4.39,3.75)--(4.30,3.27)--(4.19,3.11)--(4.02,3.04)--(3.96,2.66)--(3.11,2.66)--cycle;
+\node at(3.59,3.22){网络};\draw(2.0,3.40)--(2.99,3.40);\draw(4.18,3.03)--(5.09,3.03);\draw(3.61,2.66)--(3.61,1.60);
+\end{tikzpicture}}

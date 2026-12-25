@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=6mm,y=5.86mm,>=Stealth,font=\scriptsize]
+\draw(0,0)rectangle(1.95,5.58);\filldraw[fill=gray!40](0,0)rectangle(1.95,3.80);\node at(.97,4.70){操作系统};\node at(.97,.46){用户空间};\node[below]at(.97,0){主存};
+\shade[left color=gray!52,middle color=white,right color=gray!50](4.2,5.38)--(4.2,.92)arc[start angle=180,end angle=360,x radius=1.93,y radius=.43]--(8.06,5.38)--cycle;
+\draw(4.2,5.38)--(4.2,.92)arc[start angle=180,end angle=360,x radius=1.93,y radius=.43]--(8.06,5.38);\draw[fill=white](6.13,5.38)ellipse(1.93 and .43);\node[below]at(6.13,.39){后备存储};
+\filldraw[fill=gray!38](4.57,2.61)rectangle(6.2,4.52);\node at(5.385,3.58){进程$P_1$};\filldraw[fill=gray!38](6.24,1.23)rectangle(7.89,3.11);\node at(7.065,2.18){进程$P_2$};
+\draw[->,line width=1.3pt,draw=gray!75](.92,3.0)--(5.27,3.0);\node[above]at(2.87,3.13){① 换出};\draw[->,line width=1.3pt,draw=gray!75](6.50,1.51)--(.92,1.51);\node[above]at(2.87,1.63){② 换入};
+\end{tikzpicture}

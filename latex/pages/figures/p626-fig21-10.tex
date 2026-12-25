@@ -1,0 +1,19 @@
+\resizebox{.8\linewidth}{!}{\begin{tikzpicture}[x=10mm,y=10mm,font=\small,>=stealth,ell/.style={draw,ellipse,fill=black!20,align=center,minimum height=6mm},b/.style={draw,minimum height=6mm,minimum width=8mm,align=center}]
+\draw(0,3.5)--(11,3.5);\node[anchor=south west] at (0,3.5){内核};\node[anchor=north west] at (0,3.5){用户};
+\node[ell] (trap) at (2,4.05){trap code};
+\node[ell,minimum width=2.7cm] (nt) at (4.8,5.7){NTOS执行体};
+\draw[fill=black!15](3.1,3.7)rectangle(6.5,5.15);\node at(4.8,3.93){线程停放};
+\foreach \x/\i in {3.8/0,4.8/1,5.8/2}{\node[b,fill=black!30](kt\i)at(\x,4.6){$\mathrm{KT}_{\i}$};}
+\node[b,fill=black!30,minimum width=1.4cm,minimum height=9mm](main) at(9,4.4){主线程};
+\node[b,fill=black!15,minimum width=3cm](done)at(6.6,3){UT完成列表};
+\node[ell,minimum width=2.4cm,minimum height=1.1cm](sched)at(6.6,1.7){用户模式\\调度器};
+\node[b](ut0)at(2,1.7){$\mathrm{UT}_0$};
+\node[b](ut1)at(6,.15){$\mathrm{UT}_1$};\node[b](ut2)at(7.3,.15){$\mathrm{UT}_0$};
+\draw[->](ut0)--(trap);\draw[->](trap.north)--(2,4.75)--(kt0.west);
+\draw[->](kt0)--(kt0 |- nt.south);\draw[->](nt.south -| kt2)--(kt2);
+\draw[->](nt.east)--node[above]{$\mathrm{KT}_0$块}(9,5.7)--(main);
+\draw[->](main.south)--(9,1.7)--(sched.east);\draw[->](sched)--(ut0);
+\draw[->](kt2.east)--(6.6,4.6)--(done);\draw[->](sched)--(done);
+\foreach \x/\y in {6/ut1,7.3/ut2}{\draw[->]({\x-.18},.45)--({\x-.18},1.25);\draw[<-]({\x+.18},.45)--({\x+.18},1.25);}
+\node[anchor=north west,align=left]at(0,1.25){只有主线程在用户模式下运行\\陷阱代码切换到停放的KT\\KT块$\Rightarrow$主线程返回用户模式\\KT畅通并停放$\Rightarrow$排队UT完成};
+\end{tikzpicture}}

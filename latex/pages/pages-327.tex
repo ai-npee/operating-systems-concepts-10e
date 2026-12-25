@@ -1,0 +1,16 @@
+\OSPage{327}
+\noindent 队列通常只有一个未完成的请求。然后，所有调度算法的行为都相同，因为只有一种选择将磁头移动到哪里：它们的行为都类似于 FCFS 调度。
+
+SCAN 调度和 C-SCAN 调度对磁盘负载较重的系统性能更好，因为它们不太可能导致饥饿问题。尽管如此，仍然可能存在饥饿，这促使 Linux 创建\textbf{最后期限}调度程序。这种调度程序维护单独的读取和写入队列，并给予读取优先，因为进程在读取时比写入时更可能阻塞。队列按 LBA 顺序排序，本质上实现了 C-SCAN 调度。所有 I/O 请求都按此 LBA 顺序批量发送。最后期限调度保持四个队列：两个用于读取和两个用于写入，一种按 LBA 排序，另一种按 FCFS 排序。在每个批次之后，检查 FCFS 队列是否有早于分配时间（默认为500ms）的请求。如果有，则为下一批 I/O 选择包含该请求的 LBA 队列（读取或写入）。
+
+\begingroup\emergencystretch=5em 最后期限 I/O 调度程序是 Linux RedHat 7发行版中的默认设置，但 RHEL 7还有另外两个。NOOP 适用于使用快速存储的 CPU 密集型系统，例如 NVM 设备。\textbf{完全公平队列}（Completely Fair Queueing，CFQ）\textbf{调度器}是 SATA 驱动器的默认选择。CFQ 维护三个队列（通过插入排序使它们按 LBA 顺序排序）：实时、尽力而为（默认）和空闲队列。每个优先级都高于其他的，按照这个顺序，可能造成饥饿。它使用历史数据，预测进程是否可能很快发出更多 I/O 请求。如果确定如此，它会闲置等待新的 I/O，忽略其他排队的请求。这是为了最大限度地减少查找时间，假设每个进程的存储 I/O 请求具有引用局部性。有关这些调度程序的详细信息，参见 \nolinkurl{https://}\allowbreak{}\nolinkurl{access.}\allowbreak{}\nolinkurl{redhat.com/}\allowbreak{}\nolinkurl{site/}\allowbreak{}\nolinkurl{documentatio}\allowbreak{}\nolinkurl{n/}\allowbreak{}\nolinkurl{en-US/Red_}\allowbreak{}\nolinkurl{Hat_Enterpri}\allowbreak{}\nolinkurl{se_Linux/7/}\allowbreak{}\nolinkurl{html/}\allowbreak{}\nolinkurl{Performance_}\allowbreak{}\nolinkurl{Tuning_}\allowbreak{}\nolinkurl{Guide/index.}\allowbreak{}\nolinkurl{html}。\par\endgroup
+\OSSection{11.3}{NVM 调度}
+刚刚讨论的磁盘调度算法适用于基于机械盘片的存储，如 HDD。它们主要关注最小化磁头的移动量。NVM 设备不包含移动磁头，通常使用简单的 FCFS 策略。例如，Linux 的 NOOP 调度程序采用 FCFS 策略，但合并相邻请求。NVM 设备的观察行为表明读取服务的所需时间是一样的，但是，由于闪存特性，写入服务时间并不一样。有些 SSD 调度器利用这个特性，只合并相邻的写入请求，而按 FCFS 顺序处理所有读取请求。
+
+正如我们所见，I/O 可以按顺序或随机进行。顺序访问是机械设备（如 HDD 和磁带）的最佳选择，因为需要读或写的数据靠近读/写磁头。按照\textbf{每秒输入/输出操作数量}（Input/Output Operations Per Second，IOPS）衡量的随机 I/O 访问，导致 HDD 磁头移动。自然，随机 I/O 访问在 NVM 上要快得多。HDD 可以产生数百 IOPS，而 SSD 可以产生数十万 IOPS。
+
+对于原始顺序的吞吐量，NVM 设备的优势要小得多，而 HDD 磁头寻道则被最小化，而且需要强调对媒介的数据是读取还是写入。在这些情况下，对于读取，NVM 设备性能可能要好一个数量级。NVM 的写入比读取慢，降低了优势。此外，虽然 HDD 的写入性能在设备的整个生命周期内保持一致，但 NVM 设备的写入性能取决于设备有多满（回想一下垃圾收集和过度配置的需要）以及“磨损”程度。因多次擦除循环而接近使用寿命的 NVM 设备的性能，通常比新设备要差得多。
+
+提高 NVM 设备寿命和性能的一种方法是，在删除文件时，让文件系统通知设备，以便设备可以擦除存储这些文件的块。这种方法的深入讨论，可参见14.5.6节。
+
+现在我们更为详细地分析垃圾收集对性能的影响。考虑在随机读写负载下的 NVM 设备。假设所有块都已写入，但还有可用空间。我们必须进行垃圾收集，以回收无效数据占用的空间。这意味着写入可能导致读取一页或多页，将这些页面的好数据写入到过度配置空间，擦除所有无效数据块，以及将该块放置到过度配置空间。综上所述，一个写请求最终导致一个页面写入（数据），一个或多个页面读取（通过垃圾收集），以及一个或多个页面写入（来自垃圾收集块的良好数据）。不是由应用程序而是由执行垃圾收集和空间管理的 NVM 设备创建的 I/O 请求称为\textbf{写放大}（write amplification），这会极大影响设备的写入性能。在最坏的情况下，每个写请求都会触发多个额外的 I/O。

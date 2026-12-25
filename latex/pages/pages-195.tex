@@ -1,0 +1,44 @@
+\OSPage{195}
+\begingroup\emergencystretch=5em\relax
+\noindent 和 $Q$ 可能同时执行。但请注意，从概念上说两个进程都可以继续执行。存在两种可能性：
+\begin{enumerate}[nosep,leftmargin=3.5em]\item \textbf{唤醒并等待}（signal and wait）。进程 $P$ 等待直到 $Q$ 离开管程，或者等待另一个条件。\item \textbf{唤醒并继续}（signal and continue）。进程 $Q$ 等待直到 $P$ 离开管程，或者等待另一个条件。\end{enumerate}
+对于任一情况，都有支持的理由。一方面，由于 $P$ 已经在管程中执行，唤醒并继续（signal-and-continue）的方法似乎更为合理。另一方面，如果我们允许线程 $P$ 继续，那么 $Q$ 等待的逻辑条件在 $Q$ 重新启动时可能已不再成立。在这两种选择之间也存在妥协：当进程 $P$ 执行 \texttt{signal} 操作时，就会立即离开管程。因此，进程 $Q$ 立即重新执行。
+
+许多编程语言（如 Java 和 C\#）都采用本节所述的管程思想。其他语言（如 Erlang）提供类似机制的并发支持。
+\OSSubsection{6.7.2}{采用信号量的管程实现}
+现在考虑采用信号量的管程实现。对于每个管程，都有一个二进制信号量 \texttt{mutex}（初始值为1），以便确保互斥。进程在进入管程之前应执行 \texttt{wait(mutex)}，在离开管程之后应执行 \texttt{signal(mutex)}。
+
+我们将在实现中使用唤醒并等待方案。由于唤醒进程必须等待，直到重新启动的进程离开或者等待，所以引入了一个额外的二进制信号量 \texttt{next}（初始值为0）。唤醒进程可使用 \texttt{next} 来挂起自己。另外还有一个整型变量 \texttt{next\_count}，用于对在 \texttt{next} 上挂起的进程进行计数。因此，每个外部函数 F 会替换成
+\begin{OSCode}
+wait(mutex);
+    ...
+    body of F
+    ...
+if (next_count > 0)
+    signal(next);
+else
+    signal(mutex);
+\end{OSCode}
+\noindent 这确保了管程内的互斥。
+
+我们现在描述如何实现条件变量。对于每个条件变量 \texttt{x}，都有一个信号量 \texttt{x\_sem} 和一个整型变量 \texttt{x\_count}，两者均初始化为0。\texttt{x.wait()} 操作可按如下实现：
+\begin{OSCode}
+x_count++;
+if (next_count > 0)
+    signal(next);
+else
+    signal(mutex);
+wait(x_sem);
+x_count--;
+\end{OSCode}
+\noindent 操作 \texttt{x.signal()} 可按如下实现：
+\begin{OSCode}
+if (x_count > 0) {
+    next_count++;
+    signal(x_sem);
+    wait(next);
+    next_count--;
+}
+\end{OSCode}
+这种实现适用于由 Hoare 和 Brinch-Hansen 定义的管程（参见本章末尾的参考文献）。但在有些情况下，这种实现具有没必要的通用性，而且还会明显降低效率。我们将这个问题作为习题6.27留给读者。
+\par\endgroup

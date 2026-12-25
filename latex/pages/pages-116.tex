@@ -1,0 +1,30 @@
+\OSPage{116}
+基于所面临的挑战，许多软件开发人员认为多核系统的出现将需要一个全新方法来设计未来软件系统（同样，许多计算机科学教育者也认为软件开发课程应当强调并行编程）。
+
+\noindent\colorbox{gray!24}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\centering\textbf{Amdahl 定律}\par
+\raggedright\hspace*{2em}Amdahl 定律是一个公式。对于既有串行也有并行组件的应用程序，该公式确定由于计算核的增加而得到的性能改进。如果 \(S\) 是应用程序的一部分，它在具有 \(N\) 个处理核的系统上必须串行执行，那么该公式如下：
+\[
+\text{speedup}\leqslant\dfrac{1}{S+\dfrac{1-S}{N}}
+\]
+\noindent\begin{minipage}[t]{.46\linewidth}
+作为一个例子，假设有一个应用程序，其75\%为并行而25\%为串行。如果在具有两个处理核的系统上运行这个程序，我们能得到1.6倍的加速比（speedup）。如果再增加两个处理核（一共有四个），则加速比是2.28倍。右图说明了几种不同情况下的 Amdahl 定律。
+
+关于 Amdahl 定律，一个有趣的事实是：当 \(N\) 趋于无穷大时，加速比收敛到 \(1/S\)。例如，如果应用程序的50\%为串行执行，则无论添加多少处理核，最大加速比都为2.0倍。这就是 Amdahl 定律背后的基本原则：对于通过增加额外计算核而获得的性
+\end{minipage}\hfill\begin{minipage}[t]{.52\linewidth}\centering\vspace{.5em}
+\resizebox{\linewidth}{!}{\input{pages/figures/p140-fig01.tex}}
+\end{minipage}\par\noindent
+能，应用程序的串行部分可能具有不成比例的效果。
+\end{minipage}}\par
+\OSSubsection{4.2.2}{并行的类型}
+通常，有两种并行的类型：数据并行和任务并行。\textbf{数据并行}（data parallelism）注重将数据分布于多个计算核上，并在每个核上执行相同操作。例如，考虑对大小为 \(N\) 的数组的内容进行求和。对于单核系统，一个线程只能简单相加元素 \([0]\cdots[N-1]\)。不过，对于双核系统，运行在核0上的线程 \(A\) 可以对元素 \([0]\cdots[N/2-1]\) 求和，而运行在核1上的线程 \(B\) 可以对元素 \([N/2]\cdots[N-1]\) 进行求和。这两个线程可并行运行在各自的计算核上。
+
+\textbf{任务并行}（task parallelism）涉及将任务（线程）而不是数据分配到多个计算核。每个线
+\par\noindent\begin{minipage}[t]{.48\linewidth}
+程都执行一个唯一的操作。不同线程可以操作相同的数据，也可以操作不同的数据。再考虑刚才的例子。与那个情况相反，一个并行任务的例子可能涉及两个线程，每个线程对元素数组执行一个唯一的统计操作。线程在单独计算核上并行操作，但是每个线程执行一个唯一的操作。
+
+从根本上说，数据并行涉及多个核上的数据分布，而任务并行涉及多个任务在多个核上的分布，如图4.5所示。但是，数据和任务并行性并不是相互排斥的，应用程序实际上可能混合使用这两种策略。
+\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\centering\vspace{.7em}
+\resizebox{\linewidth}{!}{\input{pages/figures/p140-fig02.tex}}
+\OSFigCaption{4.5}{数据和任务并行性}
+\end{minipage}

@@ -1,0 +1,24 @@
+\OSPage{242}
+\noindent 作，其中 $n$ 为图的节点数。
+
+我们在2.10.4节中描述的 BCC 工具包提供了一个工具，它可以使用 Pthreads 互斥锁来检测在 Linux 系统上运行的用户线程中的潜在死锁。BCC 工具死锁检测器，通过插入跟踪对 \texttt{pthread\_mutex\_lock()} 和 \texttt{pthread\_mutex\_unlock()} 函数的调用的探针来运行。当指定线程调用任一函数时，死锁检测器构造该线程中互斥锁的等待图，并在检测到图中循环时报告死锁的可能性。
+
+{\centering\input{pages/figures/p266-fig11.tex}\OSFigCaption{8.11}{a）资源分配图。b）对应的等待图}\par}
+
+\OSSubsection{8.7.2}{每种资源类型可有多个实例}
+等待图方案不适用于每种资源类型可有多个实例的资源分配系统。下面描述的死锁检测算法适用于这样的系统。该算法使用了一些随时间而变化的数据结构，类似于银行家算法（8.6.3节）：
+\begin{OSBullets}
+\item \textsf{Available}。长度为 $m$ 的向量，表示各种资源的可用实例数量。
+\item \textsf{Allocation}。$n\times m$ 矩阵，表示每个线程的每种资源的当前分配数量。
+\item \textsf{Request}。$n\times m$ 矩阵，表示当前每个线程的每种资源的当前请求。如果 $\mathrm{Request}[i][j]=k$，那么 $T_i$ 现在正在请求资源类型 $R_j$ 的 $k$ 个实例。
+\end{OSBullets}
+两个向量的小于等于关系与8.6.3节定义的一样。为了简化起见，将 Allocation 和 Request 的行作为向量，并分别称为 $\mathrm{Allocation}_i$ 和 $\mathrm{Request}_i$。这里描述的检测算法为需要完成的所有线程探究各种可能的分配序列。请将本算法与8.6.3节的银行家算法进行比较。
+\begin{enumerate}[label=\arabic*.,leftmargin=3.3em,nosep]
+\item 设 Work 和 Finish 分别为长度为 $m$ 和 $n$ 的向量。初始化 $\mathrm{Work}=\mathrm{Available}$。对 $i=0,\,1,\,\cdots,\,n-1$，如果 $\mathrm{Allocation}_i$ 不为0，则 $\mathrm{Finish}[i]=\mathrm{false}$；否则，$\mathrm{Finish}[i]=\mathrm{true}$。
+\item 找这样的 $i$，同时满足\\a. $\mathrm{Finish}[i]\mathrel{==}\mathrm{false}$\\b. $\mathrm{Request}_i\le\mathrm{Work}$\\如果没有这样的 $i$，则转到第4步。
+\item $\mathrm{Work}=\mathrm{Work}+\mathrm{Allocation}_i$\\ $\mathrm{Finish}[i]=\mathrm{true}$\\转到第2步。
+\item 如果对某个 $i$（$0\le i<n$），$\mathrm{Finish}[i]\mathrel{==}\mathrm{false}$，则系统死锁。而且，如果 $\mathrm{Finish}[i]\mathrel{==}\mathrm{false}$，则线程 $T_i$ 死锁。
+\end{enumerate}
+\noindent 该算法需要 $m\times n^2$ 数量级的操作来检测系统是否处于死锁状态。
+
+你可能不明白为什么只要确定 $\mathrm{Request}_i\le\mathrm{Work}$（第2步），就收回了线程 $T_i$ 的资源（第3步）。已知 $T_i$ 现在不参与死锁（因为 $\mathrm{Request}_i\le\mathrm{Work}$），因此，可以乐观地认为 $T_i$ 不再需要%

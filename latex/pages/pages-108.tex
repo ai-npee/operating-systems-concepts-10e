@@ -1,0 +1,46 @@
+\OSPage{108}
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+args[2]=NULL
+\end{Verbatim}
+\noindent 这个数组 \texttt{args} 会被传递到函数 \texttt{execvp()}，原型如下：
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+execvp(char *command,char *params[])
+\end{Verbatim}
+\noindent 在这里，\texttt{command} 为要执行的命令，\texttt{params} 为命令参数。对于本项目，函数 \texttt{execvp()} 的调用为 \texttt{execvp(args[0],args)}。一定要检查用户输入是否包括一个 \texttt{\&}，以便确定父进程是否等待子进程退出。
+
+\textbf{Ⅲ．创建历史功能}
+
+下一个任务是修改外壳接口程序，提供历史功能，允许用户访问最近输入的命令。例如，如果用户输入命令 \texttt{ls -l}，然后可以在提示符下通过输入 \texttt{!!} 再次执行该命令。以这种方式执行的任何命令都应该在用户的屏幕上回显，该命令也应该作为下一个命令放置在历史缓冲区中。
+
+你的程序还应该进行基本的错误处理。如果历史记录中没有最近的命令，输入 \texttt{!!} 应该会产生一条消息“\texttt{No commands in history}（历史记录中没有命令）”。
+
+\textbf{Ⅳ．重定向输入和输出}
+
+然后应该修改外壳以支持重定向运算符 ‘\texttt{>}’ 和 ‘\texttt{<}’，其中 ‘\texttt{>}’ 将命令输出重定向到文件，而 ‘\texttt{<}’ 将输入重定到来自文件。例如，如果用户输入
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+osh>ls>out.txt
+\end{Verbatim}
+\noindent \texttt{ls} 命令的输出将被重定向到文件 \texttt{out.txt}。同样，输入也可以重定向。例如，如果用户输入
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+osh>sort<in.txt
+\end{Verbatim}
+\noindent \texttt{in.txt} 文件将用作排序命令（\texttt{sort}）的输入。
+
+管理输入和输出的重定向涉及使用函数 \texttt{dup2()}，它将现有文件描述符复制到另一个文件描述符。例如，如果 \texttt{fd} 是文件 \texttt{out.txt} 的文件描述符，则调用
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+dup2(fd,STDOUT_FILENO);
+\end{Verbatim}
+\noindent 将 \texttt{fd} 复制到标准输出（终端）。这意味着对标准输出的任何写入实际上都将发送到 \texttt{out.txt} 文件。
+
+你可以假设命令将包含一个输入或一个输出重定向，并且不会同时包含两者。换句话说，你不必关心诸如 \texttt{sort<in.txt>out.txt} 之类的命令序列。
+
+\textbf{Ⅴ．通过管道进行通信}
+
+最后修改外壳，允许一个命令的输出使用管道作为另一个命令的输入。例如命令序列
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+osh>ls -l | less
+\end{Verbatim}
+\noindent 将命令 \texttt{ls -l} 的输出用作 \texttt{less} 命令的输入。命令 \texttt{ls} 和 \texttt{less} 都将作为单独的进程运行，并将使用3.7.4节所述的 UNIX \texttt{pipe()} 函数进行通信。创建这些独立进程的最简单方法可能是让父进程创建子进程（它将执行 \texttt{ls -l}）。这个子进程还将创建另一个子进程（执行 \texttt{less}），并将在自己和所创建的子进程之间建立一个管道。实现管道功能还需要使用上一节中描述的 \texttt{dup2()} 函数。最后，虽然可以使用多个管道将多个命令链接在一起，但可以假设命令将只包含一个管道字符，并且不会与任何重定向运算符组合。
+
+\noindent{\large\bfseries 项目2：用于显示任务信息的 Linux 内核模块}\par
+在这个项目中，你将编写一个 Linux 内核模块，它使用 \texttt{/proc} 文件系统根据进程标识符 \texttt{pid} 的值来显示任务的信息。在这个项目开始之前，请务必复习一下第2章有关 Linux 内核模块的编程项目，其中涉及在 \texttt{/proc} 文件系统中创建一个条目。该项目涉及将进程标识符写入文件 \texttt{/proc/pid}。一旦 \texttt{pid} 被写入 \texttt{/proc} 文件，后续从 \texttt{/proc/pid} 读取将会报告任务正在运行的命令、任务 \texttt{pid} 的值，以及当前状态任务。在加载到系统后如何访问内核模块的示例如下：

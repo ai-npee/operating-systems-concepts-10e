@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=8mm,y=8mm,line width=.36pt,
+pics/car/.style={code={\draw[rounded corners=1.8pt,fill=white] (-.32,-.13) rectangle (.32,.13);\draw[rounded corners=.8pt] (-.17,-.12) rectangle (.17,.12);\draw(-.13,-.12)--(-.13,.12) (.13,-.12)--(.13,.12);}},
+pics/truck/.style={code={\draw[fill=gray!55] (-.66,-.17) rectangle (.32,.17);\draw[rounded corners=1.6pt,fill=white] (.34,-.125) rectangle (.66,.125);\draw(.53,-.125)--(.53,.125);}}]
+\begin{scope}\clip(-1.9,-1.35)rectangle(5.8,5.2);
+\foreach \x/\X in {-1.7/-.35,.35/3.28,3.98/5.65}{\foreach\y/\Y in {-1.23/-.37,.36/3.18,3.89/4.88}{\shade[top color=white,bottom color=gray!32] (\x,\y) rectangle (\X,\Y);}}
+\end{scope}
+\foreach\x in {-.86,.01,2.91}{\pic at (\x,0){car};}
+\pic at (1.31,0){truck};
+\foreach \x in {2.20,2.96,3.73}{\pic at (\x,3.54){car};}
+\pic[rotate=180] at (.98,3.54){truck};\pic[rotate=180] at (4.65,3.54){truck};
+\foreach\y in {.68,2.98,3.77}{\pic[rotate=90] at (0,\y){car};}
+\pic[rotate=-90] at (0,1.84){truck};
+\foreach\y in {1.19,2.00,2.85}{\pic[rotate=90] at (3.63,\y){car};}
+\pic[rotate=90] at (3.63,.06){truck};
+\foreach \a in {0,.27,.54}{\fill (-1.52-\a,0)circle(.027);\fill (0,4.3+\a)circle(.027);\fill(5.23+\a,3.54)circle(.027);\fill (3.63,-.79-\a)circle(.027);}
+\end{tikzpicture}

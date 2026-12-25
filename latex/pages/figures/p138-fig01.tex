@@ -1,0 +1,7 @@
+\begin{tikzpicture}[>=stealth,every node/.style={font=\small},box/.style={draw,minimum width=1.7cm,minimum height=.8cm}]
+\node[box](a) at(0,0){客户端};\node[box](b)at(4,0){服务器};\node[box](c)at(8,0){线程};
+\draw[->,thick](a)--node[above]{请求}(b);
+\draw[->,thick](b)--node[above,align=center]{创建新线程来\\服务请求}(c);
+\draw[->,thick] (b.south east) to[out=-90,in=-90,looseness=2] (b.south west);
+\node[align=center] at(4,-1.55){继续监听额外的\\客户端请求};
+\end{tikzpicture}

@@ -1,0 +1,5 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=8mm,y=8mm,every node/.style={font=\small,inner sep=1pt}]
+\foreach \w/\y/\s/\t in{6.4/5.1/0/应用程序,4.2/3.8/23/用户体验,4.93/2.5/23/应用程序框架,5.7/1.25/0/核心框架,6.4/0/23/{内核环境（Darwin）}}{
+\draw[fill=gray!\s](0,\y) rectangle(\w,\y+.82);\node at(\w/2,\y+.41){\t};}
+\foreach \x/\y in{2.1/4.65,4.56/3.35,5.29/2.10,6.02/.85}{\draw[-{Stealth[length=2.2mm]}](\x,5.1)--(\x,\y);}
+\end{tikzpicture}}

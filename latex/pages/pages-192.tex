@@ -1,0 +1,45 @@
+\OSPage{192}
+\begingroup\emergencystretch=5em\relax
+\noindent\texttt{signal()} 的定义：当一个进程执行操作 \texttt{wait()} 并且发现信号量值不为正时，它必须等待。然而，该进程不是忙等待而是阻塞自己。阻塞操作将一个进程放到与信号量相关的等待队列中，并且将该进程状态切换成等待状态。然后，控制转到 CPU 调度程序，以便选择执行另一进程。
+
+等待信号量 S 而阻塞的进程，在其他进程执行操作 \texttt{signal()} 后，应被重新执行。进程的重新执行是通过操作 \texttt{wakeup()} 来进行的，它将进程从等待状态改为就绪状态。然后，进程被添加到就绪队列。（CPU 可能会也可能不会从正在运行的进程切换到新的就绪进程，这取决于 CPU 调度算法。）
+
+为了实现这样定义的信号量，我们按如下定义信号量：
+\begin{OSCode}
+typedef struct {
+    int value;
+    struct process *list;
+} semaphore;
+\end{OSCode}
+\noindent 每个信号量都有一个整数 \texttt{value} 和一个进程链表 \texttt{list}。当一个进程必须等待信号量时，就被添加到进程链表。操作 \texttt{signal()} 从等待进程链表上取走一个进程，并加以唤醒。
+
+现在，信号量操作 \texttt{wait()} 可以定义如下：
+\begin{OSCode}
+wait(semaphore *S){
+        S->value--;
+        if (S->value < 0) {
+            add this process to S->list;
+            sleep();
+        }
+}
+\end{OSCode}
+\noindent 而信号量操作 \texttt{signal()} 可定义如下：
+\begin{OSCode}
+signal(semaphore *S) {
+        S->value++;
+        if (S->value <= 0) {
+            remove a process P from S->list;
+            wakeup(P);
+        }
+}
+\end{OSCode}
+\noindent 操作 \texttt{sleep()} 挂起调用它的进程。操作 \texttt{wakeup(P)} 重新启动阻塞进程 P 的执行。这两个操作都是由操作系统作为基本系统调用来提供的。
+
+注意，这样实现的信号量的值可以是负数，然而根据具有忙等待的信号量经典定义，信号量的值不能为负。如果信号量的值为负，那么它的绝对值就是等待它的进程数。出现这种情况是因为在实现 \texttt{wait()} 操作时互换了递减和测试的顺序。
+
+通过每个进程控制块 PCB 的一个链接字段，等待进程的链表可以轻松得以实现。每个信号量包括一个整数和一个 PCB 链表指针。向链表中增加和删除进程以便确保有限等待的一种方法，可以采用 FIFO 队列，这里的信号量包括队列的首指针和尾指针。但一般来说，链表可以使用任何排队策略。信号量的正确使用不依赖于信号量链表的特定排队策略。
+
+如前所述，最重要的是，信号量操作应原子执行。我们应保证：对同一信号量，没有两个进程可以同时执行操作 \texttt{wait()} 和 \texttt{signal()}。这是一个临界区问题。对于单处理器环境，在执行操作 \texttt{wait()} 和 \texttt{signal()} 时，可以简单禁止中断。这种方案在单处理器环境下能够进行，因为一旦中断被禁用，不同进程指令不会交织在一起。只有当前运行进程一直执行，直到中断被重新启用并且调度程序重新获得控制。
+
+对于多处理器环境，每个处理器的中断都应被禁止，否则，在不同处理器上不同的运行
+\par\endgroup

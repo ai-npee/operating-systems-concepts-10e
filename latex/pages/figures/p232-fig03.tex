@@ -1,0 +1,10 @@
+\begin{OSCode}[frame=single,framesep=2bp,fontsize=\fontsize{6.9bp}{8.3bp}\selectfont]
+while (true) {
+  wait(rw_mutex);
+    ...
+  /* writing is performed */
+    ...
+  signal(rw_mutex);
+}
+\end{OSCode}
+\OSFigCaption{7.3}{作者进程的结构}

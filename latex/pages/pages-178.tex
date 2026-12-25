@@ -1,0 +1,26 @@
+\OSPage{178}
+\begingroup\emergencystretch=5em\relax
+\noindent\hspace*{2.4em}b. 当 $\alpha<\beta<0$ 时，是什么算法？
+\OSExercise{5.25}{请解释如下调度算法在有利于短进程的方面有多大差异：}
+\begin{enumerate}[label=\alph*.,nosep,leftmargin=3.6em]\item FCFS\item RR\item 多级反馈队列\end{enumerate}
+\OSExercise{5.26}{描述为什么共享就绪队列可能会在 SMP 环境中遇到性能问题。}
+\OSExercise{5.27}{考虑一种负载平衡算法，该算法可确保每个队列具有大致相同数量的线程，而与优先级无关。基于优先级的调度算法如何有效地处理以下情况：如果一个运行队列具有所有高优先级线程，而第二个队列具有所有低优先级线程。}
+\OSExercise{5.28}{假设 SMP 系统具有专用的、每个处理器的运行队列。在创建新进程时，可以将其放置在与父进程相同的队列中，也可以放置在单独的队列中。}
+\begin{enumerate}[label=\alph*.,nosep,leftmargin=3.6em]\item 将新进程与其父进程放在同一个队列中有什么好处？\item 将新进程放在不同的队列中有什么好处？\end{enumerate}
+\OSExercise{5.29}{假设一个线程已经阻塞了网络 I/O 并且有资格再次运行。描述为什么 NUMA 感知调度算法应该在之前运行的同一 CPU 上重新调度线程。}
+\OSExercise{5.30}{采用 Windows 调度算法，求出如下线程的优先级数值。}
+\begin{enumerate}[label=\alph*.,nosep,leftmargin=3.6em]\item REALTIME\_PRIORITY\_CLASS 类的线程具有相对优先级 NORMAL。\item ABOVE\_NORMAL\_PRIORITY\_CLASS 类的线程具有相对优先级 HIGHEST。\item BELOW\_NORMAL\_PRIORITY\_CLASS 类的线程具有相对优先级 ABOVE\_NORMAL。\end{enumerate}
+\OSExercise{5.31}{假设没有线程属于 REALTIME\_PRIORITY\_CLASS 类而且也没有线程得到优先级 TIME\_\allowbreak CRITICAL。在 Windows 调度中，什么组合的优先级类型和优先级具有可能的最高相对优先级？}
+\OSExercise{5.32}{在操作系统 Solaris 中，考虑分时线程的调度算法。}
+\begin{enumerate}[label=\alph*.,nosep,leftmargin=3.6em]\item 优先级为15的线程的时间配额为多少（按毫秒计）？如果优先级为40呢？\item 假设优先级为50的线程用完了它的全部时间配额而不阻塞。调度程序将为该线程分配什么样的新优先级？\item 假设优先级为20的线程在用完时间配额之前因 I/O 而阻塞。调度程序将为该线程分配什么样的新优先级？\end{enumerate}
+\OSExercise{5.33}{假设两个任务 $A$ 和 $B$ 运行在一个 Linux 系统上。$A$ 和 $B$ 的友好值分别为$-5$和$+5$。采用 CFS 调度程序作为指南，针对如下情景，请描述这两个进程的 vruntime 如何变化：}
+\begin{enumerate}[label=\alph*.,nosep,leftmargin=3.6em]\item $A$ 和 $B$ 都是 CPU 密集型的。\item $A$ 是 I/O 密集型的，$B$ 是 CPU 密集型的。\item $A$ 是 CPU 密集型的，$B$ 是 I/O 密集型的。\end{enumerate}
+\OSExercise{5.34}{在什么情况下，就进程截止期限而言，单调速率调度不如最早截止期限优先调度？}
+\OSExercise{5.35}{现有两个进程 $P_1$ 和 $P_2$，而且 $p_1=50$，$t_1=25$，$p_2=75$，$t_2=30$。}
+\begin{enumerate}[label=\alph*.,nosep,leftmargin=3.6em]\item 这两个进程能不能通过单调速率调度来调度？采用如图5.21～图5.24的 Gantt 图，请说明你的答案。\item 请说明在最早截止期限优先调度下这两个进程的调度。\end{enumerate}
+\OSExercise{5.36}{在硬实时系统中，中断和调度的延迟时间为什么应是有界的？请解释。}
+\OSExercise{5.37}{描述移动系统使用异构多处理的优势。}
+\OSSection{5.14}{编程项目}
+\noindent\textbf{调度算法}\par
+本项目涉及实现几种不同的进程调度算法。调度程序将被分配一组预定义的任务，并将
+\par\endgroup

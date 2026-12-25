@@ -1,0 +1,11 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=8mm,y=8mm,every node/.style={font=\small,align=center},arr/.style={-Stealth,semithick}]
+\foreach \x/\y/\i in{3.35/2.98/7,6.70/2.98/2,2.48/-.44/3,4.57/-.44/14,6.68/-.44/6}{\draw[fill=gray!20](\x,\y)rectangle(\x+1.6,\y+2.04);\draw[fill=gray!50](\x,\y+1.48)rectangle(\x+1.6,\y+2.04);\draw(\x,\y+.96)--(\x+1.6,\y+.96);\node at(\x+.8,\y+2.38){PCB$_{\i}$};}
+\foreach \x in{3.35,6.70}{\node at(\x+.8,4.19){寄存器};\node at(\x+.8,3.49){$\vdots$};}
+\foreach \y/\t in{3.92/{就绪\\队列},-.61/{等待\\队列}}{\draw[fill=gray!20](0,\y)rectangle(1.6,\y+1.1);\draw[fill=gray!45](0,\y+.55)rectangle(1.6,\y+1.1);\node at(.8,\y+.8){头};\node at(.8,\y+.26){尾};\node at(-.45,\y+.55){\t};}
+\node at(.8,5.38){队列头部};
+\draw[arr](1.6,4.72)--(3.32,4.72);\draw[arr](4.95,4.72)--(6.68,4.72);
+\draw[arr](1.49,4.14)to[out=-40,in=-147](6.67,3.44);
+\draw[arr](1.60,.22)--(2.45,1.34);\draw[arr](4.08,1.34)--(4.53,1.34);\draw[arr](6.18,1.34)--(6.65,1.34);
+\draw[arr](1.49,-.35)to[out=-22,in=-151](6.64,-.44);
+\foreach\y in{4.74,1.33}{\draw(8.31,\y)--(8.77,\y)--(8.77,\y-.09);\draw(8.64,\y-.09)--(8.90,\y-.09);\draw(8.70,\y-.16)--(8.84,\y-.16);}
+\end{tikzpicture}}

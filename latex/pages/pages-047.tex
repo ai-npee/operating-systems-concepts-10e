@@ -1,0 +1,13 @@
+\OSPage{47}
+\noindent 括从编译程序到将其调入内存，以便有资格在可用的 CPU 核上运行。图2.11突出显示这些步骤。
+\begin{wrapfigure}[21]{r}{.56\linewidth}\centering\vspace*{-.6\baselineskip}\input{pages/figures/p071-fig11.tex}\OSFigCaption{2.11}{链接器和加载器的作用}\end{wrapfigure}
+源文件被编译成目标文件，从而可加载到任何物理内存位置，因此称为\textbf{可重定位目标文件}（relocatable object file）。接下来，\textbf{链接器}（linker）将这些可重定位的目标文件组合成一个二进制\textbf{可执行文件}（executable file）。在链接阶段，也可能包含其他目标文件或库，例如标准 C 或数学库（用标志 \texttt{-lm} 指定）。
+
+\textbf{加载器}（loader）用于将二进制可执行文件加载到内存中，在内存中它可以在 CPU 核上运行。与链接和加载相关的活动是\textbf{重定位}（relocation），它为程序部分分配最终地址并调整程序中的代码和数据以匹配这些地址，这样代码可以在执行时调用库函数并访问变量。如图2.11所示，当要运行加载程序，只需在命令行中输入可执行文件的名称即可。在 UNIX 系统的命令行上输入程序名称时（例如 \texttt{./main}），shell 首先使用 \texttt{fork()} 系统调用创建一个新进程来运行程序。然后，shell 使用 \texttt{exec()} 系统调用来调用加载程序，将可执行文件的名称传递给 \texttt{exec()}。然后加载器使用新创建的进程的地址空间将指定的程序加载到内存中（当使用 GUI 界面时，双击与可执行文件关联的图标会使用类似的机制调用加载程序）。
+
+到目前为止描述的过程假设所有库都链接到可执行文件并加载到内存中。实际上，大多数系统允许程序在加载程序时（甚至在执行程序时）动态链接库。例如，Windows 支持动态链接库（DLL）。这种方法的好处是，它避免了链接和加载可能最终不会被用于可执行文件的库。相反，该库是有条件链接的，并在程序运行中需要的时候加载。例如，在图2.11中，数学函数库没有链接到可执行文件 \texttt{main} 中。相反，链接器插入重定位信息，允许它在程序加载时动态链接和加载。我们将在第9章看到多个进程共享动态链接库是可能的，从而显著节省内存使用。
+
+目标文件和可执行文件通常具有标准格式，其中包括已编译的机器代码和包含有关程序中引用的函数和变量的元数据的符号表。对于 UNIX 和 Linux 系统，这种标准格式称为 \textbf{ELF}（\textbf{可执行和可链接格式}，Executable and Linkable Format）。可重定位文件和可执行文件有不同的 ELF 格式。可执行文件的 ELF 文件中的一条信息是程序的入口点，其中包含程序运行时要执行的第一条指令的地址。Windows 系统使用\textbf{可移植可执行}（Portable Executable，PE）文件格式，而 macOS 使用 \textbf{Mach-O} 格式。
+
+\noindent\colorbox{black!10}{\parbox{\dimexpr\linewidth-2\fboxsep}{\bfseries{\centering ELF 格式\par}
+\hspace*{2em}Linux 提供了各种命令来识别和分析 ELF 文件。例如，\texttt{file} 命令确定文件类型。如果 \texttt{main.o} 是目标文件，而 \texttt{main} 是可执行文件，则命令}}\par

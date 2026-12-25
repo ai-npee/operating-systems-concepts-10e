@@ -1,0 +1,26 @@
+\OSPage{212}
+\begingroup\emergencystretch=5em\relax
+\noindent 象特别高效，因为只有在有争用时才分配内核互斥锁。实际上，竞争极少，因此这种节省十分明显。
+\par 本章末尾提供一个编程项目，它会用到 Windows API 的互斥锁和信号量。
+\OSSubsection{7.2.2}{Linux 的同步}
+在 2.6 版本之前，Linux 为非抢占内核，这意味着纵然有一个更高优先级的进程能够运行，它也不能抢占在内核模式下运行的其他进程。然而，现在 Linux 内核是完全可抢占的，这样在内核态下运行的任务也能被抢占。
+\par Linux 提供多种不同机制，以便用于内核中的同步。由于大多数计算机体系结构提供原子版本的简单数学运算指令，Linux 内核最简单的同步技术为原子整数（atomic integer），其类型为抽象数据类型 \texttt{atomic\_t}。顾名思义，所有采用原子整数的数学运算在执行时不会中断。为了说明，考虑一个由原子整数计数器和整数值组成的程序。
+\begin{OSCode}
+    atomic_t counter;
+    int value;
+\end{OSCode}
+以下代码说明了首先声明一个原子整数 \texttt{counter}，然后执行各种原子操作：
+\begin{center}\small\begin{tabular}{l|l}
+\multicolumn{1}{c|}{原子操作}&\multicolumn{1}{c}{效果}\\\hline
+\texttt{atomic\_set (\&counter, 5);}&\texttt{counter = 5}\\
+\texttt{atomic\_add (10, \&counter);}&\texttt{counter = counter + 10}\\
+\texttt{atomic\_sub (4, \&counter);}&\texttt{counter = counter - 4}\\
+\texttt{atomic\_inc (\&counter);}&\texttt{counter = counter + 1}\\
+\texttt{value = atomic\_read (\&counter);}&\texttt{value = 12}\end{tabular}\end{center}
+在整型变量（如计数器）需要更新时，原子整数特别有效，因为原子操作没有加锁机制的开销。但是，其用法也只限于这类情况。在多个变量可能导致竞争条件的情况下，必须采用更为复杂的加锁工具。
+\par Linux 提供互斥锁，用于保护内核中的临界区。其中，当一个任务在进入临界区前，应调用 \texttt{mutex\_lock()}，当退出临界区之后，应调用 \texttt{mutex\_unlock()}。如果互斥锁不可用，则调用 \texttt{mutex\_lock()} 的任务会变成睡眠状态，当锁的所有者调用 \texttt{mutex\_unlock()} 时，就会被唤醒。
+\par Linux 还提供自旋锁和信号量（还有这些锁的读者--作者版本），用于内核加锁。对于 SMP 系统，基本加锁机制为自旋锁，内核设计成只有短时间的操作，才会采用自旋锁的模式。对于单处理器系统（例如仅具有单个处理核的嵌入式系统），不适合使用自旋锁，应替换成内核抢占的启用与禁用。也就是说，对于单个处理核的系统，内核不是保持自旋锁，而是禁止内核抢占；不是释放自旋锁，而是允许内核抢占。总结如下：
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cc||cc@{}}\hline 单处理器&多处理器&单处理器&多处理器\\\hline 禁用内核抢占&获取自旋锁&启用内核抢占&释放自旋锁\\\hline\end{tabular*}\end{center}
+在 Linux 内核中，自旋锁和互斥锁都是非递归的，这意味着如果一个线程获得了这些锁中的一个，它不能在不释放锁的情况下再次获得相同的锁。否则，第二次获取锁的尝试将被阻塞。
+\par Linux 采用一种有趣的方法来禁用和启用内核抢占。它提供两个简单的系统调用：\texttt{preempt\_disable()} 与 \texttt{preempt\_enable()} 用于禁用和启用内核抢占。然而，如果内核态的一个任务占有锁，那么内核是不能被抢占的。为了强制执行这个规则，每个系统任务都有一个数据结构 \texttt{thread\_info}，它包括一个计数器 \texttt{preempt\_count}，用于表示任务占有锁的数量。
+\par\endgroup

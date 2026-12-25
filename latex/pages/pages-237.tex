@@ -1,0 +1,24 @@
+\OSPage{237}
+\noindent 存在一个循环等待，设循环等待的线程集合为 $\{T_0,T_1,\cdots,T_n\}$，其中 $T_i$ 等待一个资源 $R_i$，而 $R_i$ 又为 $T_{i+1}$ 所占有（对于索引采用取模运算，因此 $T_n$ 等待由 $T_0$ 所占有的资源 $R_n$）。因此，由于 $T_{i+1}$ 占有资源 $R_i$ 而同时申请资源 $R_{i+1}$，对所有 $i$，我们有 $F(R_i)<F(R_{i+1})$。而这意味着 $F(R_0)<F(R_1)<\cdots<F(R_n)<F(R_0)$。根据传递规则，$F(R_0)<F(R_0)$，这显然是不可能的。因此，不可能有循环等待。
+
+请记住，开发排序或层次结构本身并不能防止死锁。应用程序开发人员编写程序时应该遵循排序。但是，建立锁排序可能很困难，尤其是在具有数百或数千个锁的系统上。为了应对这一挑战，许多 Java 开发人员采用这样的策略，即使用 \texttt{System.identityHashCode(Object)} 方法（该方法返回其传递的 Object 参数的默认哈希码值）以作为对锁获取进行排序的函数。
+
+同样重要的是要注意：如果可以动态获取锁，则强加锁排序并不能保证防止死锁。例如，假设我们有一个在两个账户之间转移资金的功能。为了防止竞争条件，每个账户都有一个关联的互斥锁，该锁是从 Object 函数获得的，如图8.7所示。如果两个线程同时调用 Object 函数，转换不同的账户，则可能出现死锁。也就是说，一个线程可能会调用
+\begin{OSCode}
+        transaction(checking_account,savings_account,25.0);
+\end{OSCode}
+而另一个可能会调用
+\begin{OSCode}
+        transaction(savings_account,checking_account,50.0);
+\end{OSCode}
+\input{pages/figures/p261-fig07.tex}
+
+\par\noindent\colorbox{gray!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\centering\textbf{LINUX 的 LOCKDEP 工具}\par
+\raggedright
+尽管确保以正确顺序获取资源是内核和应用程序开发人员的责任，有些软件可用于验证是否以正确顺序获取了锁。为了检测可能的死锁，Linux 提供了 lockdep，这是一个功能丰富的工具，可用于验证内核中的锁的顺序。lockdep 旨在正在运行的内核上启用，因为它根据一组获取和释放锁的规则来监视获取和释放锁的使用模式。下面是两个示例，但请注意，lockdep 提供的功能比此处描述的要多得多：
+\begin{itemize}[nosep]
+\item 获取锁的顺序由系统动态维护。如果 lockdep 检测到无序获取锁，就会报告可能的死锁情况。
+\item 在 Linux 中，可以在中断处理程序中使用自旋锁。当内核获取也在中断处理程序中使用的自旋锁时，可能发生死锁。如果在持有锁时发生中断，中断处理程序抢占当前持有锁的内核代码，然后在尝试获取锁时自旋，导致死锁。避免这种情况的一般策略是在获取也用于中断处理程序的自旋锁之前，禁用当前处理器上的中断。如果 lockdep 检测到中断被启用，而内核代码获取了一个也在中断处理程序中使用的锁，就将报告可能的死锁情况。
+\end{itemize}
+\end{minipage}}

@@ -1,0 +1,6 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \yy/\s/\f in {3/{执行 $P_0$}/40,2/{保存状态到 $\mathrm{PCB}_0$}/0,1/{恢复状态 $\mathrm{PCB}_1$}/0,0/{执行 $P_1$}/40}{\node[draw,fill=gray!\f,minimum width=2.5cm,minimum height=.52cm] at (0,\yy){\s};}
+\foreach \yy in {1,2,3}{\draw[-{Stealth}] (0,\yy-.27)--(0,\yy-.73);}
+\draw (1.62,2.72)--(2.23,2.72) (1.92,2.72)--(1.92,.27) (1.62,.27)--(2.23,.27);
+\node[anchor=west] at (2.03,1.5){分派延迟};
+\end{tikzpicture}}

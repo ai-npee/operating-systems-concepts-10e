@@ -1,0 +1,25 @@
+\OSPage{265}
+对于64位的逻辑地址空间的系统，两层分页方案就不再适合了。为了说明这一点，假设系统的页面大小为4KB（$2^{12}$B）。这时，页表可由多达 $2^{52}$ 个条目组成。如果采用两层分页，
+
+\noindent\begin{minipage}[t]{.51\linewidth}\vspace{0pt}\noindent 那么内部页表可方便地定为一页长，或包括 $2^{10}$ 个4字节的条目。地址形式如下图所示：
+\smallskip{\centering\small\begin{tabular}{ccc}外页&内页&偏移\\\hline\makebox[3em]{$p_1$}&\makebox[3em]{$p_2$}&\makebox[3em]{$d$}\\42&10&12\end{tabular}\par}\medskip
+\noindent 外页表有 $2^{42}$ 个条目，或 $2^{44}$ 字节。避免这样一个大页表的显而易见的方法是将外页表再进一步细分。（这种方法也可用于32位处理器，以增加灵活性和有效性。）
+
+外页表的划分有很多方法。例如，我们可以对外页表再分页，进而得到三层分页方案。假设外页表由标准大小的页组成（$2^{10}$ 个条目或者 $2^{12}$ 字节）。这时，64位地址空间仍然很大：
+\smallskip{\centering\small\begin{tabular}{cccc}第二外页&外页&内页&偏移\\\hline $p_1$&$p_2$&$p_3$&$d$\\32&10&10&12\end{tabular}\par}
+\end{minipage}\hfill\begin{minipage}[t]{.475\linewidth}\vspace{0pt}\centering
+\resizebox{\linewidth}{!}{\input{pages/figures/p289-fig15.tex}}\OSFigCaption{9.15}{两层页表方案}\end{minipage}\par
+\noindent 外页表的大小仍然为 $2^{34}$ 字节（16GB）。
+
+\noindent\begin{minipage}[t]{.405\linewidth}\vspace{0pt}
+下一步是四层分页方案，这里第二外页表本身也被分页，以此类推。为了转换每个逻辑地址，64位的 UltraSPARC 将需要7个级别的分页，如此多的内存访问是不可取的。从这个例子可以看出，对于64位的架构，为什么分层页表通常被认为是不适当的。
+\end{minipage}\hfill\begin{minipage}[t]{.576\linewidth}\vspace{0pt}\centering
+\resizebox{\linewidth}{!}{\input{pages/figures/p289-fig16.tex}}\OSFigCaption{9.16}{32位两层分页架构的地址转换}\end{minipage}\par
+\OSSubsection{9.4.2}{哈希页表}
+处理大于32位地址空间的常用方法是使用\textbf{哈希页表}（hashed page table），采用虚拟页码作为哈希值。哈希页表的每一个条目都包括一个链表，该链表的元素哈希到同一位置（该链表用来解决处理碰撞）。每个元素由
+
+\noindent\begin{minipage}[t]{.405\linewidth}\vspace{0pt}\noindent 三个字段组成：虚拟页码、映射的帧码和指向链表内下一个元素的指针。
+
+该算法工作如下：用虚拟地址的虚拟页码哈希到哈希表。用虚拟页码与链表内的第一个元素的第一个字段相比较。如果匹配，那么相应的帧码（第二个字段）就用来形成物理地址；如果不匹配，那么与链表内的后续节点的第一个字段进行比较，来查找匹配的页码。该方案如图9.17所示。
+\end{minipage}\hfill\begin{minipage}[t]{.576\linewidth}\vspace{0pt}\centering
+\resizebox{\linewidth}{!}{\input{pages/figures/p289-fig17.tex}}\OSFigCaption{9.17}{哈希页表}\end{minipage}

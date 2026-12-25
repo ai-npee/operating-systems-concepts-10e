@@ -1,0 +1,36 @@
+\OSPage{33}
+{\small\parindent=0pt\hspace*{2em}Edition, Addison-Wesley (2017).\par
+\hangindent=2em［Levin（2013）］ J. Levin, \textit{Mac OS X and iOS Internals to the Apple's Core}, Wiley (2013).\par
+\hangindent=2em［Levin（2015）］ J. Levin, \textit{Android Internals-A Confectioner's Cookbook. Volume I} (2015).\par
+\hangindent=2em［Love（2010）］ R. Love, \textit{Linux Kernel Development}, Third Edition, Developer's Library (2010).\par
+\hangindent=2em［McDougall and Mauro（2007）］ R. McDougall and J. Mauro, \textit{Solaris Internals}, Second Edition, Prentice Hall (2007).\par
+\hangindent=2em［Russinovich et al.（2017）］ M. Russinovich, D. A. Solomon, and A. Ionescu, \textit{Windows Internals-Part 1}, Seventh Edition, Microsoft Press (2017).\par
+\hangindent=2em［Stallings（2017）］ W. Stallings, \textit{Operating Systems, Internals and Design Principles (9th Edition)} Ninth Edition, Prentice Hall (2017).\par
+\hangindent=2em［Tanenbaum（2014）］ A. S. Tanenbaum, \textit{Modern Operating Systems}, Prentice Hall (2014).\par}
+\OSSection{1.15}{练习}
+\OSExercise{1.1}{操作系统的三个主要目的是什么？}
+\OSExercise{1.2}{我们已经强调需要一个操作系统来有效利用计算硬件。什么时候操作系统应该放弃这个原则并“浪费”资源？为什么这样的系统不是真的浪费？}
+\OSExercise{1.3}{在为实时环境编写操作系统时，程序员必须克服的主要困难是什么？}
+\OSExercise{1.4}{操作系统具有各种定义，考虑操作系统是否应包括网络浏览器和邮件程序等应用程序。讨论它应该和不应该，并解释你的答案。}
+\OSExercise{1.5}{内核模式和用户模式之间如何区分，如何作为保护（安全）的基本形式？}
+\OSExercise{1.6}{以下哪项指令应为特权指令？}
+\begin{enumerate}[label=\alph*.,leftmargin=4.6em,topsep=0pt,itemsep=0pt,parsep=0pt]
+\item 设置定时器的值。
+\item 读取时钟。
+\item 清除内存。
+\item 发出陷阱指令。
+\item 关闭中断。
+\item 修改设备状态表的条目。
+\item 从用户模式切换到内核模式。
+\item 访问 I/O 设备。
+\end{enumerate}
+\OSExercise{1.7}{一些早期的计算机通过将操作系统放在内存分区中保护操作系统，使用户作业或操作系统本身都无法修改系统。描述你认为这种方案可能出现的两个困难。}
+\OSExercise{1.8}{一些 CPU 提供两种以上的操作模式。多种模式的两种可能用途是什么？}
+\OSExercise{1.9}{计时器可用于计算当前时间。简要说明如何实现这一点。}
+\OSExercise{1.10}{给出采用缓存的两个原因。他们解决什么问题？它们会导致什么问题？如果缓存可以和它缓存的设备一样大（例如，一个和磁盘一样大的缓存），为什么不把它做得那么大并取消被缓存的设备？}
+\OSExercise{1.11}{区分分布式系统的客户端-服务器模型和对等（点对点）模型。}
+\OSSection{1.16}{习题}
+\OSExercise{1.12}{集群系统与多处理器系统有何不同？如何让同一集群的两个机器互相协作以提供高可用性服务？}
+\OSExercise{1.13}{现有一个运行数据库的具有两个节点的集群。给出两种方法，以便集群软件管理磁盘数据访问。讨论每种方法的优点和缺点。}
+\OSExercise{1.14}{中断有何用途？中断和陷阱有何不同？用户程序能否有意产生陷阱？如果能，为什么？}
+\OSExercise{1.15}{解释如何使用 Linux 内核变量 \texttt{HZ} 和 \texttt{jiffies}，以确定系统自启动以来已运行的秒数。}

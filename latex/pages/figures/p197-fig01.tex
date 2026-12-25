@@ -1,0 +1,15 @@
+\begin{center}\resizebox{.88\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,>=stealth, font=\small]
+\node[draw,fill=black!18,align=center,minimum width=1.5cm,minimum height=1.3cm] (source) at (0,0){实际\\进程\\执行};
+\node[draw,fill=black!15,align=center,inner sep=4pt] (trace) at (2.25,0){\(\cdots\)\\CPU　10\\I/O　213\\CPU　12\\I/O　112\\CPU　2\\I/O　147\\CPU　173\\\(\cdots\)};
+\node[below=2pt] at (trace.south){跟踪数据};
+\draw[->,very thick] (source.east)--(trace.west);
+\foreach \y/\alg/\stat in {1.7/FCFS/FCFS的性能统计,0/SJF/SJF的性能统计,-1.7/{RR（$q=14$）}/{RR的性能统计}}{
+\draw[fill=black!42] (5.9,\y-.71) rectangle (8.3,\y+.71);
+\node at (7.1,\y+.26){模拟};
+\draw[fill=black!12] (6.27,\y-.71)--(6.27,\y-.38)--(6.58,\y-.38)--(6.58,\y-.08)--(7.63,\y-.08)--(7.63,\y-.38)--(7.94,\y-.38)--(7.94,\y-.71)--cycle;
+\node[font=\scriptsize] at (7.1,\y-.50){\alg};
+\draw[->,very thick] (trace.east)--(5.9,\y); \draw[->,very thick] (8.3,\y)--(8.87,\y);
+\node[anchor=west] at (8.87,\y){\stat};}
+\node[anchor=west,font=\scriptsize] at (9.0,-1.98){（$q=14$）};
+\end{tikzpicture}}\end{center}
+\OSFigCaption{5.31}{通过仿真评估 CPU 调度程序}

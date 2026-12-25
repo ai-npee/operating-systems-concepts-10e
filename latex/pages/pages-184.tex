@@ -1,0 +1,29 @@
+\OSPage{184}
+\begingroup\emergencystretch=5em\relax
+\noindent 时，其他进程不允许在它们的临界区内执行。也就是说，没有两个进程可以在它们的临界区\par
+\noindent\begin{minipage}[t]{.70\linewidth}\parindent=2em\noindent 内同时执行。\textbf{临界区问题}（critical-section problem）是要设计一个协议以便同步活动，从而合作共享数据。在进入临界区前，每个进程应请求许可。实现这一请求的代码区段称为\textbf{进入区}（entry section），临界区之后可以有\textbf{退出区}（exit section），其他代码为\textbf{剩余区}（remainder section）。一个典型进程的通用结构，如图6.1所示。进入区和退出区被框起来，以突出这些代码区段的重要性。
+
+临界区问题的解决方案应满足如下三条要求：
+\begin{enumerate}[nosep,leftmargin=2.5em]\item \textbf{互斥}（mutual exclusion）。如果进程 $P_i$ 在其临界区内执行，那么其他进程都不能在其临界区内执行。\end{enumerate}
+\end{minipage}\hfill\begin{minipage}[t]{.26\linewidth}\vspace{0pt}\input{pages/figures/p208-fig01}\end{minipage}\par
+\begin{enumerate}[start=2,nosep,leftmargin=3.5em]
+\item \textbf{进步}（progress）。如果没有进程在其临界区内执行，并且有进程需要进入临界区，那么只有那些不在剩余区内执行的进程可以参加选择，以便确定下次谁能进入临界区，而且这种选择不能无限推迟。
+\item \textbf{有限等待}（bound edwaiting）。从一个进程做出进入临界区的请求直到这个请求允许为止，其他进程允许进入临界区的次数具有上限。
+\end{enumerate}
+\noindent 我们假定每个进程的执行速度不为0。但对于 $n$ 个进程的相对速度不作任何假设。
+
+在任一给定时间点，一个操作系统可能具有多个处于内核态的活动进程。因此，操作系统的实现代码（内核代码）可能出现竞争条件。例如，有一个内核数据结构链表，用于维护打开系统内的文件。当打开或关闭一个新文件时，应更新这个链表（向链表增加一个文件，或从链表中删除一个文件）。如果两个进程同时打开文件，那么这两个独立的更新操作可能产生竞争条件。
+
+\noindent\begin{minipage}[t]{.49\linewidth}\parindent=2em\indent 另一个例子如图6.2所示。在这种情况下，两个进程 $P_0$ 和 $P_1$ 通过 \texttt{fork()} 系统调用来创建子进程。回忆3.3.1节，\texttt{fork()} 将新创建进程的进程标识符返回给父进程。在这个例子中，在内核变量 \texttt{next\_\allowbreak{}available\_\allowbreak{}pid}（它表示下一个可用进程标识符的值）上，存在竞争条件。除非提供互斥，否则可能会将相同的进程标识符编号分配给两个不同进程。\end{minipage}\hfill\begin{minipage}[t]{.49\linewidth}\vspace{0pt}\input{pages/figures/p208-fig02}\end{minipage}\par
+其他导致竞争条件的内核数据结构包括维护内存分配、维护进程列表及中断处理等数据结构。内核开发人员应确保操作系统没有这些竞争条件。
+
+对于单处理器环境，临界区问题可以通过在修改共享变量时禁止出现中断简单地加以解决。这样，就能确保当前指令流可以有序执行，且不会被抢占。由于不可能执行其他指令，所以共享变量不会被意外修改。
+
+但在多处理器环境下，这种解决方案是不可行的。多处理器的中断禁止会很耗时，因为消息要传递到所有处理器。消息传递会延迟进入临界区，并降低系统效率。另外，如果系统时钟是通过中断来更新的，那么它也会受到影响。
+
+有两种常用方法，用于处理操作系统的临界区问题：\textbf{抢占式内核}（preemptive kernel）与\textbf{非抢占式内核}（nonpreemptive kernel）。抢占式内核允许处于内核模式的进程被抢占，非抢占式内核不允许处于内核模式的进程被抢占。处于内核模式的运行进程会一直运行，直到退出内核模式、阻塞或自愿放弃 CPU 控制。
+
+显然，非抢占式内核的数据结构基本不会导致竞争条件，因为在任一时间点只有一个进程处于内核模式。但对于抢占式内核，就不会这么简单了。这些抢占式内核需要认真设计，以便确保内核数据结构不会导致竞争条件。对于 SMP 体系结构，抢占式内核更难设计，因为在这些环境下两个处于内核态的进程可以同时运行在不同处理器上。
+
+那么，为何会有人更喜欢抢占式内核而不是非抢占式内核呢？答案是抢占式内核响应更
+\par\endgroup

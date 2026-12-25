@@ -1,0 +1,6 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small,n/.style={ellipse,draw,line width=.7pt,align=center,inner sep=2.5pt,minimum width=1.4cm}]
+\node[n,fill=black!22] (s) at (0,0){服务器};
+\path[draw,fill=black!20,line width=.6pt] (1.50,-.08) .. controls (1.32,.17) and (1.46,.34) .. (1.60,.35) .. controls (1.7,.61) and (2.12,.59) .. (2.24,.46) .. controls (2.37,.61) and (2.58,.62) .. (2.72,.44) .. controls (2.94,.55) and (3.04,.42) .. (3.13,.31) .. controls (3.43,.31) and (3.48,-.13) .. (3.24,-.24) .. controls (3.18,-.49) and (2.84,-.54) .. (2.59,-.42) .. controls (2.49,-.54) and (2.35,-.50) .. (2.30,-.44) .. controls (2.17,-.59) and (1.99,-.53) .. (1.92,-.46) .. controls (1.62,-.51) and (1.46,-.34) .. (1.50,-.08) --cycle;
+\node[ellipse,minimum width=1.93cm,minimum height=.86cm,inner sep=0pt] (net) at (2.40,0){网络};
+\foreach \i/\y/\s in {1/1.05/桌面,2/0/笔记本,3/-1.05/智能手机}{\node[n](c\i) at (5.2,\y){客户端\\\s};\draw(net)--(c\i);}
+\draw(s)--(net);\end{tikzpicture}}

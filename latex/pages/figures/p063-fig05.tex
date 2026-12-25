@@ -1,0 +1,5 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\node[draw,minimum height=.69cm,minimum width=1.4cm] (src) at (0,0){源文件};
+\node[draw,minimum height=.69cm,minimum width=1.4cm] (dst) at (5.57,0){目标文件};\draw[->](src)--(dst);
+\node[draw,rounded corners=2.5mm,fill=black!18,anchor=north,align=left,inner sep=1.75mm,font=\scriptsize] at (2.78,-.24){\hspace{2.3em}\textbf{系统调用序列示例}\\获取输入文件名\\\hspace{1em}将提示写到屏幕\\\hspace{1em}接受输入\\获取输出文件名\\\hspace{1em}将提示写到屏幕\\\hspace{1em}接受输入\\打开输入文件\\\hspace{1em}如果文件不存在，则中止\\创建输出文件\\\hspace{1em}如果文件存在，则中止循环\\\hspace{1em}读取输入文件\\\hspace{1em}写到输出文件\\直到读取失败\\关闭输出文件\\写完成消息到屏幕\\正常终止};
+\end{tikzpicture}}

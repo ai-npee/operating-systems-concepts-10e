@@ -1,0 +1,37 @@
+\OSPage{243}
+\noindent 更多资源以完成任务，并会返回现已分配的所有资源。如果这个假定不正确，那么稍后会发生死锁。下次调用死锁检测算法时，就会检测到死锁状态。
+
+为了说明这一算法，假设有一个系统，它有5个线程 $T_0,\,\cdots,\,T_4$，3个资源类型 $A$、$B$、$C$。资源类型 $A$ 有7个实例，资源类型 $B$ 有2个实例，资源类型 $C$ 有6个实例。以下快照代表系统的当前状态：
+
+我们断言系统现在不处于死锁状态。事实上，如果执行检测算法，那么我们就会发现有这样一个序列 $\langle T_0,\,T_2,\,T_3,\,T_1,\,T_4\rangle$，导致对所有 $i$，$\mathrm{Finish}[i]\mathrel{==}\mathrm{true}$。
+
+现在假定线程 $T_2$ 又请求了资源类型 $C$ 的一个实例。这样，Request 矩阵修改成如下形式：
+
+\smallskip{\centering\fontsize{8.6bp}{12.5bp}\selectfont
+\begin{tabular*}{.45\linewidth}{@{\extracolsep{\fill}}lccc@{}} & Allocation & Request & Available\\\hline
+ & $A\ B\ C$ & $A\ B\ C$ & $A\ B\ C$\\$T_0$&0 1 0&0 0 0&0 0 0\\$T_1$&2 0 0&2 0 2&\\$T_2$&3 0 3&0 0 0&\\$T_3$&2 1 1&1 0 0&\\$T_4$&0 0 2&0 0 2&
+\end{tabular*}\hspace{.13\linewidth}
+\begin{tabular*}{.27\linewidth}{@{\extracolsep{\fill}}cc@{}}&Request\\\hline &$A\ B\ C$\\$T_0$&0 0 0\\$T_1$&2 0 2\\$T_2$&0 0 1\\$T_3$&1 0 0\\$T_4$&0 0 2
+\end{tabular*}\par}\smallskip
+
+我们断言系统现在死锁。虽然可以收回线程 $T_0$ 占有的资源，但是现有资源并不足以满足其他线程的请求。因此，线程 $T_1$，$T_2$，$T_3$ 和 $T_4$ 会一起死锁。
+
+\smallskip\noindent\colorbox{gray!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+{\centering\heiti\bfseries 采用 Java 线程转储以便检测死锁\par}
+虽然 Java 没有死锁检测的显式支持，但线程转储可用于分析正在运行的程序以确定是否存在死锁。线程转储是一种有用的调试工具，可显示 Java 应用程序中所有线程状态的快照。Java 线程转储还显示锁定信息，包括被阻塞的线程正在等待获取哪些锁定。在生成线程转储时，JVM 会搜索等待图以检测循环，并报告检测到的任何死锁。为了生成正在运行的应用程序的线程转储，请从命令行输入：
+
+\quad\texttt{Ctrl-L}（UNIX、Linux \& macOS）\par
+\quad\texttt{Ctrl-Break}（Windows）\par
+在本书的源代码下载中，我们提供了图8.1所示程序的 Java 示例，并描述了如何生成报告死锁 Java 线程的线程转储。
+\end{minipage}}
+\OSSubsection{8.7.3}{检测算法的使用}
+何时应该调用检测算法？答案取决于两个因素。
+\begin{enumerate}[label=\arabic*.,nosep,leftmargin=3.2em]
+\item 死锁可能发生的频率是多少？
+\item 当死锁发生时，有多少线程会受影响？
+\end{enumerate}
+\noindent 如果经常发生死锁，就应经常调用检测算法。分配给死锁线程的资源会一直空着，直到死锁被打破。另外，参与死锁等待环的线程数量可能不断增加。
+
+只有当某个线程提出请求且得不到满足时，才会出现死锁。这一请求可能是完成等待线程链的最后请求。在极端情况下（即每次分配请求不能立即允许时），就调用死锁检测算法。在这种情况下，不仅能确定哪些线程死锁，而且能确定哪个特定线程“造成”了死锁。（而实际上，每个死锁线程都是资源图内环的一个链节。因此，所有线程一起造成了死锁。）如果有许多不同的资源类型，那么一个请求可能形成资源图的多个环，每个环由最近请求所完成且由可确定的线程所“造成”。
+
+当然，对于每个请求都调用死锁检测算法将会引起相当的计算开销。另一个不太昂贵的%

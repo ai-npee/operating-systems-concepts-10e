@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=5.5mm,y=5.45mm,font=\scriptsize,>=Stealth]
+\node[draw,fill=gray!30,minimum width=8.5mm,minimum height=5.8mm](cpu)at(0,0){CPU};
+\foreach\x/\v in {1.13/pid,1.96/$p$,2.79/$d$}{\filldraw[fill=gray!25](\x,-.25)rectangle++(.83,.5);\node at(\x+.415,0){\v};}
+\node[above]at(2.38,.32){逻辑地址};\draw[->](cpu.east)--(1.13,0);
+\foreach\x/\v in {4.58/$i$,5.41/$d$}{\filldraw[fill=gray!25](\x,-.25)rectangle++(.83,.5);\node at(\x+.415,0){\v};}\draw[->](3.205,.25)--(3.205,.72)-|(5.825,.25);
+\draw(2.67,-1.34)rectangle(4.34,-4.46);\filldraw[fill=gray!25](2.67,-3.17)rectangle(4.34,-2.71);\draw(3.50,-3.17)--++(0,.46);\node at(3.08,-2.94){pid};\node at(3.92,-2.94){$p$};
+\foreach\y in{-1.95,-2.37,-3.57,-4.0}{\draw(2.98,\y)--(4.02,\y);}\node[below]at(3.5,-4.46){页表};\node[right]at(4.34,-2.0){$\big\}i$};
+\draw[->](1.55,-.25)--(1.55,-1.34)--(2.67,-1.34);\draw[->](2.47,-1.55)--node[left]{搜索}(2.47,-2.66);\draw[->](4.34,-2.94)--(4.995,-2.94)--(4.995,-.25);
+\node[draw,minimum height=22mm,minimum width=11mm](mem)at(9.18,0){物理内存};\draw[->](6.24,0)--node[above]{物理地址}(mem.west);
+\end{tikzpicture}

@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,task/.style={ellipse,draw,fill=gray!25,inner xsep=6pt,inner ysep=3pt},font=\small]
+\foreach \n/\x/\y in {a/0/0,b/3/1.38,c/3/-1.38,d/6.1/2.32,e/6.1/.45,f/6.1/-.45,g/6.1/-2.32}{\node[task] (\n) at (\x,\y){任务};}
+\foreach \p/\q/\phi/\theta in {a/b/70/-135,a/c/-70/135,b/d/70/-135,b/e/-70/135,c/f/70/-135,c/g/-70/135}{
+\draw[->,semithick] (\p) to[out=\phi,in=180] node[pos=.48,above,font=\scriptsize]{fork} (\q);
+\draw[->,semithick] (\q) to[out=\theta,in=0] node[pos=.48,below,font=\scriptsize]{join} (\p);}
+\end{tikzpicture}

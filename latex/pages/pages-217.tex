@@ -1,0 +1,17 @@
+\OSPage{217}
+\begingroup\emergencystretch=5em\relax
+消费者线程如何发出生产者现在可以继续进行的信号？通常，当线程退出同步方法时，
+\par\noindent\begin{minipage}[t]{.30\linewidth}离开的线程仅释放与对象关联的锁，可能会从条目集中删除线程并授予锁的所有权。然而，在 \texttt{insert()} 和 \texttt{remove()} 方法的末尾，我们调用了 \texttt{notify()} 方法。调用 \texttt{notify()} 方法：\end{minipage}\hfill\begin{minipage}[t]{.68\linewidth}\input{pages/figures/p241-fig01}\end{minipage}\par
+\begin{enumerate}[nosep,leftmargin=3em]\item 从等待集的线程列表中选择一个任意线程 T。\item 将 T 从等待集移动到入口集。\item 设置 T 的状态从阻塞（blocked）到可运行（runnable）。\end{enumerate}
+线程 T 现在有资格与其他线程竞争锁。一旦线程 T 重新获得对锁的控制，它会从调用 \texttt{wait()} 返回，在那里它可能会再次检查 \texttt{count} 的值。（同样，任意线程的选择取决于 Java 规范。实际上，大多数 Java 虚拟机根据 FIFO 策略对等待集中的线程进行排序。）
+\par 接下来，根据图 7.11 所示的方法描述 \texttt{wait()} 和 \texttt{notify()} 方法。假设缓冲区已满并且对象的锁可用。
+\begin{OSBullets}
+\item 生产者调用 \texttt{insert()} 方法，看到锁可用并进入方法。一旦进入该方法，生产者确定缓冲区已满并调用 \texttt{wait()}。调用 \texttt{wait()} 释放对象的锁，将生产者的状态设置为阻塞，并将生产者置于对象的等待集合。
+\item 因为对象的锁最终可用消费者就可调用并进入 \texttt{remove()} 方法。消费者从缓冲区中删除一个项目并调用 \texttt{notify()}。请注意，消费者仍然拥有对象的锁。
+\item 调用 \texttt{notify()} 从对象的等待集中移除生产者，将生产者移动到入口集，并将生产者的状态设置为可运行。
+\item 消费者退出 \texttt{remove()} 方法。退出此方法会释放对象的锁。
+\item 生产者尝试重新获取锁并成功。它从对 \texttt{wait()} 的调用恢复执行。生产者测试 \texttt{while} 循环，确定缓冲区中有可用空间，然后继续执行 \texttt{insert()} 方法的其余部分。如果对象的等待集中没有线程，则忽略对 \texttt{notify()} 的调用。当生产者退出方法时，释放对象的锁。
+\end{OSBullets}
+\texttt{synchronized}、\texttt{wait()} 和 \texttt{notify()} 机制自 Java 起源以来一直是 Java 的一部分。但是，Java API 的后续修订版引入了更加灵活和健壮的加锁机制，下面介绍其中的一些机制。
+\par\noindent\colorbox{black!8}{\begin{minipage}{.97\linewidth}\small\bfseries\centering 块同步\par\raggedright\hspace*{2em}获取锁和释放锁之间的时间量被定义为锁的范围。只有一小部分代码处理共享数据的 \texttt{synchronized} 方法可能会产生过大的范围。在这种情况下，只同步操作共享数据的代码块可能比同步整个方法更好。这样的设计导致更小的加锁范围。因此，除了声明同步方法之外，Java 还允许块同步，如下所示。只有访问临界区代码才需要拥有 \texttt{this} 对象的对象锁。\par\ttfamily\hspace*{2em}public void someMethod() \{\par\hspace*{3em}/* non-critical section */\par\hspace*{3em}synchronized(this) \{\par\hspace*{4em}/* critical section */\par\hspace*{3em}\}\par\hspace*{3em}/* remainder section */\par\hspace*{2em}\}\end{minipage}}
+\par\endgroup

@@ -1,0 +1,7 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=8mm,y=8mm,font=\scriptsize]
+\tikzset{dot/.style={circle,fill=black!60,draw,inner sep=0pt,minimum size=2.3mm}}
+\def\tr#1#2#3{\begin{scope}[shift={(#1,#2)}]\draw(0,0)--(-.58,-1.0)--(.58,-1.0)--cycle;\begin{scope}\clip(0,0)--(-.58,-1)--(.58,-1)--cycle;#3\end{scope}\end{scope}}
+\def\solid{\fill[black!75](-.6,0)rectangle(.6,-1.02);}\def\gray{\fill[black!30](-.6,0)rectangle(.6,-1.02);}
+\def\stripe{\foreach \y in {0,-.28,-.56,-.84}{\fill[black!68](-.6,\y)rectangle(.6,\y-.21);}}
+\def\checks{\foreach \x in {-.6,-.1,.4}{\foreach \y in {0,-.5,-1}{\fill[black!45](\x,\y)rectangle++(.25,-.25);\fill[black!45](\x+.25,\y-.25)rectangle++(.25,-.25);}}}
+\begin{scope}[shift={(0,0)}]\node at(-.38,.1){U:};\draw(-.56,-.93)--(0,0)--(.56,-.93)--(1.12,-1.92);\node[dot,label=right:usr] at(.56,-.93){};\tr{1.12}{-1.92}{\gray}\node[dot,label=right:local]at(1.12,-1.92){};\end{scope}\begin{scope}[shift={(3,0)}]\node at(-.38,.1){S1:};\draw(-.56,-.93)--(0,0)--(.56,-.93)--(1.12,-1.92);\node[dot,label=right:usr] at(.56,-.93){};\tr{1.12}{-1.92}{\checks}\node[dot,label=right:shared]at(1.12,-1.92){};\tr{1.7}{-2.92}{\stripe}\node[dot,label=right:dir1]at(1.7,-2.92){};\end{scope}\begin{scope}[shift={(6,0)}]\node at(-.38,.1){S2:};\draw(-.56,-.93)--(0,0)--(.56,-.93)--(1.12,-1.92);\node[dot,label=right:usr] at(.56,-.93){};\tr{1.12}{-1.92}{\solid}\node[dot,label=right:dir2]at(1.12,-1.92){};\end{scope}\end{tikzpicture}}

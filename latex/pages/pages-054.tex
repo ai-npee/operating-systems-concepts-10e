@@ -1,0 +1,24 @@
+\OSPage{54}
+\noindent iPhone 智能手机和 iPad 平板电脑。在架构上，macOS 和 iOS 有很多共同点，所以我们将它们放在一起，突出它们的共同点以及不同之处。这两个系统的总体架构如图2.16所示。各层的要点包括：
+\begin{OSBullets}
+\item \textbf{用户体验层}。该层定义了允许用户与计算设备交互的软件接口。macOS 使用专为鼠标或触控板设计的 Aqua 用户界面，而 iOS 使用专为触控设备设计的 Springboard 用户界面。
+\item \textbf{应用程序框架层}。该层包括 Cocoa 和 Cocoa Touch 框架，它们为 Objective-C 和 Swift 编程语言提供 API。Cocoa 和 Cocoa Touch 的主要区别在于前者用于开发 macOS 应用程序；而后者用于 iOS，为移动设备特有的硬件功能提供支持，例如触摸屏。
+\item \textbf{核心框架}。该层定义了支持图形和媒体的框架，包括 Quicktime 和 OpenGL。
+\item \textbf{内核环境}。该环境也称为 Darwin，包括 Mach 微内核和 BSD UNIX 内核。我们将很快详细说明 Darwin。
+\end{OSBullets}
+\noindent\begin{minipage}[t]{.672\linewidth}\vspace{0pt}\hspace*{2em}如图2.16所示，应用程序可以利用用户体验功能或绕过它们直接与应用程序框架或核心框架交互。此外，应用程序可以完全放弃框架并直接与内核环境通信。（后一种情况的一个例子是没有用户界面的一个 C 程序，只进行 POSIX 系统调用。）
+
+macOS 和 iOS 之间的一些重要区别包括：
+\begin{OSBullets}\item 因为 macOS 是为台式机和笔记本电脑系统设计的，所以它被编译为在 Intel 架构上运行。iOS 是为移动设备设计的，因此是为基于 ARM 的架构而编译的。同样，iOS 内核也进行了一些修改，以解决移动系统的特定功能和需求，例如电源管理和积极的内存管理。此外，iOS 具有比 macOS 更严格的安全设置。\end{OSBullets}
+\end{minipage}\hfill\begin{minipage}[t]{.307\linewidth}\vspace{0pt}\centering\input{pages/figures/p078-fig16.tex}\OSFigCaption{2.16}{Apple macOS 和 iOS 操作系统的架构}\end{minipage}\par
+\begin{OSBullets}\item iOS 操作系统通常比 macOS 对开发者的限制要多得多，甚至可能对开发人员不开放。例如，iOS 限制访问 POSIX 和 BSD API，而 macOS 则没有这个限制。\end{OSBullets}
+
+我们现在专注于使用混合结构的 Darwin。Darwin 是一个分层系统，主要由 Mach 微内核和 BSD UNIX 内核组成。Darwin 的结构如图2.17所示。
+
+尽管大多数操作系统为内核提供了一个单一的系统调用接口，例如通过 UNIX 和 Linux 系统上的标准 C 库，Darwin 提供了两种系统调用接口：Mach 系统调用（称为\textbf{陷阱}）和 BSD 系统调用（提供 POSIX 功能）。这些系统调用的接口是一组丰富的库，它们不仅包括标准 C 库，还包括提供网络、安全和编程语言支持的库等。
+
+在系统调用接口之下，Mach 提供了基本的操作系统服务，包括内存管理、CPU 调度和进程间通信（IPC）设施，例如消息传递和远程过程调用（RPC）。Mach 提供的大部分功能都可以通过\textbf{内核抽象}获得，包括任务（Mach 进程）、线程、内存对象和端口（用于 IPC）。例如，应用程序可以使用 BSD POSIX \texttt{fork()} 系统调用创建新进程。反过来，Mach 将使用任务内核抽象来表示内核中的进程。除了 Mach 和 BSD 之外，内核环境还提供了一个 I/O 工具包，用于开发设备驱动程序和可动态加载的模块（macOS 将其称为\textbf{内核扩展}或 \textbf{kexts}）。
+
+在2.8.3节中，我们描述了在用户空间中运行的不同服务之间的消息传递开销如何影响微内核的性能。为了解决这些性能问题，Darwin 将 Mach、BSD、I/O 工具包和任何内核扩展组合到一个地址空间中。因此，从各种子系统在用户空间中运行的意义上说，Mach 并不是一个纯粹的微内核。Mach 的消息传递仍然会发生，但不需要复制，因为服务可以访问相同的地址空间。
+
+Apple 已将 Darwin 操作系统作为开源软件发布。因此，各种项目为 Darwin 添加了额外的功能，例如 X11 窗口系统和对额外文件系统的支持。然而，与 Darwin 不同的是，Cocoa 接口

@@ -1,0 +1,5 @@
+\OSPage{280}
+\noindent 该页面调入内存后，进程继续执行，根据需要发生缺页错误，直到所需每个页面都在内存中。这时，它可以在没有更多缺页错误的情况下执行。这种方案被为\textbf{纯请求调页}（pure demand paging），只有在需要时才将页面调入内存。
+{\centering\resizebox{.76\linewidth}{!}{\input{pages/figures/p304-fig04.tex}}\OSFigCaption{10.4}{某些页不在主存时的页表}\par}\medskip
+{\centering\resizebox{.80\linewidth}{!}{\input{pages/figures/p304-fig05.tex}}\OSFigCaption{10.5}{处理页面错误的步骤}\par}\medskip
+理论上，有些程序的每次指令执行可以访问多个新的页面（其中一个用于指令，其他的多个用于数据），从而导致每条指令可能引起多个缺页错误。这种情况会导致系统性能很差。幸运的是，对运行进程的分析表明这种行为是极不可能的。如10.6.1节所述，程序具有\textbf{局部}%

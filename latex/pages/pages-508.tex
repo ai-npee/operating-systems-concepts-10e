@@ -1,0 +1,10 @@
+\OSPage{508}
+\noindent 从逻辑上来说，协议栈的每一层都与其他系统上的对等层进行通信。但是实际上一条消息从应用层本身或应用层之上开始，并依次通过\par
+\begin{wrapfigure}{r}{.46\linewidth}\centering\vspace{-.6\baselineskip}\input{pages/figures/p532-fig19-6}\OSFigCaption{19.6}{OSI 协议栈}\end{wrapfigure}
+\noindent 每个较低的层。每一层都可以修改消息，并且增加对等层的消息头数据。最终，消息到达数据链路层，并作为一个或多个数据包传输（图19.7）。目标系统的数据链路层接收这些数据，并且在协议栈中向上移动消息。在执行过程中，这些消息会被分析、修改并删除消息头。消息最终到达应用层以供接收进程使用。
+
+OSI 模型规范了网络协议方面的早期工作，虽说它是早在20世纪70年代后期开发的，但是目前仍未广泛使用。或许，最广泛采用的协议栈是 TCP/IP 模型（有时称为 Internet 模型），几乎所有的 Internet 站点都采用了该协议栈。TCP/IP 栈的层数少于 OSI 模型的层数。从理论上讲，因为 TCP/IP 模型每层都结合了多项功能，所以实现起来比较困难，但是它比 OSI 网络更加有效。OSI 和 TCP/IP 模型之间的关系如图19.8所示。
+
+TCP/IP 应用层采用了在 Internet 中广泛使用的多种协议，包括 HTTP、FTP、SSH、DNS 和 SMTP。传输层采用不可靠的、无连接的\textbf{用户数据报协议}（User Datagram Protocol，UDP）和可靠的、面向连接的传输控制协议（Transmission Control Protocol，TCP）。互联网协议（Internet Protocol，IP）负责将 IP \textbf{数据报}（datagram）或数据包路由到整个互联网。TCP/IP 模型没有给出链路层或物理层，而是允许 TCP/IP 流量在任何物理网络上运行。19.3.3节讨论了运行在以太网上的 TCP/IP 模型。
+
+\noindent\begin{minipage}[b]{.38\linewidth}\centering\input{pages/figures/p532-fig19-7}\OSFigCaption{19.7}{OSI 网络消息}\end{minipage}\hfill\begin{minipage}[b]{.53\linewidth}\centering\input{pages/figures/p532-fig19-8}\OSFigCaption{19.8}{OSI 和 TCP/IP 栈}\end{minipage}

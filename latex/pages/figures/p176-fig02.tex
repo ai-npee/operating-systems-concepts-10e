@@ -1,0 +1,6 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=.8cm,font=\small]
+\node[anchor=west] at (0,3.95){最高优先级};\node[anchor=west] at (0,-.68){最低优先级};
+\foreach \yy/\name/\f in {3/实时进程/62,2/系统进程/47,1/交互进程/22,0/批处理进程/0}{
+\foreach \xs in {0,4.95}{\draw[fill=gray!12] (\xs,\yy+.08)--(\xs+1.15,\yy+.08)--(\xs+1.15,\yy+.16)--(\xs+1.34,\yy)--(\xs+1.15,\yy-.16)--(\xs+1.15,\yy-.08)--(\xs,\yy-.08)--cycle;}
+\draw[fill=gray!\f] (1.39,\yy-.27) rectangle (4.95,\yy+.27);\node at (3.15,\yy){\name};}
+\end{tikzpicture}}

@@ -1,0 +1,28 @@
+\OSPage{479}\begingroup\fontsize{9.75bp}{12.85bp}\selectfont\emergencystretch=3em
+\begin{OSBullets}
+\item 计算机系统包含必须防止滥用的对象。对象可以是硬件（例如内存、CPU 时间和 I/O 设备）或软件（例如文件、程序和信号量）。
+\item 访问权限是指对对象执行操作的权限。域是一组访问权限。进程在域中执行，并且可以使用域中的任何访问权限来访问和操作对象。在生命周期中，一个进程可能被绑定到一个保护域，或者被允许从一个域切换到另一个域。
+\item 保护对象的常用方法是提供一系列保护环，每个环都比前一个拥有更多的特权。例如，ARM 提供四个保护级别。特权最高的 TrustZone 只能从内核模式调用。
+\item 访问矩阵是一种通用的保护模型，它提供了一种保护机制，而且不会对系统或其用户施加特定的保护策略。策略和机制的分离是一个重要的设计属性。
+\item 访问矩阵是稀疏的。它通常作为与每个对象相关联的访问列表或作为与每个域相关联的能力列表来实现。通过将域和访问矩阵本身视为对象，可以在访问矩阵模型中包含动态保护。对于动态保护模型中访问权限的撤销，使用访问列表方案通常比使用能力列表方案更容易实现。
+\item 真实系统比一般模型有限得多。较旧的 UNIX 发行版具有代表性，其分别为每个文件的所有者、组和其他用户提供读取、写入和执行保护的自由访问控制。更现代的系统更接近通用模型，或者至少提供各种保护功能来保护系统及其用户。
+\item Solaris 10（及更高版本）以及其他系统通过基于角色的访问控制（一种访问矩阵的形式）实现最小特权原则。另一个保护扩展是强制访问控制，这是一种系统策略实施形式。
+\item 基于能力的系统提供比旧模型更细粒度的保护，通过将 root（根）的权力“切片”到不同的区域来为进程提供特定的能力。其他改进保护的方法包括系统完整性保护、系统调用过滤、沙箱和代码签名。
+\item 基于语言的保护提供比操作系统更细粒度的请求和特权仲裁。例如，单个 Java JVM 可以运行多个线程，每个线程在不同的保护类中，通过复杂的堆栈检查和语言的类型安全来强制执行资源请求。
+\end{OSBullets}
+\OSSection{17.14}{推荐读物}
+能力的概念是从 Iliffe 和 Jodeit 的代码字演变而来的，它们是在 Rice University 计算机中实现的（[Iliffe and Jodeit（1962）]）。[Dennis and Horn（1966）]引入了能力这个术语。
+
+策略与机制分离的原则是 Hydra 的设计者所提倡的（[Levin et al.（1975）]）。
+
+使用最少的操作系统支持来加强保护是由 Exokernel 项目所提倡的（[Ganger et al.（2002）]，[Kaashoek et al.（1997）]）。
+
+域和对象之间的保护的访问矩阵模型是由 [Lampson（1969）]和 [Lampson（1971）]开发的。[Popek（1974）]和 [Saltzer 和 Schroeder（1975）]提供了关于保护的出色综述。
+
+有关 Posix 能力标准及其在 Linux 中的实现方式，可参见 \nolinkurl{https://www.usenix.org/legacy/event/usenix03/tech/freenix03/full_papers/gruenbacher/gruenbacher_html/main.html}。
+
+有关 POSIX.1e 及其 Linux 实现的详细信息，可参见 \nolinkurl{https://www.usenix.org/legacy/event/usenix03/tech/freenix03/full_papers/gruenbacher/gruenbacher_html/main.html}。
+\OSSection{17.15}{参考文献}
+{\fontsize{8.25bp}{10.2bp}\selectfont\noindent[Dennis and Horn（1966）]\quad J. B. Dennis and E. C. V. Horn, “Programming Semantics for Multiprogrammed Computations”, \textit{Communications of the ACM}, Volume 9, Number 3（1966）, pages 143--155.\par
+\noindent[Ganger et al.（2002）]\quad G. R. Ganger, D. R. Engler, M. F. Kaashoek, H. M. Briceno, R. Hunt, and T. Pinckney, “Fast and Flexible Application-Level Networking on Exokernel Systems”, \textit{ACM Transactions}\par}
+\par\endgroup

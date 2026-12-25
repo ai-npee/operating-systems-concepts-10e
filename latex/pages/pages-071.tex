@@ -1,0 +1,25 @@
+\OSPage{71}
+\noindent 变量）。
+
+请注意，文本和数据段的大小是固定的，因为它们的大小在程序运行时不会改变。但是，堆段和栈段可以在程序执行期间动态收缩和增长。每次调用函数时，都会将包含函数参数、局部变量和返回地址的\textbf{激活记录}（activation record）压入堆栈，当控制从函数返回时，激活记录从堆栈中弹出。类似地，堆会随着内存的动态分配而增长，并在内存返回给系统时缩小。尽管栈段和堆段相互靠近，但操作系统必须确保它们不会相互重叠。
+
+需要强调的是程序本身不是进程。程序只是\textit{被动}实体，如存储在磁盘上包含一系列指令的文件（经常称为\textbf{可执行文件}）。相反，进程是\textit{活动}实体，具有一个用于表示下个执行命令的程序计数器和一组相关资源。当一个可执行文件被加载到内存时，这个程序就成为进程。加载可执行文件通常有两种方法：双击一个代表可执行文件的图标或在命令行上输入可执行文件的名称（如 \texttt{prog.exe} 或 \texttt{a.out}）。
+
+虽然两个进程可以与同一程序相关联，但仍被当作两个单独的执行序列。例如，多个用户可以运行电子邮件的不同副本，或者同一用户可以调用 Web 浏览器程序的多个副本。每个副本都是单独进程，虽然文本段相同，但是数据段、堆段及栈段却不同。进程在运行时也经常会生成许多进程。3.4节将讨论这些问题。
+
+注意，进程本身也可作为一个环境，用于执行其他代码。Java 编程环境就是一个很好的例子。在大多数情况下，可执行 Java 程序在 Java 虚拟机（Java Virtual Machine，JVM）中执行。作为一个进程来执行的 JVM，会解释所加载的 Java 代码，并根据代码采取动作（按本机指令来执行）。例如，如要运行编译过的 Java 程序 \texttt{Program.class}，我们可以输入
+
+{\small\ttfamily\noindent\hspace*{2em}java Program\par}
+\noindent 命令 \texttt{java} 将 JVM 作为一个普通进程来运行，而这个进程会在 JVM 内执行 Java 程序 \texttt{Program}。这个概念与模拟是一样的，不同的是，代码不是采用不同指令集，而是采用 Java 语言。
+\OSSubsection{3.1.2}{进程状态}
+进程在执行时会改变\textbf{状态}。进程状态部分取决于进程的当前活动。每个进程可能处于以下状态：
+\begin{OSBullets}
+\item 新建（new）：进程正在创建。
+\item 运行（running）：指令正在执行。
+\item 等待（waiting）：进程等待发生某个事件（如 I/O 完成或收到信号）。
+\item 就绪（ready）：进程等待分配处理器。
+\end{OSBullets}
+\noindent\begin{minipage}[t]{.39\linewidth}\vspace{0pt}\begin{OSBullets}\item 终止（terminated）：进程已经完成执行。\end{OSBullets}
+\noindent 这些状态名称有些随意，而且随着操作系统的不同而有所不同。不过，它们表示的状态在所有系统上都会出现。有的系统对进程状态定义得更细。重要的是要认识到，一次只有一个进程可在一个处理核上运行，但是许多进程可处于就绪或等待状态。图3.2显示了一个状态图。
+\end{minipage}\hfill\begin{minipage}[t]{.59\linewidth}\vspace{1ex}\centering\input{pages/figures/p095-fig02.tex}\OSFigCaption{3.2}{进程状态图}\end{minipage}\par
+\smallskip\noindent\colorbox{black!8}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\centering\textbf{C 程序的内存布局}\par\raggedright\hspace*{2em}下图说明了 C 程序的内存布局，强调进程的不同部分与实际 C 程序的关系。这个图类似于进程内存布局的一般概念（如图3.1所示），但有一些区别：\end{minipage}}\par

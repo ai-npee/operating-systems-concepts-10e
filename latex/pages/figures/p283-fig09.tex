@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=4.4mm,y=4.3mm,font=\scriptsize]
+\foreach\i in {0,...,3}{\filldraw[fill=gray!30](0,-\i)rectangle++(1.95,-1);\node at(.98,-\i-.5){页\i};}\node[below]at(.98,-4){逻辑内存};
+\foreach\i/\val in {0/1,1/4,2/3,3/7}{\draw(4.25,-.73*\i-.55)rectangle++(.7,-.73);\node at(4.60,-.73*\i-.915){\val};\node[left]at(4.25,-.73*\i-.915){\i};}\node[below]at(4.60,-3.5){页表};
+\foreach\i in {0,...,7}{\draw(7.85,-\i)rectangle++(1.95,-1);\node[left]at(7.85,-\i-.5){\i};}
+\foreach\i/\val in {1/0,3/2,4/1,7/3}{\filldraw[fill=gray!30](7.85,-\i)rectangle++(1.95,-1);\node at(8.83,-\i-.5){页\val};}
+\node[left] at(7.85,.40){帧码};\node[below]at(8.83,-8){物理内存};
+\end{tikzpicture}

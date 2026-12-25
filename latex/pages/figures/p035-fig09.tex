@@ -1,0 +1,4 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\small]
+\draw[fill=black!22](0,0)rectangle(4.72,3.08);\node at(2.36,2.85){处理器$_0$};\foreach \k/\x in {0/.18,1/2.50}{\begin{scope}[xshift=\x cm]\draw[fill=white](0,.77)rectangle(2.,2.55);\node at(1,2.31){CPU 内核$_{\k}$};\draw(1,1.00)--(1,1.77);\node[draw,fill=white,minimum width=15mm]at(1,1.84){寄存器};\node[draw,fill=white,minimum width=15mm]at(1,1.20){L1缓存};\draw(1,.99)--(1,.54);\end{scope}}
+\node[draw,fill=white,minimum width=38mm](l2)at(2.36,.38){L2缓存};\draw(l2.south)--(2.36,-.25);\draw[fill=black!22](.18,-.25)rectangle(4.56,-.67);\node at(2.36,-.46){主存};
+\end{tikzpicture}}

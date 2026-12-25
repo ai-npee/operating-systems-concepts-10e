@@ -1,0 +1,5 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=.8cm,y=.7cm,font=\scriptsize]
+\filldraw[fill=black!15](0,0) rectangle (8.7,.38);\draw(7.65,0)--(7.65,.38);\node at (3.8,.19){管理程序（在固件中）};\node at (8.15,.19){I/O};
+\foreach \l/\r/\n in {0/1.25/1,1.25/3.95/2,3.95/5.42/3,5.42/7.65/4}{\filldraw[fill=black!13](\l,.38) rectangle (\r,1.0);\filldraw[fill=black!20](\l,1.0) rectangle (\r,2.57);\node[align=center] at ({(\l+\r)/2},.69){CPU\\内存};\node at ({(\l+\r)/2},1.55){客户机\n};}
+\foreach \l/\r in {1.25/2.15,2.15/3.05,3.05/3.95,5.42/6.535,6.535/7.65}{\filldraw[fill=black!17](\l,2.01) rectangle (\r,2.57);\node at ({(\l+\r)/2},2.29){客户机};}
+\end{tikzpicture}}

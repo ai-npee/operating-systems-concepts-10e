@@ -1,0 +1,18 @@
+\OSPage{44}
+\noindent 外壳或其他程序。第3章将通过一个使用系统调用 \texttt{fork()} 和 \texttt{exit()} 程序的例子来讨论进程。
+
+\noindent\hspace*{.06\linewidth}\begin{minipage}[b]{.42\linewidth}\centering\input{pages/figures/p068-fig09.tex}\OSFigCaption{2.9}{Arduino 执行}\end{minipage}\hfill\begin{minipage}[b]{.40\linewidth}\centering\input{pages/figures/p068-fig10.tex}\OSFigCaption{2.10}{FreeBSD 运行多个程序}\end{minipage}\par\medskip
+\OSMark{4}{os.sss.2.3.3.2}{2.3.3.2　文件管理}\hspace*{2em}\textbf{2.3.3.2\quad 文件管理}\par
+第13章到第15章将深入讨论文件系统。现在讨论一些有关文件的常用系统调用。
+
+首先要能创建（\texttt{create()}）和删除（\texttt{delete()}）文件，这两个系统调用需要文件名，还可能需要文件的一些属性。文件一旦创建后，就会打开（\texttt{open()}）并使用它，也会进行读（\texttt{read()}）、写（\texttt{write()}）或重定位（\texttt{reposition()}，例如，重新回到文件开头，或直接跳到文件末尾）。最后，需要关闭（\texttt{close()}）文件，表示不再使用它了。
+
+如果采用目录结构来组织文件系统的文件，那么也会需要同样的目录操作。另外，不管是文件还是目录，都要能对各种属性的值加以读取或设置。文件属性包括：文件名、文件类型、保护码和记账信息等。针对这一功能，至少需要两个系统调用：获取文件属性（\texttt{get\_file\_attributes()}）和设置文件属性（\texttt{set\_file\_attributes()}）。有的操作系统还提供其他系统调用，如文件的移动（\texttt{move()}）和复制（\texttt{copy()}）。有的操作系统通过代码或系统调用来完成这些 API 的功能。其他的操作系统可能通过系统程序来实现这些功能。如果系统程序可被其他程序调用，那么这些系统程序也就相当于 API。
+\par\noindent\OSMark{4}{os.sss.2.3.3.3}{2.3.3.3　设备管理}\hspace*{2em}\textbf{2.3.3.3\quad 设备管理}\par
+进程执行需要一些资源，如内存、磁盘驱动和所需文件等。如果有资源可用，那么系统可以允许请求，并将控制交给用户程序；否则，程序应等待，直到有足够可用的资源为止。
+
+操作系统控制的各种资源可看作设备。有的设备是物理设备（如磁盘驱动），其他的可当作抽象或虚拟设备（如文件）。多用户系统要求先请求（\texttt{request()}）设备，以确保设备的专门使用。在设备用完后，要释放（\texttt{release()}）它。这些函数类似于文件的系统调用 \texttt{open()} 和 \texttt{close()}。其他操作系统对设备访问不加管理，这样带来的危害是潜在的设备争用以及可能发生的死锁，这将在第8章中讨论。
+
+在请求设备（并得到）后，就能像对文件一样对设备进行读（\texttt{read()}）、写（\texttt{write()}）和重定位（\texttt{reposition()}）。事实上，I/O 设备和文件极为相似，以至于许多操作系统（如 UNIX）都将这两者组合成文件-设备结构。这样，一组系统调用不但用于文件而且用于设备。有时，I/O 设备可通过特殊文件名、目录位置或文件属性来辨认。
+
+用户界面可以让文件和设备看起来相似，即便内在系统调用不同。在设计、构建操作系统和用户界面时，这也是要加以考虑的。

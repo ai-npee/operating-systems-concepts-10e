@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=8mm,y=8mm,line width=.6pt,font=\scriptsize]
+\def\disk#1#2{\begin{scope}[shift={(#1,#2)}]\filldraw[fill=gray!35](-.29,.22)--(-.29,-.25) arc[start angle=180,end angle=360,x radius=.29,y radius=.075]--(.29,.22)--cycle;\draw[fill=gray!25](0,.22)ellipse(.29 and .075);\end{scope}}
+\foreach\x in {0,1.55,3.1}{\draw(\x,0)--(\x,-1.72);
+\draw[fill=white](\x-.65,-.05)rectangle(\x+.65,-.53);\node at(\x,-.29){FS};
+\draw[fill=gray!25](\x-.65,-.87)rectangle(\x+.65,-1.35);\node at(\x,-1.11){卷};
+\disk{\x}{-1.92}\disk{\x+.39}{-1.92}}
+\node at(1.55,-2.54){a）传统卷和文件系统};
+\foreach\x in{0,1.55,3.1}{\draw(\x,-2.92)--(\x,-3.9);\draw[fill=white](\x-.65,-2.87)rectangle(\x+.65,-3.35);\node at(\x,-3.11){ZFS};}
+\draw[fill=gray!25](-.65,-3.70)rectangle(3.75,-4.17);\node at(1.55,-3.94){存储池};
+\foreach\x in{-.28,.63,1.55,2.46,3.37}{\draw(\x,-4.17)--(\x,-4.6);\disk{\x}{-4.75}\disk{\x+.20}{-4.93}}
+\node at(1.55,-5.55){b）ZFS和池化存储};
+\end{tikzpicture}

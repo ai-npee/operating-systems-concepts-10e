@@ -1,0 +1,15 @@
+\begin{OSCode}[frame=single,framesep=2bp,fontsize=\fontsize{6.9bp}{8.3bp}\selectfont]
+while (true) {
+    ...
+  /* produce an item in next_produced */
+    ...
+  wait(empty);
+  wait(mutex);
+    ...
+  /* add next_produced to the buffer */
+    ...
+  signal(mutex);
+  signal(full);
+}
+\end{OSCode}
+\OSFigCaption{7.1}{生产者进程的代码}

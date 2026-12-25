@@ -1,0 +1,23 @@
+\OSPage{144}
+\begingroup\emergencystretch=5em\relax
+\noindent\begin{minipage}[b]{.48\linewidth}\centering\input{pages/figures/p168-fig01.tex}\OSFigCaption{5.1}{CPU 和 I/O 突发的交替序列}\end{minipage}\hfill\begin{minipage}[b]{.47\linewidth}\centering\input{pages/figures/p168-fig02.tex}\OSFigCaption{5.2}{CPU 突发时长的直方图}\end{minipage}\par
+\OSSubsection{5.1.2}{CPU 调度程序}
+每当 CPU 空闲时，操作系统就应从就绪队列中选择一个进程来执行。进程选择采用 CPU 调度程序，调度程序从内存中选择一个能够执行的进程，并为其分配 CPU。
+
+注意，就绪队列不必是先进先出（FIFO）队列。正如在研究各种调度算法时将会看到的，就绪队列的实现可以是 FIFO 队列、优先队列、树或简单的无序链表等。但在概念上，就绪队列内的所有进程都要排队以便等待在 CPU 上运行。队列内的记录通常为进程控制块。
+\OSSubsection{5.1.3}{抢占式和非抢占式调度}
+需要进行 CPU 调度的情况可分为以下四种：
+\begin{enumerate}
+\item 当一个进程从运行状态切换到等待状态时（例如，I/O 请求或 \texttt{wait()} 调用以便等待一个子进程的终止）。
+\item 当一个进程从运行状态切换到就绪状态时（例如，当出现中断时）。
+\item 当一个进程从等待状态切换到就绪状态时（例如，I/O 完成）。
+\item 当一个进程终止时。
+\end{enumerate}
+对于第1种和第4种情况，除了调度没有其他选择。必须选择执行一个新进程（如果就绪队列有一个进程存在）。不过，对于第2种和第3种情况，还是有选择的。
+
+如果调度只能发生在第1种和第4种情况下，则调度方案称为\textbf{非抢占的}（nonpreemptive）或\textbf{协作的}（cooperative），否则，调度方案称为\textbf{抢占的}（preemptive）。在非抢占调度下，一旦某个进程分配到 CPU，该进程就会一直使用 CPU，直到它终止或切换到等待状态。几乎所有现代操作系统，包括 Windows、macOS、Linux 和 UNIX 都使用抢占式调度算法。
+
+不过，当多个进程共享数据时，抢占调度可能导致竞争情况。我们假设两个进程共享数据。当第一个进程正在更新数据时，它被抢占以便第二个进程能够运行。然后，第二个进程可能试图读取数据，但是这时该数据处于不一致的状态。这一问题将在第6章中详细讨论。
+
+抢占也影响操作系统的内核设计。在处理系统调用时，内核可能忙于某个代表进程的活动。这些活动可能涉及改变重要的内核数据（如 I/O 队列）。如果一个进程在进行这些修改时被抢占，并且内核（或设备驱动）需要读取或修改同样的结构，那么会有什么结果呢？肯
+\par\endgroup

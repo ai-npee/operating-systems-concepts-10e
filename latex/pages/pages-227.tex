@@ -1,0 +1,35 @@
+\OSPage{227}
+\begingroup\emergencystretch=5em\relax
+\noindent 其中，\texttt{philosopher\_number} 标识了想就餐的哲学家的编号。当哲学家进完餐，他调用
+\begin{OSCode}
+    return_forks(int philosopher_number)
+\end{OSCode}
+你的实现需要使用 POSIX 条件变量，我们在 7.3 节介绍了这些内容。
+\par\textbf{Ⅱ. Java}
+\par 当哲学家想就餐时，他调用 \texttt{take\_Forks (philosopherNumber)} 方法，其中 \texttt{philosopherNumber} 标识想要就餐的哲学家的编号。当哲学家就完餐后，他会调用 \texttt{return\_Forks (philosopherNumber)}。
+\par 你的解决方案实现以下接口：
+\begin{OSCode}
+    public interface DiningServer
+    {
+      /* Called by a philosopher when it wishes to eat */
+      public void take_Forks(int philosopherNumber);
+      /* Called by a philosopher when it is finished eating */
+      public void return_Forks(int philosopherNumber);
+    }
+\end{OSCode}
+它需要使用 Java 条件变量，参见 7.4.4 节。
+\par\noindent\textbf{项目 4：生产者--消费者问题}
+\par 7.1.1 节提出一个基于信号量的采用有界缓冲区的生产者--消费者问题。本项目采用如图 5.9 与图 5.10 所示的生产者与消费者进程，需要设计一个程序来解决有界缓冲区问题。7.1.1 节的解决方案采用了三个信号量：\texttt{empty}（以记录有多少空的缓冲区）、\texttt{full}（以记录有多少满的缓冲区）及 \texttt{mutex}（二进制信号量或互斥信号量，以保护对缓冲区插入与删除的操作）。在本项目中，\texttt{empty} 与 \texttt{full} 将采用标准的计数信号量，而 \texttt{mutex} 将采用互斥锁而不是二进制信号量。生产者与消费者作为独立线程，在 \texttt{empty}、\texttt{full} 及 \texttt{mutex} 的同步下，对缓冲区进行插入与删除。本项目可采用 Pthreads 或 Windows API。
+\par\noindent\textbf{缓冲区}
+\par 从内部来说，缓冲区包括一个固定大小的数组，它的元素类型为 \texttt{buffer\_item}（可通过 \texttt{typedef} 来定义）。从使用来说，这个 \texttt{buffer\_item} 对象的数组可按循环队列来处理。\texttt{buffer\_item} 的定义及缓冲区大小可保存在头文件中，如下所示：
+\par\noindent\begin{minipage}[t]{.39\linewidth}
+\begin{OSCode}
+    /* buffer.h */
+    typedef int buffer_item;
+    #define BUFFER_SIZE 5
+\end{OSCode}
+缓冲区的操作有两个函数 \texttt{insert\_\allowbreak item()} 与 \texttt{remove\_item()}，它们分别用于生产者和消费者线程。这些函数的使用框架如图 7.14 所示。
+\par\hspace*{2em}函数 \texttt{insert\_item()} 与 \texttt{remove\_item()} 采用图 7.1 与图 7.2 所示的算法同步生产者与消费者。缓冲区还需要一个初始化函数，实现互斥对象 \texttt{mutex} 和信号量 \texttt{empty} 与 \texttt{full} 的初始化。
+\par\hspace*{2em}函数 \texttt{main()} 初始化缓冲和创建生产者与消费者线程。在创建了生产者与消费者线程后，函数 \texttt{main()}
+\end{minipage}\hfill\begin{minipage}[t]{.585\linewidth}\input{pages/figures/p251-fig01}\end{minipage}
+\par\endgroup

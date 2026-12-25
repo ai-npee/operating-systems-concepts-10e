@@ -1,0 +1,58 @@
+\OSPage{241}
+{\centering $\begin{gathered}
+\mathrm{Available}=\mathrm{Available}-\mathrm{Request}_i\\
+\mathrm{Allocation}_i=\mathrm{Allocation}_i+\mathrm{Request}_i\\
+\mathrm{Need}_i=\mathrm{Need}_i-\mathrm{Request}_i
+\end{gathered}$\par}
+\noindent 如果新的资源分配状态是安全的，那么交易完成且线程 $T_i$ 可分配到需要的资源。然而，如果新状态不安全，那么线程 $T_i$ 应等待 $\mathrm{Request}_i$ 并恢复到原来的资源分配状态。
+
+{\heiti\bfseries 8.6.3.3\quad 说明示例}\par
+\noindent 为了说明银行家算法的使用，假设有一个系统，有5个线程 $T_0,\,\cdots,\,T_4$，3种资源类型 $A$、$B$、$C$。资源类型 $A$ 有10个实例，资源类型 $B$ 有5个实例，资源类型 $C$ 有7个实例。假设以下快照表示当前系统状态：
+
+\noindent\begin{minipage}[t]{.610\linewidth}\vspace{0pt}
+\noindent 矩阵 Need 的内容定义成 Max$-$Allocation：
+
+我们认为这个系统现在处于安全状态。事实上，序列 $\langle T_1,\,T_3,\,T_4,\,T_2,\,T_0\rangle$ 满足安全要求。现在假定线程 $T_1$ 再请求1个资源类型 $A$ 和2个资源类型 $C$，这样 $\mathrm{Request}_1=(1,\,0,\,2)$。为了确定这个请求是否可以立即允许，首先检测 $\mathrm{Request}_1\le\mathrm{Available}$，即 $(1,\,0,\,2)\le(3,\,3,\,2)$，其值为真。接着假定这个请求被满足，会产生如下新状态：
+
+我们应确定这个新的系统状态是否安全。为此，执行安全算法，并找到序列 $\langle T_1,\,T_3,\,T_4,\,T_0,\,T_2\rangle$ 满足安全要求。因此，我们可以立即允许线程 $T_1$ 的这个请求。
+
+然而，你可能发现当系统处于这一状态时，不能允许 $T_4$ 的请求 $(3,\,3,\,0)$，因为没有这么多资源可用。另外，也不能允许 $T_0$ 的请求 $(0,\,2,\,0)$，因为虽然有资源可用，但是这会导致系统处于非安全状态。
+
+我们将如何实现银行家算法留给读者作为编程题。
+
+\OSSection{8.7}{死锁检测}
+\end{minipage}\hfill
+\begin{minipage}[t]{.375\linewidth}\vspace{0pt}\centering
+{\fontsize{8bp}{11bp}\selectfont\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}} & Allocation & Max & Available\\\hline
+ & $A\ B\ C$ & $A\ B\ C$ & $A\ B\ C$\\
+$T_0$&0 1 0&7 5 3&3 3 2\\
+$T_1$&2 0 0&3 2 2&\\
+$T_2$&3 0 2&9 0 2&\\
+$T_3$&2 1 1&2 2 2&\\
+$T_4$&0 0 2&4 3 3&
+\end{tabular*}\par\medskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cc@{}}&Need\\\hline
+&$A\ B\ C$\\$T_0$&7 4 3\\$T_1$&1 2 2\\$T_2$&6 0 0\\$T_3$&0 1 1\\$T_4$&4 3 1
+\end{tabular*}\par\medskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}} & Allocation & Max & Available\\\hline
+ & $A\ B\ C$ & $A\ B\ C$ & $A\ B\ C$\\
+$T_0$&0 1 0&7 4 3&2 3 0\\
+$T_1$&3 0 2&0 2 0&\\
+$T_2$&3 0 2&6 0 0&\\
+$T_3$&2 1 1&0 1 1&\\
+$T_4$&0 0 2&4 3 1&
+\end{tabular*}}\end{minipage}\par
+如果一个系统既不采用死锁预防算法也不采用死锁避免算法，那么死锁可能出现。在这种环境下，系统可以提供：
+\begin{OSBullets}
+\item 一个用来检查系统状态从而确定是否出现死锁的算法。
+\item 一个用来从死锁状态中恢复的算法。
+\end{OSBullets}
+\noindent 下面，针对每种资源类型只有单个实例和每种资源类型可有多个实例的两种情况，加以分别讨论。不过，这里需要注意，检测并恢复的方案会有额外开销，不但包括维护所需信息和执行检测算法的运行开销，而且也包括死锁恢复引起的损失。
+
+\OSSubsection{8.7.1}{每种资源类型只有单个实例}
+如果所有资源类型只有单个实例，我们可以定义这样一个死锁检测算法，该算法使用了资源分配图的一个变形，称为\textbf{等待}（wait-for）图。从资源分配图中删除所有资源类型节点，合并适当边，就可以得到等待图。
+
+更确切地说，等待图中从 $T_i$ 到 $T_j$ 的边意味着线程 $T_i$ 等待线程 $T_j$ 释放一个 $T_i$ 所需的资源。等待图有一条边 $T_i\to T_j$ 当且仅当相应资源分配图包含两条边 $T_i\to R_q$ 和 $R_q\to T_j$，其中 $R_q$ 为资源。例如，图8.11为一个资源分配图及其对应的等待图。
+
+与之前一样，当且仅当在等待图中有一个环，系统死锁。为了检测死锁，系统需要维护等待图，并周期调用用于搜索图中环的算法。从图中检测环的算法需要 $O(n^2)$ 数量级的操%

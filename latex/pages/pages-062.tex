@@ -1,0 +1,31 @@
+\OSPage{62}
+\begin{OSBullets}
+\item 应用程序特定于操作系统的原因有很多。其中包括可执行程序文件的不同二进制格式、不同 CPU 的不同指令集以及因操作系统而异的系统调用。
+\item 操作系统的设计考虑了特定的目标，这些目标最终决定了操作系统的策略。操作系统通过特定的机制来实现这些策略。
+\item 单片操作系统没有结构，所有功能都在静态的单个二进制文件中提供，该文件在单个地址空间中运行。虽然这种系统很难修改，但它们的主要好处是效率。
+\item 分层操作系统被分成许多不同层，其中底层是硬件接口，最高层是用户接口。尽管分层软件系统取得了一些成功，由于性能问题，这种方法通常不适用于设计操作系统。
+\item 设计操作系统的微内核方法使用最小内核，大多数服务作为用户级应用程序运行，通过消息传递进行通信。
+\item 设计操作系统的模块化方法通过可在运行时加载和删除的模块提供操作系统服务。许多当代操作系统使用单片内核和模块组件来构建混合系统。
+\item 引导加载程序将操作系统加载到内存中，执行初始化，并开始系统执行。
+\item 可以使用计数器或跟踪来监控操作系统的性能。计数器是系统范围或每个进程统计信息的集合，而跟踪则跟随通过操作系统执行的程序。
+\end{OSBullets}
+\OSSection{2.12}{推荐读物}
+[Bryant and O’Hallaron（2015）] 概述计算机系统，包括链接器和加载器的作用。[Atlidakis et al.（2016）] 讨论 POSIX 系统调用及其与现代操作系统的关系。[Levin（2013）] 讨论了 macOS 和 iOS 的内部细节，[Levin（2015）] 描述了 Android 系统细节。[Russinovich et al.（2017）] 讨论了 Windows 10 的内部结构。有关 BSD UNIX 的讨论，可参见 [McKusick et al.（2015）]。[Lovec（2010）] 和 [Mauerer（2008）] 全面讨论了 Linux 内核。Solaris 在 [McDougall and Mauro（2007）] 中有完整的描述。
+
+Linux 源代码可从 \nolinkurl{http://www.kernel.org} 获得。Ubuntu ISO 映像可从 \nolinkurl{https://www.ubuntu.com/} 获得。
+
+\begin{sloppypar}Linux 内核模块的完整讨论可以参见 \nolinkurl{http://www.tldp.org/LDP/lkmpg/2.6/lkmpg.pdf}。[Ward（2015）] 和 \nolinkurl{http://www.ibm.com/developerworks/linux/library/l-linuxboot/} 描述了使用 GRUB 的 Linux 引导过程。[Gregg（2014）] 介绍了性能优化，重点关注 Linux 和 Solaris 系统。BCC 工具包的详细信息，可参见 \nolinkurl{https://github.com/iovisor/bcc/#tools}。\end{sloppypar}
+\OSSection{2.13}{参考文献}
+{\small\begingroup\parindent=0pt
+\def\osref#1{\par\hangindent=2.5em\hangafter=1 #1\par}
+\osref{[Atlidakis et al.（2016）]　V. Atlidakis, J. Andrus, R. Geambasu, D. Mitropoulos, and J. Nieh, “POSIX Abstractions in Modern Operating Systems: The Old, the New, and the Missing” (2016), pages 19: 1--19: 17.}
+\osref{[Bryant and O’Hallaron（2015）]　R. Bryant and D. O’Hallaron, \textit{Computer Systems: A Programmer’s Perspective}, Third Edition (2015).}
+\osref{[Gregg（2014）]　B. Gregg, \textit{Systems Performance—Enterprise and the Cloud}, Pearson (2014).}
+\osref{[Levin（2013）]　J. Levin, \textit{Mac OS X and iOS Internals to the Apple’s Core}, Wiley (2013).}
+\osref{[Levin（2015）]　J. Levin, \textit{Android Internals-A Confectioner’s Cookbook}. Volume I (2015).}
+\osref{[Love（2010）]　R. Love, \textit{Linux Kernel Development}, Third Edition, Developer’s Library (2010).}
+\osref{[Mauerer（2008）]　W. Mauerer, \textit{Professional Linux Kernel Architecture}, John Wiley and Sons (2008).}
+\osref{[McDougall and Mauro（2007）]　R. McDougall and J. Mauro, \textit{Solaris Internals}, Second Edition, Prentice Hall (2007).}
+\osref{[McKusick et al.（2015）]　M. K. McKusick, G. V. Neville-Neil, and R. N. M. Watson, \textit{The Design and Implementation of the FreeBSD UNIX Operating System-Second Edition}, Pearson (2015).}
+\osref{[Russinovich et al.（2017）]　M. Russinovich, D. A. Solomon, and A. Ionescu, \textit{Windows Internals-Part 1},}
+\endgroup}

@@ -1,0 +1,25 @@
+\OSPage{524}
+\begin{OSBullets}
+\item[] ARP）以便将网络号码转换到网络设备地址（例如以太网地址）。
+\item 如果系统位于独立的网络上，那么路由器需要将数据包从源网络传递到目的网络。
+\item 传输协议 UDP 和 TCP 通过使用唯一的系统内端口号将数据包交到等待进程。此外，TCP 允许将数据包流变成可靠的、面向连接的字节流。
+\item 要使分布式系统正常工作，有许多挑战需要面对。问题包括系统内的节点和进程的命名、容错、错误恢复和可扩展性。可扩展性问题包括处理负载的增加、具有容错功能以及使用高效的存储方案，包括压缩和重复数据消除的可能性。
+\item DFS 是一种文件服务系统，其客户端、服务器和存储设备分散在分布式系统的站点上。因此，服务活动必须通过网络进行。DFS 有多个独立的存储设备，而非单一的集中数据的存储库。
+\item DFS 模型类型主要分为两种：客户端-服务器模型和基于集群的模型。客户端-服务器模型允许在一个或多个客户端之间进行透明的文件共享。基于集群的模型将文件分布在一个或多个数据服务器之间，用于大规模的并行数据处理。
+\item 在理想情况下，对于客户端而言，DFS 应该像传统的集中式文件系统一样（尽管它可能不完全符合传统的文件系统接口，如 POSIX）。服务器和存储设备的多样性和分散性应该透明。透明 DFS 通过将客户端的环境带到客户端登录的站点，从而促进客户端的移动。
+\item DFS 命名方案有多种方法。最简单的方法是通过主机名和本地名的某种组合来命名文件，这保证了系统范围内名称的唯一性。因 NFS 而流行的另一种方法允许将远程目录附加到本地目录，从而形成连贯的目录树。
+\item 远程文件的访问请求通常采用两种互补方法来处理。通过远程服务，访问请求被传递到服务器；服务器执行访问，并将结果发回客户端。如果满足访问请求所需的数据尚未缓存，那么数据副本可从服务器发到客户端；然后对缓存副本执行访问。保持缓存副本与主文件的一致问题属于缓存一致性问题。
+\end{OSBullets}
+\OSSection{19.11}{推荐读物}
+［Peterson and Davie（2012）］和［Kurose and Ross（2017）］是对计算机网络的一般概述。Internet 及其协议可参见［Comer（2000）］。关于 TCP/IP 的讨论可参见［Fall and Stevens（2011）］和［Stevens（1995）］。关于 UNIX 网络编程的详细描述可参见［Steven et al.（2003）］。
+
+{\emergencystretch=5em\Urlmuskip=0mu plus 3mu\def\UrlBreaks{\do\/\do\.\do\-\do\_\do\:}Ethernet 和 WiFi 的标准和速率都发展迅速。IEEE 802.3 Ethernet 标准可参见 \nolinkurl{http://standards.ieee.org/about/get/802/802.3.html}。IEEE 802.3 无线局域网标准可参见 \nolinkurl{http://standards.ieee.org/standard/802_11-2016.html}。\par}
+
+Sun 的 NFS 可参见［Callaghan（2000）］。有关 OpenAFS 的信息请访问 \nolinkurl{http://www.openafs.org}。
+
+关于 Google 文件系统的信息可参见［Ghemawat et al.（2003）］。关于 Google MapReduce 方法的讨论可参见 \nolinkurl{http://research.google.com/archive/mapreduce.html}。关于 Hadoop 分布式文件系统的讨论可参见［S. Shvachko and Chansler（2010）］。关于 Hadoop 框架的讨论可参见 \nolinkurl{http://hadoop.apache.org/}。
+
+关于 Lustre 的讨论可参见 \nolinkurl{http://lustre.org}。
+\OSSection{19.12}{参考文献}
+{\small\noindent [Callaghan（2000）]\quad B. Callaghan, \textit{NFS Illustrated}, Addison-Wesley (2000).\par
+\noindent[Comer（2000）]\quad D. Comer, \textit{Internetworking with TCP/IP, Volume I}, Fourth Edition, Prentice Hall (2000).\par}

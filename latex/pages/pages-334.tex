@@ -1,0 +1,13 @@
+\OSPage{334}
+\noindent 协议，则 NAS 仅作为另一个文件系统进行访问。如果使用 iSCSI 协议，则可作为原始块设备进行访问。大多数操作系统都集成了这些协议，并以与其他存储相同的方式提供 NAS 存储。不同的是，云存储是基于 API 的，程序使用 API 访问存储。Amazon S3是领先的云存储产品。Dropbox 是一家提供应用程序以连接到所提供的云存储的公司的例子。其他例子包括微软的 OneDrive 和苹果的 iCloud。
+
+使用 API 代替现有协议的一个原因在于 WAN 的延迟和故障场景。NAS 协议设计用于比 WAN 具有更低延迟的 LAN，并且在存储用户和存储设备之间丢失连接的可能性要小得多。如果 LAN 连接失败，使用 NFS 或 CIFS 的系统在恢复之前可能挂起。对云存储，这类失败可能性更大，因此，应用程序只是暂停访问，直到连接恢复。
+\OSSubsection{11.7.4}{存储区域网络与存储阵列}
+网络连接存储系统的一个缺点是，存储 I/O 操作会消耗数据网络的带宽，从而增加网络通信的延迟。在大型客户端-服务器安装中，这个问题可能会严重影响服务器和客户端之间的通信，与服务器和存储设备之间的通信争夺带宽。
+
+\textbf{存储区域网络}（Storage-Area Network，SAN）是连接服务器和存储单元的专用网络（使用存储协议而不是网络协议），如图11.13所示。SAN 的威力在于其灵活性。多台主机和多个存储阵列可以连接到同一 SAN，而且存储可以动态分配给主机。存储阵列可以是受 RAID 保护的驱动器，也可以是不受保护的驱动器（只有一堆磁盘（Just a Bunch of Disks，JBOD））。SAN 交换机允许或禁止主机和存储之间的访问。例如，如果主机磁盘空间不足，可以将 SAN 配置为向该主机分配更多存储。SAN 使服务器集群能够共享同一存储，并使存储阵列能够包括多个直接主机连接。SAN 通常比存储阵列具有更多的端口，而且成本更高。SAN 连接距离较短，通常没有路由，因此，NAS 可以拥有比 SAN 多得多的连接主机。
+\par{\centering\resizebox{.73\linewidth}{!}{\input{pages/figures/p358-fig13.tex}}\OSFigCaption{11.13}{存储区域网络}\par}\smallskip
+\noindent\begin{minipage}[t]{.42\linewidth}\vspace{0pt}\hspace*{2em}存储阵列是专门构建的设备（见图11.14），它包括 SAN 端口、网络端口或两者兼有。它还包含用于存储数据的驱动器，以及用于管理存储并允许跨网访问存储的控制器（或冗余控制器集）。控制器包括 CPU、内存和实现阵列功能的软件，其功能包括网络协议、用户界面、RAID 保护、快照、复制、压缩、重复数据消除和加密。第14章讨论了其中一些功能。
+
+有些存储阵列包括 SSD。阵列可能仅包含 SSD，从而实现最大性能但容量较小，或者可能包括 SSD 和 HDD%
+\end{minipage}\hfill\begin{minipage}[t]{.56\linewidth}\vspace{0pt}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p358-fig14.tex}}\OSFigCaption{11.14}{存储阵列}\end{minipage}

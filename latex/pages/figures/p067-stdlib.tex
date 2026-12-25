@@ -1,0 +1,10 @@
+\resizebox{.65\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\node[draw,fill=white,anchor=north west,align=left,inner sep=1.5mm,font=\ttfamily\scriptsize] (code) at (1.98,6.5) {\#include <stdio.h>\\int main()\\\{\\\ \ $\vdots$\\\ \ printf( "Greetings" );\\\ \ $\vdots$\\\ return 0;\\\}};
+\draw (0,2.72)--(6.45,2.72);\draw[fill=white](1.08,2.43)rectangle(5.37,3.0)node[midway]{标准C语言程序库};
+\node[anchor=east,font=\scriptsize\bfseries]at(1.00,2.91){用户模式};\node[anchor=east,font=\scriptsize\bfseries]at(1.00,2.49){内核模式};
+\draw[->]([xshift=3mm]code.west)--(1.80,5.08)--(1.80,3.0);\draw[->](5.17,3.0)|-(code.east);
+\draw[fill=white] (1.75,.83) .. controls(1.81,1.10)and(2.11,1.20)..(2.26,1.17)..controls(2.40,1.46)and(2.77,1.50)..(2.98,1.38)..controls(3.15,1.50)and(3.40,1.48)..(3.52,1.39)..controls(3.88,1.51)and(4.09,1.44)..(4.20,1.17)..controls(4.70,1.21)and(4.89,.92)..(4.78,.64)..controls(4.72,.40)and(4.52,.33)..(4.24,.36)..controls(4.07,.13)and(3.75,.06)..(3.5,.18)..controls(3.30,.08)and(3.08,.08)..(2.96,.17)..controls(2.67,.06)and(2.39,.11)..(2.23,.34)..controls(1.94,.29)and(1.67,.49)..(1.75,.83)--cycle;
+\node[align=center]at(3.28,.79){\texttt{write()}\\系统调用};
+\draw[->](1.56,2.35)to[bend right=36](1.6,1.26);\node at(2.0,1.94){\texttt{write()}};
+\draw[->](4.84,1.26)to[bend right=36](4.93,2.34);
+\end{tikzpicture}}

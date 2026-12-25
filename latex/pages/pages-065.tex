@@ -1,0 +1,31 @@
+\OSPage{65}
+\noindent \texttt{()}，说明软件许可、模块描述和作者等信息。对于我们而言不需要这些信息，但是我们依然包括它，因为这是开发内核模块的标准做法。
+
+\input{pages/figures/p089-fig21.tex}\OSFigCaption{2.21}{\texttt{simple.c} 内核模块}
+\medskip
+这个 \texttt{simple.c} 内核模块的编译，可采用与该项目源代码一起附带的文件 \texttt{Makefile}。要编译模块，输入以下命令行：
+
+{\small\ttfamily\noindent\hspace*{2em}make\par}
+\noindent 编译生成多个文件。文件 \texttt{simple.ko} 是已编译的内核模块。接下来的步骤用于将这个模块插入 Linux 内核。
+
+\textbf{II．加载与卸载内核模块}
+
+内核模块的加载，可使用 \texttt{insmod} 命令
+
+{\small\ttfamily\noindent\hspace*{2em}sudo insmod simple.ko\par}
+\noindent 要检查模块是否已经加载，先输入 \texttt{lsmod} 命令，再搜索 \texttt{simple} 模块。回想一下，当模块被插入内核时，模块入口点被调用。要检查消息内容是否在内核日志缓冲区，可输入命令
+
+{\small\ttfamily\noindent\hspace*{2em}dmesg\par}
+\noindent 你应该看到消息 \texttt{"Loading Module"}。
+
+删除内核模块可用 \texttt{rmmod} 命令（注意，后缀 \texttt{.ko} 不是必要的）：
+
+{\small\ttfamily\noindent\hspace*{2em}sudo rmmod simple\par}
+\noindent 请务必使用 \texttt{dmesg} 命令来检查，确保模块已被删除。
+
+由于内核日志缓冲区可能很快填满，最好定期清除缓冲区。这可这样进行：
+
+{\small\ttfamily\noindent\hspace*{2em}sudo dmesg -c\par}
+按上述步骤，创建内核模块，并加载和卸载模块。务必用 \texttt{dmesg} 来检查内核日志缓冲区的内容，以确保正确遵循以上所述的步骤。
+
+由于内核模块运行在内核中，可以获取仅在内核中可用而对常规用户应用程序不可用的值

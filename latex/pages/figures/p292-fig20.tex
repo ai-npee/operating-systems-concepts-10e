@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=4.4mm,y=5mm,>=Stealth,font=\scriptsize]
+\draw(0,0)rectangle(1.65,9.80);
+\foreach\i/\val in {1/a,2/b,3/c,4/d,5/e,7/f,8/g,9/h,10/i,11/j}{\pgfmathsetmacro\Y{9.8-.754*\i}\filldraw[fill=gray!27](0,\Y)rectangle++(1.65,-.754);\node at(.825,\Y-.377){\val};}
+\foreach\i in {2,3,5,7,9,11}{\pgfmathsetmacro\Y{9.8-.754*\i}\fill[pattern=north east lines,pattern color=gray](0,\Y)rectangle++(1.65,-.754);}
+\node[left,align=center]at(0,7.15){进程\\$A$};\node[left,align=center]at(0,2.65){进程\\$B$};\node[below]at(.825,0){主存};
+\shade[left color=gray!62,middle color=white,right color=gray!55](4.83,9.1)--(4.83,1.4)arc[start angle=180,end angle=360,x radius=2.31,y radius=.58]--(9.45,9.1)--cycle;
+\draw(4.83,9.1)--(4.83,1.4)arc[start angle=180,end angle=360,x radius=2.31,y radius=.58]--(9.45,9.1);\draw[fill=white](7.14,9.1)ellipse(2.31 and .58);\node[below]at(7.14,.68){后备存储};
+\foreach\i in {0,...,23}{\pgfmathtruncatemacro\col{mod(\i,4)}\pgfmathtruncatemacro\row{int(\i/4)}\pgfmathsetmacro\xx{5.61+1.08*\col}\pgfmathsetmacro\yy{7.57-1.1*\row}\node[left,inner sep=1pt]at(\xx,\yy){\i};\draw[fill=white](\xx,\yy-.21)rectangle++(.43,.42);}
+\foreach\i/\v in{4/b,5/c,6/e,17/f,18/h,19/j}{\pgfmathtruncatemacro\col{mod(\i,4)}\pgfmathtruncatemacro\row{int(\i/4)}\pgfmathsetmacro\xx{5.61+1.08*\col}\pgfmathsetmacro\yy{7.57-1.1*\row}\filldraw[fill=gray!45](\xx,\yy-.21)rectangle++(.43,.42);\node at(\xx+.215,\yy){\v};}
+\draw(1.65,9.05)..controls(1.93,9.05)and(1.92,8.92)..(1.95,8.75)--(1.95,7.41)..controls(1.96,7.18)and(2.03,7.15)..(2.15,7.15)..controls(2.0,7.15)and(1.95,7.06)..(1.95,6.87)--(1.95,5.52)..controls(1.92,5.30)and(1.84,5.28)..(1.65,5.28);
+\draw(1.65,4.52)..controls(1.93,4.52)and(1.92,4.40)..(1.95,4.21)--(1.95,2.92)..controls(1.96,2.70)and(2.02,2.65)..(2.15,2.65)..controls(2.0,2.65)and(1.95,2.53)..(1.95,2.31)--(1.95,.95)..controls(1.92,.80)and(1.84,.76)..(1.65,.76);
+\draw(2.15,7.15)--node[above]{页面调出}(4.80,7.15)--(7.99,7.15);\foreach\x in{5.82,6.90,7.98}{\draw[->](\x,7.15)--(\x,6.72);}
+\foreach\x in{6.90,7.98,9.06}{\draw(\x,2.94)--(\x,2.65);}\draw[->](9.06,2.65)--(4.8,2.65)--node[above]{页面调入}(2.15,2.65);
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+\begin{Verbatim}[frame=single,framesep=3pt,fontsize=\scriptsize]
+item next_produced;
+
+while (true) {
+    /* produce an item in next_produced */
+
+    while (((in + 1) % BUFFER_SIZE) == out)
+        ; /* do nothing */
+
+    buffer[in] = next_produced;
+    in = (in + 1) % BUFFER_SIZE;
+}
+\end{Verbatim}

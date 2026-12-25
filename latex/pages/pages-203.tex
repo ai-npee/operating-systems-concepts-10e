@@ -1,0 +1,19 @@
+\OSPage{203}
+\begingroup\emergencystretch=5em\relax
+\input{pages/figures/p227-fig01}
+\OSExercise{6.15}{请解释为什么在单处理器系统上通过禁止中断来实现同步原语的方法不适用于用户级程序。}
+\OSExercise{6.16}{考虑如何使用指令 \texttt{compare\_and\_swap()} 来实现互斥锁。假设用于定义互斥锁的以下结构：}
+\begin{OSCode}
+                         typedef struct {
+                              int available;
+                         } lock;
+\end{OSCode}
+值（\texttt{available==0}）表示锁可用，值为 1 表示锁不可用。通过这个结构，说明如何使用指令 \texttt{compare\_and\_swap()} 来实现以下功能：
+\begin{OSBullets}\item \texttt{void acquire(lock *mutex)}\item \texttt{void release(lock *mutex)}\end{OSBullets}
+确保包括任何可能需要的初始化。
+\OSExercise{6.17}{请解释为什么通过禁止中断来实现同步原语不适用于多处理器系统。}
+\OSExercise{6.18}{6.5 节所述的互斥锁实现存在忙等待的问题。请讨论一下，我们可以通过什么样的必要修改，以便等待获取互斥锁的进程应阻塞，并添加到等待队列，直到锁可用为止。}
+\OSExercise{6.19}{假设一个系统有多个处理核。针对下面的各个场景，请讨论一下哪一个是更好的加锁机制。是自旋锁？还是互斥锁？这里要求等待进程在等待可用锁时应睡眠。}
+\begin{OSBullets}\item 用锁的时间很短。\item 用锁的时间很长。\item 线程在拥有锁时可能处于睡眠。\end{OSBullets}
+\OSExercise{6.20}{假设上下文切换需要 $T$ 时间。请提出持有自旋锁的上限（按 $T$ 计）。如果自旋锁占有}
+\par\endgroup

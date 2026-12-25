@@ -1,0 +1,24 @@
+\OSPage{61}
+{\small\ttfamily\noindent\hspace*{2em}\begin{tabular}{@{}l@{\hspace{4em}}l@{\hspace{5em}}l@{\hspace{5em}}l@{}}
+1948.34585000&W&8192&0.96\\1950.43251000&R&4096&0.56\\1951.74121000&R&4096&0.35
+\end{tabular}}\par
+\noindent 此输出告诉我们 I/O 操作发生时的时间戳、I/O 是读取还是写入操作，以及 I/O 中涉及的字节数。最后一列反映了 I/O 的持续时间（表示为延迟或 \texttt{LAT}），以毫秒为单位。
+
+BCC 提供的许多工具可以用于特定的应用程序，例如 MySQL 数据库，以及 Java 和 Python 程序。也可以放置探针来监视特定进程的活动。例如，命令
+
+{\small\ttfamily\noindent\hspace*{2em}./opensnoop -p 1225\par}
+\noindent 将跟踪仅由标识符为1225的进程所执行的 \texttt{open()} 系统调用。
+
+BCC 之所以特别强大，是因为它的工具可以用于执行关键应用程序的现场生产系统，而且不会对系统造成损害。对于必须监视系统性能以识别可能的瓶颈或安全漏洞的系统管理员特别有用。图2.20展示了 BCC 和 eBPF 目前提供的多种工具，以及可以跟踪 Linux 操作系统的几乎任何区域的能力。BCC 是一项快速变化的技术，新功能不断添加。
+
+\begin{center}\input{pages/figures/p085-fig20.tex}\OSFigCaption{2.20}{BCC 和 eBPF 跟踪工具}\end{center}
+\OSSection{2.11}{本章小结}
+\begin{OSBullets}
+\item 操作系统通过向用户和程序提供服务来为执行程序提供环境。
+\item 与操作系统交互的三种主要方法是命令解释器、图形用户界面和触摸屏界面。
+\item 系统调用为操作系统提供的服务接口。程序员通过应用编程接口（API）来访问系统调用服务。
+\item 系统调用可分为六大类：进程控制、文件管理、设备管理、信息维护、通信和保护。
+\item 标准 C 语言库为 UNIX 和 Linux 系统提供了系统调用接口。
+\item 操作系统还包括一组为用户提供实用功能的系统程序。
+\item 链接器将几个可重定位目标模块组合成一个可执行二进制文件。加载程序将可执行文件加载到内存，以便可以在可用的 CPU 上运行。
+\end{OSBullets}

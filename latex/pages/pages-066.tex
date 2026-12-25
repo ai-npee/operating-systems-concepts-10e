@@ -1,0 +1,27 @@
+\OSPage{66}
+\noindent 和调用函数。例如，Linux 头文件\texttt{<linux/hash.h>}定义了几个在内核中使用的散列函数。该文件还定义了常数值 \texttt{GOLDEN\_RATIO\_PRIME}（定义为无符号长整数）。这个值可以输出如下：
+
+\begin{Verbatim}[fontsize=\footnotesize,xleftmargin=2em]
+printk(KERN INFO "% lufin",GOLDEN_RATIO_PRIME);
+\end{Verbatim}
+另一个例子，头文件\texttt{<linux/gcd.h>}定义了以下函数：
+\begin{Verbatim}[fontsize=\footnotesize,xleftmargin=2em]
+unsigned long gcd(unsigned long a,unsigned b):
+\end{Verbatim}
+\noindent 它返回参数 \texttt{a} 和 \texttt{b} 的最大公约数。
+
+一旦能够正确加载和卸载模块，就可完成以下其他步骤：
+
+1）在简单的 \texttt{init()} 函数中输出 \texttt{GOLDEN\_RATIO\_PRIME} 的值。
+
+2）在简单的 \texttt{exit()} 函数中输出 3300 和24的最大公约数。
+
+\noindent 由于编译器错误在执行内核开发时通常没有什么帮助，因此通过定期运行 \texttt{make} 来经常编译程序是很重要的。一定要确保加载和删除内核模块并使用 \texttt{dmesg} 检查内核日志缓冲区，以确保对 \texttt{simple.c} 的更改正常工作。
+
+在1.4.3节中，我们描述了定时器的作用以及定时器中断处理程序。在 Linux 中，定时器滴答的速率（\texttt{tick rate}）是\texttt{<asm/param.h>}中定义的值 \texttt{HZ}。\texttt{HZ} 的值决定了定时器中断的频率，它的值因机器类型和架构而异。例如，如果 \texttt{HZ} 的值为100，则定时器中断每秒发生100次，或每10毫秒发生一次。此外，内核跟踪全局变量 \texttt{jiffies}，它维护自系统启动以来发生的定时器中断的数量。\texttt{jiffies} 变量在文件\texttt{<linux/jiffies.h>}中声明。
+
+1）在 \texttt{simple\_init()} 函数中输出 \texttt{jiffies} 和 \texttt{HZ} 的值。
+
+2）在 \texttt{simple\_exit()} 函数中输出 \texttt{jiffies} 的值。
+
+\input{pages/figures/p090-fig22.tex}\OSFigCaption{2.22}{\texttt{/proc} 文件系统内核模型（一）}

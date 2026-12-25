@@ -1,0 +1,61 @@
+\OSPage{164}
+\begingroup\emergencystretch=5em\relax
+\noindent 同系统上的行为可能不同。
+
+POSIX API 有两个函数，用于获取和设置调度策略：
+\begin{OSBullets}
+\item \texttt{pthread\_attr\_getschedpolicy(pthread\_attr\_t *attr,int *policy)}
+\item \texttt{pthread\_attr\_setschedpolicy(pthread\_attr\_t *attr,int policy)}
+\end{OSBullets}
+\noindent 这两个函数的第一个参数是线程属性集的指针。第二个参数是获得当前调度策略的整数的一个指针（用于 \texttt{pthread\_attr\_getschedpolicy()}），或是一个整数（SCHED\_FIFO，SCHED\_RR 或 SCHED\_OTHER），用于 \texttt{pthread\_attr\_setschedpolicy()}。如果发生错误，那么这两个函数返回非零值。
+
+图5.25为采用这些 API 的一个 POSIX 多线程程序。该程序首先确定当前的调度策略，然后将调度算法设置成 SCHED\_FIFO。
+\begin{OSCode}[frame=single,framesep=3bp,fontsize=\fontsize{8bp}{9.4bp}\selectfont,commandchars=~@?]
+#include <pthread.h>
+#include <stdio.h>
+#define NUM_THREADS 5
+
+int main (int argc, char *argv[])
+{
+  int i, policy;
+  pthread_t tid[NUM THREADS];
+  pthread_attr_t attr;
+
+  /* get the default attributes */
+  pthread_attr_init(&attr);
+
+  /* get the current scheduling policy */
+  if (~textbf@pthread_attr_getschedpolicy?(&attr, &policy) != 0)
+    fprintf(stderr, "Unable to get policy.\n");
+  else {
+    if (policy == SCHED_OTHER)
+      printf("SCHED_OTHER\n");
+    else if (policy == SCHED RR)
+      printf("SCHED_RR\n");
+    else if (policy == SCHED_FIFO)
+      printf("SCHED_FIFO\n");
+  }
+
+  /* set the scheduling policy - FIFO, RR, or OTHER */
+  if (~textbf@pthread_attr_setschedpolicy?(&attr, SCHED_FIFO) != 0)
+    fprintf(stderr, "Unable to set policy.\n");
+
+  /* create the threads */
+  for (i = 0; i < NUM_THREADS; i++)
+    pthread_create(&tid[i], &attr, runner, NULL);
+
+  /* now join on each thread */
+  for (i = 0; i < NUM_THREADS; i++)
+    pthread_join(tid[i], NULL);
+}
+
+/* Each thread will begin control in this function */
+void *runner(void *param)
+{
+  /* do some work ... */
+
+  pthread_exit(0);
+}
+\end{OSCode}
+\OSFigCaption{5.25}{POSIX 实时调度 API}
+\par\endgroup

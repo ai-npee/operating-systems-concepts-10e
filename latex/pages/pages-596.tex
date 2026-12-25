@@ -1,0 +1,20 @@
+\OSPage{596}
+\noindent 操作系统和硬件平台。Windows TCP/IP 软件包括简单网络管理协议（Simple Network Management Protocol，SNMP）、动态主机配置协议（Dynamic Host Configuration Protocol，DHCP）以及较老的 Windows 互联网名称服务（Windows Internet Name Service，WINS）。Windows Vista 引入了一种新的 TCP/IP 实现，它在同一网络堆栈中同时支持 IPv4 和 IPv6。这种新实现还支持将网络堆栈下载到高级硬件，以实现高性能的服务器。
+
+Windows 提供软件防火墙，用于限制网络通信程序可以使用的 TCP 端口。网络防火墙通常在路由器中实现，并且是一项非常重要的安全措施。操作系统的内置防火墙使得硬件路由器的防火墙没有必要继续存在，内置防火墙提供更集成的管理功能，同时也更易于使用。
+\par\OSMark{4}{os.sss.21.6.2.3}{21.6.2.3　点到点隧道协议}\textbf{21.6.2.3　点到点隧道协议}\par
+\textbf{点到点隧道协议}（Point-to-Point Tunneling Protocol，PPTP）是由 Windows 提供的一种协议，以便 Windows 服务器的远程访问服务器模块和其他客户端系统通过互联网来通信。远程访问服务器可以加密通过网络传输的数据，而且它们支持互联网的多协议\textbf{虚拟专用网络}（Virtual Private Network，VPN）。
+\par\OSMark{4}{os.sss.21.6.2.4}{21.6.2.4　HTTP 协议}\textbf{21.6.2.4　HTTP 协议}\par
+HTTP 协议通过万维网来 \texttt{get/put}（传输）信息。Windows 使用内核模式驱动程序来实现 HTTP，所以 Web 服务器可以按低开销连接到网络堆栈。HTTP 是相当通用的协议，Windows 可以将其作为传输选项以实现 RPC。
+\par\OSMark{4}{os.sss.21.6.2.5}{21.6.2.5　Web 分布式创作与版本控制协议}\textbf{21.6.2.5　Web 分布式创作与版本控制协议}\par
+Web 分布式创作与版本控制协议（Web-Distributed Authoring and Versioning，WebDAV）基于 HTTP 的协议，用于通过网络进行协作创作。Windows 为文件系统构建 WebDAV 重定向器。WebDAV 直接内置在文件系统中，能够与其他文件系统功能（如加密）一起工作。个人文件可以安全地存储在公共场所。因为 WebDAV 使用 HTTP——这是一个 \texttt{get/put} 协议，所以 Windows 必须在本地缓存文件，以便程序可以对文件的某些部分进行 \texttt{read} 与 \texttt{write} 操作。
+\par\OSMark{4}{os.sss.21.6.2.6}{21.6.2.6　命名管道}\textbf{21.6.2.6　命名管道}\par
+\textbf{命名管道}（named pipe）是面向连接的消息传递机制。一个进程可以使用命名管道与同一机器的其他进程通信。由于命名管道可以通过文件系统接口来访问，用于文件对象的安全机制也适用于命名管道。SMB 协议支持命名管道，所以命名管道也可以用于不同系统的进程间通信。
+
+管道名称的格式遵循\textbf{通用命名约定}（Universal Naming Convention，UNC）。UNC 名称看起来像一个典型的远程文件名称。它的格式为\linebreak[4]\verb|\\server_name|\allowbreak\verb|\share_name|\allowbreak\verb|\x\y\z|，其中 \texttt{server\_name} 标识网络服务器，\texttt{share\_name} 标识网络用户可用的任何网络资源，如目录、文件、命名管道和打印机等，\verb|\x\y\z| 表示普通文件路径名。
+\par\OSMark{4}{os.sss.21.6.2.7}{21.6.2.7　远程过程调用}\textbf{21.6.2.7　远程过程调用}\par
+前面提到的远程过程调用（RPC）是客户端-服务器机制，允许一台机器的一个应用程序远程调用另一台机器的代码。客户端调用本地过程，即存根程序，以将参数打包成一个消息，并通过网络发送到特定的服务器进程。该客户端存根程序然后阻塞。同时，服务器解包消息，调用过程，将返回结果打包成消息，并将其发送回客户端存根。客户端存根解除阻塞，接收消息，解包 RPC 的结果，并将其返回给调用者。这种参数打包有时称为\textbf{封送}（marshaling）。客户端的存根代码和打包/解包 RPC 参数的描述符，是根据 \textbf{Microsoft 接口定义语言}（Microsoft Interface Definition Language）编写的规范来编译的。
+
+Windows RPC 机制遵循用于 RPC 消息的广泛使用的分布式计算环境标准，因此使用 Windows RPC 编写的程序具有很好的可移植性。RPC 标准非常详尽，它隐藏了计算机之间的许多架构差异，如二进制数的大小、计算机字的字节与位的顺序，以便指定 RPC 消息的标准数据格式。
+\par\OSMark{4}{os.sss.21.6.2.8}{21.6.2.8　组件对象模型}\textbf{21.6.2.8　组件对象模型}\par
+\textbf{组件对象模型}（Component Object Model，COM）是 Windows 开发的一种进程间通信机制。

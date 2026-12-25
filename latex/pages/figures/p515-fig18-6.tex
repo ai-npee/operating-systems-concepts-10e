@@ -1,0 +1,9 @@
+\resizebox{.84\linewidth}{!}{\begin{tikzpicture}[x=.77cm,y=.77cm,font=\scriptsize,>=stealth]
+\foreach \t/\shade in {0/0,30/45,60/45,90/45,120/45,150/30,180/30,210/15,240/15,270/15,300/0,330/0}{\filldraw[fill=black!\shade] (\t:1.84) arc(\t:\t+30:1.84)--(\t+30:1.02) arc(\t+30:\t:1.02)--cycle;}
+\node[align=left,anchor=east] (a) at (-2.2,1.38){请求消费者的\\Xen私有指针};
+\node[align=left,anchor=west] (b) at (2.25,1.38){请求生产者的由客户机\\操作系统更新的共享指针};
+\node[align=left,anchor=east] (c) at (-2.18,-1.39){响应生产者的由\\Xen更新的共享\\指针};
+\node[align=left,anchor=west] (d) at (1.86,-1.64){响应消费者的客户机\\操作系统私有指针};
+\draw[->](a.east)--(150:1.84);\draw[->](b.west)--(30:1.84);\draw[->](c.east)--(210:1.84);\draw[->](d.west)--(301:2.3)--(300:1.84);
+\foreach \y/\shade/\txt in {-2.5/45/请求队列——VM排队但Xen尚未接受的描述符,-2.91/30/待完成的描述符——等待Xen响应的描述符槽,-3.32/15/响应队列——Xen响应服务请求所返回的描述符,-3.73/0/未使用的描述符}{\filldraw[fill=black!\shade](-4.2,\y-.12) rectangle (-3.64,\y+.12);\node[anchor=west] at (-3.56,\y){\txt};}
+\end{tikzpicture}}

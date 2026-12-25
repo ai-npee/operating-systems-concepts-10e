@@ -1,0 +1,29 @@
+\OSPage{171}
+\begingroup\emergencystretch=5em\relax
+\begin{OSBullets}\item 最大化吞吐量，例如要求（平均）周转时间与总的执行时间成正比。\end{OSBullets}
+一旦定义了选择准则，就要评估所考虑的各种算法。下面讨论可以采用的一些评估方法。
+\OSSubsection{5.8.1}{确定性模型}
+一种主要的评估方法称为\textbf{分析评估法}（analytic evaluation）。分析评估法使用给定算法和系统负荷，生成一个公式或数字，以便评估在该负荷下的算法性能。
+
+\noindent\begin{minipage}[t]{.72\linewidth}\parindent=2em\indent \textbf{确定性模型}（deterministic modeling）是一种分析评估类型。这种方法采用特定的预先确定的负荷，计算在给定负荷下每个算法的性能。例如，假设有如下所示的给定负荷。所有5个进程按所给顺序在时间0到达，CPU 突发时间的长度都以毫秒计：
+
+针对这组进程，考虑 FCFS、SJF 和 RR 调度算法（时间配额为10ms）。哪个算法可能给出最小平均等待时间？
+\end{minipage}\hfill\begin{minipage}[t]{.25\linewidth}\centering\small\begin{tabular}{cc}进程&突发时间\\\hline $P_1$&10\\$P_2$&29\\$P_3$&3\\$P_4$&7\\$P_5$&12\end{tabular}\end{minipage}\par
+对于 FCFS 算法，进程执行如下所示：
+\input{pages/figures/p195-fig01.tex}
+\noindent $P_1$ 的等待时间是0ms，$P_2$ 的是10ms，$P_3$ 的是39ms，$P_4$ 的是42ms，$P_5$ 的是49ms。因此，平均等待时间为 $(0+10+39+42+49)/5=28\mathrm{ms}$。
+
+对于非抢占 SJF 调度，进程执行如下所示：
+\input{pages/figures/p195-fig02.tex}
+\noindent $P_1$ 的等待时间是10ms，$P_2$ 的是32ms，$P_3$ 的是0ms，$P_4$ 的是3ms，$P_5$ 的是20ms。因此，平均等待时间为 $(10+32+0+3+20)/5=13\mathrm{ms}$。
+
+对于 RR 算法，进程执行如下所示：
+\input{pages/figures/p195-fig03.tex}
+\noindent $P_1$ 的等待时间是0ms，$P_2$ 的是32ms，$P_3$ 的是20ms，$P_4$ 的是23ms，$P_5$ 的是40ms。因此，平均等待时间为 $(0+32+20+23+40)/5=23\mathrm{ms}$。
+
+可以看到，在这种情况下，SJF 调度的平均等待时间为 FCFS 调度的一半不到，RR 算法给出了一个中间值。
+
+确定性模型简单并且快速。它给出了精确的数值来比较算法。然而，它要求输入为精确数字，而且其答案只适用于这个情况。确定性模型的主要用途在于描述调度算法和提供例子。在有的情况下，可以一次次地运行同样的程序，并能精确测量程序的处理要求，可以使用确定性模型以便选择调度算法。另外，通过一组例子，确定性模型也可表示趋势，以供分析或证明。例如，对于刚才所述的环境（所有进程都在时间0到达，且它们的处理时间都已知），SJF 策略总能产生最小的等待时间。
+\OSSubsection{5.8.2}{排队模型}
+许多系统运行的进程每天都在变化，因此没有静态的进程（或时间）组用于确定性建模。然而，CPU 和 I/O 的执行分布是可以确定的。这些分布可以测量，然后近似或简单估计，
+\par\endgroup

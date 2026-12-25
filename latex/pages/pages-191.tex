@@ -1,0 +1,35 @@
+\OSPage{191}
+\begingroup\emergencystretch=5em\relax
+\OSSection{6.6}{信号量}
+刚刚讨论的互斥锁通常被认为是最简单的同步工具。本节将会讨论一个更加坚固的工具，其功能类似于互斥锁，但是能够提供更为高级的进程同步方法。
+
+一个\textbf{信号量}（semaphore）S 是个整型变量，它除了初始化外只能通过两个标准原子操作 \texttt{wait()} 和 \texttt{signal()} 来访问。操作 \texttt{wait()} 最初称为 P（荷兰语 proberen，测试），操作 \texttt{signal()} 最初称为 V（荷兰语 verhogen，增加）。信号量是由荷兰计算机科学家 Edsger Dijkstra 提出的，可按如下来定义 \texttt{wait()}：
+\begin{OSCode}
+wait(S) {
+    while (S <= 0)
+        ; //busy wait
+    S--;
+}
+\end{OSCode}
+\noindent 可按如下来定义 \texttt{signal()}：
+\begin{OSCode}
+signal(S) {
+    S++;
+}
+\end{OSCode}
+在 \texttt{wait()} 和 \texttt{signal()} 操作中，信号量整数值的修改必须原子执行。也就是说，当一个进程修改信号量值时，没有其他进程能够同时修改同一信号量的值。另外，对于 \texttt{wait(S)}，\texttt{S} 整数值的测试（$\texttt{S}\le0$）和修改（\texttt{S-{}-}），也不能被中断。6.6.2节将会讨论如何实现这些操作。现在我们来看看如何使用信号量。
+\OSSubsection{6.6.1}{信号量的使用}
+操作系统通常区分计数信号量与二进制信号量。\textbf{计数信号量}（counting semaphore）的值不受限制，而\textbf{二进制信号量}（binary semaphore）的值只能为0或1。因此，二进制信号量类似于互斥锁。事实上，在没有提供互斥锁的系统上，可以使用二进制信号量来提供互斥。
+
+计数信号量可以用于控制访问具有多个实例的某种资源。信号量的初值为可用资源的数量。当进程需要使用资源时，需要对该信号量执行 \texttt{wait()} 操作（减少信号量的计数）。当进程释放资源时，需要对该信号量执行 \texttt{signal()} 操作（增加信号量的计数）。当信号量的计数为0时，所有资源都在使用中。之后，需要使用资源的进程将会阻塞，直到计数大于0。
+
+我们也可以使用信号量来解决各种同步问题。例如，现有两个并发运行的进程：$P_1$ 有语句 $S_1$ 而 $P_2$ 有语句 $S_2$。假设要求只有在 $S_1$ 执行后才能执行 $S_2$。通过让 $P_1$ 和 $P_2$ 共享一个公共信号量 \texttt{synch}，初始化为0，可以轻松实现这个方案。在进程 $P_1$ 中，插入语句：
+
+\hspace*{1em}$S_1$;\par\hspace*{1em}\texttt{signal(synch);}\par
+\noindent 在进程 $P_2$ 中，插入语句：
+
+\hspace*{1em}\texttt{wait(synch);}\par\hspace*{1em}$S_2$;\par
+\noindent 因为 \texttt{synch} 初始化为0，只有在 $P_1$ 调用 \texttt{signal(synch)}，即 $S_1$ 语句执行之后，$P_2$ 才会执行 $S_2$。
+\OSSubsection{6.6.2}{信号量的实现}
+回想一下，6.5节讨论的互斥锁实现具有忙等待。前面我们描述的信号量操作 \texttt{wait()} 和 \texttt{signal()} 也有同样问题。为了克服这个问题，我们可以这样修改信号量操作 \texttt{wait()} 和
+\par\endgroup

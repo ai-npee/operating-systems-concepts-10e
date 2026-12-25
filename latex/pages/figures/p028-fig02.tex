@@ -1,0 +1,15 @@
+\resizebox{.80\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm, font=\small,ctl/.style={draw,fill=black!25,minimum height=7mm,align=center,minimum width=1.45cm}]
+\node[ctl](cpu) at (0,0){CPU};\node[ctl](disk) at (2.2,0){磁盘\\控制器};\node[ctl,minimum width=2.8cm](usb) at (5.08,0){USB控制器};\node[ctl](gpu) at (7.6,0){图形\\适配器};
+\draw (cpu.south)--(0,-.85)--(7.6,-.85)--(gpu.south) (2.2,-.85)--(disk.south) (5.08,-.85)--(usb.south);
+\node[above] at (3.5,-.85){系统总线};\node[draw,minimum width=1.45cm,minimum height=6mm](ram) at (3.55,-1.75){内存};\draw (3.55,-.85)--(ram.north);
+\draw (disk.north)--(2.2,1.1);
+\foreach \x in {1.84,2.55}{\draw[fill=white] (\x-.32,1.40) arc[start angle=180,end angle=360,x radius=.32,y radius=.10] --(\x+.32,1.60) --(\x-.32,1.60)--cycle;\draw[fill=black!12] (\x,1.60) ellipse[x radius=.32,y radius=.10];}
+\node at (2.2,1.96){磁盘};
+\draw (4.64,.36)--(3.83,1.15) (5.08,.36)--(5.08,1.15) (5.51,.36)--(6.13,1.15);
+\begin{scope}[shift={(3.54,1.57)},rotate=-34]\draw[fill=black!12,rounded corners=2pt](-.12,-.20)rectangle(.12,.13);\draw(-.12,.02)--(.12,.02) (0,.02)--(0,.13)..controls(-.09,.23)and(.02,.30)..(.09,.24);\end{scope}
+\node at (3.56,2.28){鼠标};
+\begin{scope}[shift={(4.58,1.55)}]\draw[fill=black!15](-.68,-.17)--(.69,-.17)--(.56,.21)--(-.5,.21)--cycle;\foreach \x in {-.45,-.32,-.19,-.06,.07,.20,.33,.46}{\foreach \y in {-.01,.08,.15}{\draw[line width=.15pt](\x,\y) rectangle ++(.1,.047);}}\draw(-.22,-.11)rectangle(.31,-.055);\end{scope}
+\node at (4.65,2.28){键盘};
+\begin{scope}[shift={(6.22,1.55)}]\draw[fill=black!13](-.55,-.13)rectangle(.54,.09);\draw(-.47,.09)--(-.39,.28)--(.39,.28)--(.48,.09);\draw[fill=black!20](-.27,.07)rectangle(.27,.35);\node[font=\tiny] at (0,.20){在线};\draw(-.49,-.15)rectangle(.48,-.19);\end{scope}\node at (6.23,2.28){打印机};
+\draw(gpu.north)--(7.6,1.15);\draw[fill=black!35](7.13,1.26)rectangle(8.08,2.05);\draw[fill=white](7.20,1.35)rectangle(8.01,1.97);\draw[fill=black!35](7.48,1.18)rectangle(7.73,1.25);\node at (7.60,2.28){显示器};
+\end{tikzpicture}}

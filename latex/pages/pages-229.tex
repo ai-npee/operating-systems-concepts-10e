@@ -1,0 +1,24 @@
+\OSPage{229}
+\begingroup\emergencystretch=5em\relax
+\noindent 第一个参数指定互斥锁的安全属性。当设为 \texttt{NULL} 时，不允许创建这个互斥锁进程的任何子进程继承该锁的句柄。第二个参数表示该锁的创建者是否为它的初始所有者，当参数为 \texttt{FALSE} 时，该锁的创建线程不是初始所有者（关于如何获取锁，下面会讨论）。第三个参数表示锁的命名。然而，当传递 \texttt{NULL} 时，就不对其命名。如果成功，\texttt{CreateMutex()} 返回互斥锁的句柄，否则，它返回 \texttt{NULL}。
+\par 7.2.1 节讨论了调度对象状态：触发态（signaled）与非触发态（nonsignaled）。触发态对象（如互斥锁）可以被拥有。一旦被获取，就转为非触发态。当被释放后，就转为触发态。
+\par 互斥锁通过函数 \texttt{WaitForSingleObject()} 来获取。该功能将 \texttt{HANDLE} 传递给锁，并带有一个标志，指示等待多长时间。以下代码说明了如何获取上面创建的锁：
+\begin{center}\ttfamily WaitForSingleObject(Mutex,INFINITE);\end{center}
+参数值 \texttt{INFINITE} 表示我们为了可用的锁将等待无穷长的时间。其他值表示如果在规定时间内锁不可用，那么可以允许调用线程超时。如果锁处于触发态时，那么 \texttt{WaitForSingleObject()} 就立即返回，然后锁转为非触发态。调用 \texttt{ReleaseMutex()} 可以释放锁（转为触发态），如：
+\begin{center}\ttfamily ReleaseMutex(Mutex);\end{center}
+\noindent\textbf{Windows 信号量}
+\par Windows API 中的信号量也是调度对象，其触发机制与互斥锁一样。信号量创建如下：
+\begin{OSCode}
+                    #include <windows.h>
+                    HANDLE Sem;
+                    Sem = CreateSemaphore(NULL,1,5,NULL);
+\end{OSCode}
+第一个参数与最后一个参数表示安全属性和信号量的名称，这与互斥锁一样。第二个参数和第三个参数表示信号量的初值与最大值。在这里，初值为 1，最大值为 5。如果 \texttt{CreateSemaphore()} 成功，那么返回指向互斥锁的句柄（\texttt{HANDLE}）；否则，返回 \texttt{NULL}。
+\par 与互斥锁一样，信号量可以通过 \texttt{WaitForSingleObject()} 来获取。对于本例创建的信号量 \texttt{Sem}，可以通过如下方法来获取：
+\begin{center}\ttfamily WaitForSingleObject(Sem,INFINITE);\end{center}
+如果信号量的值大于 0，那么信号量处于触发态，且可以为调用线程所获取。否则，由于指定了 \texttt{INFINITE}，所以调用线程会无穷等待，直到信号量为触发态。
+\par Windows 信号量的 \texttt{signal()} 操作的等效操作是 \texttt{ReleaseSemaphore()} 函数。这个函数有三个参数：信号量的句柄、信号量的增量的大小、信号量初值的指针。
+\par\noindent 我们可以用下面的语句，按 1 来递增信号量 \texttt{Sem}：
+\begin{center}\ttfamily ReleaseSemaphore(Sem,1,NULL);\end{center}
+如果成功，\texttt{ReleaseSemaphore()} 与 \texttt{ReleaseMutex()} 返回非 0，否则，返回 0。
+\par\endgroup

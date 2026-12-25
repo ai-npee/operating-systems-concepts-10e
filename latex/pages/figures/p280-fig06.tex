@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=6mm,y=5.8mm,>=Stealth,font=\scriptsize]
+\node[draw,fill=gray!30,minimum size=5mm](cpu)at(0,0){CPU};\node[diamond,draw,inner sep=1pt,minimum width=9mm](cmp)at(2.7,0){$<$};\node[circle,draw,inner sep=1pt](add)at(5.0,0){$+$};
+\node[draw,fill=gray!28,align=center](lim)at(2.7,1.88){界限地址\\寄存器};\node[draw,fill=gray!28,align=center](base)at(5,1.88){重定位\\寄存器};\node[draw,minimum width=8.5mm,minimum height=24mm](mem)at(7.75,0){内存};
+\draw[->](cpu)--node[above]{逻辑地址}(cmp);\draw[->](cmp)--node[above]{是}(add);\draw[->](add)--node[above]{物理地址}(mem);\draw[->](lim)--(cmp);\draw[->](base)--(add);\draw[->](cmp.south)--node[right]{否}++(0,-.8)node[below]{陷阱：寻址错误};
+\end{tikzpicture}

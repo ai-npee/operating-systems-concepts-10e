@@ -1,0 +1,16 @@
+\OSPage{598}
+\noindent 通常，我们希望某个组内的所有成员能够访问组内各台计算机的共享资源。为了管理这些组内的全局访问权限，Windows 采用域的概念。以前，这些域与 DNS（Domain Name System，域名系统）没有任何关系，DNS 用于将 Internet 主机名转换为 IP 地址。然而，现在它们是密切相关的。
+
+具体来说，Windows 域是一组 Windows 工作站和服务器，它们共享公共安全策略和用户数据库。由于 Windows 使用 Kerberos 协议进行信任与认证，因此 Windows 域与 Kerberos 域相同。Windows 使用分层方法建立相关域之间的信任关系。信任关系是基于 DNS 的，允许在层次结构中上下传递信任。这种方法降低了用于 $n$ 个域的信任数量：从 $n(n-1)$ 到 $O(n)$。域内工作站信任域控制器提供的关于每个用户访问权限的正确信息（由 \texttt{lsaas} 加载到用户访问令牌）。然而，无论域控制器提供什么信息，所有用户都保留限制访问自己的工作站的能力。
+\OSSubsection{21.6.5}{活动目录}
+\textbf{活动目录}（active directory）是 Windows 实现的\textbf{轻量级目录访问协议}（Lightweight Directory Access Protocol，LDAP）服务。活动目录存储关于域的拓扑信息，保留基于域的用户与组的账户和密码，提供基于域的用于 Windows 功能的存储，如 \textbf{Windows 组策略}（Windows group policy）。管理员使用组策略来建立用于桌面偏好和软件的统一标准。对于许多企业信息技术组而言，统一性极大地降低了计算成本。
+\OSSection{21.7}{程序员接口}
+\textbf{Win32 API}（Windows 32-bit Application Programming Interface）是 Windows 功能的基本接口。本节讨论 Win32 API 的五个主要方面：内核对象访问、进程间对象共享、进程管理、进程间通信和内存管理。
+\OSSubsection{21.7.1}{内核对象访问}
+Windows 内核提供许多服务以供应用程序使用，应用程序通过操纵内核对象来获得这些服务。进程在需要访问名为 XXX 的内核对象时，调用函数 \texttt{CreateXXX} 来获得 XXX 实例的一个句柄。这个句柄对进程来说是唯一的。如果函数 \texttt{Create()} 失败，则根据正在打开的对象，可能返回 0，或者可能返回名为 \texttt{INVALID\_HANDLE\_VALUE} 的特殊常量。进程通过调用函数 \texttt{CloseHandle()} 可以关闭任何句柄，如果所有进程引用对象的句柄数量下降到零，则系统可以删除该对象。
+\OSSubsection{21.7.2}{进程间对象共享}
+Windows 提供了三种方法，以便进程共享对象。第一种方法是子进程继承对象句柄。当父进程调用函数 \texttt{CreateXXX} 时，它提供结构 \texttt{SECURITIES\_\allowbreak ATTRIBUTES}，并设定字段\linebreak[4]\texttt{bInheritHandle} 为 TRUE。这个字段创建一个可继承的句柄。然后，将 TRUE 传递到函数 \texttt{CreateProcess()} 的参数 \texttt{bInheritHandle} 以创建子进程。图 21.7 列出了代码示例，用于创建可为子进程继承的信号量句柄。
+
+假设子进程知道哪些句柄是共享的，父进程与子进程通过共享对象可以进行进程间通信。在图 21.7 的例子中，子进程从第一个命令行参数中获取句柄的值，然后与父进程共享信号量。
+
+共享对象的第二种方法是一个进程在创建对象时给对象一个名称，另一个进程可以打开这个名称。这种方法有两个缺点：第一，Windows 没有提供任何方法来检查所选名称的对象是否已经存在；第二，对象名称空间是全局的，没有考虑对象类型。例如，在需要两个不同的对象（可能类型不同）时，两个应用程序可能创建和共享名为“foo”的单个对象。

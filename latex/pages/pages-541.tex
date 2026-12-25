@@ -1,0 +1,19 @@
+\OSPage{541}
+留内存。几个专门的内存管理子系统使用底层页面分配器来管理自己的内存池，最重要的包括：虚拟内存系统，在 20.6.2 节描述；\texttt{kmalloc()} 可变长度分配器；slab 分配器，用于为内核数据结构分配内存；页面缓存，用于缓存属于文件的页面。
+
+根据请求，Linux 操作系统的许多组件必须分配整个页面，但是经常还需要更小的内存块。内核为任意大小的请求提供一个额外的分配器，这里请求的大小预先并不知道，可能只有数个字节。类似于 C 语言的函数 \texttt{malloc()}，\texttt{kmalloc()} 服务根据请求以整个物理页面为单位来分配，然后再分成较小的部分。内核维护 \texttt{kmalloc()} 服务使用的页面列表。分配内存包括：确定适当的列表，取出列表上的第一个可用空闲块，或者分配一个新的页面并将其拆分。\texttt{kmalloc()} 分配的内存区域会被永久分配，直到通过调用 \texttt{kfree()} 而被显式释放；\texttt{kmalloc()} 不能因为内存短缺而重新分配或回收这些区域。
+
+\begin{wrapfigure}{r}{.47\linewidth}\centering\vspace{-.7\baselineskip}\input{pages/figures/p565-fig20-5}\OSFigCaption{20.5}{Linux 中的 slab 分配器}\end{wrapfigure}
+Linux 分配内核内存的另一策略称为 slab 分配。slab 用于为内核数据结构分配内存，它由一个或多个物理上连续的页面组成。cache 包括一个或多个 slab。每个唯一的内核数据结构都有一个 cache，例如，表示进程描述符数据结构的 cache、文件对象的 cache、inode 的 cache 等。每个 cache 都由\textbf{对象}（object）填充，这些对象是 cache 代表的内核数据结构的实例。例如，表示 inode 的 cache 存储 inode 结构的实例，表示进程描述符的 cache 存储进程描述符结构的实例。图 20.5 显示了 slab、cache 和对象之间的关系，包括 2 个大小为 3KB 的内核对象和 3 个大小为 7KB 的对象，这些对象存储在 3KB 和 7KB 对象的 cache 中。
+
+slab 分配算法采用 cache 来存储内核对象。在创建 cache 时，会向 cache 分配多个对象。cache 中的对象数量取决于相关 slab 的大小。例如，12KB slab（包括 3 个相邻的、大小为 4KB 的页面）可以存储 6 个大小为 2KB 的对象。最初，cache 中的所有对象都标记为空闲（\texttt{free}）。当需要内核数据结构的一个新对象时，分配器可以从 cache 中分配任意空闲的对象来满足请求。从 cache 分配的对象被标记为已使用（\texttt{used}）。
+
+现在考虑这样一个场景，内核通过 slab 分配程序请求内存，以便表示进程描述符的对象。在 Linux 系统中，进程描述符为 \texttt{struct task struct} 类型，需要大约 1.7KB 内存。当 Linux 内核创建一个新任务时，就从 cache 中请求 \texttt{struct task\_struct} 对象的所需内存。cache 采用已在 slab 中分配并标记为空闲的 \texttt{struct task\_struct} 对象来满足请求。
+
+在 Linux 中，slab 处于以下三种可能状态之一：
+\OSExercise{1.}{\textbf{满的：}slab 内的所有对象被标记为已使用。}
+\OSExercise{2.}{\textbf{空的：}slab 内的所有对象被标记为空闲。}
+\OSExercise{3.}{\textbf{未满的：}slab 包括已使用的和空闲的对象。}
+slab 分配器首先尝试采用未满的 slab 中的空闲对象来满足请求。如果没有这样的对象，则从空的 slab 中分配一个空闲对象。如果没有空的 slab 可用，则从物理上连续的页面中分配一个新 slab 并将其分配给缓存，接着从这个 slab 中分配对象内存。
+
+Linux 的另外两个主要子系统自己管理物理页面，这两个子系统分别是页面缓存系统和虚拟内存系统。\textbf{页面缓存}（page cache）是内核的主要文件缓存，并且也是与块设备进行 I/O 操作的主要机制（见 20.8.1 节）。所有类型的文件系统，包括 Linux 的磁盘文件系统和网络文件系统，都通过页面缓存来执行 I/O。页面缓存存储整个文件的页面内容，并且不限于块设备；它也可以缓存网络数据。虚拟内存系统管理每个进程虚拟地址空间的内容。这两个系统

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=8.5mm,y=8mm,font=\scriptsize,>=Stealth]
+\draw(0,4.03)--(0,.65)(1.23,4.03)--(1.23,.65)(0,3.66)--++(1.23,0)(0,2.31)--++(1.23,0);\node at(.62,2.98){加载M};
+\draw(1.60,5.08)rectangle(2.82,6.43);\node[below]at(2.21,5.08){操作系统};
+\filldraw[fill=gray!48](2.95,2.31)rectangle(4.14,3.66);\filldraw[fill=white](2.95,2.83)rectangle(4.14,3.16);\draw(3.80,2.83)--(3.80,3.16);\node at(3.97,2.99){i};\node[below]at(3.55,2.31){页表};
+\foreach\i in{0,...,6}\filldraw[fill=gray!50](4.95,3.25-.50*\i)rectangle++(1.43,-.50);\filldraw[fill=white](4.95,2.25)rectangle++(1.43,-.50);\node at(5.66,2){空帧};\node[below]at(5.66,-.25){物理内存};
+\shade[left color=gray!65,middle color=white,right color=gray!65](7.58,6)--(10.22,6)--(10.22,1.62)arc[start angle=0,end angle=-180,x radius=1.32,y radius=.36]--cycle;\draw(7.58,6)--(7.58,1.62)arc[start angle=180,end angle=360,x radius=1.32,y radius=.36]--(10.22,6);\shade[draw,top color=gray!65,bottom color=white](8.90,6)ellipse(1.32 and .36);\filldraw[fill=white](8.78,3.52)rectangle++(.47,.47);\node[below]at(8.9,1.24){后备存储};
+\draw[->](1.23,3.45)--(2.53,3.45)--(2.95,3.04);\draw[->](4.14,3)--(4.6,3)|-(2.82,5.47);\draw[->](2.82,5.92)--(6.82,5.92)--(9.01,3.99);\draw[->](9.03,3.52)|-(6.38,1.94);\draw[->](4.95,1.93)--(2.61,1.93)|-(2.95,2.85);\draw[->](2.95,2.98)--(1.23,2.98);
+\foreach\x/\y/\n in{1.97/3.84/1,5.02/4.64/2,4.31/6.39/3,7.28/1.01/4,3.22/1.55/5,1.97/2.49/6}{\node[draw,circle,fill=gray!44,inner sep=1.4pt]at(\x,\y){\n};}
+\node[above]at(1.97,4.07){引用};\node[below]at(5.02,4.43){陷阱};\node[align=left,anchor=west]at(4.74,6.39){页面位于\\后备存储};\node[below,align=center]at(7.28,.76){引入\\缺失的页};\node[below]at(3.22,1.32){重置页表};\node[below]at(1.97,2.26){重启指令};
+\end{tikzpicture}

@@ -1,0 +1,41 @@
+\OSPage{182}
+\begingroup\emergencystretch=5em\relax
+\OSRun{第三部分　进程同步}{第6章　同步工具}
+\OSChapter{6}{同步工具}
+\textbf{协作进程}（cooperating process）能与系统内的其他执行进程互相影响。协作进程或能直接共享逻辑地址空间（即代码和数据），或能通过共享内存或消息传递来共享数据。然而，共享数据的并发访问可能导致数据的不一致。本章讨论多种机制，以确保共享同一逻辑地址空间的协作进程的有序执行，从而维护数据的一致性。
+
+\textbf{本章目标}
+\begin{OSBullets}
+\item 描述临界区问题并说明竞争条件。
+\item 通过内存屏障、比较和交换操作，以及原子变量，说明临界区问题的硬件解决方案。
+\item 演示如何采用互斥锁、信号量、管程和条件变量来解决临界区问题。
+\item 评估在低、中和高争用场景下解决临界区问题的工具。
+\end{OSBullets}
+\OSSection{6.1}{背景}
+前面我们已经看到，进程可以并发或并行执行。3.2.2节引入了进程调度，并且描述了进程调度程序如何快速切换进程以提供并发执行。这意味着，一个进程在另一个进程被调度前可能只完成了部分执行。事实上，一个进程在它的指令流上的任何一点都可能会被中断，并且处理核可能会用于执行其他进程的指令。此外，4.2节引入了并行执行，即代表不同进程的两个指令流同时执行在不同处理核上。本章解释并发或并行执行如何影响多个进程共享数据的完整性。
+
+我们将举例说明这是如何发生的。第3章讨论了一个系统模型，该模型包括多个协作的顺序进程或线程，它们异步执行并且可能共享数据。通过生产者-消费者问题（这是许多操作系统的代表性问题），举例说明这个模型。特别地，3.5节讨论了有界缓存如何能够使得进程共享内存。
+
+现在回到有界缓冲区问题。正如所指出的，原来的解决方案允许缓冲区同时最多只有 \texttt{BUFFER\_SIZE-1} 数据项。假如想要修改这一算法以便弥补这个缺陷。一种可能方案是增加一个整型变量 \texttt{count}，并且初始化为0。每当向缓冲区增加一项时，递增 \texttt{count}；每当从缓冲区移走一项时，递减 \texttt{count}。生产者进程代码可以修改如下：
+\begin{OSCode}[fontsize=\fontsize{8.3bp}{9.6bp}\selectfont]
+while (true) {
+    /*produce an item in next_produced */
+
+    while (count == BUFFER_SIZE)
+        ; /*do nothing */
+
+    buffer[in] = next_produced;
+    in = (in + 1) % BUFFER_SIZE;
+    count++;
+}
+\end{OSCode}
+\noindent 消费者进程代码可以修改如下：
+\begin{OSCode}[fontsize=\fontsize{8.3bp}{9.6bp}\selectfont]
+while (true) {
+    while (count == 0)
+        ; /*do nothing */
+
+    next consumed = buffer[out];
+    out = (out + 1) % BUFFER_SIZE;
+\end{OSCode}
+\par\endgroup

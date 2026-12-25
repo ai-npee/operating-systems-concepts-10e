@@ -1,0 +1,22 @@
+\OSPage{512}
+\OSSubsection{19.4.1}{网络操作系统}
+\textbf{网络操作系统}（network operating system）提供一种环境，以便用户可以登录到适当的远程计算机或者从远程计算机将资源传输到本地计算机，进而可以访问远程资源（实现资源共享）。目前，所有通用操作系统，甚至是嵌入式操作系统，例如 Android 和 iOS，都是网络操作系统。
+\par\OSMark{4}{os.sss.19.4.1.1}{19.4.1.1　远程登录}\textbf{19.4.1.1　远程登录}\par
+网络操作系统的一个重要功能是允许用户远程登录。Internet 为此提供了工具 ssh。假设 Westminster 学院的一位用户希望利用 kristen.cs.yale.edu（一台位于耶鲁大学的计算机）进行计算。为此，用户必须拥有这台计算机上的一个有效账号。为了实现远程登录，用户发出命令
+\begin{quote}\ttfamily ssh kristen.cs.yale.edu\end{quote}
+这个命令导致在 Westminster 学院的一台本地计算机和 kristen.cs.yale.edu 计算机之间形成一个加密的套接字连接。在建立连接后，网络软件创建双向透明链接，以便用户将所有输入字符发送到 kristen.cs.yale.edu 上的进程，而且这个进程的所有输出会被发回用户。远程计算机上的进程要求用户提供登录名和密码。一旦收到正确信息，这个进程将充当用户代理，就像任何本地用户一样在远程计算机上进行计算。
+\par\OSMark{4}{os.sss.19.4.1.2}{19.4.1.2　远程文件传输}\textbf{19.4.1.2　远程文件传输}\par
+网络操作系统的另一个重要功能提供一种机制，以便进行从一台机器到另一台机器的\textbf{远程文件传输}（remote file transfer）。对于这类环境，每台计算机都维护自己的本地文件系统。如果一个站点的用户（例如 albion.edu 的 Kurt）想要访问 Becca 拥有的另一台计算机上的文件（例如，在 colby.edu 上），那么必须将文件从缅因州的 Colby 计算机显式复制到密歇根州的 Albion 计算机。通信是单向的、单个的，所以那些站点上的其他用户（例如，colby.edu 的 Sean 和 albion.edu 的 Karen）在希望传输文件时，同样必须发出一组命令。
+
+Internet 通过 FTP（File Transfer Protocol，文件传输协议）或者更私密的 SFTP（Secure File Transfer Protocol，安全文件传输协议）提供这种传输机制。假设 wesleyan.edu 的用户 Carla 需要复制 kzoo.edu 的用户 Owen 的文件。用户必须首先通过执行以下命令来调用 sftp 程序：
+\begin{quote}\ttfamily sftp owen@kzoo.edu\end{quote}
+然后，程序询问用户的登录名称和密码。在收到正确信息后，用户可以采用一系列命令，以便上传文件、下载文件以及浏览远程文件系统结构。一些命令如下：
+\begin{OSBullets}\item \texttt{get}——将文件从远程计算机传输到本地计算机。
+\item \texttt{put}——将文件从本地计算机传输到远程计算机。
+\item \texttt{ls} 或 \texttt{dir}——列出远程计算机上当前目录中的文件。
+\item \texttt{cd}——更改远程计算机上的当前目录。\end{OSBullets}
+还有各种用于更改传输模式（用于二进制或 ASCII 文件）和判定连接状态的其他命令。
+\par\OSMark{4}{os.sss.19.4.1.3}{19.4.1.3　云存储}\textbf{19.4.1.3　云存储}\par
+基于云存储的基础应用程序允许用户如同使用 FTP 一样传输文件。用户可以上传文件到云服务器，下载文件到本地计算机，或者通过 Web 链接或图形界面的其他共享机制与其他云服务用户共享文件。常见示例包括 Dropbox 和 Google 云端硬盘。
+
+关于 SSH、FTP 和基于云的存储应用程序的重要一点是，它们要求用户更改操作方式。例如，FTP 要求用户知道完全不同于常规操作系统命令的命令集，SSH 用户必须知道远程系统上的适当命令。例如，Windows 计算机用户远程连到 UNIX 计算机后，在 SSH 会话期间必须切换到 UNIX 命令。（网络\textbf{会话}（session）是一轮完整的通信，通常开始通信时需要登录以便进行身份验证，而结束通信时需要注销登录。）借助基于云的存储应用程序，用户可能需要

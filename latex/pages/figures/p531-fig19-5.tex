@@ -1,0 +1,10 @@
+\resizebox{.79\linewidth}{!}{\begin{tikzpicture}[x=.77cm,y=.68cm,font=\scriptsize,>=stealth]
+\draw (0,0) rectangle(9.2,5.8);\draw(.22,.55) rectangle(8.98,4.6);\draw(.48,1.04) rectangle(8.72,3.53);
+\node at(4.6,.25){真实系统环境};\node at(4.6,.81){OSI 环境};\node at(4.6,1.35){网络环境};
+\filldraw[fill=black!24](.75,1.63) rectangle (8.43,1.99);\node at(4.6,1.8){数据网络};
+\filldraw[dashed,fill=black!23](4.13,1.99) rectangle(5.08,3.27);
+\foreach \x/\c in {.75/A,6.18/B}{\filldraw[fill=black!24](\x,4.55) rectangle(\x+2.25,5.40);\node at(\x+1.125,5.59){计算机 \c};\node[draw,ellipse,inner sep=1.25pt](ap\c) at(\x+1.125,5.12){AP};\draw[<->](ap\c.south)--(\x+1.125,4.55);\draw[<->](\x+1.125,2.38)--(\x+1.125,1.99);}
+\foreach \i/\l/\r in {1/物理层/P-L,2/数据链路层/L-L,3/网络层/N-L,4/传输层/T-L,5/会话层/S-L,6/表示层/P-L,7/应用层/A-L}{\pgfmathsetmacro{\y}{2.38+(\i-1)*.31}
+\foreach \x in {.75,6.18}{\filldraw[fill=black!18](\x,\y) rectangle(\x+2.25,\y+.31);}
+\node at(1.875,\y+.155){\l};\node at(7.305,\y+.155){\r（\i）};\ifnum\i>3 \draw[<->](3,\y+.155)--(6.18,\y+.155);\else\draw[<->](3,\y+.155)--(4.13,\y+.155);\draw[<->](5.08,\y+.155)--(6.18,\y+.155);\fi}
+\end{tikzpicture}}

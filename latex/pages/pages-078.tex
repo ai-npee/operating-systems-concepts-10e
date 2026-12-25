@@ -1,0 +1,12 @@
+\OSPage{78}
+\input{pages/figures/p102-fig08.tex}\OSFigCaption{3.8}{通过 UNIX 系统调用 \texttt{fork()} 创建一个单独进程}
+
+\begin{center}\input{pages/figures/p102-fig09.tex}\OSFigCaption{3.9}{通过系统调用 \texttt{fork()} 创建进程}\end{center}
+
+作为另一个例子，接下来我们来看一看 Windows 的进程创建。进程创建采用 Windows API 函数 \texttt{CreateProcess()}，它类似于 \texttt{fork()}（这是父进程用于创建子进程的）。不过，\texttt{fork()} 让子进程继承了父进程的地址空间，而 \texttt{CreateProcess()} 在进程创建时要求将一个特定程序加载到子进程的地址空间。再者，\texttt{fork()} 不需要传递任何参数，而 \texttt{CreateProcess()} 需要传递至少10个参数。
+
+图3.10所示的 C 程序演示了函数 \texttt{CreateProcess()}，它创建了一个子进程，并且加载了应用程序 \texttt{mspaint.exe}。这里选择了10个参数中的许多默认值来传递给 \texttt{CreateProcess()}。如果需要了解有关进程创建和管理的更多 Windows API 细节，则可以查阅本章后面的推荐读物。
+
+\begin{sloppypar}传递给 \texttt{CreateProcess()} 的两个参数，为结构 \texttt{STARTUPINFO} 和 \texttt{PROCESS\_INFORMATION} 的实例。结构 \texttt{STARTUPINFO} 指定新进程的许多特性，如窗口大小和外观、标准输入与输出的文件句柄等。结构 \texttt{PROCESS\_INFORMATION} 含新进程及其线程的句柄与标识符。在运行 \texttt{CeateProcess()} 之前，调用函数 \texttt{ZeroMemory()} 来为这些结构分配内存。\end{sloppypar}
+
+函数 \texttt{CreateProcess()} 的前两个参数是应用程序名称和命令行参数。如果应用程序名称为 NULL（本例中就是 NULL），那么命令行参数指定了所要加载的应用程序。在这个例子中，加载的是 Microsoft Windows 的 \texttt{mspaint.exe} 应用程序。除了这两个初始参数之外，这里还使用系统默认参数来继承进程和线程句柄，并指定没有创建标志。另外，这里还使用了

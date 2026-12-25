@@ -1,0 +1,8 @@
+\OSPage{92}
+\noindent 操作。
+
+\noindent\begin{minipage}[t]{.39\linewidth}\vspace{0pt}\sloppy
+对于 Windows 系统，普通管道被称为\textbf{匿名管道}（anonymous pipe），它们的行为类似于 UNIX 的管道，它们是单向的，通信进程之间具有父子关系。另外，读取和写入管道可以采用普通函数 \texttt{ReadFile()} 和 \texttt{WriteFile()}。用于创建管道的 Windows API 是 \texttt{CreatePipe()} 函数，它有四个参数。这些参数包括：读取管道的句柄、写入管道的句柄、STARTUPINFO 结构的一个实例——用于指定子进程继承管道的句柄，以及可以指定管道的大小（以字节为单位）。
+\end{minipage}\hfill\begin{minipage}[t]{.59\linewidth}\vspace{0pt}
+\input{pages/figures/p116-fig21.tex}\OSFigCaption{3.21}{UNIX 中的普通管道}\end{minipage}\par
+\input{pages/figures/p116-fig22.tex}\OSFigCaption{3.22}{续图3.21}

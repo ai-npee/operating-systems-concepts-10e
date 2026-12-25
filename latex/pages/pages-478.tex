@@ -1,0 +1,12 @@
+\OSPage{478}
+\noindent 包含正在进行的调用方法。当调用者可能不被信任时，方法执行 \texttt{doPrivileged} 块的访问请求，以便直接或间接执行保护资源的访问。\texttt{doPrivileged()} 是 \texttt{AccessController} 类的一个静态方法，可以通过方法 \texttt{run()} 调用。进入 \texttt{doPrivileged} 块时，这个方法的堆栈帧会注明这一事实，然后执行块的内容。当这个方法或其调用的方法随后请求保护资源的访问时，调用 \texttt{checkPermissions()} 用于堆栈检查，以确定是否允许请求。这种检查分析调用线程堆栈上的堆栈帧，从最近添加的帧开始，一直到最旧的帧。如果先找到一个含有 \texttt{doPrivileged()} 注释的栈帧，\texttt{checkPermissions()} 立即默默返回并允许访问。如果先找到一个（依据方法类的保护域）不允许的栈帧，\texttt{checkPermissions()} 抛出 \texttt{AccessControlException}。如果栈检查在分析完堆栈之后，没有发现以上两种类型的栈帧，则是否允许访问取决于实现（例如，有些 JVM 实现可能允许访问，而其他实现可能不允许）。
+
+堆栈检查如图17.14所示。这里，位于不可信 applet 保护域的类的方法 \texttt{gui()} 执行两个操作，首先是 \texttt{get()}，然后是 \texttt{open()}。前者是 URL 加载器保护域中某个类的 get() 方法的调用，允许打开 lucent.com 域中的网站，特别是用于获取 URL 的代理服务器 proxy.lucent.com。因此，不可信任的 applet 的 \texttt{get()} 调用会成功，因为网络库的 \texttt{checkPermissions()} 调用遇到了 \texttt{get()} 方法的栈帧，它执行 \texttt{doPrivileged()} 块的 \texttt{open()}。然而，不可信任的 applet 的 \texttt{open()} 调用会导致异常，因为 \texttt{checkPermissions()} 调用在遇到 \texttt{gui()} 方法的栈帧前找不到执行特权的注释。
+
+\begin{center}\input{pages/figures/p502-fig17-14}\OSFigCaption{17.14}{堆栈检查}\end{center}
+当然，由于需要执行堆栈检查，必须禁止程序修改自己栈帧的注释或以其他方式操作堆栈检查。这是 Java 和许多其他语言（包括 C++）之间的重要差异。Java 程序无法直接访问内存，它只能操作拥有引用的对象。引用不能伪造，操作只能通过明确定义的接口进行。通过一组复杂的加载时和运行时检查，强制执行合规性。因此，对象不能操作运行时堆栈，因为无法获得保护系统的堆栈或其他组件的引用。
+
+更一般地，Java 加载时和运行时检查强制执行 Java 类的\textbf{类型安全}（type safety）。类型安全确保：不能将整数视为指针，写过数组的末尾，或以其他任意方式访问内存。相反，程序只能通过类中定义的方法来访问对象。这是 Java 保护的基础，因为它能有效\textbf{封装}（encapsulate）和保护数据及方法，以便区别同一 JVM 加载的其他类。例如，变量可以定义成 \texttt{private}，这样包含它的类可以访问它；或者可以定义成 \texttt{protected}，这样只有包含它的类、它的子类或同一包中的类才可以访问它。类型安全确保可以执行这些限制。
+
+\OSSection{17.13}{本章小结}
+\begin{OSBullets}\item 系统保护功能以需要知道原则为指导，通过机制来实现最小特权原则。\end{OSBullets}

@@ -1,0 +1,7 @@
+\resizebox{.72\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[-{Stealth}] (-.22,0)--(8.86,0) node[below left]{时间};
+\foreach \i in {0,1,2}{\pgfmathsetmacro{\xx}{2.72*\i}\pgfmathtruncatemacro{\num}{\i+1}
+\draw[fill=gray!35](\xx,0) rectangle (\xx+.89,.33);
+\foreach \w/\y/\lab in {.88/.61/t,1.8/1.10/d,2.66/1.6/p}{\draw (\xx,\y)--(\xx+\w,\y) node[midway,above]{$\lab$};\draw (\xx,\y-.13)--(\xx,\y+.13) (\xx+\w,\y-.13)--(\xx+\w,\y+.13);}
+\draw (\xx,-.04)--(\xx,-.26)--(\xx+2.66,-.26)--(\xx+2.66,-.04);\node[below] at (\xx+1.33,-.27){周期$_{\num}$};}
+\end{tikzpicture}}

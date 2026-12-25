@@ -1,0 +1,9 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\fill[black!15,even odd rule](0,0)circle(2.05)(0,0)circle(1.74);
+\fill[black!15,even odd rule](0,0)circle(.56)(0,0)circle(.40);
+\foreach \r in {2.05,1.74,.56,.40,.19}{\draw[line width=.65pt](0,0)circle(\r);}
+\node at (-1.15,0){$\cdots$};
+\draw[->](1.86,1.83)node[right]{环0}--(.01,0);
+\draw[->](2.56,1.10)node[right]{环1}--(.21,.04);
+\draw[->](2.98,0)node[right]{环$N-1$}--(1.84,0);
+\end{tikzpicture}}

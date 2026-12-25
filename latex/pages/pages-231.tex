@@ -1,0 +1,32 @@
+\OSPage{231}
+\noindent 用），那么申请线程必须等待，直到它能获得该资源为止。
+
+2．\textbf{使用}。线程对资源进行操作（例如，如果资源是互斥锁，那么线程就可以访问临界区）。
+
+3．\textbf{释放}。线程释放资源。
+
+如第2章所解释的，资源的申请与释放可能是系统调用，例如，系统调用 \texttt{request()} 或 \texttt{release()} 设备、\texttt{open()} 或 \texttt{close()} 文件、\texttt{allocate()} 或 \texttt{free()} 内存等。正如第6章所述，信号量的请求和释放可采用信号量的 \texttt{wait()} 和 \texttt{signal()} 操作或互斥锁的 \texttt{acquire()} 和 \texttt{release()}。当线程每次使用内核管理的资源时，操作系统会检查以确保该线程已经请求并获得了资源。系统表记录每个资源是否是空闲的或已分配的。对于每个已分配的资源，该表还记录了它被分配的线程。如果线程申请的资源正为其他线程所使用，那么该线程会添加到该资源的等待队列上。
+
+当集合中的每个线程都在等待只能由集合中的另一个线程引起的某个事件时，这组线程处于死锁状态。这里我们主要关注的事件是资源的获取和释放。资源通常是逻辑的（例如，互斥锁、信号量和文件），但其他类型的事件也可能会导致死锁，包括我们在第3章中讨论的网络接口或 IPC（线程间通信）设施读取数据。
+
+为了说明死锁状态，我们回顾一下7.1.3节中的哲学家就餐问题。在这种情况下，资源用筷子表示。如果所有哲学家都同时感到饥饿，并且每个哲学家都抓住了他左边的筷子，不再有任何可用的筷子。然后每个哲学家都被阻止，等待他右边的筷子可用。
+
+多线程应用程序的开发人员必须始终意识到死锁的可能性。第6章中介绍的加锁工具旨在避免竞争条件。但是，在使用这些工具时，开发人员必须特别注意锁的获取和释放方式。否则，可能发生死锁，我们将在下文中讨论。
+
+\OSSection{8.2}{多线程应用程序的死锁}
+\noindent\begin{minipage}[t]{.43\linewidth}\vspace{0pt}
+在检查如何识别和管理死锁问题之前，我们首先说明在使用 POSIX 互斥锁的多线程 Pthread 程序中如何发生死锁。\texttt{pthread\_mutex\_init()} 函数初始化一个未锁定的互斥锁。互斥锁分别使用 \texttt{pthread\_mutex\_lock()} 和 \texttt{pthread\_mutex\_unlock()} 获取和释放。如果一个线程试图获取一个锁定的互斥锁，对 \texttt{pthread\_mutex\_lock()} 的调用阻塞了线程，直到互斥锁的所有者调用 \texttt{pthread\_mutex\_unlock()}。
+
+以下代码示例创建并初始化了两个互斥锁：
+\begin{OSCode}
+pthread_mutex_t first_mutex;
+pthread_mutex_t second_mutex;
+
+pthread_mutex_init(&first_mutex,
+  NULL);
+pthread_mutex_init(&second_mutex,
+  NULL);
+\end{OSCode}
+接着，我们创建两个线程 \texttt{thread\_one} 和 \texttt{thread\_two}，这些线程都能访问这两个互斥锁。如下图8.1所示，\texttt{thread\_}%
+\end{minipage}\hfill
+\begin{minipage}[t]{.55\linewidth}\vspace{0pt}\input{pages/figures/p255-fig01.tex}\end{minipage}

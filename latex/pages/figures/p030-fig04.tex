@@ -1,0 +1,12 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small,blk/.style={draw,align=center,minimum width=2.6cm,minimum height=.85cm},>=stealth]
+\node at (1.50,5.87){CPU};\node at (5.43,5.87){I/O 控制器};\node at (1.50,5.49){1};
+\node[blk](a) at (1.50,4.78){I/O 设备驱动\\程序启动 I/O};
+\node[blk,fill=black!12](b) at (5.43,4.38){启动 I/O};
+\node[blk,fill=black!36](c) at (5.43,2.48){输入就绪、输出\\完成或错误等\\产生中断信号};
+\node[blk,fill=black!36](d) at (1.50,2.48){CPU 接收中断，将\\控制权交给中断\\处理程序};
+\node[blk,fill=black!18](e) at (1.50,.99){中断处理程序处理\\数据，从中断返回};
+\node[blk](f) at (1.50,-.52){CPU 恢复处理\\中断的任务};
+\draw[->](a.east)--node[above]{2}(b.west);\draw[->](b.south)--node[right]{3}(c.north);\draw[->](c.west)--node[above]{4}(d.east);
+\draw[->](d.south)--node[right]{5}(e.north);\draw[->](e.south)--node[right]{6}(f.north);\draw[->](f.west)--(-.15,-.52) --node[left]{7}(-.15,4.78)--(a.west);
+\draw[->,dashed](a.south)--(d.north);\node[fill=white,font=\scriptsize] at (1.5,3.60){CPU 执行检查指令之间的中断};
+\end{tikzpicture}}

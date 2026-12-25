@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=8.3mm,y=8mm,>=Stealth,thick,thr/.style={circle,draw,shade,top color=white,bottom color=black!65,minimum size=5.7mm,inner sep=0pt,font=\small},res/.style={draw,minimum size=5.5mm,inner sep=0pt},every path/.style={line width=.55pt}]
+\node[thr] (t1) at (0,1.4){$T_1$};\node[thr] (t2) at (2.2,1.4){$T_2$};\node[thr] (t3) at (4.2,1.4){$T_3$};\node[thr] (t4) at (2.2,0){$T_4$};\node[thr] (t5) at (2.2,4.2){$T_5$};
+\node[res,label=right:$R_1$] (r1) at (0,2.85){};\node[res,label=below:$R_2$] (r2) at (0,0){};\node[res,label=right:$R_3$] (r3) at (2.2,2.85){};\node[res,label=right:$R_4$] (r4) at (4.2,2.85){};\node[res,label=below:$R_5$] (r5) at (4.2,0){};
+\foreach \a/\b in {t1/r1,r1/t2,t2/r3,r3/t5,t2/r4,r4/t3,t3/r5,r5/t4,t4/r2,r2/t1,t2/r5}{\draw[->] (\a)--(\b);}
+\node at (2.2,-.95){a)};
+\begin{scope}[shift={(8.35,1.65)}]
+\node[thr] (w1) at (-1.68,0){$T_1$};\node[thr] (w2) at (0,0){$T_2$};\node[thr] (w3) at (1.68,0){$T_3$};\node[thr] (w4) at (0,-1.68){$T_4$};\node[thr] (w5) at (0,1.68){$T_5$};
+\foreach \a/\b in {w1/w2,w2/w5,w2/w3,w2/w4,w3/w4,w4/w1}{\draw[->] (\a)--(\b);}
+\node at (0,-2.60){b)};
+\end{scope}\end{tikzpicture}

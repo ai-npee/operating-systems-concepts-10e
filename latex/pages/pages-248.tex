@@ -1,0 +1,22 @@
+\OSPage{248}
+{\centering\input{pages/figures/p272-fig13.tex}\OSFigCaption{8.13}{习题8.18的资源分配图}\par}
+\medskip
+\begin{enumerate}[label=\alph*.,nosep,leftmargin=4.6em]
+\item 增加 Available（新的资源被加到系统）。
+\item 减少 Available（资源被从系统中永久性地移出）。
+\item 增加一个线程的 Max（线程需要的资源多于所允许的）。
+\item 减少一个线程的 Max（线程决定不再需要那么多资源）。
+\item 增加线程的数量。
+\item 减少线程的数量。
+\end{enumerate}
+\noindent\begin{minipage}[t]{.61\linewidth}\vspace{0pt}
+\OSExercise{8.21}{考虑以下系统快照：\\需求矩阵 Need 的内容是什么？}
+\OSExercise{8.22}{假设一个系统有4个相同类型的资源，并由3个进程共享。每个进程最多需要2个资源。证明这个系统不会死锁。}
+\OSExercise{8.23}{假设一个系统有 $m$ 个相同类型的资源，并由 $n$ 个进程共享。每个进程每次只能请求或释放一个资}
+\end{minipage}\hfill\begin{minipage}[t]{.365\linewidth}\vspace{0pt}\centering{\fontsize{8.3bp}{11.2bp}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}&Allocation&Max\\\hline &$A\ B\ C\ D$&$A\ B\ C\ D$\\$T_0$&2 1 0 6&6 3 2 7\\$T_1$&3 3 1 3&5 4 1 5\\$T_2$&2 3 1 2&6 6 1 4\\$T_3$&1 2 3 4&4 3 4 5\\$T_4$&3 0 3 0&7 2 6 1
+\end{tabular*}}\end{minipage}\par
+\OSExercise{}{源。证明只要符合下面的两个条件，系统就不会发生死锁。\\a. 每个进程需要资源的最大数量在 $1\sim m$ 之间。\\b. 所有进程需要资源的最大数量的总和小于 $m+n$。}
+\OSExercise{8.24}{考虑这样的哲学家就餐问题：筷子放在桌子中央，并且每个哲学家可使用任意两根筷子，假定一次只能请求一根筷子。设计一条简单规则，根据现有筷子的分配来确定一个特定请求是否可以满足而不会出现死锁。}
+\OSExercise{8.25}{考虑与前面问题同样的场景。现在假定每个哲学家需要三根筷子来吃饭。请求资源仍然一根一根地进行。设计一条简单规则，根据现有筷子的分配来确定一个特定请求是否可满足而不会出现死锁。}
+\OSExercise{8.26}{当数组的维数减1时，从一般银行家算法中容易得到只针对一种类型资源的银行家算}

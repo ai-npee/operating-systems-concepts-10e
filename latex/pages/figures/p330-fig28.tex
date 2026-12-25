@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=6.7mm,y=6.7mm,font=\scriptsize,>=stealth]
+\filldraw[fill=black!22] (0,0) rectangle(2,7.2);
+\foreach \i in {1,...,8}{\draw (0,\i*.8)--(2,\i*.8);}
+\filldraw[fill=white] (.22,4.35) rectangle(1.78,5.23);\node at(1,4.93){缓冲};\draw (0,4.8)--(2,4.8);
+\draw(3.9,4)rectangle(6.1,5.7);\node at(5,4.28){磁盘驱动器};
+\filldraw[fill=black!25] (4.37,4.76) rectangle(5.67,5.28);\draw(4.37,5.28)--(4.52,5.5)--(5.52,5.5)--(5.67,5.28);
+\filldraw[fill=gray!30] (5.02,5.01) ellipse(.49 and .17);\fill(5.02,5.02)ellipse(.09 and .04);
+\draw[->] (4.37,4.99)--(1.67,4.99);
+\end{tikzpicture}

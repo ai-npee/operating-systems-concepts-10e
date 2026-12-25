@@ -1,0 +1,14 @@
+\OSPage{559}
+Google）一样，新操作系统使用实时遥测（将调试信息发送回 Microsoft），跟踪动态启用和禁用 A/B 测试的某些功能（比较版本“A”与类似版本“B”的执行方式），在观察兼容性问题的同时尝试新功能，并积极添加或删除对现代或传统硬件的支持。这些动态配置和测试功能使此版本成为“即服务”实现。
+
+Windows 10 重新引入了开始菜单，恢复了键盘支持，并不再强调全屏应用程序和动态磁贴。从用户的角度来看，这些变化带回了用户期望的基于 Windows 的桌面操作系统的易用性。此外，Metro（更名为 \textsf{Modern}）也被重新设计，这样 Windows 应用商店打包的应用程序可以与传统应用程序一起运行在常规桌面上。最后，一种称为 \textsf{Windows Desktop Bridge}（桌面桥）的新机制可将 Win 32 应用程序放置在 Windows 应用商店，缓解了专门为较新系统编写的应用程序的匮乏问题。同时，微软在 Visual Studio 产品中添加了对 C++11、C++14 和 C++17 的支持，并且为传统的 Win 32 编程 API 添加了许多新的 API。Windows 10 的一个相关变化是 Windows 统一平台（Unified Windows Platform，UWP）体系结构，它支持编写应用程序以运行于多种 Window 平台，如桌面、Windows for IoT、XBOX One、Windows Phone 和 Windows 10 Mixed Reality（以前称为 Windows Holographic）。
+
+Windows 10 通过一种称为 \textsf{Pico Providers} 的新机制取代了多个子系统的概念，子系统概念已在 Windows 8 中删除（之前也已提及）。这种机制允许未经修改的属于不同操作系统的二进制文件在 Windows 10 上直接运行。在 2016 年 8 月发布的“周年更新”中，这种功能提供面向 Linux 的 Windows 子系统，可以运行 Ubuntu 用户空间环境中完全未修改的 Linux ELF 二进制文件。
+
+为应对移动和云计算领域日益增长的竞争压力，微软还改进了 Windows 10 的功耗、性能和可扩展性，使其能够运行在更多设备上。事实上，一个称为 Windows 10 IoT Edition 的版本专门为 Raspberry Pi 等环境而设计，而对容器化等云计算技术的支持则是通过 docker for Windows 而直接内置的。Windows 10 还内置了 Microsoft Hyper-V 虚拟化技术，提供额外的安全性和对运行虚拟机的本地支持。微软还发布了一个特殊版本的 Windows Server，称为 Windows Server Nano。这种极低开销的服务器操作系统适用于容器化应用程序和其他云计算用途。
+
+Windows 10 是一个多用户操作系统，通过分布式服务或通过 Windows 终端服务的多个 GUI 实例支持同时访问。Windows 10 的服务器版本同时支持多个源自 Windows 桌面系统的终端服务器会话。桌面版终端服务器可在每个登录用户的虚拟终端会话之间复用键盘、鼠标和显示器，这一功能称为快速用户切换（fast user switching），允许用户在 PC 的控制台上互相抢占而无须注销和登录。
+
+下面简要回顾一下 Windows GUI 的发展。之前提到，Windows NT 4.0 采用内核模式来实现 GUI，从而提高性能。进一步的性能提升依赖于 Windows Vista 的一个新的用户模式组件，称为\textbf{桌面窗口管理器}（Desktop Window Manager，DWM）。DWM 在 Windows DirectX 图形软件之上提供 Windows 界面外观。DirectX 和 Win32k（实现 Windows 窗口和图形模型（USER 和 GDI））仍然在内核中运行。Windows 7 对 DWM 进行了重大更改，显著减少了内存占用并提高了性能，而 Windows 10 进行了进一步的改进，尤其是在性能和安全方面。此外，Windows DirectX 11 和 12 通过\textbf{直接计算}（Direct-Compute）包括 GPGPU 机制（GPU 硬件上的通用计算），并且 Windows 的许多部分已经更新以利用这种高性能图形模型。通过一个名为 \textsf{CoreUI} 的新渲染层，即使是遗留应用程序现在也可利用基于 DirectX 的渲染（创建最终屏幕内容）。
+
+Windows XP 是首个提供 64 位版本的 Windows：于 2003 年支持 IA64，于 2005 年支持 AMD64。在内部，原生 NT 文件系统（NTFS）和 Win 32 的许多 API 在合适的情况下总是使用 64 位。Windows XP 对 64 位的主要扩展是为了支持更大的虚拟地址。此外，64 位版本的 Windows 支持更大的物理内存，新的 Windows Server 2016 版本支持高达 24TB 的 RAM。到 Windows 7 发布时，AMD64 ISA 已在几乎所有来自 Intel 和 AMD 的 CPU 上可用。此外，当时客户端系统上的物理内存经常超过 IA-32 的 4GB 限制。因此，64 位版本的 Windows 10 除了安

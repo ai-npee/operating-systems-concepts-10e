@@ -1,0 +1,21 @@
+\OSPage{262}
+如果 TLB 内的条目已满，那么会选择一个来替换。替换策略有很多，包括最近最少使用
+
+\noindent\begin{minipage}[t]{.326\linewidth}\vspace{0pt}\noindent 替换（LRU）、轮转替换、随机替换等。有的 CPU 允许操作系统参与 TLB 条目的替换，其他的自己负责替换。另外，有的 TLB 允许有些条目固定下来，也就是说，它们不会从 TLB 中被替换。通常，重要内核代码的条目是固定下来的。
+
+有的 TLB 在每个 TLB 条目中还保存\textbf{地址空间标识符}（Address Space Identifier，ASID）。ASID 唯一标识每个进程，并为进程提供地址空间的保护。当 TLB 试图解析虚拟页码时，它确保当前运行进程的 ASID 与虚拟页相关的 ASID 相匹配。如果不匹配，那么就作为 TLB 未命中。除了提供地址空间保
+\end{minipage}\hfill\begin{minipage}[t]{.65\linewidth}\vspace{0pt}\centering
+\resizebox{\linewidth}{!}{\input{pages/figures/p286-fig12.tex}}\OSFigCaption{9.12}{采用 TLB 分页硬件}\end{minipage}\par
+\noindent 护外，ASID 也允许 TLB 同时包括多个不同进程的条目。如果 TLB 不支持单独的 ASID，每次选择一个页表时（例如上下文切换时），TLB 就应被\textbf{刷新}（flush）（或删除），以确保下一个进程不会使用错误的地址转换。否则，TLB 内可能有旧的条目，它们包含有效的页码地址，但有从上一个进程遗留下来的不正确或无效的物理地址。
+
+在 TLB 中查找到感兴趣页码的次数的百分比称为\textbf{命中率}（hit ratio）。80\%的命中率意味着有80\%的时间可以在 TLB 中找到所需的页码。如果需要10ns来访问内存，那么当页码在 TLB 中时，访问映射内存需要10ns。如果不能在 TLB 中找到，那么应先访问位于内存中的页表和帧码（10ns），并进而访问内存中的所需字节（10ns），这总共要花费20ns。（这里假设页表查找只需要一次内存访问，但是它可能需要多次，后面我们会谈到。）为了求得\textbf{有效内存访问时间}（effective memory-access time），需要根据概率来进行加权：
+{\centering 有效内存访问时间 $=0.80\times10\mathrm{ns}+0.20\times20\mathrm{ns}=12\mathrm{ns}$\par}
+\noindent 对于本例来说，平均内存访问时间多了20\%（从10ns到12ns）。对于更为现实的99\%命中率，我们有
+{\centering 有效内存访问时间 $=0.99\times10\mathrm{ns}+0.01\times20\mathrm{ns}=10.1\mathrm{ns}$\par}
+\noindent 这种命中率的提高只多了1\%的访问时间。
+
+如前所述，现代 CPU 可能提供多级 TLB。因此，现代 CPU 的访问时间的计算比上面的例子更为复杂。例如，Intel Core i7 的 CPU 有一个128指令条目的 L1 TLB 和64数据条目的 L1 TLB。当 L1 未命中时，CPU 花费6个周期来检查 L2 的 TLB 的512条目。L2 的未命中意味着 CPU 需要通过内存的页表条件来查找相关的帧地址，这可能需要数百个周期，或者通过中断操作系统以完成其工作。
+
+这种系统的分页开销的全面的性能分析需要关于每个 TLB 层次的命中率信息。然而，由此可以看到一条通用规律，硬件功能对内存性能有着显著的影响，而操作系统的改进（如分页）能导致硬件的改进并反过来受其影响。第10章将进一步探讨命中率对 TLB 的影响。
+
+TLB 是一个硬件功能，因此操作系统及其设计师似乎不必关心。但是设计师需要了解 TLB 的功能和特性，它们因硬件平台的不同而不同。为了优化运行，给定平台的操作系统设%

@@ -1,0 +1,7 @@
+{\centering\resizebox{.78\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+\tikzset{box/.style={draw,minimum width=.82cm,minimum height=.43cm,inner sep=1pt},leaf/.style={draw,circle,inner sep=0pt,minimum size=.34cm},arr/.style={-{Stealth},thin}}
+\foreach \n/\x/\y/\t in {r1/3.4/5.2/spell,r2/4.22/5.2/bin,r3/5.04/5.2/programs,a1/.45/4.15/stat,a2/1.27/4.15/mail,a3/2.09/4.15/dist,b1/3.2/4.15/find,b2/4.02/4.15/count,b3/4.84/4.15/hex,b4/5.66/4.15/reorder,c1/6.87/4.15/p,c2/7.69/4.15/e,c3/8.51/4.15/mail,d1/.45/2.55/prog,d2/1.27/2.55/copy,d3/2.09/2.55/prt,d4/2.91/2.55/exp,e1/4.84/2.55/reorder,e2/5.66/2.55/list,e3/6.48/2.55/find,f1/7.69/2.55/hex,f2/8.51/2.55/count,g1/.45/.95/list,g2/1.27/.95/obj,g3/2.09/.95/spell,h1/3.15/.95/all,i1/4.2/.95/last,i2/5.02/.95/first}{\node[box] (\n)at(\x,\y){\t};}
+\node[above=.35cm] (rt)at(r2.north){根};\draw[arr](rt)--(r2);
+\foreach \a/\b in {r1/a3,r2/b2,r3/c1,a2/d3,d1/g2,d2/h1,d3/i2,c1/e2,c2/f1}{\draw[arr](\a.south)--(\b.north);}
+\foreach \n in {a1,a3,b1,b2,b3,b4,c3,d4,e1,e2,e3,f1,f2,g1,g2,g3,h1,i1,i2}{\node[leaf] (l\n) at ([yshift=-.58cm]\n.south){};\draw[arr](\n.south)--(l\n.north);}
+\end{tikzpicture}}\par}

@@ -1,0 +1,26 @@
+\OSPage{310}
+\noindent\hspace*{3em}代方法，用于不支持分页的移动系统。
+\begin{OSBullets}
+\item 内核内存的分配方式与用户模式进程不同，它被分配在不同大小的连续块中。分配内核内存的两种常用技术是伙伴系统和 slab 分配。
+\item TLB 范围是指可从 TLB 访问的内存量，等于 TLB 中的条目数乘以页面大小。增加 TLB 范围的一种技术是增加页面的大小。
+\item Linux、Windows 和 Solaris 类似地使用请求调页和写时复制等功能管理虚拟内存。每个系统还使用称为时钟算法的 LRU 近似的变体。
+\end{OSBullets}
+\OSSection{10.12}{推荐读物}
+［Denning（1968）］开发了工作集模型。［Carr and Hennessy（1981）］讨论了增强型时钟算法。［Russinovich et al.（2017）］描述 Windows 如何实现虚拟内存和内存压缩。Windows 10内存压缩的更多讨论，可参见 \nolinkurl{http://www.makeuseof.com/tag/ram-}\allowbreak{}\nolinkurl{compression-improves-}\allowbreak{}\nolinkurl{memory-responsiveness-windows-10}。
+
+［McDougall and Mauro（2007）］讨论了 Solaris 虚拟内存。［Love（2010）］和［Mauerer（2008）］描述了 Linux 虚拟内存技术。［McKusick et al.（2015）］描述了 FreeBSD 虚拟内存。
+\OSSection{10.13}{参考文献}
+{\small\setlength{\parindent}{0pt}
+\hangindent=2em [Carr and Hennessy (1981)]\quad W. R. Carr and J. L. Hennessy, “WSClock---A Simple and Effective Algorithm for Virtual Memory Management”, \textit{Proceedings of the ACM Symposium on Operating Systems Principles} (1981), pages 87--95.\par
+\hangindent=2em [Denning (1968)]\quad P. J. Denning, “The Working Set Model for Program Behavior”, \textit{Communications of the ACM}, Volume 11, Number 5 (1968), pages 323--333.\par
+\hangindent=2em [Love (2010)]\quad R. Love, \textit{Linux Kernel Development}, Third Edition, Developer's Library (2010).\par
+\hangindent=2em [Mauerer (2008)]\quad W. Mauerer, \textit{Professional Linux Kernel Architecture}, John Wiley and Sons (2008).\par
+\hangindent=2em [McDougall and Mauro (2007)]\quad R. McDougall and J. Mauro, \textit{Solaris Internals}, Second Edition, Prentice Hall (2007).\par
+\hangindent=2em [McKusick et al. (2015)]\quad M. K. McKusick, G. V. Neville-Neil, and R. N. M. Watson, \textit{The Design and Implementation of the FreeBSD UNIX Operating System--Second Edition}, Pearson (2015).\par
+\hangindent=2em [Russinovich et al. (2017)]\quad M. Russinovich, D. A. Solomon, and A. Ionescu, \textit{Windows Internals--Part 1}, Seventh Edition, Microsoft Press (2017).\par}
+\OSSection{10.14}{练习}
+\OSExercise{10.1}{什么情况会出现页面错误？描述当页面错误发生时操作系统采取的动作。}
+\OSExercise{10.2}{假设现有 $m$ 个帧（最初都是空的）和一个页面引用串，以供一个进程使用。该页面引用串的长度为 $p$，其中出现了 $n$ 个不同的页码。针对任何页面替换算法，回答以下问题：}
+\begin{enumerate}[nosep,leftmargin=4em,label=\alph*.]\item 缺页次数的下限是多少？\item 缺页次数的上限是多少？\end{enumerate}
+\OSExercise{10.3}{考虑以下页面替换算法。根据缺页率，将这些算法从“差”到“好”以五分制进行排名。将那些受到 Belady 异常影响的算法与那些没有受到影响的算法分开。}
+\begin{enumerate}[nosep,leftmargin=4em,label=\alph*.]\item LRU 替换\item FIFO 替换\item 最佳替换\item 两次机会替换\end{enumerate}

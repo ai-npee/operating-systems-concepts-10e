@@ -1,0 +1,37 @@
+\OSPage{130}
+\begingroup\emergencystretch=5em\relax
+\begin{OSCode}[xleftmargin=3em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+^{printf("I am a block");}
+\end{OSCode}
+\begin{enumerate}[start=2,leftmargin=1.3em,nosep]
+\item 对于 Swift 编程语言来说，任务是使用闭包来定义的，闭包类似于块，表达了一个自包含的功能单元。从语法上讲，Swift 闭包的编写方式与块相同，只是减去了前导插入符号。以下 Swift 代码段说明了为用户启动的类获取并发队列，并使用 \texttt{dispatch\_async()} 函数将任务提交到队列：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+let queue = dispatch_get_global queue
+  (QOS_CLASS_USER_INITIATED, 0)
+dispatch_async(queue, { print("I am a closure.") })
+\end{OSCode}
+在内部，GCD 的线程池由 POSIX 线程组成。GCD 根据应用需求和系统容量来动态调节线程数量，从而管理池。GCD 由 \texttt{libdispatch} 库实现，Apple 按 Apache Commons 许可发布了该库。它已被移植到 FreeBSD 操作系统。
+\end{enumerate}
+\OSSubsection{4.5.5}{Intel 线程构建模块}
+Intel 线程构建模块（Threading Building Block，TBB）是一个模板库，支持在 C++ 中设计并行应用程序。因为这是个库，它不需要特殊的编译器或语言支持。开发人员指定可以并行运行的任务，TBB 任务调度程序将这些任务映射到底层线程。此外，任务调度程序提供负载平衡和缓存感知，这意味着它将优先处理可能将数据存储在高速缓存中的任务，从而执行得更快。TBB 提供了一组丰富的功能，包括用于并行循环结构、原子操作和互斥锁定的模板。此外，它还提供并发数据结构，包括哈希映射、队列和向量，它可以作为 C++ 标准模板库数据结构的等效线程安全版本。
+
+以并行 \texttt{for} 循环为例。最初，假设有一个名为 \texttt{apply(float value)} 的函数对参数值执行操作。如果有一个包含浮点值的大小为 \texttt{n} 的数组 \texttt{v}，可以使用以下串行 \texttt{for} 循环将 \texttt{v} 的每个值传递给 \texttt{apply()} 函数：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+for (int i = 0; i < n; i++) {
+    apply(v[i]);
+}
+\end{OSCode}
+开发人员可以通过将数组 \texttt{v} 的不同区域分配给每个处理核，在多核系统上手动应用数据并行性（4.2.2节）。然而，这将实现并行性的技术与物理硬件紧密联系在一起，且必须针对每个特定架构上的处理核数量修改和重新编译算法。
+
+另一种方法是开发人员可以使用 TBB，它为需要两个值的模板提供了并行：
+\par\hspace{2em}\texttt{parallel\_for} (\textit{range body})\par
+\noindent 其中 \textit{range} 是指将被迭代的元素的范围（称为\textbf{迭代空间}），而 \textit{body} 指定将在元素的子范围上执行的操作。
+
+现在我们可以使用 TBB \texttt{parallel\_for} 模板重写上述串行 \texttt{for} 循环，如下所示：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+parallel_for(size_t(0),n,[=](size_t i){apply(v[i]);});
+\end{OSCode}
+\noindent 前两个参数指定迭代空间从0到 \texttt{n-1}（对应于数组 \texttt{v} 中的元素个数）。第三个参数是一个 C++ 的 lambda 函数，需要稍微解释一下。表达式 \texttt{[=](size\_t i)} 是参数 \texttt{i}，它假定迭代空间上的每个值（在这种情况下是从0到 \texttt{n-1}）。\texttt{i} 的每个值用于标识 \texttt{v} 中的哪个数组元素将作为参数传递给 \texttt{apply(v[i])} 函数。
+
+TBB 库将循环迭代分成单独的“块”，并创建许多对这些块进行操作的任务。（\texttt{parallel\_for} 函数允许开发人员根据需要手动指定块的大小。）TBB 还将创建多个线程并将任务分配给可用线程。这与 Java 的 fork-join 库非常相似。这种方法的优点是：它只需要开发人员确定哪些操作可以并行运行（通过指定 \texttt{parallel\_for} 循环），库管理将工作划分为并行运行的单独任务所涉及的细节。Intel TBB 具有在 Windows、Linux 和 macOS 上运
+\par\endgroup

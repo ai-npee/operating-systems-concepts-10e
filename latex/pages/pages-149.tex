@@ -1,0 +1,28 @@
+\OSPage{149}
+\begingroup\emergencystretch=5em\relax
+假设有以下4个进程，其 CPU 突发时间以毫秒计：
+
+\noindent\begin{minipage}[t]{.72\linewidth}\parindent=2em\indent 如果进程按给定时间到达就绪队列，而且需要给定执行时间，那么产生的抢占 SJF 调度如以下 Gantt 图所示：
+\resizebox{\linewidth}{!}{\input{pages/figures/p173-fig01.tex}}
+\end{minipage}\hfill\begin{minipage}[t]{.25\linewidth}\centering\footnotesize\setlength{\tabcolsep}{2pt}\begin{tabular}{ccc}进程&到达时间&突发时长\\\hline $P_1$&0&8\\$P_2$&1&4\\$P_3$&2&9\\$P_4$&3&5\end{tabular}\end{minipage}\par
+\noindent 进程 $P_1$ 在时间0开始，因为这时只有进程 $P_1$。进程 $P_2$ 在时间1到达，进程 $P_1$ 剩余时间（7ms）大于进程 $P_2$ 需要的时间（4ms），因此进程 $P_1$ 被抢占，而进程 $P_2$ 被调度。对于这个例子，平均等待时间为 $[(10-1)+(1-1)+(17-2)+(5-3)]/4=26/4=6.5\mathrm{ms}$。如果使用非抢占 SJF 调度，那么平均等待时间为7.75ms。
+\OSSubsection{5.3.3}{轮转调度}
+\textbf{轮转}（Round-Robin，RR）调度算法类似于 FCFS 调度，但是增加了抢占以切换进程。将一个较小时间单元定义为\textbf{时间配额}（time quantum）或\textbf{时间片}（time slice）。时间片的大小通常为10～100ms。就绪队列作为循环队列。CPU 调度程序循环整个就绪队列，为每个进程分配不超过一个时间片的 CPU。
+
+为了实现 RR 调度，我们再次将就绪队列视为进程的 FIFO 队列。新进程添加到就绪队列的尾部。CPU 调度程序从就绪队列中选择第一个进程，将定时器设置在一个时间片后中断，最后分派这个进程。
+
+接下来，有两种情况可能发生。进程的 CPU 突发可能小于1时间配额。对于这种情况，进程本身会自动释放 CPU。然后，调度程序接着处理就绪队列的下一个进程。如果当前运行进程的 CPU 突发大于一个时间配额，那么定时器会中断，进而中断操作系统。然后，进行上下文切换，再将进程加到就绪队列的尾部，接着 CPU 调度程序会选择就绪队列内的下一个进程。
+
+不过，采用 RR 策略的平均等待时间通常较长。假设有如下一组进程，到达时间都为0，CPU 突发以毫秒计：
+
+\noindent\begin{minipage}[t]{.72\linewidth}如果我们使用4ms 的时间配额，那么 $P_1$ 会执行最初的4ms。由于它还需要20ms，所以在第一个时间配额之后它会被抢占，而 CPU 就交给队列中的下一个进程。由于 $P_2$ 不需要4ms，所以在其时间配额用完之前就会退出。CPU 接着交给下一个进程，即进程 $P_3$。在每个进程都得到了一个时间配额之后，CPU 又交给了进程 $P_1$ 以便继续执行。\end{minipage}\hfill\begin{minipage}[t]{.25\linewidth}\centering\small\begin{tabular}{cc}进程&突发时长\\\hline $P_1$&24\\$P_2$&3\\$P_3$&3\end{tabular}\end{minipage}\par
+\noindent 因此，RR 调度结果如下：
+\input{pages/figures/p173-fig02.tex}
+\noindent 现在，我们计算这个调度的平均等待时间。$P_1$ 等待 $10-4=6\mathrm{ms}$，$P_2$ 等待4ms，而 $P_3$ 等待7ms。因此，平均等待时间为 $17/3=5.66\mathrm{ms}$。
+
+在 RR 调度算法中，没有进程被连续分配超过一个时间配额的 CPU（除非它是唯一可运行的进程）。如果进程的 CPU 突发超过一个时间配额，那么该进程会被抢占，并被放回到就绪队列。因此，RR 调度算法是抢占的。
+
+如果就绪队列有 $n$ 个进程，并且时间配额为 $q$，那么每个进程会得到 $1/n$ 的 CPU 时间，而且每次分得的时间不超过 $q$ 个时间单元。每个进程等待获得下一个 CPU 时间配额的时间不会超过 $(n-1)q$ 个时间单元。例如，如果有5个进程，并且时间配额为20ms，那么每个进程每100ms 会得到不超过20ms 的时间。
+
+RR 算法的性能很大程度取决于时间配额的大小。在一种极端情况下，如果时间配额很
+\par\endgroup

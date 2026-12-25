@@ -1,0 +1,22 @@
+\OSPage{30}
+\noindent Fedora、Debian、Slackware 和 Ubuntu。这些发行版在功能、实用程序、应用程序、硬件支持、用户界面和用途等方面不尽相同。例如，Red Hat Enterprise Linux 针对的是大企业的应用。PCLinuxOS 是一张 \textbf{live CD}，该操作系统可以从 CD-ROM 上直接引导并运行，而无须安装到系统硬盘。一种称为 PCLinuxOS Supergamer DVD 的 PCLinuxOS 是 LiveDVD，它包括图形驱动程序和游戏。游戏玩家只需从 DVD 启动即可在任何兼容系统上运行它。游戏玩家完成后，重新启动系统会将其重置为已安装的操作系统。您可以使用以下简单、免费的方法在 Windows（或其他）系统上运行 Linux：
+\begin{enumerate}[leftmargin=3.3em,itemsep=0pt,topsep=0pt]
+\item 从以下位置下载免费的 Virtualbox VMM 工具\\
+\url{https://www.virtualbox.org/}\\安装到系统。
+\item 选择根据 CD 等安装映像从头开始安装操作系统，或者选择可以从以下站点安装和运行更快的预构建操作系统映像\\
+\url{http://virtualboxes.org/images/}\\这些映像预装了操作系统和应用程序，包括多种 GNU/Linux。
+\item 在 Virtualbox 中启动虚拟机。
+\end{enumerate}
+\noindent 使用 Virtualbox 的替代方法是使用免费程序 Qemu（\url{http://wiki.qemu.org/Download/}），它包括 \texttt{qemu-img} 命令，用于将 Virtualbox 映像转换为 Qemu 映像以轻松导入它们。
+
+本书提供了一个 Ubuntu 版的 GNU/Linux 的虚拟机镜像。该镜像有 GNU/Linux 源码，也有软件开发工具。本书的有些例子以及第20章的具体样例，都会涉及这一 GNU/Linux 镜像。
+\OSSubsection{1.11.4}{BSD UNIX}
+与 Linux 相比，\textbf{BSD UNIX} 的历史要更长也更复杂。它开始于1978年，源自 AT\&T 的 UNIX。加利福尼亚大学伯克利分校发布了它的源码和二进制码，但它不是开源的，这是因为受到 AT\&T 版权的限制。BSD UNIX 的开发因 AT\&T 诉讼而缓慢，不过最终一个完全可用的、开源的 4.4 BSD-lite 于1994年得以发布。
+
+正如 Linux 一样，BSD UNIX 也有许多发布，如 FreeBSD、NetBSD、OpenBSD 和 DragonflyBSD 等。为了研究 FreeBSD 源码，只要下载感兴趣版本的虚拟机镜像，并从 Virtualbox 中引导即可，具体步骤与 Linux 相似，源码也一起发布，位于目录 \texttt{/usr/src} 下。内核源码在目录 \texttt{/usr/src/sys} 下。例如，为了查看 FreeBSD 内核有关虚拟内存实现的代码，可以阅读 \texttt{/usr/src/sys/vm} 中的文件。或者，可以在 \url{https://svnweb.freebsd.org} 在线查看源代码。
+
+与许多开源项目一样，该源代码由\textbf{版本控制系统}来管理，在本例中为“subversion”（\url{https://subversion.apache.org/source-code}）。版本控制系统允许用户将整个源代码树“拉”到他的计算机上，并将任何更改“推”回存储库以供他人“拉”。这些系统还提供其他功能，包括每个文件的完整历史记录和冲突解决功能，以防同时更改同一文件。另一个版本控制系统是 \textbf{git}，它用于 GNU/Linux 以及其他程序（\url{http://www.git-scm.com}）。
+
+Darwin 为 macOS 的核心内核组件，它是基于 BSD UNIX 的，也是开源的。该源码在 \url{http://www.opensource.apple.com} 上，每次 macOS 发布的开源组件都在该网站上，内核包的名称以“xnu”为开始。另外，Apple 也在 \url{http://connect.apple.com} 上提供了大量开发工具、文档和支持。
+\OSSubsection{1.11.5}{Solaris}
+\textbf{Solaris} 为 Sun Microsystems 的商用的、基于 UNIX 的操作系统。最初，SUN 的 \textbf{SunOS} 操作系统是基于 BSD UNIX 的。1991年，SUN 移到 AT\&T 的 System V UNIX。2005年，Sun 开源了 Solaris 的大部分代码，以作为 OpenSolaris 项目。不过，2009年，Sun 被 Oracle 收购，这一项目的前景就不明朗了。2005年的源码仍然还是可以通过源代码浏览器看到的，也可从 \url{http://src.opensolaris.org/source} 下载。

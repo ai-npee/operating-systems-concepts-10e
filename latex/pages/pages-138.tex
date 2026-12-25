@@ -1,0 +1,49 @@
+\OSPage{138}
+\begingroup\emergencystretch=5em\relax
+\begin{enumerate}[label=\alph*.,start=3,leftmargin=4.7em,nosep]
+\item 全局变量\item 堆栈内存
+\end{enumerate}
+\OSExercise{4.11}{在多处理器系统上采用多个用户级线程的多线程解决方案，比在单处理机系统上能够获得更好的性能吗？请给出解释。}
+\OSExercise{4.12}{第3章讨论了 Google 的 Chrome 浏览器，以及在单独进程中打开每个新网站的做法。如果 Chrome 设计成在单独线程中打开每个新网站，那么会有同样的好处吗？请给出解释。}
+\OSExercise{4.13}{有可能存在并发但不存在并行吗？请给出解释。}
+\OSExercise{4.14}{利用 Amdahl 定律计算加速增益。}
+\begin{itemize}[leftmargin=4.4em,nosep,label=\textbullet]
+\item 具有8个处理核或16个处理核，40\%的并行。
+\item 具有2个处理核或4个处理核，67\%的并行。
+\item 具有4个处理核或8个处理核，90\%的并行。
+\end{itemize}
+\OSExercise{4.15}{确定下列问题是任务并行性还是数据并行性：}
+\begin{itemize}[leftmargin=4.4em,nosep,label=\textbullet]
+\item 使用单独线程为集合中的每张照片生成缩略图。
+\item 并行转置矩阵。
+\item 一个网络应用程序，其中一个线程从网络读取，另一个线程写入网络。
+\item 4.5.2节所述的 fork-join 数组求和应用程序。
+\item 大中央调度系统。
+\end{itemize}
+\OSExercise{4.16}{具有两个双核处理器的系统有四个处理核可用于调度。这个系统有一个 CPU 密集型应用程序运行。在程序启动时，所有输入通过打开一个文件而读入。同样，在程序终止之前，所有程序输出结果都写入一个文件。在程序启动和终止之间，该程序为 CPU 密集型的。你的任务是通过多线程技术来提高这个应用程序的性能。}
+\noindent\hspace{3.25em}这个应用程序运行在采用一对一线程模型的系统中（每个用户线程映射到一个内核线程）。\par
+\begin{itemize}[leftmargin=4.4em,nosep,label=\textbullet]
+\item 你将创建多少个线程用于执行输入和输出？请给出解释。
+\item 你将创建多少个线程用于应用程序的 CPU 密集型部分？请给出解释。
+\end{itemize}
+\OSExercise{4.17}{考虑下面的代码段：}
+\begin{OSCode}[xleftmargin=5.25em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+pid_t pid;
+
+pid = fork();
+if (pid == 0) { /*child process */
+    fork();
+    thread_create(...);
+}
+fork();
+\end{OSCode}
+\begin{enumerate}[label=\alph*.,leftmargin=4.7em,nosep]
+\item 创建了多少个单独进程？\item 创建了多少个单独线程？
+\end{enumerate}
+\OSExercise{4.18}{如4.7.2节所述，Linux 并不区分进程和线程。相反，Linux 采用同样的方式对待它们。根据系统调用 \texttt{clone()} 的传递标志组合，一个任务可能类似于一个进程或一个线程。然而，其他操作系统（如 Windows）区别对待进程和线程。通常，对这类系统，每个进程的数据结构会包含同属该进程的多个线程的指针。比较内核的进程与线程的这两种建模方法。}
+\OSExercise{4.19}{如图4.23所示的程序采用 Pthreads API。该程序的 \texttt{LINE C} 和 \texttt{LINE P} 的输出分别是什么？}
+\OSExercise{4.20}{设有一个多核系统和一个多线程程序，该程序采用多对多线程模型来编写。设系统内的用户级线程数量大于处理核数量。讨论以下情况的性能影响。}
+\begin{enumerate}[label=\alph*.,leftmargin=4.7em,nosep]
+\item 分配给程序的内核线程数量小于处理核数量。
+\end{enumerate}
+\par\endgroup

@@ -1,0 +1,27 @@
+\OSPage{56}
+\noindent Linux 内核，以支持移动系统的特殊需求，例如电源管理。它还对内存管理和分配进行了更改，并添加了一种称为 binder 的新 IPC 形式（我们将在3.8.2.1节中介绍）。
+
+\noindent\colorbox{black!8}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\begin{center}\bfseries Windows 的 Linux 子系统\end{center}
+Windows 使用混合体系结构，该体系结构提供子系统来模拟不同的操作系统环境。这些用户模式子系统通过与 Windows 内核通信来提供实际服务。Windows 10 为 Linux 添加了一个 Windows 子系统，它允许本机 Linux 应用程序（指定为 ELF 二进制文件）在 Windows 10 上运行。典型的操作是用户启动 Windows 应用程序 \texttt{bash.exe}，它为用户提供了一个运行 Linux 的 \texttt{bash} 壳。在内部，WSL（Windows Subsystem for Linux）创建一个由 \texttt{init} 进程组成的 Linux 实例，进而创建运行 Linux 本机应用程序 \texttt{/bin/bash} 的 \texttt{bash} 壳。这些进程中的每一个都在 Windows 的 Pico 进程中运行。这个特殊的进程将本机 Linux 二进制文件加载到进程自己的地址空间中，从而提供了一个可以执行 Linux 应用程序的环境。
+
+Pico 进程与内核服务 LXCore 和 LXSS 通信以翻译 Linux 系统调用（如果可能的话，使用本机 Windows 系统调用）。当 Linux 应用程序进行没有 Windows 等效的系统调用时，LXSS 服务必须提供等效的功能。当 Linux 和 Windows 系统调用之间存在一对一关系时，LXSS 将 Linux 系统调用直接转发到 Windows 内核中的等效调用。在某些情况下，Linux 和 Windows 具有相似但不相同的系统调用。发生这种情况时，LXSS 将提供一些功能并将调用类似的 Windows 系统调用来提供其余功能。Linux \texttt{fork()} 提供了一个说明：Windows \texttt{CreateProcess()} 系统调用与 \texttt{fork()} 类似，
+
+\noindent\begin{minipage}[t]{.275\linewidth}\vspace{0pt}\sloppy 但不提供完全相同的功能。在 WSL 中调用 \texttt{fork()} 时，LXSS 服务会执行一些 \texttt{fork()} 的初始工作，然后调用 \texttt{CreateProcess()} 来完成剩下的工作。右图说明了 WSL 的基本行为。\end{minipage}\hfill\begin{minipage}[t]{.71\linewidth}\vspace{0pt}\centering\input{pages/figures/p080-wsl.tex}\end{minipage}
+\end{minipage}}\par
+\OSSection{2.9}{操作系统的构建与引导}
+可以专门为一种特定的机器配置、设计、编码和实现操作系统。然而，更常见的是，操作系统被设计为在具有各种外设配置的任何一类机器上运行。
+\OSSubsection{2.9.1}{操作系统的生成}
+最常见的是，计算机系统在购买时已经安装了操作系统。例如，你可以购买一台预装了 Windows 或 macOS 的新笔记本电脑。但假设你希望更换预装的操作系统或添加额外的操作系统，或者假设你购买了一台没有操作系统的计算机。在后一种情况下，你有几个选项可以在计算机上安装适当的操作系统并对其进行配置以供使用。
+
+如果从头开始生成（或构建）操作系统，则必须遵循以下步骤：
+
+\noindent\hspace*{2em}1）编写操作系统源代码（或获取以前编写的源代码）。
+
+\noindent\hspace*{2em}2）为将要运行的系统配置操作系统。
+
+\noindent\hspace*{2em}3）编译操作系统。
+
+\noindent\hspace*{2em}4）安装操作系统。
+
+\noindent\hspace*{2em}5）启动计算机及新的操作系统。

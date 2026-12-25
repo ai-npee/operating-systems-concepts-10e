@@ -1,0 +1,52 @@
+\OSPage{109}
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+echo "1395">/proc/pid
+cat /proc/pid
+command = [bash] pid = [1395] state = [1]
+\end{Verbatim}
+\noindent \texttt{echo} 命令将字符“\texttt{1395}”写入 \texttt{/proc/pid} 文件。你的内核模块将读取此值并存储其等效整数，因为它表示进程标识符。命令 \texttt{cat} 从 \texttt{/proc/pid} 读取，内核模块将从与 \texttt{pid} 值为1395的任务所关联的任务结构中检索这三个字段。
+
+\textbf{Ⅰ．写入 \texttt{/proc} 文件系统}
+
+在第2章的内核模块项目中，我们学习了如何从 \texttt{/proc} 文件系统中读取。现在我们介绍如何写入 \texttt{/proc}。将 \texttt{struct file\_operations} 中的字段 \texttt{.write} 设置为
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+.write=proc_write
+\end{Verbatim}
+\noindent 当对 \texttt{/proc/pid} 进行写操作时，就会导致调用图3.37的 \texttt{proc\_write()} 函数。
+
+\begin{sloppypar}\texttt{kmalloc()} 函数在内核中相当于用户级的 \texttt{malloc()} 函数，除了分配内核内存。\texttt{GFP\_KERNEL} 标志表示常规的内核内存分配。函数 \texttt{copy\_from\_user()} 将 \texttt{usr\_buf} 的内容（包含已写入 \texttt{/proc/pid} 的内容）复制到最近分配的内核内存。内核模块必须使用内核函数 \texttt{kstrtol()} 获取该值的整数等价，它具有原型\end{sloppypar}
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+int kstrtol(const char *str,unsigned int base,long *res)
+\end{Verbatim}
+\noindent 这会将 \texttt{str} 的等价字符存储为 \texttt{res} 的基数。
+
+最后，请注意通过调用 \texttt{kfree()} 将先前使用 \texttt{kmalloc()} 分配的内存返给内核。谨慎的内存管理（包括释放内存以防止内存泄漏）在开发内核级代码时至关重要。
+
+\textbf{Ⅱ．从 \texttt{/proc} 文件系统读取}
+
+\begin{sloppypar}一旦存储了进程标识符，从 \texttt{/proc/pid} 读取的任何内容都将返回命令的名称、进程标识符和状态。如3.1节所示，Linux PCB 由 \texttt{task\_struct} 结构表示，该结构位于头文件 \texttt{<linux/sched.h>}。给定进程标识符，函数 \texttt{pid\_task()} 返回关联的 \texttt{task\_struct}。该函数的签名如下所示：\end{sloppypar}
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+struct task_struct pid_task(struct pid *pid,enum pid_type type)
+\end{Verbatim}
+\begin{sloppypar}\noindent 内核函数 \texttt{find\_vpid (int pid)} 可以用来获取 \texttt{struct pid}，\texttt{PIDTYPE\_PID} 可以作为 \texttt{pid\_type}。\end{sloppypar}
+
+对于系统中的有效 \texttt{pid}，\texttt{pid\_task} 将返回其任务结构。然后，你可以显示命令、pid 和状态的值（你可能必须通读 \texttt{<linux/sched.h>} 中的任务结构，才能获得这些字段的名称）。
+
+如果 \texttt{pid\_task()} 没有传递一个有效的 \texttt{pid}，它返回 \texttt{NULL}。一定要执行适当错误检查，来检查这种情况。如果发生这种情况，与读取 \texttt{/proc/pid} 相关的内核模块函数应返回0。
+
+在源代码下载中，我们给出了 C 程序 \texttt{pid.c}，它为开始这个项目提供了一些基本的构建块。
+
+\noindent{\large\bfseries 项目3：用于生成任务列表的 Linux 内核模块}\par
+在这个项目中，你将编写一个内核模块，列出 Linux 系统中的所有当前任务。你将首先线性深度遍历任务。
+
+\textbf{Ⅰ：任务的线性迭代}
+
+内核通过宏 \texttt{for\_each\_process()} 很容易迭代系统的所有当前任务：
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+#include<linux/sched.h>
+struct task_struct *task;
+for_each_process(task){
+  /*on each iteration task points to the next task */
+}
+\end{Verbatim}
+\noindent 程序通过宏 \texttt{for\_each\_process()} 循环，可以显示 \texttt{task\_struct} 的各个字段。

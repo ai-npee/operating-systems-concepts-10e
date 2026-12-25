@@ -1,0 +1,9 @@
+\resizebox{.82\linewidth}{!}{\begin{tikzpicture}[x=.95cm,y=.8cm,font=\footnotesize]
+\foreach \x/\t in {0/0,1/1,2/2,3/dots,4/n}{\draw[fill=gray!32](\x*.7,1.55) rectangle (\x*.7+.7,2.02);\ifnum\x=3 \node at (\x*.7+.35,1.79){$\cdots$};\else\node at (\x*.7+.35,1.79){$T_{\t}$};\fi}
+\foreach \x/\s in {0/0,1.4/1,3.15/n,4.65/0,6/1,7.75/n}{\node[draw,minimum width=1.0cm,fill=gray!50] at (\x,.45){$\mathrm{core}_{\s}$};}
+\node at (2.35,.45){$\cdots$};\node at (6.9,.45){$\cdots$};
+\foreach \x in {0,1.4,3.15}{\draw[dashed,-{Stealth}] (1.58,1.55)--(\x,.7);}
+\foreach \x/\y/\lab in {4.65/0/3,4.65/1/2,4.65/2/1,4.65/3/0,6/0/1,6/1/0,7.75/0/2,7.75/1/1,7.75/2/0}{\draw[fill=gray!28] (\x-.36,1.25+\y*.47) rectangle (\x+.36,1.72+\y*.47);\node at (\x,1.485+\y*.47){$T_{\lab}$};}
+\foreach \x in {4.65,6,7.75}{\draw[dashed,-{Stealth}] (\x,1.25)--(\x,.7);}
+\node at (1.52,-.12){公共就绪队列};\node at (1.52,-.58){a）};\node at (6.03,-.12){每个核的运行队列};\node at (6.03,-.58){b）};
+\end{tikzpicture}}

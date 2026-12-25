@@ -1,0 +1,22 @@
+\OSPage{249}
+\OSExercise{}{法。通过例子来说明，多资源类型的银行家算法方案不能通过对每种资源类型单独地应用单种资源的银行家算法来实现。}
+\noindent\begin{minipage}[t]{.61\linewidth}\vspace{0pt}
+\OSExercise{8.27}{假设一个系统具有如下快照：\\采用银行家算法，确定如下每个状态是否不安全。如果状态是安全的，那么说明进程可以完成的顺序。否则，说明为什么状态是不安全的。\\a. $\mathrm{Available}=(2,\,2,\,2,\,3)$\\b. $\mathrm{Available}=(4,\,4,\,1,\,1)$\\c. $\mathrm{Available}=(3,\,0,\,1,\,4)$\\d. $\mathrm{Available}=(1,\,5,\,2,\,2)$}
+\OSExercise{8.28}{假设一个系统具有如下的快照：\\采用银行家算法，回答下面的问题：\\a. 通过进程可以完成执行的顺序说明系统处于安全状态。\\b. 当进程 $T_4$ 的请求为 $(2,\,2,\,2,\,4)$ 时，能否立即允许这一请求？}
+\end{minipage}\hfill\begin{minipage}[t]{.365\linewidth}\vspace{0pt}\centering{\fontsize{8.3bp}{11.2bp}\selectfont\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}&Allocation&Max\\\hline &$A\ B\ C\ D$&$A\ B\ C\ D$\\$T_0$&1 2 0 2&4 3 1 6\\$T_1$&0 1 1 2&2 4 2 4\\$T_2$&1 2 4 0&3 6 5 1\\$T_3$&1 2 0 1&2 6 2 3\\$T_4$&1 0 0 1&3 1 1 2\end{tabular*}\smallskip\par
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}&Allocation&Max&Available\\\hline &$A\ B\ C\ D$&$A\ B\ C\ D$&$A\ B\ C\ D$\\$T_0$&3 1 4 1&6 4 7 3&2 2 2 4\\$T_1$&2 1 0 2&4 2 3 2&\\$T_2$&2 4 1 3&2 5 3 3&\\$T_3$&4 1 1 0&6 3 3 2&\\$T_4$&2 2 2 1&5 6 7 5&\end{tabular*}}
+\end{minipage}\par
+\OSExercise{}{c. 当进程 $T_2$ 的请求为 $(0,\,1,\,1,\,0)$ 时，能否立即允许这一请求？\\d. 当进程 $T_3$ 的请求为 $(2,\,2,\,1,\,2)$ 时，能否立即允许这一请求？}
+\OSExercise{8.29}{死锁检测算法的乐观假设是什么？如何违背这个假设？}
+\OSExercise{8.30}{有一个单行道的桥，连接两个村庄：北村和南村。这两个村庄的农场主通过这个桥将收成送到附近城镇。如果北村和南村的农场主同时使用这个桥，那么就会死锁（假设农场主比较顽固，不愿后退）。采用信号量，设计一个算法以防止死锁。开始时，不必考虑饥饿（如只让向北的农场主使用桥而不让向南的农场主使用，或相反）。}
+\OSExercise{8.31}{修改习题8.30的解答，使其不会产生饥饿。}
+\OSSection{8.14}{编程题}
+\OSExercise{8.32}{采用 POSIX 同步，实现习题8.30的解决方案。特别地，利用单独线程代表北村和南村的农场主。一旦农场主在桥上，相关线程将睡眠一段随机时间，以代表穿越桥梁。设计程序，以便创建多个线程代表北村和南村的农场主。}
+\OSExercise{8.33}{在图8.7中，我们展示了一个动态获取锁的 \texttt{transaction()} 函数。在本书中，我们描述了这个函数如何在以一种避免死锁的方式获取锁时遇到困难。使用本书的源代码所提供的 \texttt{transaction()} 的 Java 实现，使用 \texttt{System.identityHashCode()} 方法对其进行修改，以便按顺序获取锁。}
+\OSSection{8.15}{编程项目}
+\noindent{\heiti\bfseries 银行家算法}\par
+对这个项目，你将编写一个多线程程序来实现银行家算法（见8.6.3节）。多个客户请求和释放银行资源。只有仍能使系统处于安全状态，银行家才会允许请求。会使系统处于非安全状态的请求将被拒绝。尽管描述该项目的代码示例是用 C 语言说明的，但你也可以使用 Java 来开发解决方案。
+
+\noindent{\heiti\bfseries 银行家}\par
+银行家分析来自 $n$ 个客户对 $m$ 个资源类型的请求，如8.6.3节所述。银行家将使用以下数据结构来跟踪资源：

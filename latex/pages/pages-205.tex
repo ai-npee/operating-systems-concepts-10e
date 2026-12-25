@@ -1,0 +1,41 @@
+\OSPage{205}
+\begingroup\emergencystretch=5em\relax
+\OSExercise{6.24}{在 6.7 节中，我们使用下图作为信号量的错误使用来解决临界区问题：}
+\begin{OSCode}
+    wait(mutex);
+        ...
+      critical section
+        ...
+    wait(mutex);
+\end{OSCode}
+解释为什么这是一个活性失败的例子。
+\OSExercise{6.25}{针对用于实现同一类型同步问题的解决方案而言，管程和信号量是等价的。请证明。}
+\OSExercise{6.26}{请解释为什么与管程相关的操作 \texttt{signal()} 不同于信号量的相应操作？}
+\OSExercise{6.27}{假设语句 \texttt{signal()} 只能作为一个管程函数的最后一条语句出现。针对这种情况，如何可以简化 6.7 节所述的实现。}
+\OSExercise{6.28}{假设一个系统有进程 $P_1$，$P_2$，$\cdots$，$P_n$，每个进程有一个不同的优先级数。写一个管程来为这些进程分配三个相同的打印机，分配顺序由优先级数来决定。}
+\OSExercise{6.29}{有一个文件被多个进程所共享，每个进程有一个不同的数。这个文件可被多个进程同时访问，且应满足如下的限制条件：所有访问文件的进程的数的和应小于 $n$。写一个管程，以协调这个文件的访问进程。}
+\OSExercise{6.30}{当管程内的条件变量被执行 \texttt{signal} 操作时，执行 \texttt{signal} 操作的进程要么继续执行，要么切换到另一被唤醒的进程。针对这两种可能，请论述上一习题会有何不同。}
+\OSExercise{6.31}{设计一个用于实现闹钟的管程算法，以便调用这个闹钟的程序能够延迟给定数量的时间单元（ticks）。你可以假设有一个硬件时钟定期调用管程内的函数 \texttt{tick()}。}
+\OSExercise{6.32}{讨论在实时系统中可以解决优先级反转问题的方法。并且讨论是否可以在同比共享调度程序的上下文中实施这些解决方案。}
+\OSSection{6.15}{编程题}
+\OSExercise{6.33}{假设需要管理某个类型的一定数量的资源。进程可以请求多个资源，在用完后会返回它们。例如，许多商用软件包提供给定数量的许可证，表示可以有多少个应用程序可以同时并发执行。当启动应用程序时，许可证数量减少。当终止应用程序时，许可证数量增加。当所有许可证都在使用，那么新的启动应用程序会被拒绝。只有现有应用程序退出并返回许可证，新的启动请求才被允许。}
+下面的程序代码用于管理一定数量的可用资源。资源的最大数量以及可用资源数量，按如下方式声明：
+\begin{OSCode}
+    #define MAX_RESOURCES 5
+    int available_resources = MAX_RESOURCES;
+\end{OSCode}
+当一个进程需要获取若干资源时，它调用函数 \texttt{decrease\_count()}：
+\begin{OSCode}
+    /*decrease available_resources by count resources */
+    /*return 0 if sufficient resources available, */
+    /*otherwise return -1 */
+    int decrease_count(int count) {
+      if (available_resources < count)
+        return -1;
+      else {
+        available_resources -= count;
+        return 0;
+      }
+    }
+\end{OSCode}
+\par\endgroup

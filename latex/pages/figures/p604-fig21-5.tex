@@ -1,0 +1,8 @@
+\resizebox{.78\linewidth}{!}{\begin{tikzpicture}[x=3mm,y=9mm,font=\small]
+\foreach \y/\a/\b in {2/63/32,0/31/0}{\draw (0,\y)rectangle(32,{\y+1.55});\node[anchor=south west,inner sep=0pt] at (0,{\y+1.6}){\a};\node[anchor=south east,inner sep=0pt] at (32,{\y+1.6}){\b};}
+\fill[black!35](20,0)rectangle(27,1.55);\fill[black!12](31,0)rectangle(32,1.55);
+\foreach \y in {0,2}{\foreach \i in {0,...,32}{\draw (\i,\y)--(\i,{\y+1.55});}}
+\node[draw,fill=white,minimum width=25mm] at(16,2.775){页面文件偏移};
+\node at(20.5,.775){T};\node at(21.5,.775){P};\node[draw,fill=white]at(24.5,.775){prot};
+\node[draw,fill=white,align=center]at(29,.775){页面\\文件};\node at(31.5,.775){V};
+\end{tikzpicture}}

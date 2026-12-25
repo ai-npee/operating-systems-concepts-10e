@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=9mm,y=8mm,font=\scriptsize,>=Stealth]
+\draw(0,3.9)--(10,3.9);\foreach\x in{0,2,4,6,8,10}\draw(\x,3.9)--++(0,.2);\foreach\x/\t in{1/0级索引,3/1级索引,5/2级索引,7/3级索引,9/偏移}\node[above]at(\x,3.9){\t};
+\foreach\x/\y/\t/\i in{1.70/.92/0级表/1,3.70/1.22/1级表/3,5.70/1.52/2级表/5,7.70/1.82/3级表/7}{\draw(\x,\y)rectangle++(.84,1.08);\filldraw[fill=gray!55](\x,\y+.22)rectangle++(.84,.22);\node[above]at(\x+.42,\y+1.08){\t};\draw[->,dashed](\i,3.9)|-(\x,\y+.33);}
+\node[anchor=east,align=center]at(1.07,.9){TTBR\\寄存器};\draw[->](1.04,.92)--(1.70,.92);
+\foreach\x/\y in{2.54/1.25,4.54/1.55,6.54/1.85,8.54/2.15}\draw[->](\x,\y)--++(1.16,0);
+\foreach\x/\t/\y in{4.9/1GB域/1.55,7.0/2MB域/1.85}{\node[draw,minimum height=5.5mm,minimum width=7mm](block) at(\x,.56){\t};\draw[->](\x,\y)--(block);}
+\node[draw,minimum width=7mm,minimum height=5.5mm,anchor=west](last)at(9.7,2.4){4KB页};\draw[->,dashed](9,3.9)|-(last.west);
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+\OSPage{540}
+\OSSection{20.6}{内存管理}
+Linux 内存管理有两个组件。第一个组件按页面、页面组和小块 RAM 来分配和释放物理内存。第二个组件处理虚拟内存，这是映射到运行进程地址空间内的内存。本节首先描述这两个组件，然后分析为响应系统调用 \texttt{exec()} 而将新程序的可加载部分导入进程虚拟内存的机制。
+\OSSubsection{20.6.1}{物理内存的管理}
+由于特定硬件限制，Linux 将物理内存分为 4 个不同\textbf{区域}（zone）：
+\begin{OSBullets}\item \texttt{ZONE\_DMA}\item \texttt{ZONE\_DMA32}\item \texttt{ZONE\_NORMAL}\item \texttt{ZONE\_HIGHMEM}\end{OSBullets}
+这些区域与架构相关。例如，对于 Intel x86-32 架构，有些 ISA（Industry Standard Architecture，行业标准架构）设备只能通过 DMA 访问较低的 16MB 物理内存。在这些系统上，物理内存的前 16MB 包括 \texttt{ZONE\_DMA}。其他系统上，尽管支持 64 位地址，但某些设备只能访问前 4GB 的物理内存。在这类系统上，物理内存的前 4GB 包括 \texttt{ZONE\_DMA32}。\texttt{ZONE\_HIGHMEM}（高内存）指的是尚未映射到内核地址空间的物理内存。例如，对于 32 位 Intel 架构（其中 $2^{32}$ 提供了 4GB 的地址空间），内核映射到地址空间的前 896MB，剩余的内存称为高内存并从 \texttt{ZONE\_HIGHMEM} 中分配。最后，\texttt{ZONE\_NORMAL} 包括其他一切，即正常的映射页面。一个架构是否具有给定的区域取决于其约束。现代 64 位架构（如 Intel x86-64）有小的 16MB \texttt{ZONE\_DMA}（用于旧设备），其余所有内存都是 \texttt{ZONE\_NORMAL}，没有高内存。
+
+Intel x86-32 架构内存区域和物理地址的关系如图 20.3 所示。内核为每个区域维护一个空闲页面列表。当物理内存请求到达时，内核使用适当的区域来满足请求。
+
+Linux 内核的主要物理内存管理器是\textbf{页面分配器}（page allocator）。每个区域都有自己的分配器，负责分配和释放所有物理页面，并且能够根据请求分配连续的物理页面。分配器使用伙伴系统（见 10.8.1 节）来跟踪可用的物理页面。通过这个方案，可分配内存的相邻单元被配对在一起（因此得名）。每个可分配内存区域都有一个与之相邻的伙伴。每当两个可分配的伙伴被释放时，就会结合并形成一个更大的区域，即\textbf{伙伴堆}（buddy heap）。如果这个更大的区域也有一个伙伴，就会结合起来以形成一个还要大的空闲区域。反之，如果一个小内存请求不能通过分配现有小的空闲区域来满足，则一个更大的空闲区域会被分成两个伙伴以满足请求。Linux 采用单独的链表来记录每个可分配大小的空闲内存区域。对于 Linux，这种机制可分配的最小单位是单个物理页面。图 20.4 显示了伙伴堆分配的一个例子，需要分配一个 4KB 的区域，但最小的可用区域是 16KB，因此该区域被递归分解，直到获得所需大小的一块。
+
+\noindent\begin{minipage}[c]{.47\linewidth}\centering\resizebox{\linewidth}{!}{\begin{tabular}{|c|c|}\hline 区域&物理内存\\\hline \texttt{ZONE\_DMA}&$<$16MB\\\hline \texttt{ZONE\_NORMAL}&16$\sim$896MB\\\hline \texttt{ZONE\_HIGHMEM}&$>$896MB\\\hline\end{tabular}}\OSFigCaption{20.3}{Intel x86-32 架构内存区域和物理地址的关系}\end{minipage}\hfill
+\begin{minipage}[c]{.47\linewidth}\centering\input{pages/figures/p564-fig20-4}\OSFigCaption{20.4}{伙伴系统的内存拆分}\end{minipage}\par
+最终，Linux 内核的所有内存分配要么是静态的，由驱动程序在系统启动时保留一个连续的内存区域；要么是动态的，由页面分配器完成。但是，内核函数不必使用基本分配器来保

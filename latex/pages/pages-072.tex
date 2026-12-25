@@ -1,0 +1,27 @@
+\OSPage{72}
+\noindent\colorbox{black!8}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\begin{OSBullets}
+\item 全局数据段分为不同部分，用于初始化的数据和未初始化的数据。
+\item 一个单独部分用于传递参数 \texttt{argc} 和 \texttt{argv} 到 \texttt{main()} 函数。
+\end{OSBullets}
+\begin{center}\input{pages/figures/p096-c-layout.tex}\end{center}
+GNU 命令 \texttt{size} 可用于确定一些部分的大小（以字节为单位）。假设上面 C 程序的可执行文件的名称是 \texttt{memory}，下面是输入命令 \texttt{size memory} 所生成的输出
+
+{\small\ttfamily\begin{tabular}{llllll}text&data&bss&dec&hex&filename\\1158&284&8&1450&5aa&memory\end{tabular}\par}
+\texttt{data} 段是指初始化的数据，\texttt{bss} 是指已初始化的数据。（\texttt{bss} 是一个历史术语，指由符号开始的块。）\texttt{dec} 和 \texttt{hex} 值是以十进制和十六进制分别表示的三个部分的总和。
+\end{minipage}}\par
+\OSSubsection{3.1.3}{进程控制块}
+\noindent\begin{minipage}[t]{.817\linewidth}\vspace{0pt}\hspace*{2em}操作系统内的每个进程表示，都采用\textbf{进程控制块}（Process Control Block，PCB），也称为\textbf{任务控制块}（task control block）。图3.3给出了一个 PCB 的例子。它包含许多与某个特定进程相关的信息：
+\begin{OSBullets}
+\item 进程状态（process state）。状态可以包括新建、就绪、运行、等待、停止等。
+\item 程序计数器（program counter）。计数器表示进程将要执行的下个指令的地址。
+\item CPU 寄存器（CPU register）。根据计算机体系结构的不同，寄存器的类型和数量也会不同。它们包括累加器、索引寄存器、堆栈指针、通用寄存器和其他条件码信息寄存器。在发生中断时，这些状态信息与程序计数器需要一起保存，以便进程在被重新调度后可以继续正确执行。
+\end{OSBullets}
+\end{minipage}\hfill\begin{minipage}[t]{.16\linewidth}\vspace{0pt}\centering\input{pages/figures/p096-fig03.tex}\OSFigCaption{3.3}{进程控制块（PCB）}\end{minipage}\par
+\begin{OSBullets}
+\item CPU 调度信息（CPU-scheduling information）。这类信息包括进程优先级、调度队列的指针和其他调度参数（第5章讨论进程调度）。
+\item 内存管理信息（memory-management information）。根据操作系统使用的内存系统，这类信息可以包括基址和界限寄存器的值、页表或段表（将在第9章讨论）。
+\item 记账信息（accounting information）。这类信息包括 CPU 时间、实际使用时间、时间期限、记账数据、作业或进程数量等。
+\item I/O 状态信息（I/O status information）。这类信息包括分配给进程的 I/O 设备列表和打开文件列表等。
+\end{OSBullets}
+\noindent 简而言之，PCB 用作启动或重新启动进程所需的所有数据以及一些记账信息的存储仓库。

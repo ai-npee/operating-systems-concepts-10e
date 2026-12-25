@@ -1,0 +1,12 @@
+\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\node at (1.0,3.65){$P_0$};\node at (5.3,3.65){$P_1$};
+\node at (1.2,3.15){pid\_t child = fork（）；};\node at (5.6,3.15){pid\_t child = fork（）；};
+\draw[->,thick](-.22,3.2)--(-.22,.2)node[midway,above,rotate=90]{时间};
+\draw[->,thick](1.0,2.92) to[out=-80,in=170](2.35,2.10);
+\draw[->,thick](5.55,2.92) to[out=-90,in=10](4.43,2.10);
+\node[align=center] at (.59,2.4){请求\\pid};\node[align=center] at (5.95,2.4){请求\\pid};
+\node at (3.53,1.8){next\_available\_pid = 2615};
+\draw[->,thick](3.0,1.58) to[out=-95,in=5](1.0,.69);\draw[->,thick](3.98,1.58) to[out=-85,in=175](5.7,.69);
+\node[align=center] at (.86,1.25){返回\\2615};\node[align=center] at (5.84,1.25){返回\\2615};
+\node at (1.05,.35){child = 2615};\node at (5.55,.35){child = 2615};
+\end{tikzpicture}}\par\OSFigCaption{6.2}{分配pid时的竞争条件}

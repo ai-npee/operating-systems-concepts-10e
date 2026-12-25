@@ -1,0 +1,9 @@
+\resizebox{.83\linewidth}{!}{\begin{tikzpicture}[x=.76cm,y=.72cm,font=\small]
+\fill[black!24](-3.5,2.00)rectangle(-.08,2.96);\fill[black!24](-3.5,.20)rectangle(-.08,1.16);
+\node at (-2.99,2.48){CPU};\node at (-1.50,2.72){用户程序};\node at (-1.50,2.22){I/O中断处理};
+\node[align=center] at (-3.02,.68){I/O\\设备};\node at (-1.5,.92){空闲};\node at (-1.5,.41){转移};
+\draw (0,.15)rectangle(7.75,3.05);
+\draw[semithick] (.24,2.76)--(2.57,2.76)--(2.57,2.23)--(2.97,2.23)--(2.97,2.76)--(6.56,2.76)--(6.56,2.23)--(6.97,2.23)--(6.97,2.76)--(7.75,2.76);
+\draw[semithick] (.24,.84)--(.93,.84)--(.93,.29)--(2.18,.29)--(2.18,.84)--(4.91,.84)--(4.91,.29)--(6.18,.29)--(6.18,.84)--(7.75,.84);
+\def\OSIOrequest{I/O请求}\foreach \x/\lbl in {.58/\OSIOrequest,2.19/转移完成,2.57/中断信号,2.97/中断处理,4.53/\OSIOrequest,6.18/转移完成,6.56/中断信号,6.97/中断处理}{\draw (\x,.15)--(\x,3.22);\node[rotate=-90,anchor=west,fill=black!23,minimum width=12mm,inner sep=1pt,font=\scriptsize] at (\x+.14,.13){\lbl};}\node at (8.16,1.71){$\cdots$};
+\end{tikzpicture}}

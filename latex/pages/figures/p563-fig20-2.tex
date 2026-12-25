@@ -1,0 +1,5 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\small,x=1cm,y=.68cm,line width=.55pt]
+\draw(0,0) rectangle (5.8,4); \foreach \y in {1,2,3}{\draw(0,\y)--(5.8,\y);}
+\foreach \y/\t in {3.5/上半部中断处理程序,2.5/下半部中断处理程序,1.5/内核系统服务程序（抢占式）,0.5/用户模式程序（抢占式）}{\node[anchor=west] at (.1,\y){\t};}
+\draw(6.4,0)--(6.85,0)--(6.85,3.48)--(7.05,3.48)--(6.625,4)--(6.2,3.48)--(6.4,3.48)--cycle;
+\node[rotate=90] at (6.625,1.97){优先级递增};\end{tikzpicture}}

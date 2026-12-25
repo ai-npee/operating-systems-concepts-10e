@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=9.5mm,y=6.55mm,>=Stealth,edge/.style={->,line width=.45pt},thread/.style={ellipse,draw,minimum width=6.8mm,minimum height=3.8mm,inner sep=.3pt,font=\scriptsize},resource/.style={rectangle,draw,minimum width=4.8mm,minimum height=3.7mm,inner sep=0pt,fill=gray!55,font=\scriptsize},lab/.style={font=\scriptsize,above,inner sep=1pt}]
+\def\th#1#2#3{\node[thread](t#1) at (#2,#3){$T_{#1}$};}
+\def\rs#1#2#3#4{\node[resource](r#1) at (#2,#3){#4};\node[lab]at(r#1.north){$R_{#1}$};}
+\def\ed#1#2{\draw[edge](#1)--(#2);}
+\draw(0,0)rectangle(12,13.2); \draw (6,0)--(6,13.2) (0,4.15)--(12,4.15) (0,8.5)--(12,8.5);
+\foreach\x/\y/\lbl in {.21/12.75/a,6.21/12.75/b,.21/8.05/c,6.21/8.05/d,.21/3.72/e,6.21/3.72/f}{\node[anchor=west,font=\scriptsize]at(\x,\y){\lbl)};}
+\begin{scope}[shift={(0,8.5)}]
+\th1{1.73}{.92}\th2{3.0}{.92}\th3{4.28}{.92}\rs1{2.30}{2.75}{$\bullet$}\rs2{3.66}{2.75}{$\bullet$}
+\ed{r1}{t1}\ed{t1}{r2}\ed{r2}{t2}\ed{t3}{r2}
+\end{scope}
+\begin{scope}[shift={(6,8.5)}]
+\th1{1.70}{3.67}\th3{4.40}{3.67}\th2{3.08}{.64}\rs1{1.54}{2.1}{$\bullet$}\rs2{3.08}{2.1}{$\bullet$}\rs3{4.59}{2.1}{$\bullet$}
+\ed{r1}{t1}\ed{t1}{r3}\ed{r3}{t3}\ed{r2}{t2}\ed{t2}{r3}\draw[edge](t3.north west)..controls(.4,5.0)and(.7,3.9)..(r1.north west);
+\end{scope}
+\begin{scope}[shift={(0,4.15)}]
+\rs1{1.64}{2.8}{$\bullet\!\bullet$}\rs2{4.19}{2.8}{$\bullet\!\bullet$}\th1{1.63}{1.16}\th2{3.0}{1.16}\th3{4.19}{1.16}
+\ed{t1}{r1}\ed{r1}{t2}\ed{r2}{t2}\ed{r2}{t3}\draw[edge](r1.north east)..controls(4.8,4.7)and(5.65,4.05)..(t3.north east);\draw[edge](t1.south east)..controls(2.7,-.5)and(3.7,.7)..(r2.south west);
+\end{scope}
+\begin{scope}[shift={(6,4.15)}]
+\rs1{1.29}{2.19}{$\bullet\!\bullet$}\rs2{4.6}{2.19}{$\bullet\!\bullet$}\th1{2.15}{3.46}\th2{3.55}{3.46}\th3{2.15}{1.09}\th4{3.55}{1.09}
+\ed{r1}{t1}\ed{r1}{t2}\ed{t2}{r2}\ed{r2}{t4}\ed{t3}{r1}\ed{t4}{r1}\draw[edge](t1.north)..controls(3.65,4.55)and(4.84,4.30)..(r2.north east);\draw[edge](r2.south)..controls(3.83,-.10)and(2.82,-.04)..(t3.south east);
+\end{scope}
+\begin{scope}
+\rs1{1.45}{2.27}{$\bullet\!\bullet$}\rs2{4.64}{2.27}{$\bullet\!\bullet$}\th1{2.29}{3.44}\th2{3.65}{3.44}\th3{2.29}{.98}\th4{3.65}{.98}
+\ed{r1}{t1}\ed{r1}{t3}\ed{t1}{r2}\ed{t3}{r2}\ed{r2}{t2}\ed{r2}{t4}\draw[edge](t4.south)..controls(2.26,-.05)and(1.41,.62)..(r1.south);
+\end{scope}
+\begin{scope}[shift={(6,0)}]
+\rs1{1.36}{2.13}{$\bullet$}\rs2{2.98}{2.13}{$\bullet\!\bullet$}\rs3{4.64}{2.13}{$\bullet\!\bullet$}\th1{2.26}{3.40}\th2{3.65}{3.40}\th3{2.26}{.80}\th4{3.65}{.80}
+\ed{r1}{t1}\ed{t1}{r2}\ed{r2}{t2}\ed{r3}{t2}\ed{t3}{r1}\ed{r2}{t3}\ed{r2}{t4}\ed{r3}{t4}
+\end{scope}\end{tikzpicture}

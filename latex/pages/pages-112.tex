@@ -1,0 +1,45 @@
+\OSPage{112}
+\begin{sloppypar}也许从链表中删除所有元素的最简单方法是在遍历链表时删除每个元素。宏 \texttt{list\_for\_each\_entry\_safe()} 与宏 \texttt{list\_for\_each\_entry()} 的功能很像，只不过它需要一个额外参数，用于维护删除条目的 \texttt{next} 指针的值（这对于维护列表结构是必要的）。下面的代码示例说明了这个宏：\end{sloppypar}
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+struct color *ptr, *next;
+
+list_for_each_entry_safe(ptr,next,&color_list,list){
+    /*on each iteration ptr points */
+    /*to the next struct color */
+    list_del(&ptr->list);
+    kfree(ptr);
+}
+\end{Verbatim}
+\noindent 请注意，在删除每个元素之后需要调用 \texttt{kfree()}，以将以前用 \texttt{kmalloc()} 分配的内存返回给内核。
+
+\textbf{第一部分：作业}
+
+在模块入口点，创建一个包含4个 \texttt{struct color} 元素的链表。遍历链表并且将其内容输出到内核日志缓冲区。调用 \texttt{dmesg} 命令以确保在加载内核模块之后正确地构造了链表。
+
+在模块退出点，从链表中删除元素，并且将空闲内存返回给内核。另外，调用 \texttt{dmesg} 命令以检查在模块卸载时该链表已被删除。
+
+\textbf{第二部分：参数传递}
+
+项目的这一部分涉及将参数传递给内核模块。该模块使用该参数作为初始值，并生成 Collatz 序列，参见编程题3.21。
+
+\textit{传递参数到内核模块}
+
+参数可以在加载时传递到内核模块。例如，如果内核模块的名称是 \texttt{collatz}，可以将初始值15传递给内核参数 \texttt{start}，如下所示：
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+sudo insmod collatz.ko start=15
+\end{Verbatim}
+\noindent 内核模块使用以下代码将 \texttt{start} 作为参数声明：
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+#include<linux/moduleparam.h>
+
+static int start=25;
+
+module_param(start,int,0);
+\end{Verbatim}
+宏 \texttt{module\_param()} 用于建立变量作为内核模块的参数。\texttt{module\_param()} 提供了三个参数：参数名称、类型，以及文件权限。由于没有使用文件系统来访问参数，因此我们不关心权限并使用默认值0。请注意，与 \texttt{insmod} 命令一起使用的参数名称必须与相关内核参数的名称匹配。最后，如果在使用 \texttt{insmod} 加载期间没有为模块参数提供值，则使用默认值（在本例中为25）。
+
+\textbf{第三部分：作业}
+
+设计一个名为 \texttt{collatz} 的内核模块，将初始值作为模块参数传递给它。然后，当模块加载时，模块将生成序列，并将其存储在内核链表中。存储序列后，模块将遍历列表，并将内容输出到内核日志缓冲区。使用 \texttt{dmesg} 命令确保在加载模块后正确生成序列。
+
+在模块退出点，删除列表的内容并将空闲内存返回给内核。同样，一旦内核模块被卸载，使用 \texttt{dmesg} 检查列表是否已被删除。

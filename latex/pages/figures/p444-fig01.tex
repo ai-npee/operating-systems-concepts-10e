@@ -1,0 +1,6 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[>=stealth,b/.style={draw,align=center,minimum height=4.3mm,font=\scriptsize},x=8mm,y=8mm]
+\node[b](a) at(0,0){文件系统接口};\node[b](b) at(0,-1){VFS接口};\draw[->](a)--(b);
+\foreach \x/\i/\t in {-2.2/1/本地文件系统,0/2/本地文件系统,2.2/3/远程文件系统}{\ifnum\i=2\def\k{2}\else\def\k{1}\fi\node[b](n\i)at(\x,-2.45){\t\\类型\k};\draw[->](b.south)--(0,-1.55)-|(n\i.north);}
+\foreach \x/\i in {-2.2/1,0/2}{\draw[fill=black!30](\x-.4,-3.6)--(\x-.4,-4.35)arc[start angle=180,end angle=360,x radius=3.2mm,y radius=1.1mm]--(\x+.4,-3.6);\draw[fill=black!20](\x,-3.6)ellipse(.4 and .12);\node[font=\scriptsize]at(\x,-4){磁盘};\draw[->](n\i.south)--(\x,-3.45);}
+\draw[->](n3.south)--(2.2,-3.52);\draw[fill=black!55](1.55,-4.15)--(2.35,-3.74)--(2.18,-4.12)--(2.93,-3.9)--(1.95,-4.4)--(2.12,-4.02)--cycle;\node[font=\scriptsize]at(2.2,-4.6){网络};
+\end{tikzpicture}}

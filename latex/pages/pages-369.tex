@@ -1,0 +1,23 @@
+\OSPage{369}
+有关 PCIe 的详细信息，请访问 https://pcisig.com。有关 ACPI 的更多信息，请参阅 http://\allowbreak www.acpi.info。
+
+将 FUSE 用于用户模式文件系统可能产生性能问题。对这些问题的分析，请参见 https://\allowbreak www.usenix.org/conference/fast17/technical-sessions/presentation/vangoor。
+\OSSection{12.10}{参考文献}
+{\small\noindent [Hennessy and Patterson（2012）]\quad J. Hennessy and D. Patterson, \textit{Computer Architecture: A Quantitative Approach}, Fifth Edition, Morgan Kaufmann（2012）.\par
+\noindent [Intel（2011）]\quad \textit{Intel 64 and IA-32 Architectures Software Developer's Manual, Combined Volumes: 1, 2A, 2B, 3A and 3B.} Intel Corporation（2011）.\par}
+\OSSection{12.11}{练习}
+\OSExercise{12.1}{给出将功能放在设备控制器而不是内核中的三个优点和三个缺点。}
+\OSExercise{12.2}{12.2节的握手示例使用了两个位：忙位和命令就绪位。是否可以仅用一位来实现这种握手？如果是，请描述协议。如果不是，请解释为什么一位不够。}
+\OSExercise{12.3}{为什么系统会使用中断驱动的 I/O 来管理单个串行端口，而使用轮询 I/O 来管理前端处理器（如终端集中器）？}
+\OSExercise{12.4}{如果处理器在 I/O 完成之前多次迭代忙等待循环，轮询 I/O 完成可能浪费大量 CPU 周期。但是如果 I/O 设备准备好服务，轮询比捕获和分派中断更有效。描述一种结合 I/O 设备服务的轮询、睡眠和中断的混合策略。对于这三种策略中的每一种（纯轮询、纯中断、混合），描述一种计算环境，使采用该策略比其他任何一种策略都更加有效。}
+\OSExercise{12.5}{DMA 如何提高系统并发性？它如何使得硬件设计更加复杂？}
+\OSExercise{12.6}{为什么随着 CPU 速度的增加，扩展系统总线和设备速度很重要？}
+\OSExercise{12.7}{在流操作中，区分驱动程序端和流模块。}
+\OSSection{12.12}{习题}
+\OSExercise{12.8}{当源自不同设备的多个中断一起出现时，可以使用优先级方案来确定中断服务的顺序。当为不同中断赋予优先级时，讨论需要考虑什么问题。}
+\OSExercise{12.9}{支持内存映射 I/O 到设备控制寄存器的优点和缺点是什么？}
+\OSExercise{12.10}{考虑以下单用户 PC 的 I/O 场景：\\a. 用于图形用户界面的鼠标。\\b. 多任务操作系统的磁带驱动器（假定没有设备预分配）。\\c. 包含用户文件的磁盘驱动器。\\d. 与总线直接相连并且通过内存映射 I/O 访问的显卡。\\对于以上各种场景，你设计的操作系统如何采用缓冲、假脱机、缓存，或多种技术的组合？你会采用轮询检测 I/O 还是中断驱动 I/O？请给出你的选择理由。}
+\OSExercise{12.11}{对于大多数的多道程序系统，用户程序通过虚拟地址来访问内存，而操作系统采用原始物理地址来访问内存。对于由用户启动且由操作系统执行的 I/O 操作，这种设计意味着什么？}
+\OSExercise{12.12}{与处理中断相关的各种性能开销是多少？}
+\OSExercise{12.13}{描述应该采用阻塞 I/O 的三种情况。描述应该采用非阻塞 I/O 的三种情况。为什么不只实现非阻塞 I/O 而让进程忙等直到设备就绪？}
+\OSExercise{12.14}{通常，当设备 I/O 完成时，单个中断会被触发，并被主机处理器适当处理。然而，在}

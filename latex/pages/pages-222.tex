@@ -1,0 +1,21 @@
+\OSPage{222}
+\begingroup\emergencystretch=5em\relax
+\noindent 分保护共享数据。此外，由于临界区编译器指令的行为很像互斥锁，当有两个或更多的临界区时死锁仍然可能发生。
+\OSSubsection{7.5.3}{函数式编程语言}
+著名的编程语言（如 C、C\texttt{++}、Java 和 C\#）称为\textbf{命令式}（imperative）或\textbf{过程式}（procedural）语言。命令式语言用于实现基于状态的算法。采用这些语言，算法流程对执行正确是至关重要的，并且状态采用变量和其他数据结构来表示。当然，程序状态是可变的，因为变量可以在不同时间被分配不同的值。
+\par 随着多核系统的并发与并行编程的日益重要，\textbf{函数式}（functional）编程语言也更受关注，它的编程不同于命令式语言的编程。命令式与函数式语言的根本区别在于函数式语言并不维护状态。也就是说，一旦一个变量被定义和赋了一个值，它的值是不可变的，即不能被修改。由于函数式语言不允许可变状态，它们不需要关心诸如竞争条件和死锁等问题。本质上，本章讨论的大多数问题在函数式语言中都是不存在的。
+\par 现在已经有多种函数式语言，这里我们简要提及两种：Erlang 和 Scala。由于 Erlang 支持并发并且容易开发可在并行系统上运行的应用程序，因此它已引起了极大的关注。Scala 是一个函数式语言，也是一个面向对象语言。其实，Scala 的大部分语法类似于流行的面向对象语言 Java 和 C\#。对 Erlang、Scala 以及函数式语言的更多细节感兴趣的读者，可参考本章末尾的参考文献。
+\OSSection{7.6}{本章小结}
+\begin{OSBullets}
+\item 进程同步的经典问题包括有界缓冲区、读者--作者和哲学家就餐问题。可以使用第 6 章所述工具，包括互斥锁、信号量、监视器和条件变量，来开发这些问题的解决方案。
+\item Windows 使用调度程序对象和事件来实现进程同步工具。
+\item Linux 使用多种方法来防止竞争条件，包括原子变量、自旋锁和互斥锁等。
+\item POSIX API 提供互斥锁、信号量和条件变量。POSIX 提供了两种形式的信号量：命名的和无名的。多个不相关的进程可以通过简单地引用名称来轻松访问同名信号量。无名信号量不能轻易共享，并且需要将信号量放置在共享内存区域中。
+\item Java 具有丰富的类库和 API 以用于同步。可用工具包括管程（在语言级别提供）、重入锁、信号量和条件变量（API 支持）等。
+\item 解决临界区问题的其他方法包括：事务内存、OpenMP 和函数式语言。函数式语言特别有趣，因为它们提供了与过程式语言不同的编程范式。与过程式语言不同，函数式语言并不维护状态，因此通常不受竞争条件和临界区的影响。
+\end{OSBullets}
+\OSSection{7.7}{推荐读物}
+Windows 同步的详细信息，可以参见［Solomon and Russinovich（2000）］。［Love（2010）］描述了 Linux 内核中的同步。［Hart（2005）］描述了使用 Windows 的线程同步。［Breshears（2009）］和［Pacheco（2011）］详细介绍了与并行编程相关的同步问题。有关使用 OpenMP 的详细信息，请访问 http://openmp.org。［Oaks（2014）］和［Goetz et al.（2006）］比较了 Java 的传统同步和基于 CAS 的策略。
+\OSSection{7.8}{参考文献}
+{\small\noindent [Breshears (2009)] \quad C. Breshears, \textit{The Art of Concurrency}, O’Reilly \& Associates (2009).\par\noindent [Goetz et al. (2006)] \quad B. Goetz, T. Peirls, J. Bloch, J. Bowbeer, D. Holmes, and D. Lea, \textit{Java Concurrency in Practice}, Addison-Wesley (2006).\par}
+\par\endgroup

@@ -1,0 +1,28 @@
+\OSPage{392}\noindent\hspace*{3.4em}独的目录以包含文件来解决这个问题。目录通过名称列出文件，并包括文件的磁盘位置、长度、类型、所有者、创建时间、上次使用时间等。
+\begin{OSBullets}
+\item 树形目录是对两级目录的扩展。树形目录允许用户创建子目录来组织文件。无环图目录允许共享子目录和文件，但是使得搜索和删除变得更为复杂。一般图结构在共享文件和目录时具有完全的灵活性，但是有时需要采用垃圾收集以恢复未使用的磁盘空间。
+\item 远程文件系统在可靠性、性能和安全性方面提出了挑战。分布式信息系统维护用户、主机和访问信息，以便客户端和服务器可以共享状态信息，从而管理使用和访问。
+\item 由于文件是大多数计算机存储信息的主要机制，因此多用户系统需要文件保护。文件访问可以按每种类型的访问（如读取、写入、执行、追加、删除、列出目录等）分别加以控制。文件保护可以由访问列表、密码或其他技术来提供。
+\end{OSBullets}
+\OSSection{13.7}{推荐读物}
+多级目录结构首先在 MULTICS 系统上实现（[Organick（1972）]）。大多数操作系统现在都实现了多级目录结构。其中包括 Linux（[Love（2010）]）、macOS（[Singh（2007）]）、Solaris（[McDougall and Mauro（2007）]）以及所有版本的 Windows（[Russinovich et al.（2017）]）。
+
+\textit{System Administration Guide: Devices and File Systems} 对 Solaris 文件系统进行了一般性讨论（http://docs.sun.com/app/docs/doc/817-5093）。
+
+Sun Microsystems 设计的网络文件系统（NFS）允许目录结构分布在联网的计算机系统中。NFS v4 可参见 RFC 3505（http://www.ietf.org/rfc/rfc3530.txt）。
+
+关于计算机术语含义的一个重要来源是 http://www.catb.org/esr/jargon/。
+\OSSection{13.8}{参考文献}
+{\small
+\noindent [Love（2010）]\quad R. Love, \textit{Linux Kernel Development}, Third Edition, Developer's Library（2010）.\par
+\noindent [McDougall and Mauro（2007）]\quad R. McDougall and J. Mauro, \textit{Solaris Internals}, Second Edition, Prentice Hall（2007）.\par
+\noindent [Organick（1972）]\quad E. I. Organick, \textit{The Multics System: An Examination of Its Structure}, MIT Press（1972）.\par
+\noindent [Russinovich et al.（2017）]\quad M. Russinovich, D. A. Solomon, and A. Ionescu, \textit{Windows Internals--Part 1}, Seventh Edition, Microsoft Press（2017）.\par
+\noindent [Singh（2007）]\quad A. Singh, \textit{Mac OS X Internals: A Systems Approach}, Addison-Wesley（2007）.\par}
+\OSSection{13.9}{练习}
+\OSExercise{13.1}{有些系统通过保留文件的一个副本来提供文件共享，而其他系统则保留多个副本，以便共享该文件的每个用户都有一个。论述每种方法的优点。}
+\OSExercise{13.2}{为什么有些系统跟踪文件类型，有些将其留给用户，而还有一些则根本不实现多种文件类型？哪个系统“更好”？}
+\OSExercise{13.3}{类似地，有些系统支持多种类型的文件数据结构，而其他系统只支持字节流。每种方法的优缺点是什么？}
+\OSExercise{13.4}{你可以使用任意长度名称的单级目录结构来模拟多级目录结构吗？如果回答是肯定的，请解释如何做到这一点，并将此方案与多级目录方案进行对比。如果回答是否定的，请解释是什么阻碍了成功模拟。如果文件名限制为7个字符，答案会如何变化？}
+\OSExercise{13.5}{解释 \texttt{open()} 和 \texttt{close()} 操作的目的。}
+\OSExercise{13.6}{有些系统的子目录可以由授权用户读写，就像普通文件一样。}

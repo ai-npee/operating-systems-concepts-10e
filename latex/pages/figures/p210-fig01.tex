@@ -1,0 +1,12 @@
+\begin{center}\resizebox{.76\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,>=stealth]
+\foreach \y/\i in {0/0,-.62/1}{\node[anchor=east] at(0,\y){进程$_\i$};}
+\node[draw,minimum width=1cm] (a) at(1.55,0){turn = 1};
+\node[draw] (b) at(5.68,0){flag [0] = true};
+\node[draw,minimum width=.7cm] (c) at(7.48,0){cs};
+\node[draw] (d) at(2.56,-.62){turn = 0, flag [1] = true};
+\node[draw,minimum width=3.1cm] (e) at(6.20,-.62){cs};
+\draw[->] (0,0)--(a);\draw[->](a)--(b);\draw[->](b)--(c);\draw[->](0,-.62)--(d);\draw[->](d)--(e);
+\foreach \x/\y in {7.74/0,7.65/-.62}{\draw(\x,\y-.18)--++(.08,.06)--++(-.08,.06)--++(.08,.06)--++(-.08,.06)--++(.08,.06)--++(-.08,.06);}
+\draw[->] (1.55,-1.35)--(5.55,-1.35)node[midway,above]{时间};
+\end{tikzpicture}}\end{center}
+\OSFigCaption{6.4}{Peterson 解决方案中指令被重排序的效果}

@@ -1,0 +1,10 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\draw (0,0) rectangle (6,3.37);
+\foreach \x in {.12,3.57}{\draw[fill=gray!17] (\x,.65) rectangle (\x+2.29,3.23);
+\draw[fill=gray!45] (\x+.4,2.32) rectangle (\x+1.36,3.02);\node[anchor=west] at (\x+1.35,2.67){CPU};
+\foreach \i in {0,...,3}{\draw[fill=gray!45] (\x+.4,.83+\i*.14) rectangle (\x+1.36,.97+\i*.14);}
+\node[anchor=west] at (\x+1.36,1.13){内存};
+\draw[-{Stealth}](\x+.88,2.26)--(\x+.88,1.48) node[midway,right]{快速访问};}
+\draw[-{Stealth}](1.48,2.42)--(3.95,1.28) node[midway,sloped,above]{慢速访问};
+\draw (1,.65)--(1,.37)--(4.65,.37)--(4.65,.65);\node at (2.84,.18){互连};
+\end{tikzpicture}}

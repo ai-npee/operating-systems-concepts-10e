@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=.45cm,y=.45cm,font=\small]
+\draw[step=1,thin](0,0) grid (9,9);
+\foreach \digit [count=\col] in {6,2,4,5,3,9,1,8,7}{\node at (\col-.5,8.5){\digit};}
+\foreach \digit [count=\col] in {5,1,9,7,2,8,6,3,4}{\node at (\col-.5,7.5){\digit};}
+\foreach \digit [count=\col] in {8,3,7,6,1,4,2,9,5}{\node at (\col-.5,6.5){\digit};}
+\foreach \digit [count=\col] in {1,4,3,8,6,5,7,2,9}{\node at (\col-.5,5.5){\digit};}
+\foreach \digit [count=\col] in {9,5,8,2,4,7,3,6,1}{\node at (\col-.5,4.5){\digit};}
+\foreach \digit [count=\col] in {7,6,2,3,9,1,4,5,8}{\node at (\col-.5,3.5){\digit};}
+\foreach \digit [count=\col] in {3,7,1,9,5,6,8,4,2}{\node at (\col-.5,2.5){\digit};}
+\foreach \digit [count=\col] in {4,9,6,1,8,2,5,7,3}{\node at (\col-.5,1.5){\digit};}
+\foreach \digit [count=\col] in {2,8,5,4,7,3,9,1,6}{\node at (\col-.5,0.5){\digit};}
+\end{tikzpicture}

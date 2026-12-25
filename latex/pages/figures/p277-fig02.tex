@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=9mm,y=7mm,>=Stealth,font=\scriptsize,cmp/.style={draw,diamond,minimum width=14mm,minimum height=6.3mm,inner sep=0pt},reg/.style={draw,fill=gray!26,minimum height=4.5mm,inner xsep=1mm}]
+\node[reg,minimum height=7mm](cpu)at(0,0){CPU};
+\node[cmp](base)at(2.65,0){$\geq$};\node[cmp](limit)at(6,0){$<$};\node[draw,minimum width=14mm,minimum height=22mm](mem)at(9.0,0){};
+\node[below]at(mem.south){内存};
+\node[reg](breg)at(2.65,1.52){基址};\node[reg](lreg)at(6,1.52){基址+界限地址};
+\draw[->](cpu)--node[above]{地址}(base);\draw[->](breg)--(base);\draw[->](lreg)--(limit);\draw[->](base)--node[above,pos=.17]{是}(limit);\draw[->](limit)--node[above,pos=.15]{是}(mem);
+\draw[->](base.south)--node[right]{否}++(0,-.73);\draw[->](limit.south)--node[right]{否}++(0,-.73);
+\node[align=center]at(4.27,-1.70){陷入操作系统\\非法寻址错误};
+\end{tikzpicture}

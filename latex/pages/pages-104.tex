@@ -1,0 +1,38 @@
+\OSPage{104}
+\OSExercise{3.17}{下面设计的优缺点是什么？系统层次和用户层次都要考虑。}
+\hspace*{2.5em}a. 同步和异步通信\par
+\hspace*{2.5em}b. 自动和显式缓冲\par
+\hspace*{2.5em}c. 复制传送和引用传送\par
+\hspace*{2.5em}d. 固定大小和可变大小消息
+\OSSection{3.14}{编程题}
+\OSExercise{3.18}{使用 UNIX 或 Linux 系统编写一个 C 程序，以便创建一个子进程并最终成为一个僵尸进程。这个僵尸进程在系统中应保持至少10\,s。进程状态可以从下面的命令中获得}
+\begin{Verbatim}[fontsize=\small,xleftmargin=4em]
+ps -l
+\end{Verbatim}
+\noindent\hspace*{2.5em}进程状态位于列 \texttt{S}，状态为 \texttt{Z} 的进程为僵尸进程。子进程的进程标识符（pid）位于列 \texttt{PID}，而父进程的则位于列 \texttt{PPID}。
+
+为了确定子进程确实是一个僵尸进程，或许最简单的方法是运行所写的程序于后台（使用 \texttt{\&}），然后运行命令 \texttt{ps -l} 以便确定子进程是不是一个僵尸进程。因为系统不希望过多的僵尸进程存在，所以你需要删除所生成的僵尸进程。最简单的做法是通过 \texttt{kill} 命令来终止父进程。例如，如果父进程的 pid 是4884，那么可输入
+\begin{Verbatim}[fontsize=\small,xleftmargin=4em]
+kill -9 4884
+\end{Verbatim}
+\OSExercise{3.19}{编写一个名为 \texttt{time.c} 的 C 程序，以确定从命令行运行命令所需的时间量。该程序将作为“\texttt{./time<command>}”运行，并报告运行指定命令所用的时间量。这将涉及使用函数 \texttt{fork()} 和 \texttt{exec()}，以及函数 \texttt{gettimeofday()} 来确定经历的时间。它还需要使用两种不同的 IPC 机制。}
+一般策略是派生一个将执行指定命令的子进程。然而，在子进程执行命令之前，它会记录当前时间的时间戳（我们称之为“开始时间”）。父进程将等待子进程终止。一旦子进程终止，父进程将记录结束时间的当前时间戳。开始时间和结束时间之间的差异表示执行命令所经历的时间。下面的示例输出报告了运行命令 \texttt{ls} 的时间量：
+\begin{Verbatim}[fontsize=\small,xleftmargin=4em]
+./time ls
+time.c
+time
+
+Elapsed time: 0.25422
+\end{Verbatim}
+由于父进程和子进程是独立的进程，因此它们需要安排如何在它们之间共享开始时间。你将编写该程序的两个版本，每个版本代表不同的 IPC 方法。
+
+第一个版本让子进程在调用 \texttt{exec()} 之前将开始时间写入共享内存区域。子进程终止后，父进程会从共享内存中读取开始时间。有关使用 POSIX 共享内存的详细信息，请参阅3.7.1节。在该部分中，生产者和消费者有单独的程序。由于解决这个问题只需要一个程序，因此可以在子进程被复刻（fork）之前建立共享内存区域，从而允许父进程和子进程访问共享内存区域。
+
+第二个版本使用管道。子进程将开始时间写入管道，父进程将在子进程终止后从中读取。
+
+你将使用 \texttt{gettimeofday()} 函数记录当前时间戳。该函数传递一个指向 \texttt{struct timeval} 对象的指针，该对象包含两个成员：\texttt{tv\_sec} 和 \texttt{t\_usec}。它们表示自1970年1月1日以来经过的秒数和微秒数（称为 UNIX EPOCH）。以下代码示例说明了如何使用此函数：
+\begin{Verbatim}[fontsize=\small,xleftmargin=4em]
+struct timeval current;
+
+gettimeofday(&current,NULL);
+\end{Verbatim}

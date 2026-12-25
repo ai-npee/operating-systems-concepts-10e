@@ -1,0 +1,15 @@
+\OSPage{232}
+\noindent\texttt{one} 和 \texttt{thread\_two} 分别运行在函数 \texttt{do\_work\_one()} 和 \texttt{do\_work\_two()} 中：
+
+在这个例子中，\texttt{thread\_one} 试图获取互斥锁的顺序为：\texttt{first\_mutex, second\_mutex}。而 \texttt{thread\_two} 试图获取互斥锁的顺序为：\texttt{second\_mutex, first\_mutex}。如果 \texttt{thread\_one} 获得了 \texttt{first\_mutex} 且 \texttt{thread\_two} 获得了 \texttt{second\_mutex}，有可能发生死锁。
+
+请注意，即使有可能发生死锁，也不一定就会发生。例如，在 \texttt{thread\_two} 获取两个互斥锁之前，\texttt{thread\_one} 可以获取并释放 \texttt{first\_mutex} 和 \texttt{second\_mutex}。而且，线程运行的顺序是由 CPU 调度程序决定的。这个例子说明了一个问题：死锁的识别和检测是有难度的，因为它们只在某些调度情况下才会发生。
+
+\par\textbf{活锁}
+
+\noindent\begin{minipage}[t]{.32\linewidth}\vspace{0pt}
+\textbf{活锁}（livelock）是另一种形式的活性失败。活锁类似于死锁，两者都阻止两个或多个线程继续进行，但由于不同的原因这些线程无法继续进行。当集合中的每个线程都被阻塞等待只能由集合中的另一个线程引起的事件时，就会发生死锁；当线程不断尝试失败的操作时，就会发生活锁。活锁类似于当两个人试图通过走廊时有时会发生的情况：一个人移到他的右边，另一个人移到他的左边，仍然阻碍着彼此的前进。然后一个人移到他的左边，另一个人移到他的右边，依此类推。他们没有被阻止，但没有取得任何进展。
+
+活锁可以用 Pthread 的 \texttt{pthread\_mutex\_trylock()} 函数来说明，它试图在不阻塞的情况下获取互斥锁。图8.2中的代码示例重写了图8.1中的示例，现在使用 \texttt{pthread\_mutex\_trylock()} 函数。下面的这种情况会导致活锁：如果 \texttt{thread\_one} 获取 \texttt{first\_mutex}，然后 \texttt{thread\_two} 获取 \texttt{second\_mutex}。然后，每个线程调用 \texttt{pthread\_mutex\_trylock()}，但是失败了，于是释放各自的锁，并无限期地重复相同的动作。
+\end{minipage}\hfill
+\begin{minipage}[t]{.66\linewidth}\vspace{0pt}\input{pages/figures/p256-fig02.tex}\end{minipage}

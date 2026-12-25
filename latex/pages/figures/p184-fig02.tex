@@ -1,0 +1,8 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=.88cm,font=\footnotesize]
+\foreach \x/\y/\w/\name in {0/2.53/1.56/{任务T运行},1.9/1.97/.39/{},2.63/1.42/.61/{},3.5/.84/1.08/{ISR}}{\draw[fill=gray!20](\x,\y) rectangle (\x+\w,\y+.40);\node at (\x+\w/2,\y+.2){\name};}
+\draw[-{Stealth}](2.095,3.30)--(2.095,2.89);\node[above] at (2.095,3.30){中断};
+\draw[-{Stealth}](3.41,2.78)-|(2.095,2.44);\node[anchor=west] at (3.45,2.78){确定中断类型};
+\draw[-{Stealth}](4.24,2.15)-|(2.94,1.87);\node[anchor=west] at (4.28,2.15){上下文切换};
+\draw (1.57,.51)--(3.5,.51) node[midway,below]{中断延迟};\draw (1.57,.44)--(1.57,.58) (3.5,.44)--(3.5,.58);
+\draw[-{Stealth}] (0,.04)--(5.2,.04) node[midway,below]{时间};
+\end{tikzpicture}}

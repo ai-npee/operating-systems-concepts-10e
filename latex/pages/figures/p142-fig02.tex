@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line join=round]
+\draw[fill=gray!10] (0,0) rectangle (6,3.75); \draw (0,1.9)--(6,1.9);
+\node at (3,3.48){\textbf{用户线程}};\node at (3,.25){\textbf{内核线程}};
+\node[right] at (6,2.8){用户空间};\node[right] at (6,.93){内核空间};
+\def\wave#1#2{\draw[line width=.95pt] (#1,#2) sin ++(-.10,-.10) cos ++(.10,-.10) sin ++(.10,-.10) cos ++(-.10,-.10) sin ++(-.10,-.10) cos ++(.10,-.10) sin ++(.10,-.10) cos ++(-.10,-.10);}
+\foreach \x in {.85,2.05,3.25,4.45}{\wave{\x}{3.2}\draw[semithick] (\x,2.36)--(2.75,1.9);}
+\foreach \x in {1.27,2.75,4.15}{\wave{\x}{1.34}\draw[semithick] (\x,1.40)--(2.75,1.9);}
+\wave{5.55}{3.2}\wave{5.55}{1.34}\draw[semithick] (5.55,2.36)--(5.55,1.40);
+\draw[fill=white] (2.69,1.84) rectangle (2.81,1.96);
+\end{tikzpicture}

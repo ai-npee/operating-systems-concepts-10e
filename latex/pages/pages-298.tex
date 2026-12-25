@@ -1,0 +1,6 @@
+\OSPage{298}
+{\centering\resizebox{.80\linewidth}{!}{\input{pages/figures/p322-fig21.tex}}\OSFigCaption{10.21}{内存引用模式的局部性}\par}\medskip
+{\centering\resizebox{.69\linewidth}{!}{\input{pages/figures/p322-fig22.tex}}\OSFigCaption{10.22}{工作集模型}\par}\medskip
+\noindent 这里 $D$ 为帧的总需求量。每个进程都使用其工作集内的页面。因此，进程 $i$ 需要 $WSS_i$ 帧。如果总需求大于可用帧的总数（$D>m$），则会发生抖动，因此有些进程得不到足够的帧数。
+
+一旦选中了 $\Delta$，工作集模型的使用就很简单了。操作系统监视每个进程的工作集，并为它分配大于其工作集的帧数。如果还有足够的额外帧，那么可启动另一进程。如果工作集大小的总和增加，超过了可用帧的总数，则操作系统会选择一个进程来挂起。该进程的页面被%

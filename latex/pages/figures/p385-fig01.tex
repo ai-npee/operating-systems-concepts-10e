@@ -1,0 +1,12 @@
+\begin{center}\resizebox{.87\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},a/.style={-{Stealth[length=2mm]},line width=.65pt},ptr/.style={align=left,anchor=north west,font=\scriptsize,inner sep=1pt}]
+\draw(0,2.66)rectangle(3.83,5.08);\node at(1.36,2.88){用户进程内存};\draw(.03,4.15)rectangle(1.66,4.55);\node at(.84,4.35){文件描述符};\draw[a](1.66,4.35)--(1.93,4.35);
+\draw[fill=black!25](1.98,3.46)rectangle(3.77,4.92);\node[align=center] at(2.88,4.54){单个进程的\\打开文件表};\foreach \y in {3.70,3.95,4.2}{\draw(1.98,\y)--(3.77,\y);}
+\draw(3.99,-.50)rectangle(10.48,7.52);\draw(4.14,0)rectangle(8.55,7.32);\draw(4.14,6.75)--(8.55,6.75);\node at(6.35,7.03){整个系统的打开文件表};\node at(6.36,-.27){内核内存};
+\foreach \y/\title/\first in {3.95/文件系统记录/索引节点指针,.75/联网（套接字）记录/指向网络信息的指针}{
+\draw(4.28,\y)rectangle(8.39,\y+2.42);\node at(6.35,\y+2.17){\textbf{\title}};
+\node[ptr] at(4.70,\y+1.88){\first\\[2pt]指向\texttt{read}与\texttt{write}函数的指针\\[2pt]指向\texttt{select}函数的指针\\[2pt]指向\texttt{ioctl}函数的指针\\[2pt]指向\texttt{close}函数的指针};\node at(6.38,\y-.43){$\vdots$};}
+\draw[a](3.77,4.13)--(4.26,4.62);\draw[a](3.77,3.58)--(4.26,3.05);
+\foreach \y/\title in {5.08/{活动索引\\节点表},1.88/{网络信息表}}{
+\draw[fill=black!28](8.74,\y)rectangle(10.34,\y+1.66);\node[align=center] at(9.54,\y+1.12){\title};
+\foreach \h in {.25,.50,.75}{\draw(8.74,\y+\h)--(10.34,\y+\h);}\draw[a](8.55,\y+.61)--(8.74,\y+.61);}
+\end{tikzpicture}}\OSFigCaption{12.13}{UNIX I/O 内核结构}\end{center}

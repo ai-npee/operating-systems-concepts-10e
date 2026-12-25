@@ -1,0 +1,11 @@
+\OSPage{315}
+{\centering\resizebox{!}{115mm}{\input{pages/figures/p339-fig31.tex}}\OSFigCaption{10.31}{习题10.33图示}\par}
+\begin{itemize}[nosep,leftmargin=5em]\item 什么时候计数器增加？\item 什么时候计数器减少？\item 如何选择要置换的页面？\end{itemize}
+\begin{enumerate}[nosep,leftmargin=4.5em,label=\alph*.,start=2]
+\item 对于以下引用串，假设具有4个页帧，你的算法会发生多少次缺页错误？
+{\centering\small\texttt{1,2,3,4,5,3,4,1,6,7,8,7,8,9,7,8,9,5,4,5,4,2}\par}
+\item 对于以上引用串，假设具有4个页帧，最优页面置换策略的最小缺页错误数为多少？
+\end{enumerate}
+\OSExercise{10.36}{假设有一个请求调页系统具有一个平均访问和传输时间为20ms的调页磁盘。地址转换是通过内存中的页表来进行的，每次内存访问时间为1ms。因此，通过页表的每次内存引用需要两次访问。为了改善这一时间，添加了一个关联内存，如果页表条目处在关联内存中，则可以减少内存引用的访问时间。}
+\begingroup\leftskip=3em\noindent 假设80\%的访问在关联内存中进行，剩余的10\%（或总数的2\%）会导致缺页错误。有效的内存访问时间是多少？\par\endgroup
+\OSExercise{10.37}{抖动的原因是什么？系统如何检测抖动？一旦系统检测到抖动，可以做什么来消除这}

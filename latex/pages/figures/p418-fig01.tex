@@ -1,0 +1,2 @@
+{\centering\begin{tikzpicture}[x=1cm,y=8mm,font=\small]
+\foreach \i/\t in {0/{应用程序},1/{逻辑文件系统},2/{文件组织模块},3/{基本文件系统},4/{I/O控制},5/{设备}}{\node at(0,-\i*1.2){\t};\ifnum\i<5\draw[double,thick,-{Triangle[open,length=2mm]}](0,-\i*1.2-.24)--(0,-\i*1.2-.92);\fi}\end{tikzpicture}\par}

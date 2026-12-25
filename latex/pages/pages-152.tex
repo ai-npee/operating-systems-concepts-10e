@@ -1,0 +1,19 @@
+\OSPage{152}
+\begingroup\emergencystretch=5em\relax
+\noindent 具有不同的响应时间要求，因此可能具有不同的调度需求。此外，前台进程可能比后台进程具有更高优先级（外部定义）。单独的队列可能用于前台和后台进程，并且每个队列可能有自己的调度算法。例如，前台队列可以采用 RR 算法调度，而后台队列可以采用 FCFS 算法调度。
+
+\noindent\begin{minipage}[b]{.465\linewidth}\centering\input{pages/figures/p176-fig01.tex}\OSFigCaption{5.7}{每个优先级的单独队列}\end{minipage}\hfill\begin{minipage}[b]{.50\linewidth}\centering\input{pages/figures/p176-fig02.tex}\OSFigCaption{5.8}{多级队列调度}\end{minipage}\par
+此外，队列之间应有调度，通常采用固定优先级抢占调度。例如，实时队列可以比后台队列具有绝对的优先级。
+
+现在，我们看一个多级队列调度算法的实例，这里有4个队列，它们的优先级由高到低：
+\begin{OSBullets}\item 实时进程\item 系统进程\item 交互进程\item 批处理进程\end{OSBullets}
+\noindent 每个队列与更低层队列相比具有绝对的优先级。例如，只有实时进程、系统进程和交互进程队列都为空时，批处理队列内的进程才可运行。如果在一个批处理进程运行时有一个交互进程进入就绪队列，那么该批处理进程会被抢占。
+
+另一种可能是，在队列之间划分时间片。每个队列都有一定比例的 CPU 时间来用于调度队列内的进程。例如，对于前台-后台队列的例子，前台队列可以有80\%的 CPU 时间，用于在进程之间进行 RR 调度；而后台队列可以有20\%的 CPU 时间，用于按 FCFS 算法来调度进程。
+\OSSubsection{5.3.6}{多级反馈队列调度}
+通常在使用多级队列调度算法时，进程进入系统时被永久地分配到某个队列。例如，如果前台和后台进程分别具有单独队列，那么进程并不会从一个队列移到另一个队列，这是因为进程不会改变前台或后台的性质。这种设置的优点是调度开销低，缺点是不够灵活。
+
+\noindent\begin{minipage}[t]{.55\linewidth}\parindent=2em\indent 相反，\textbf{多级反馈队列}（multilevel feedback queue）调度算法允许进程在队列之间迁移。这种想法是根据不同 CPU 突发的特点来区分进程。如果进程使用过多的 CPU 时间，那么它会被移到更低的优先级队列。这种方案将 I/O 密集型和交互进程放在更高优先级队列上。此外，在较低优先级队列中等待过长的进程会被移到更高优先级队列。这种形式的老化阻止饥饿的发生。
+
+例如，考虑一个多级反馈队列的调度程序，它有三个队列，从0到2（见图5.9）。调度程序首先\end{minipage}\hfill\begin{minipage}[t]{.425\linewidth}\vspace{0pt}\centering\input{pages/figures/p176-fig03.tex}\OSFigCaption{5.9}{多级反馈队列}\end{minipage}
+\par\endgroup

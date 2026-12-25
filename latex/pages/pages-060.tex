@@ -1,0 +1,37 @@
+\OSPage{60}
+\noindent 当前应用程序和进程的信息、CPU 和内存的使用以及网络的统计数据等。图2.19为 Windows 10 任务管理器的一个屏幕快照。
+
+\noindent\begin{minipage}[t]{.395\linewidth}\vspace{0pt}
+\OSSubsection{2.10.3}{跟踪}
+基于计数器的工具只是查询内核维护的某些统计信息的当前值，跟踪工具收集特定事件的数据，例如系统调用涉及的步骤。以下是跟踪事件的 Linux 工具示例：
+
+1）进程级
+\begin{OSBullets}
+\item \texttt{strace}——跟踪进程调用的系统调用。
+\item \texttt{gdb}——源码级别调试器。
+\end{OSBullets}
+2）系统级
+\end{minipage}\hfill\begin{minipage}[t]{.588\linewidth}\vspace{0pt}\centering\input{pages/figures/p084-fig19.tex}\OSFigCaption{2.19}{Windows 10 任务管理器}\end{minipage}\par
+\begin{OSBullets}
+\item \texttt{perf}——Linux 性能工具的集合。
+\item \texttt{tcpdump}——收集网络数据包。
+\end{OSBullets}
+让操作系统更易理解、调试和优化是一个研发热点。支持内核的新一代性能分析工具在如何实现这一目标方面做出了重大改进。下面讨论 BCC，这是一个用于动态跟踪 Linux 内核的工具包。
+\OSSubsection{2.10.4}{BCC}
+如果没有能够理解用户级代码和内核代码并能够检测它们交互的工具集，则调试它们之间的交互几乎是不可能的。若要使该工具集真正有用，它必须能够调试系统的任何区域，包括编写时未考虑调试的区域，并且这样做不会影响系统可靠性。该工具集还必须具有最小的性能影响，即在理想情况下，它在不使用时应该没有影响，并且在使用期间应该有成比例的影响。BCC 工具包满足这些要求并提供动态、安全、低影响的调试环境。
+
+BCC（BPF Compiler Collection）是一个丰富的工具包，为 Linux 系统提供跟踪功能。BCC 是 eBPF（extended Berkeley Packet Filter）工具的前端接口。BPF 技术是在20世纪90年代初开发的，用于过滤计算机网络上的流量。“扩展的”BPF（eBPF）为 BPF 添加了多种功能。eBPF 程序是用 C 语言的子集来编写的，并被编译成 eBPF 指令，可以动态地插入到正在运行的 Linux 系统。eBPF 指令可用于捕获特定事件（例如正在调用的某个系统调用）或监控系统性能（例如执行磁盘 I/O 所需的时间）。为确保 eBPF 指令性能良好，它们在插入到运行的 Linux 内核之前通过验证。验证者检查以确保指令不会影响系统性能或安全性。
+
+尽管 eBPF 为 Linux 内核的跟踪提供了一组丰富的功能，但传统上使用它的 C 语言接口进行程序开发非常困难。BCC 的开发目的是通过 Python 提供前端接口，使利用 eBPF 编写工具变得更加容易。BCC 工具是用 Python 编写的，它嵌入了与 eBPF 工具接口的 C 代码，而 eBPF 工具又与内核接口。BCC 工具还将 C 程序编译为 eBPF 指令，并使用探针或跟踪点将其插入内核，这两种技术允许在 Linux 内核中跟踪事件。
+
+编写自定义 BCC 工具的细节超出了本书的范围，但 BCC 包（安装在我们提供的 Linux 虚拟机上）提供了许多现成工具，用于监控正在运行的 Linux 内核中的多个活动区域。例如，BCC \texttt{disksnoop} 工具跟踪磁盘 I/O 活动。输入命令
+
+{\small\ttfamily\noindent\hspace*{2em}./disksnoop.py\par}
+
+\noindent 生成以下输出示例：
+
+{\small\ttfamily\hspace*{2em}\begin{tabular}[t]{@{}l@{\hspace{4em}}l@{\hspace{5em}}l@{\hspace{5em}}l@{}}
+TIME(s)&T&BYTES&LAT(ms)\\
+1946.29186700&R&8&0.27\\
+1946.33965000&R&8&0.26
+\end{tabular}}\par

@@ -1,0 +1,61 @@
+\OSPage{154}
+\begingroup\emergencystretch=5em\relax
+\noindent 强调在线程创建时允许指定 PCS 或 SCS 的 POSIX Pthreads API。Pthreads 采用如下竞争范围的值：
+\begin{OSBullets}
+\item PTHREAD\_SCOPE\_PROCESS 按 PCS 来调度线程。
+\item PTHREAD\_SCOPE\_SYSTEM 按 SCS 来调度线程。
+\end{OSBullets}
+对于实现多对多模型的系统，PTHREAD\_SCOPE\_PROCESS 策略调度用户级线程到可用 LWP。LWP 的数量通过线程库来维护，可能采用调度程序激活（见4.6.5节）。调度策略 PTHREAD\_SCOPE\_SYSTEM 会创建一个 LWP，并将多对多系统的每个用户级线程绑定到 LWP，实际采用一对一策略来映射线程。
+
+Pthreads IPC 提供两个函数，用于获取和设置竞争范围策略：
+\begin{OSBullets}\item \texttt{pthread\_attr\_setscope(pthread\_attr\_t *attr, int scope)}
+\item \texttt{pthread\_attr\_getscope(pthread\_attr\_t *attr, int *scope)}
+\end{OSBullets}
+\begin{OSCode}[frame=single,framesep=3bp,fontsize=\fontsize{8bp}{9.4bp}\selectfont,commandchars=~@?]
+#include <pthread.h>
+#include <stdio.h>
+#define NUM_THREADS 5
+
+int main (int argc, char *argv[])
+{
+  int i, scope;
+  pthread_t tid[NUM_THREADS];
+  pthread_attr_t attr;
+
+  /* get the default attributes */
+  pthread_attr_init(&attr);
+
+  /* first inquire on the current scope */
+  if (~textbf@pthread_attr_getscope?(&attr, &scope) != 0)
+    fprintf(stderr, "Unable to get scheduling scope\n");
+  else {
+    if (scope == PTHREAD_SCOPE_PROCESS)
+      printf("PTHREAD_SCOPE_PROCESS");
+    else if (scope == PTHREAD_SCOPE_SYSTEM)
+      printf("PTHREAD_SCOPE_SYSTEM");
+    else
+      fprintf(stderr, "Illegal scope value.\n");
+  }
+
+  /* set the scheduling algorithm to PCS or SCS */
+  ~textbf@pthread_attr_setscope?(&attr, PTHREAD_SCOPE_SYSTEM);
+
+  /* create the threads */
+  for (i = 0; i < NUM_THREADS; i++)
+    pthread_create(&tid[i], &attr, runner, NULL);
+
+  /* now join on each thread */
+  for (i = 0; i < NUM_THREADS; i++)
+    pthread_join(tid[i], NULL);
+}
+
+/* Each thread will begin control in this function */
+void *runner(void *param)
+{
+  /* do some work ... */
+
+  pthread_exit(0);
+}
+\end{OSCode}
+\OSFigCaption{5.10}{Pthread 调度 API}
+\par\endgroup

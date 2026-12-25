@@ -1,0 +1,7 @@
+\resizebox{.79\linewidth}{!}{\begin{tikzpicture}[x=.77cm,y=.68cm,font=\scriptsize,align=center,>=stealth]
+\foreach \x in {0,1.9,3.8,5.7}{\draw(\x,4.75) rectangle (\x+1.9,5.21); \node at (\x+.95,4.98){应用程序};}
+\foreach \x/\os in {1.9/FreeBSD,3.8/Windows NT,5.7/Windows XP}{\filldraw[fill=black!22](\x,2.52) rectangle(\x+1.9,4.75);\node at (\x+.95,4.31){客户机\\操作系统};\node at (\x+.95,3.77){（\os）};\node at (\x+.95,3.08){虚拟CPU\\虚拟内存\\虚拟设备};}
+\filldraw[fill=black!24](1.9,1.94) rectangle(7.60,2.52);\node at(4.75,2.23){虚拟层};\draw[->](.95,4.75)--(.95,1.57);\draw[->](4.75,1.94)--(4.75,1.57);
+\draw(0,.94) rectangle(7.60,1.53);\node at (3.80,1.22){主机操作系统\\（Linux）};
+\filldraw[fill=black!22](0,0) rectangle(7.60,.78);\node at (3.8,.60){硬件};\foreach \x/\t in {1.55/CPU,3.80/内存,6.05/I/O设备}{\node[draw,fill=white,minimum width=1.04cm,inner sep=1pt] at (\x,.25){\t};}
+\end{tikzpicture}}

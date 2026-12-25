@@ -1,0 +1,27 @@
+\resizebox{.87\linewidth}{!}{\begin{tikzpicture}[font=\small,>=stealth,x=1cm,y=1cm,box/.style={draw,align=center,minimum height=.68cm}]
+\node[box,minimum width=2.7cm](a)at(1.6,4.5){com.android.application};
+\node[box,minimum width=1.5cm](b)at(5,5.48){密钥库};
+\node[box,fill=black!15,minimum width=1.5cm](c)at(5,5.00){HAL};
+\node[box,minimum width=1.5cm](d)at(5,3.69){看门人};
+\node[box,fill=black!15,minimum width=1.5cm](e)at(5,3.22){HAL};
+\node[box,fill=black!18,minimum width=2.7cm](f)at(8.1,4.45){TZ守护进程\\（例如，QSecCOM）};
+\node[draw,fill=black!43,minimum width=2.4cm,minimum height=1.26cm](g)at(8.1,2.5){};
+\node[anchor=north west] at(g.north west){内核};
+\node[box,fill=black!15,minimum height=.51cm](h)at(7.73,2.35){TZ驱动程序};
+\node[box,fill=black!15,minimum width=2.4cm,minimum height=.48cm](i)at(8.1,.55){TZ“值得信赖”};
+\draw[->](a.east)--(b.west);\draw[->](a.east)--(d.west);
+\draw[->](c.east)--(f.west);\draw[->](e.east)--(f.west);
+\draw[->](f.south)--node[right,near start]{SVC}(h.north);
+\draw[->](h.south)--node[right,midway]{SMC}(i.north);
+\draw[dotted](6.62,3.47)--(10.96,3.47);
+\draw[dotted](6.62,1.26)--(10.96,1.26);
+\node[anchor=west]at(9.65,3.18){内核模式};
+\node[anchor=east]at(10.96,1.02){TrustZone};
+\node[align=left,anchor=north west]at(.05,4.05){① 需要加密服务的应用程\\序使用Android框架};
+\node[align=left,anchor=south west]at(3.18,5.94){② 框架使用供应商提供的硬件抽象\\层（HAL）与守护进程通信};
+\node[align=left,anchor=south west]at(6.48,4.91){③ 供应商提供的特权用户模式守护\\进程向驱动程序发出请求};
+\node[align=right,anchor=east]at(6.63,2.1){只允许内核模式访问\\TrustZone；供应商驱动\\程序提出请求};
+\node[anchor=west]at(-.02,1.1){提供者：};
+\foreach \x/\lab/\col in {.7/第三方/white,2.13/Android/black!4,3.64/其他供应商/black!18,5.40/Linux/black!43}
+ {\node[draw,fill=\col,minimum width=1.33cm,minimum height=.38cm]at(\x,.62){\lab};}
+\end{tikzpicture}}

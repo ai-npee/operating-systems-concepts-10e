@@ -1,0 +1,6 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[>=stealth,font=\small,x=8mm,y=8mm]
+\draw (0,0) rectangle(2.75,.6); \draw (.32,0)--(.32,.6); \node at(1.59,.31){$\cdots$};\node[anchor=east] at(0,.31){根 inode};
+\draw (0,-1.35)rectangle(2.75,-.75);\foreach \x in {.32,.63,.94,1.25,1.56}\draw(\x,-1.35)--(\x,-.75);\node at(2.17,-1.04){$\cdots$};\node[anchor=east]at(0,-1.04){inode文件};\draw[->](.15,0)--(.15,-.75);
+\node[draw,minimum height=5mm] (a) at(-2.5,-2.6){空闲块映射};\node[draw,minimum height=5mm] (b) at(-.1,-2.6){空闲inode映射};\node[draw,minimum height=5mm,fill=black!24] (c) at(2.98,-2.6){文件系统中的文件$\cdots$};\node at(5,-2.6){$\cdots$};\node[draw,minimum height=5mm,minimum width=11mm,fill=black!24] (d) at(6.1,-2.6){};
+\draw[->](0,-1.35)--(a.north east);\draw[->](.46,-1.35)--(b.north);\draw[->](.78,-1.35)--(c.north west);\draw[->](2.75,-1.35)--(d.north west);
+\end{tikzpicture}}

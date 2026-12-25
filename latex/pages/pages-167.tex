@@ -1,0 +1,17 @@
+\OSPage{167}
+\begingroup\emergencystretch=5em\relax
+\noindent\colorbox{gray!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\bfseries 值较小）会偏向树的左侧，得到较多处理时间的任务会偏向树的右侧。根据二分搜索树的\par
+\noindent\begin{minipage}[t]{.46\linewidth}性质，最左侧的结点有最小的键值，从 CFS 调度程序的角度而言，这也是具有最高优先级的任务。由于红黑树是平衡的，找到最左侧结点会需要 $O(\log N)$ 操作（这里 $N$ 为树内结点总数）。不过，为高效起见，Linux 调度程序将这个值缓存在变量 \texttt{rb\_leftmost} 中，从而确定哪个任务运行只需检索缓存的值。\end{minipage}\hfill\begin{minipage}[t]{.52\linewidth}\vspace{0pt}\input{pages/figures/p191-fig01.tex}\end{minipage}\end{minipage}}\par
+\OSSubsection{5.7.2}{示例：Windows 调度}
+Windows 采用基于优先级的、抢占调度算法来调度线程。Windows 调度程序确保具有最高优先级的线程总是在运行的。用于处理调度的 Windows 内核部分称为\textbf{调度程序}（dispatcher）。调度程序选择运行的线程将会一直运行，直到被更高优先级的线程所抢占，或其本身终止，或时间配额已到，或调用阻塞系统调用（如 I/O）。如果在低优先级线程运行时，更高优先级的实时线程变成就绪状态，那么低优先级线程就被抢占。这种抢占使得实时线程在需要使用 CPU 时优先访问。
+
+调度程序采用32级的优先级方案，以便确定线程执行顺序。优先级分为两大类：\textbf{可变类}（variable class）包括优先级从1～15的线程，\textbf{实时类}（real-time class）包括优先级从16～31的线程（还有一个线程运行在优先级0，它用于内存管理）。调度程序为每个调度优先级使用一个队列，并从高到低遍历队列，直到它发现一个线程可以执行。如果没有找到就绪线程，那么调度程序会执行一个称为\textbf{空闲线程}（idle thread）的特别线程。
+
+在 Windows 内核和 Windows API 的数字优先级之间有一个关系。Windows API 定义了一个进程可能属于的一些优先级类型。它们包括：
+\begin{OSBullets}\item IDLE\_PRIORITY\_CLASS\item BELOW\_NORMAL\_PRIORITY\_CLASS\item NORMAL\_PRIORITY\_CLASS\item ABOVE\_NORMAL\_PRIORITY\_CLASS\item HIGH\_PRIORITY\_CLASS\item REALTIME\_PRIORITY\_CLASS\end{OSBullets}
+\noindent 进程通常属于 NORMAL\_PRIORITY\_CLASS 类。除非进程的父进程属于 IDLE\_\allowbreak{}PRIORITY\_\allowbreak{}CLASS 类，或者在创建进程时指定了某个类。此外，通过 Windows API 的函数 \texttt{SetPriorityClass()}，进程优先级的类可以修改。除了 REALTIME\_PRIORITY\_CLASS 外，所有其他类的优先级都是可变的，这意味着属于这些类型的线程优先级能够改变。
+
+具有给定优先级类的线程也有一个相对优先级。这个相对优先级的值包括：
+\begin{OSBullets}\item IDLE\item LOWEST\item BELOW\_NORMAL\item NORMAL\item ABOVE\_NORMAL\item HIGHEST\item TIME\_CRITICAL\end{OSBullets}
+每个线程的优先级基于所属的优先级类型和在该类型中的相对优先级。图5.28说明了这种关系。每个类的值出现在顶行，左列包括相对优先级的值。例如，如果一个线程属于
+\par\endgroup

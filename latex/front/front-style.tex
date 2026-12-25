@@ -1,0 +1,7 @@
+\newcommand\OSfrontPage[1]{\clearpage\global\OSopenedtrue\gdef\thepage{\Roman{page}}\setcounter{page}{#1}\pagestyle{osfront}\OSBodyFont}
+\newcommand\OSFrontLabel[2]{\thispagestyle{empty}\OSMark{0}{os.front.#1}{#2}\noindent\rule[-3.2mm]{.35pt}{8.1mm}\hspace{1.2mm}\begin{minipage}[t]{.9\linewidth}\heiti\bfseries\fontsize{11.8bp}{13bp}\selectfont #2\quad\rule{.35pt}{10pt}\par\normalfont\fontsize{7bp}{9bp}\selectfont Operating System Concepts,\enspace Tenth Edition\end{minipage}\par\vspace{12mm}}
+\newcommand\OSFrontRightLabel[2]{\thispagestyle{empty}\OSMark{0}{os.front.#1}{#2}\begin{flushright}{\heiti\bfseries\fontsize{12bp}{14bp}\selectfont\rule{.35pt}{10pt}\hspace{.45em}#2\hspace{.45em}\rule{.35pt}{10pt}}\par{\fontsize{7bp}{9bp}\selectfont Operating System Concepts,\enspace Tenth Edition}\end{flushright}\vspace{11mm}}
+\newcommand\OSFrontHeading[1]{\par\addvspace{.9\baselineskip}\noindent{\heiti\bfseries\fontsize{11.2bp}{13.5bp}\selectfont #1}\par\nobreak\smallskip}
+\newcommand\OSfb[1]{\par\noindent\hangindent=3.45em\hangafter=1\hspace*{2.35em}\makebox[1.1em][l]{\textbullet}#1\par}
+\newcommand\OSfc[1]{\par\noindent\hangindent=3.45em\hangafter=1\hspace*{2.35em}\makebox[1.1em][l]{\(\circ\)}#1\par}
+\newcommand\OSfib[1]{\textbf{#1}}

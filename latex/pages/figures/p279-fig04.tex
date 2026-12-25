@@ -1,0 +1,3 @@
+\begin{tikzpicture}[x=5mm,y=5mm,>=Stealth,font=\scriptsize]
+\node[draw,minimum width=7mm,minimum height=4.7mm](cpu)at(0,0){CPU};\node[draw,fill=gray!32,minimum width=10mm,minimum height=4.7mm](mmu)at(3.45,0){MMU};\node[draw,align=center,minimum height=15mm](mem)at(7.23,0){物理\\内存};\draw[->](cpu)--node[above]{逻辑地址}(mmu);\draw[->](mmu)--node[above]{物理地址}(mem);
+\end{tikzpicture}

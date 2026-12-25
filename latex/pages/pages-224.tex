@@ -1,0 +1,35 @@
+\OSPage{224}
+\begingroup\emergencystretch=5em\relax
+采用互斥锁，修改编程题 4.28 的解决方案，确保用于表示进程标识符可用性的数据结构没有竞争条件。
+\OSExercise{7.15}{在编程题 4.27 中，我们编写了一个程序来生成 Fibonacci 数列。该程序要求父线程在打印出计算值之前等待子线程执行完成。如果我们让父线程在子线程计算出 Fibonacci 数列时，立即访问它们而不是等待子线程终止，那么需要如何修改这个练习的解决方案？请实现改进的解决方案。}
+\OSExercise{7.16}{C 程序 \texttt{stack-ptr.c}（可在下载源代码中得到）包含使用链表的堆栈实现。它的使用示例如下：}
+\begin{OSCode}
+        StackNode *top = NULL;
+        push(5, &top);
+        push(10, &top);
+        push(15, &top);
+        int value = pop(&top);
+        value = pop(&top);
+        value = pop(&top);
+\end{OSCode}
+该程序当前存在竞争条件，不适用于并发环境。采用 Pthreads 互斥锁（如 7.3.1 节所述），修复竞争条件。
+\OSExercise{7.17}{编程题 4.24 要求设计一个多线程程序，通过 Monte Carlo 技术估算 $\pi$。在那个习题中，要求创建一个线程，以便生成随机点，并将结果存入一个全局变量。一旦该线程退出，父线程执行计算，以估计 $\pi$ 值。修改这个程序，以便创建多个线程，这里每个线程都生成随机点并确定点是否落入圆内。每个线程应更新所有落在圆内的点的全局计数。通过采用互斥锁，保护对共享全局变量的更新，以防止竞争条件。}
+\OSExercise{7.18}{编程题 4.25 要求设计一个 OpenMP 的程序，通过 Monte Carlo 技术估算 $\pi$。检查这个程序的解决方案，以便寻找任何可能的竞争条件。如果识别到竞争条件，采用 7.5.2 节的策略来加以防止。}
+\OSExercise{7.19}{\textbf{屏障}是一个用于同步多个线程活动的工具。当线程到达\textbf{屏障点}时，不能继续，直到所有其他线程也已经到达这一点。当最后的线程到达屏障点时，所有线程被释放，并且能够恢复并发执行。}
+假设屏障初始化为 $N$，即在屏障点等待的线程数量：
+\begin{OSCode}
+       init(N);
+\end{OSCode}
+每个线程执行一些工作，直到它到达屏障点：
+\begin{OSCode}
+       /* do some work for a while */
+       barrier_point();
+       /* do some work for a while */
+\end{OSCode}
+通过本章描述的同步工具，构建一个屏障，实现以下 API：
+\begin{OSBullets}\item \texttt{int init (int n)} ——初始化指定大小的屏障。\item \texttt{int barrier\_point (void)} ——标识屏障点。当最后一个线程到达时，所有线程从屏障点被释放。\end{OSBullets}
+每个函数的返回值用于识别错误情况。每个函数在正常操作下将返回 0，如果发生错误将返回 $-1$。可下载的源代码中提供了一个测试工具以测试你的屏障实现。
+\OSSection{7.12}{编程项目}
+\par\noindent\textbf{项目 1：设计线程池}
+\par 我们在 4.5.1 节中讨论过线程池。使用线程池时，将任务提交到池中，并由池中的线程
+\par\endgroup

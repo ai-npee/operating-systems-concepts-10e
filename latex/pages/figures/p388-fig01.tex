@@ -1,0 +1,13 @@
+\begin{center}\resizebox{.86\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},b/.style={draw,align=center,minimum width=3.9cm,minimum height=.60cm,inner sep=2pt},a/.style={-{Stealth[length=2mm]},line width=.55pt}]
+\node[b,fill=black!26](req) at(2.0,7.70){请求I/O};\node[b,fill=black!26](done) at(7.15,7.70){I/O完成，输入数据可用或\\输出完成};
+\foreach \y in {6.82,6.32,3.44,2.12,.76}{\draw[dotted,line width=.7pt](-1,\y)--(9.12,\y);}
+\node[anchor=west] at(-1.02,7.09){用户};\node[anchor=west] at(-1.02,6.54){内核};\node[align=center] at(-.20,5.91){内核I/O\\子系统};\node[anchor=west] at(-.42,3.17){设备驱动};\node[anchor=west] at(-.51,1.83){中断处理程序};\node[anchor=west] at(-.43,.48){设备控制器};
+\node[b,minimum width=1.52cm,minimum height=.42cm,fill=white](sys) at(2.0,6.82){系统调用};\node[b,minimum width=2.45cm,minimum height=.42cm,fill=white](ret) at(7.15,6.82){从系统调用返回};
+\node[diamond,draw,aspect=2.06,align=center,inner sep=.6pt](test) at(2.0,5.65){已经可以\\满足I/O请\\求了吗？};\node[b,minimum width=1.18cm,minimum height=.39cm](n) at(2.0,4.76){no};\node[b,minimum width=1.2cm,minimum height=.39cm](y) at(4.21,5.65){yes};
+\node[b,minimum width=1.82cm](put) at(6.1,5.65){将数据放\\在返回值或进程\\空间中};
+\node[b](drv) at(2.0,4.05){向设备驱动程序发送请求，\\如果合适，阻塞进程};
+\node[b](handle) at(2.0,2.63){处理请求，向控制器发出命令，\\配置控制器阻塞直到中断};
+\node[b](run) at(2.0,-.10){执行命令，监控设备};\node[b](irq) at(7.15,-.10){I/O完成，产生中断};
+\node[b](intr) at(7.15,1.34){接收中断，如果输入，则将数据\\存储在设备驱动程序缓冲区。解\\除阻塞设备驱动程序的信号};\node[b](id) at(7.15,2.63){确定完成了哪个I/O，指定I/O子\\系统的状态更改};
+\draw(req)--(sys);\draw[a](sys)--(test);\draw(test)--(n);\draw[a](n)--(drv);\draw[a](drv)--(handle);\draw[a](handle)--(run);\draw[a](run)--(irq);\draw[a](irq)--(intr);\draw[a](intr)--(id);\draw(id.north)--(ret.south);\draw[a](ret)--(done);\draw(test.east)--(y);\draw[a](y)--(put);\draw[a](put.east)--(7.15,5.65);
+\end{tikzpicture}}\OSFigCaption{12.14}{I/O 请求的生命周期}\end{center}

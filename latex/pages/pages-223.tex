@@ -1,0 +1,30 @@
+\OSPage{223}
+\begingroup\emergencystretch=5em\relax
+{\small\noindent [Hart (2005)] \quad J. M. Hart, \textit{Windows System Programming}, Third Edition, Addison-Wesley (2005).\par\noindent [Love (2010)] \quad R. Love, \textit{Linux Kernel Development}, Third Edition, Developer’s Library (2010).\par\noindent [Oaks (2014)] \quad S. Oaks, \textit{Java Performance — The Definitive Guide}, O’Reilly \& Associates (2014).\par\noindent [Pacheco (2011)] \quad P. S. Pacheco, \textit{An Introduction to Parallel Programming}, Morgan Kaufmann (2011).\par\noindent [Solomon and Russinovich (2000)] \quad D. A. Solomon and M. E. Russinovich, \textit{Inside Microsoft Windows 2000}, Third Edition, Microsoft Press (2000).\par}
+\OSSection{7.9}{练习}
+\OSExercise{7.1}{解释为什么 Windows 和 Linux 实现了多种锁定机制。描述它们使用自旋锁、互斥锁、信号量和条件变量的情况。在每种情况下，解释为什么需要相应机制。}
+\OSExercise{7.2}{Windows 提供了一个叫作轻量级读写锁（slim reader-writer locks）的同步工具。而大多数读写锁的实现有利于读者或作者，或者可能使用 FIFO 策略对等待线程进行排序。轻量级读写锁既不利于读者也不利于作者，等待线程也不是按 FIFO 来排序的。解释提供这种同步工具的好处。}
+\OSExercise{7.3}{请描述图 7.1 和图 7.2 中的生产者和消费者进程需要哪些改变，以便使用互斥锁代替二进制信号量。}
+\OSExercise{7.4}{请描述哲学家就餐问题为何可能出现死锁。}
+\OSExercise{7.5}{请解释 Windows 调度程序对象的信号状态和非信号状态之间的区别。}
+\OSExercise{7.6}{假设 \texttt{val} 是 Linux 系统中的原子整数。在完成以下操作后，\texttt{val} 的值是多少？}
+\begin{OSCode}
+       atomic_set(&val,10);
+       atomic_sub(8,&val);
+       atomic_inc(&val);
+       atomic_inc(&val);
+       atomic_add(6,&val);
+       atomic_sub(3,&val);
+\end{OSCode}
+\OSSection{7.10}{习题}
+\OSExercise{7.7}{请描述可能存在竞争条件的两个内核数据结构。一定要包括可能怎样发生竞争条件的描述。}
+\OSExercise{7.8}{Linux 内核有一个策略：一个进程在试图获得一个信号量时不能持有自旋锁。请解释为什么有这一策略。}
+\OSExercise{7.9}{请设计一个有界缓冲区的管程，其中的缓冲区部分嵌入在管程内。}
+\OSExercise{7.10}{管程内的严格互斥使得习题 7.9 的有界缓冲区只适用小部分的问题。}
+\begin{enumerate}[nosep,leftmargin=4.25em,label=\alph*.]\item 请解释为什么。\item 请设计一个新方案，以适用于大部分问题。\end{enumerate}
+\OSExercise{7.11}{讨论读者--作者问题的操作公平性和吞吐量之间的权衡。提出一个方法来解决读者--作者问题而不会引起饥饿。}
+\OSExercise{7.12}{请解释为什么 Java \texttt{ReentrantLock} 的 \texttt{lock()} 方法调用没有放在异常处理的 \texttt{try} 子句中，而 \texttt{unlock()} 方法调用放在 \texttt{finally} 子句中。}
+\OSExercise{7.13}{请解释软件事务内存和硬件事务内存的区别。}
+\OSSection{7.11}{编程题}
+\OSExercise{7.14}{编程题 3.20 要求设计一个 PID 管理器，以便为每个进程分配唯一的进程标识符。编程题 4.28 要求修改编程题 3.20 的解决方案，以便采用多线程来请求和释放进程标识符。}
+\par\endgroup

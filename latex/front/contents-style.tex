@@ -1,0 +1,8 @@
+\newcommand\OStoRow[4]{\par\begingroup\parindent=0pt\ifnum#1=1\relax\vspace{2.7mm}\fi
+\ifcase#1\or\leftskip=0pt\def\OSid{第\,#2\,章}\or\leftskip=.9em\def\OSid{#2}\or\leftskip=1.75em\def\OSid{#2}\fi
+\hangindent=1.3em\hangafter=1\noindent\hyperlink{os.p.#4}{\ifnum#1=1\relax\heiti\bfseries\fi\OSid\hspace{.75em}#3\nobreak\hspace{.28em}\leaders\hbox{.\kern.23em}\hfill\nobreak\hspace{.35em}#4}\par\ifnum#1=1\relax\vspace{1.1mm}\fi\endgroup}
+\newcommand\OStoPart[3]{\par\vspace{5mm}{\centering\hyperlink{os.p.#3}{\heiti\bfseries\fontsize{10.8bp}{12.5bp}\selectfont 第#1部分\quad #2}\par}\vspace{3.3mm}}
+\newcommand\OStoFront[2]{\par\noindent\hyperlink{os.front.#1}{#2}\par}
+\newcommand\OStoPage[4]{\OSfrontPage{#1}\ifnum#2=1\relax\OSFrontRightLabel{contents}{目\quad 录}\fi
+\noindent\begin{minipage}[t]{.477\textwidth}\linespread{1}\fontsize{9.3bp}{17.15bp}\selectfont\parskip=0pt #3\end{minipage}\hfill
+\begin{minipage}[t]{.477\textwidth}\linespread{1}\fontsize{9.3bp}{17.15bp}\selectfont\parskip=0pt #4\end{minipage}\par}

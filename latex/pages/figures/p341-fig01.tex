@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=8.2mm,y=8.2mm,>=stealth,font=\scriptsize]
+\def\pair#1#2#3#4{\draw(#1,#2)rectangle++(2,.4);\draw(#1+1,#2)--++(0,.4);\node at(#1+.5,#2+.2){#3};\node at(#1+1.5,#2+.2){#4};}
+\pair{0}{5}{页码}{偏移}\pair{5.4}{2.7}{帧码}{偏移}
+\filldraw[fill=black!25](2.6,2.7)rectangle(4.45,4.85);\draw(3.52,2.7)--(3.52,4.85);\foreach\y in{2.96,4.08,4.34,4.6}\draw(2.6,\y)--(4.45,\y);
+\node at(3.08,5.03){页码};\node at(4,5.03){帧码};\foreach\y/\t in{4.72/0,4.46/1,4.2/2,3.35/\vdots,2.83/15}\node[left]at(2.60,\y){$\t$};\node at(3.52,2.48){TLB};
+\def\store#1#2#3#4#5{\filldraw[fill=black!25](#1,#2)rectangle++(#3,2.45);
+\foreach\y in{.27,1.63,1.90,2.18}\draw(#1,#2+\y)--++(#3,0);
+\foreach\y/\t in{2.31/0,2.04/1,1.77/2,.13/255}{\node[left]at(#1,#2+\y){\t};\node at(#1+#3*.5,#2+\y){#4\t};}\node[left]at(#1,#2+1.03){$\vdots$};\node at(#1+#3*.5,#2-.22){#5};}
+\store{3.03}{-.2}{1.06}{页}{页表}\store{8.4}{1.83}{1.46}{帧}{物理内存}
+\draw[->](1.52,5.4)--++(0,.23)-|(6.90,3.15);\draw[->](.86,5)--(.86,3.52)--(2.37,3.52);
+\draw[->](.13,5)--(.13,.73)--(2.84,.73)node[midway,below]{TLB未命中};
+\draw[->](4.45,3.58)--(5.90,3.58)node[midway,above]{TLB命中}--(5.90,3.13);\draw[->](4.09,.73)-|(5.90,2.67);
+\draw[->](7.4,2.90)--(8.22,2.90);
+\end{tikzpicture}

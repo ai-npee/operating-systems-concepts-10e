@@ -1,0 +1,43 @@
+\OSPage{214}
+\begingroup\emergencystretch=5em\relax
+\begin{OSCode}[commandchars=\\\{\}]
+    /* Create the semaphore and initialize it to 1 */
+    sem = \textbf{sem_open}("SEM", O_CREAT, 0666, 1);
+\end{OSCode}
+在本例中，我们将信号量命名为 \texttt{SEM}。标志 \texttt{O\_CREAT} 表示如果该信号量尚不存在，则将创建该信号量。此外，信号量对其他进程具有读写访问权限（通过参数 \texttt{0666}），并被初始化为 1。
+\par 命名信号量的优点是多个不相关的进程可以很容易地使用一个公共信号量作为同步机制，只需引用信号量的名称即可。在上面的示例中，一旦创建了信号量 \texttt{SEM}，其他进程对 \texttt{sem\_open()} 的后续调用（具有相同的参数），将返回一个现有信号量的描述符。
+\par 在 6.6 节中，我们描述了经典的 \texttt{wait()} 和 \texttt{signal()} 信号量操作。POSIX 分别声明了 \texttt{sem\_wait()} 操作和 \texttt{sem\_post()} 操作。以下代码示例说明了使用上面创建的命名信号量，以保护临界区：
+\begin{OSCode}[commandchars=\\\{\}]
+    /* acquire the semaphore */
+    \textbf{sem_wait}(sem);
+    /* critical section */
+    /* release the semaphore */
+    \textbf{sem_post}(sem);
+\end{OSCode}
+Linux 和 macOS 系统都提供了 POSIX 命名信号量。
+\par\OSMark{4}{os.sss.7.3.2.2}{7.3.2.2　POSIX 无名信号量}\textbf{7.3.2.2\quad POSIX 无名信号量}
+\par 无名信号量通过函数 \texttt{sem\_init()} 来创建和初始化，该函数传递了三个参数：信号量的指针、表示共享级别的标志、信号量的初始值。参见以下编程示例：
+\begin{OSCode}[commandchars=\\\{\}]
+    #include <semaphore.h>
+    sem_t sem;
+    /* Create the semaphore and initialize it to 1 */
+    \textbf{sem_init}(&sem, 0, 1);
+\end{OSCode}
+在这个例子中，通过传递标志 0，表示这个信号量可以仅由属于创建信号量的进程的线程共享。非零标志允许其他进程也能访问信号量。此外，我们将信号量初始化为 1。
+\par POSIX 无名信号量使用与命名信号量相同的操作 \texttt{sem\_wait()} 和 \texttt{sem\_post()}。以下代码示例说明了使用上面创建的无名信号量保护临界区：
+\begin{OSCode}
+    /* acquire the semaphore */
+    sem_wait(&sem);
+    /* critical section */
+    /* release the semaphore */
+    sem_post(&sem);
+\end{OSCode}
+就像互斥锁一样，所有信号量函数在成功时返回 0，在发生错误时返回非零。
+\OSSubsection{7.3.3}{POSIX 条件变量}
+Pthreads 条件变量的行为类似于我们在 6.7 节所述的。然而，在 6.7 节中，条件变量用在管程的上下文中，从而提供加锁机制以便确保数据完整性。由于 Pthreads 通常用于 C 程序并且 C 程序没有管程，因此通过关联条件变量和互斥锁，来实现加锁。
+\par Pthreads 条件变量采用数据类型 \texttt{pthread\_cond\_t}，同时采用函数 \texttt{pthread\_cond\_init()} 来初始化。下面的代码创建和初始化条件变量以及关联的互斥锁：
+\begin{OSCode}
+    pthread_mutex_t mutex;
+    pthread_cond_t cond_var;
+\end{OSCode}
+\par\endgroup

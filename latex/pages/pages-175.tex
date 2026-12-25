@@ -1,0 +1,32 @@
+\OSPage{175}
+\begingroup\emergencystretch=5em\relax\fontsize{9.6bp}{12.5bp}\selectfont
+{\small\parindent=0pt
+［McKusick et al.（2015）］M. K. McKusick, G. V. Neville-Neil, and R. N. M. Watson, \textit{The Design and Implementation of the FreeBSD UNIX Operating System–Second Edition}, Pearson (2015).\par
+［McNairy and Bhatia（2005）］C. McNairy and R. Bhatia, “Montecito: A Dual-Core, Dual-Threaded Itanium Processor”, \textit{IEEE Micro Magazine}, Volume 25, Number 2 (2005), pages 10–20.\par
+［Russinovich et al.（2017）］M. Russinovich, D. A. Solomon, and A. Ionescu, \textit{Windows Internals-Part 1}, Seventh Edition, Microsoft Press (2017).\par
+［Siddha et al.（2007）］S. Siddha, V. Pallipadi, and A. Mallick, “Process Scheduling Challenges in the Era of Multi-Core Processors”, \textit{Intel Technology Journal}, Volume 11, Number 4 (2007).\par}
+\OSSection{5.12}{练习}
+\OSExercise{5.1}{CPU 调度算法决定调度进程的执行顺序。给定 $n$ 个进程，若要在一个处理器上调度，可能有多少种不同的调度？给出一个关于 $n$ 的公式。}
+\OSExercise{5.2}{解释抢占式调度和非抢占式调度的区别。}
+\OSExercise{5.3}{假设以下进程在指定时间到达执行。每个进程将运行列出的时间量。在回答问题时，使用非抢占式调度，并根据在必须做出决定时所拥有的信息做出所有决定。}
+\noindent\hspace*{2.4em}\begin{minipage}[t]{.65\linewidth}
+a. 对于 FCFS 调度算法，这些进程的平均周转时间是多少？\par
+b. 对于 SJF 调度算法，这些进程的平均周转时间是多少？\par
+c. SJF 算法应能提高性能，但请注意，因为并不知道两个较短的进程很快就会到来，我们选择在时间0运行进程 $P_1$。计算如果 CPU 在前1个单元空闲，然后使用 SJF 调度，平均周转时间将是多少。\end{minipage}\hfill\begin{minipage}[t]{.25\linewidth}\centering\small\setlength{\tabcolsep}{2pt}\begin{tabular}{ccc}进程&到达时间&突发时间\\\hline $P_1$&0.0&8\\$P_2$&0.4&4\\$P_3$&1.0&1\end{tabular}\end{minipage}\par
+\noindent\hspace*{2.4em}请记住，进程 $P_1$ 和 $P_2$ 在这段空闲时间内正在等待，所以它们的等待时间可能会增加。这种算法可以称为未来知识调度（future-knowledge scheduling）。\par
+\noindent\begin{minipage}[t]{.72\linewidth}
+\OSExercise{5.4}{考虑以下一组进程，CPU 突发时长以毫秒为单位：假定这些进程按 $P_1$、$P_2$、$P_3$、$P_4$、$P_5$ 的顺序，都在时间0到达。}
+\noindent\hspace*{2.4em}a. 使用以下调度算法绘制四个 Gantt 图来说明这些进程的执行：FCFS、SJF、非抢占优先级（更大的优先级数字意味着更高的优先级）和 RR（时间配额=2）。\end{minipage}\hfill\begin{minipage}[t]{.25\linewidth}\centering\small\setlength{\tabcolsep}{2pt}\begin{tabular}{ccc}进程&突发时间&优先级\\\hline $P_1$&2&2\\$P_2$&1&1\\$P_3$&8&4\\$P_4$&4&2\\$P_5$&5&3\end{tabular}\end{minipage}\par
+\noindent\hspace*{2.4em}b. 对于 a 部分中的每个调度算法，每个进程的周转时间是多少？\par
+\noindent\hspace*{2.4em}c. 对于每个调度算法，每个进程的等待时间是多少？\par
+\noindent\hspace*{2.4em}d. 哪种算法导致最小平均等待时间（在所有进程中）？\par\par
+\noindent\begin{minipage}[t]{.62\linewidth}
+\OSExercise{5.5}{以下进程正在使用抢占式循环调度算法进行调度。每个进程都分配有一个数字优先级，数字越大表示相对优先级越高。除了上面列出的进程外，系统还有一个\textbf{空闲任务}（不消耗 CPU 资源，标识为 $P_{\rm idle}$）。此任务具有优先级0，并在系统没有其他可用进程可运行时安排运行。一个时间配额的长度是10个单位。如果一个进程被更高优先级的进程抢占，则被抢占的进程被放置在队列的末尾。}
+\end{minipage}\hfill\begin{minipage}[t]{.37\linewidth}\centering\small\setlength{\tabcolsep}{2pt}\begin{tabular}{cccc}进程&优先级&突发时间&到达时间\\\hline $P_1$&40&20&0\\$P_2$&30&25&25\\$P_3$&30&25&30\\$P_4$&35&15&60\\$P_5$&5&10&100\\$P_6$&10&10&105\end{tabular}\end{minipage}\par
+\noindent\hspace*{2.4em}a. 采用 Gantt 图显示进程的调度顺序。\par
+\noindent\hspace*{2.4em}b. 每个进程的周转时间是多少？\par
+\noindent\hspace*{2.4em}c. 每个进程的等待时间是多少？\par
+\noindent\hspace*{2.4em}d. CPU 利用率是多少？\par
+\OSExercise{5.6}{在多级排队系统的不同级别上，使用不同的时间配额有什么好处？}
+\OSExercise{5.7}{许多 CPU 调度算法是参数化的。例如，RR 算法需要一个参数来指示时间配额。多级反馈队列需要参数来定义队列的数量、每个队列的调度算法、用于在队列之间移动进程的}
+\par\endgroup

@@ -1,0 +1,14 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=8mm,y=8mm,every node/.style={font=\small,align=center,inner sep=1pt},arr/.style={-Stealth,thick},reg/.style={draw,fill=gray!20,minimum width=2.9cm,minimum height=.51cm}]
+\fill[gray!25](-1,8.18)rectangle(8.28,9.02);\node at(0,8.6){进程$P_0$};\node at(3.72,8.6){操作系统};\node at(6.94,8.6){进程$P_1$};
+\draw[line width=1.9pt](0,6.91)--(0,.19);\draw[line width=1.9pt](6.97,7.02)--(6.97,4.70) (6.97,2.69)--(6.97,.31);
+\draw[arr](0,7.65)--(0,6.93);\draw[arr](0,.15)--(0,-.52);\draw[arr](6.97,4.69)--(6.97,2.69);
+\node[anchor=east] at(-.14,7.39){执行};\node[anchor=east] at(-.14,-.01){执行};\node[anchor=west] at(7.12,3.82){执行};
+\node[reg](s0)at(3.72,6.72){保存状态到PCB$_0$};\node at(3.54,5.84){$\vdots$};\node[reg](r1)at(3.72,4.97){从PCB$_1$重新加载状态};
+\node[reg](s1)at(3.72,2.25){保存状态到PCB$_1$};\node at(3.54,1.39){$\vdots$};\node[reg](r0)at(3.72,.46){从PCB$_0$重新加载状态};
+\draw[arr](.2,6.94)--(2.21,7.55)--(3.72,7.55)--(s0.north);\node at(2.92,7.94){中断或系统调用};
+\draw[arr](r1.south)--(3.72,4.23)--(5.22,4.23)--(6.67,4.72);
+\draw[arr](6.72,2.70)--(5.21,3.13)--(3.72,3.13)--(s1.north);\node at(2.93,3.65){中断或系统调用};
+\draw[arr](r0.south)--(3.72,-.47)--(2.19,-.47)--(.30,.09);
+\foreach \x/\a/\b in{.38/6.84/.18,7.20/6.99/4.73,7.20/2.63/.32}{\draw[rounded corners=1.5pt](\x,\a)--(\x+.12,\a-.10)--(\x+.12,{(\a+\b)/2+.1})--(\x+.2,{(\a+\b)/2})--(\x+.12,{(\a+\b)/2-.1})--(\x+.12,\b+.1)--(\x,\b);}
+\node at(1.07,3.84){空闲};\node at(7.84,5.86){空闲};\node at(7.84,1.48){空闲};
+\end{tikzpicture}}

@@ -1,0 +1,13 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=9mm,y=7mm,every node/.style={font=\small,align=center,inner sep=1pt},flow/.style={-{Stealth[length=2.2mm]}}]
+\draw[fill=gray!30](0,7.7) rectangle(7,9.7);\draw[fill=white](3.5,7.7)rectangle(7,8.54);
+\node at(3.5,9.08){应用程序};\node at(5.25,8.1){\texttt{glibc}标准C语言库};
+\draw(0,5.97) rectangle(7,6.77);\node at(3.5,6.37){系统调用接口};
+\draw[fill=gray!30](0,2.60)rectangle(7,5.08);
+\draw(3.5,2.6)--(3.5,5.08) (0,3.43)--(7,3.43) (0,4.25)--(7,4.25);
+\node at(1.75,4.67){文件系统};\node at(5.25,4.67){CPU调度器};
+\node at(1.75,3.85){网络（TCP/IP）};\node at(5.25,3.85){内存管理器};
+\node at(1.75,3.01){块设备};\node at(5.25,3.01){字符设备};
+\draw(0,2.6)rectangle(7,1.7);\node at(3.5,2.15){设备驱动程序};
+\draw(0,0)rectangle(7,.84);\node at(3.5,.42){硬件};
+\foreach \x in{1.75,5.25}{\draw[flow](\x,7.6)--(\x,6.88);\draw[flow](\x,5.89)--(\x,5.15);\draw[flow](\x,1.62)--(\x,.91);}
+\end{tikzpicture}}

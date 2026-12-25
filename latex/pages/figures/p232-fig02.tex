@@ -1,0 +1,16 @@
+\begin{OSCode}[frame=single,framesep=2bp,fontsize=\fontsize{6.9bp}{8.3bp}\selectfont]
+while (true) {
+  wait(full);
+  wait(mutex);
+    ...
+  /* remove an item from buffer to
+     next_consumed */
+    ...
+  signal(mutex);
+  signal(empty);
+    ...
+  /* consume the item in next_consumed */
+    ...
+}
+\end{OSCode}
+\OSFigCaption{7.2}{消费者进程的代码}

@@ -1,0 +1,55 @@
+\OSPage{201}
+\begingroup\emergencystretch=5em\relax
+\noindent\hspace*{2.4em}可以采取哪些措施来防止发生竞争条件。
+\OSExercise{6.9}{下面的程序示例可用于在包含 $N$ 个计算核的系统上并行计算大小为 $N$ 个元素的数组值}
+\noindent\begin{minipage}[t]{.625\linewidth}\noindent\hspace*{2.4em}（每个数组元素都有一个单独的处理器）：
+\begin{OSCode}[fontsize=\fontsize{7bp}{8.8bp}\selectfont]
+for j = 1 to log 2(N) {
+    for k = 1 to N {
+        if ((k + 1) % pow(2,j) == 0) {
+            values[k] += values[k - pow(2,(j-1))]
+        }
+    }
+}
+\end{OSCode}
+\noindent\hspace*{2.4em}这具有将数组中的元素相加为一系列部分和的效果，如图6.16所示。代码执行后，数组中所有元素的总和存储在数组的最后一个位置上。上面的代码示例中是否存在竞争条件？如果是，请确定出现位置并举例说明。如果不是，请说明为什么这个算法没有竞争条件。\end{minipage}\hfill\begin{minipage}[t]{.355\linewidth}\vspace{0pt}\input{pages/figures/p225-fig01}\end{minipage}\par
+\OSExercise{6.10}{指令 \texttt{compare\_and\_swap()} 可以用于设计堆栈、队列和链表等无锁数据结构。图6.17所示的程序示例展示了一种使用 CAS 指令的无锁堆栈的可能解决方案，其中堆栈表示为节点元素的链表，\texttt{top} 表示堆栈的顶部。这个实现没有竞争条件吗？}
+\begin{OSCode}[frame=single,framesep=3bp,fontsize=\fontsize{7.7bp}{9.1bp}\selectfont]
+typedef struct node {
+    value_t data;
+    struct node *next;
+} Node;
+
+Node *top; //top of stack
+
+void push(value_t item) {
+    Node *old_node;
+    Node *new_node;
+
+    new_node = malloc(sizeof(Node));
+    new_node->data = item;
+
+    do {
+        old_node = top;
+        new_node->next = old_node;
+    }
+    while (compare_and_swap(top,old_node,new_node) != old_node);
+}
+
+value_t pop() {
+    Node *old_node;
+    Node *new_node;
+
+    do {
+        old_node = top;
+        if (old_node == NULL)
+            return NULL;
+        new_node = old_node->next;
+    }
+    while (compare_and_swap(top,old_node,new node) != old_node);
+
+    return old_node->data;
+}
+\end{OSCode}
+\OSFigCaption{6.17}{习题6.10的无锁堆栈}
+\par\endgroup

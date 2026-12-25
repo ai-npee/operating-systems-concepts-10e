@@ -1,0 +1,31 @@
+\OSPage{483}
+VMM 的实现方法有很多，包括：
+\begin{OSBullets}
+\item 基于硬件的解决方案：通过固件为虚拟机的创建与管理提供支持。这些 VMM 通常为大型机和大型到中型服务器所采用，一般称为\textbf{类型0虚拟机管理器}（type 0 hypervisor）。例如，IBM LPAR 和 Oracle LDOM。
+\item {\emergencystretch=4em 提供虚拟化的类似操作系统的软件，包括 VMware ESX、Joyent SmartOS 和 Citrix XenServer。这些 VMM 称为\textbf{类型1虚拟机管理器}（type 1 hypervisor）。\par}
+\item 具有标准功能和 VMM 功能的通用操作系统，包括带有 HyperV 的 Microsoft Windows Server 和带有 KVM 功能的 Red Hat Linux。因为这类系统具有类似于类型1虚拟机管理器的功能集合，所以也称为类型1。
+\item 运行在标准操作系统上并为客户机操作系统提供 VMM 功能的应用程序。这些应用程序包括 VMware 的 Workstation 和 Fusion，以及 Parallels Desktop 和 Oracle VirtualBox，称为\textbf{类型2虚拟机管理器}（type 2 hypervisor）。
+\item \textbf{半虚拟化技术}（paravirtualization）：通过修改客户机操作系统以便与 VMM 协作，从而优化性能。
+\item \textbf{编程环境虚拟化技术}（programming-environment virtualization）：VMM 不是虚拟化真实硬件，而是创建一个优化的虚拟系统。Oracle Java 和 Microsoft.Net 均采用这种技术。
+\item \textbf{仿真器}（emulator）：允许为一种硬件环境编写的应用程序运行于完全不同的硬件环境，例如不同类型的 CPU。
+\item \textbf{应用程序遏制}（application containment）：这根本不是虚拟化，而是通过将应用程序与操作系统隔离来提供类似虚拟化的功能。Oracle Solaris Zones、BSD Jails 和 IBM AIX WPAR“遏制”应用程序，使其更加安全，更易管理。
+\end{OSBullets}
+当今使用的各种虚拟化技术充分说明，虚拟化在现代计算中的应用广度、深度与重要性。对于数据中心的运行、应用程序的高效开发以及软件测试等，虚拟化技术极为有用。
+\begin{quote}
+\centering\bfseries 间接\par
+\raggedright “计算机科学的所有问题都能通过另外一个间接层加以解决”——David Wheeler\par
+“……除了太多间接层的问题。”——Kevlin Henney
+\end{quote}
+\OSSection{18.2}{历史}
+1972年，虚拟机首先商用于 IBM 大型机。虚拟化由 IBM VM 操作系统提供。这一系统不断发展并且仍然在使用中。此外，许多原创概念也用于其他系统，因此值得讨论。
+
+IBM VM/370 将大型机划分为多个虚拟机，每个虚拟机都运行各自的操作系统。VM 方案的一个主要困难涉及磁盘系统。假设某个物理机有三个磁盘驱动器，但需要支持七个虚拟机。显然，它无法为每个虚拟机分配磁盘驱动器。解决方案是提供虚拟磁盘，IBM VM 操作系统称之为\textbf{小磁盘}。除了大小之外，小磁盘在所有方面都与系统硬盘完全相同。系统根据小磁盘的需要通过在物理磁盘上分配尽可能多的磁道来实现的每个小磁盘。
+
+一旦创建了虚拟机，用户就可运行可用于底层机器的任何操作系统或软件包。对于 IBM VM 系统，用户通常运行 CMS——单用户交互操作系统。
+
+在 IBM 推出这项技术之后的很长一段时间内，虚拟化仍然未能普及。大多数系统并不支持虚拟化。然而，虚拟化的正式定义有助于建立系统需求和功能目标。虚拟化需求包括：
+\begin{OSBullets}
+\item \textbf{保真度。}VMM 提供的程序环境与原来的计算机基本相同。
+\item \textbf{性能。}该环境中的程序运行只有轻微的性能下降。
+\item \textbf{安全。}VMM 能够完全控制系统资源。
+\end{OSBullets}

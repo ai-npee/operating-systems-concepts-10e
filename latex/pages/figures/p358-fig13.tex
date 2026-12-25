@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=8mm,y=8mm,font=\scriptsize,box/.style={draw,fill=black!20,minimum width=14mm,minimum height=5mm},cloudy/.style={ellipse,draw,fill=white,minimum width=17mm,minimum height=8mm}]
+\foreach\y/\s in{1/存储阵列,0/存储阵列,-1/磁带库}{\node[box](d\y)at(0,\y){\s};\draw(d\y.east)--(1.4,\y*.85)--(2.2,0);}
+\foreach\y in{.92,1.84}{\node[box](srv)at(4.4,\y){服务器};\draw(2.2,0)--(3.1,\y*.81)--(srv.west);\draw(srv.east)--(5.65,\y*.98)--(6.4,1.32);}
+\foreach\y/\s in{-.10/数据处理中心,-1.10/网页内容提供商}{\node[box,minimum width=29mm](cs)at(5.3,\y){\s};\draw(cs.west)--(3.1,\y*.79)--(2.2,0);}
+\draw(5.2,.23)--(6.4,1.08)(7.15,-1.11)--(7.8,-.53)--(7.10,1.18);
+\foreach\y in{.62,1.37,2.12}{\node[box,minimum width=10mm](c)at(8.7,\y){客户端};\draw(6.72,1.37)--(7.78,\y)--(c.west);}
+\node[cloudy]at(2.42,.03){SAN};\node[cloudy]at(6.64,1.36){LAN/WAN};
+\end{tikzpicture}

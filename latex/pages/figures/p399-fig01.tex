@@ -1,0 +1,12 @@
+\begin{OSCode}[frame=single]
+import java.io.*;
+import java.nio.channels.*;
+
+public class LockingExample {
+    public static final boolean EXCLUSIVE=false;
+    public static final boolean SHARED=true;
+
+    public static void main(String args[])throws IOException{
+        FileLock sharedLock=null;
+        FileLock exclusiveLock=null;
+\end{OSCode}

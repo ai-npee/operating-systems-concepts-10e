@@ -1,0 +1,35 @@
+\OSPage{276}
+{\leftskip=2em\noindent 3. 将未使用的内存孔压缩为一整块。\\4. 报告空闲和分配内存的区域。\par}
+\noindent 你的程序将在启动时传递初始内存量。例如，以下用1 MB（1 048 576字节）的内存，初始化程序：
+{\centering\small\ttfamily ./allocator 1048576\par}
+一旦程序开启，将向用户显示以下提示：
+{\centering\small\ttfamily allocator>\par}
+\noindent 然后它将响应以下命令：\texttt{RQ}（请求）、\texttt{RL}（释放）、\texttt{C}（压缩）、\texttt{STAT}（状态报告）和 \texttt{X}（退出）。
+
+40 000字节的请求显示如下：
+{\centering\small\ttfamily allocator>RQ P0 40000 W\par}
+\noindent \texttt{RQ} 命令的第一个参数是需要内存的新进程，然后是请求的内存量，最后是策略。（在这种情况下，“\texttt{W}”指的是最差适应。）
+
+同样，发布显示为：
+{\centering\small\ttfamily allocator>RL P0\par}
+\noindent 该命令将释放已分配给进程 \texttt{P0} 的内存。
+
+压缩命令输入为：
+{\centering\small\ttfamily allocator>C\par}
+\noindent 这个命令会将未使用的内存孔压缩到一整块。
+
+最后，上报内存状态的 \texttt{STAT} 命令输入如下：
+{\centering\small\ttfamily allocator>STAT\par}
+\noindent 鉴于这个命令，你的程序将报告已分配的内存区域和未使用的区域。例如，一种可能的内存分配安排如下：
+{\centering\small\ttfamily\begin{tabular}{@{}l@{}}Addresses [0:315000] Process P1\\Addresses [315001:512500] Process P3\\Addresses [512501:625575] Unused\\Addresses [625575:725100] Process P6\\Addresses [725001] . . .\end{tabular}\par}
+\noindent{\heiti\bfseries 分配内存}\par
+你的程序将使用9.2.2节中突出显示的三种方法之一来分配内存，取决于传递给 \texttt{RQ} 命令的标志。标志是：
+\begin{OSBullets}\item \texttt{F}—首次适应\item \texttt{B}—最优适应\item \texttt{W}—最差适应\end{OSBullets}
+这要求你的程序跟踪代表可用内存的不同孔。当内存请求到达时，它将根据分配策略从可用孔之一分配内存。如果没有足够的内存分配给请求，它将输出错误消息并拒绝请求。
+
+你的程序还需要跟踪已分配给哪个进程的内存区域。这是支持 \texttt{STAT} 命令所必需的，并且在通过 \texttt{RL} 命令释放内存时也需要，因为释放内存的进程被传递给这个命令。如果正在释放的分区与现有孔相邻，务必将两个孔组合成一个孔。
+
+\noindent{\heiti\bfseries 压缩}\par
+如果用户输入 \texttt{C} 命令，你的程序会将一组孔压缩为一个更大的孔。例如，如果你有四个大小分别为550 KB、375 KB、1900 KB和4500 KB的独立孔，你的程序会将这四个孔组合成一个大小为7325 KB的大孔。
+
+有多种实现压缩的策略，9.2.3节提出了其中一种。请务必更新受压缩影响的任何进程的起始地址。

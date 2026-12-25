@@ -1,0 +1,10 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},a/.style={-{Stealth[length=2mm]},line width=.7pt}]
+\draw[fill=black!30](2.2,5.67)ellipse(1.4 and .32);\node at(2.2,5.67){用户进程};
+\draw[fill=black!30](0,4.57)rectangle(4.4,5.03);\node at(2.2,4.79){流头};
+\foreach \y in {4.12,3.25,2.37,1.51}{\draw(0,\y)rectangle(4.4,\y+.45);\draw(2.2,\y)--(2.2,\y+.45);\node at(1.10,\y+.225){读队列};\node at(3.30,\y+.225){写队列};}
+\draw[fill=black!30](0,1.05)rectangle(4.4,1.51);\node at(2.20,1.28){驱动端};\draw[fill=black!30](2.20,.42)ellipse(1.40 and .32);\node at(2.2,.42){设备};
+\draw[a](1.1,5.04)--(1.1,5.39);\draw[a](3.3,5.47)--(3.3,5.07);
+\foreach \y in {1.97,2.83,3.71}{\draw[a](1.1,\y)--(1.1,\y+.37);\draw[a](3.3,\y+.41)--(3.3,\y+.02);}
+\draw[a](1.1,.62)--(1.1,1.00);\draw[a](3.3,1.04)--(3.3,.60);
+\draw(4.66,3.70)--(5.03,3.70)--(5.03,3.30) (4.66,2.37)--(5.03,2.37)--(5.03,2.80);\node at(5.02,3.04){流模块};
+\end{tikzpicture}}

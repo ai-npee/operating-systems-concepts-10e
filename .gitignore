@@ -1,0 +1,7 @@
+dist/
+*.aux
+*.log
+*.xdv
+*.synctex*
+*.toc
+*.out

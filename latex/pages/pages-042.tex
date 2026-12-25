@@ -1,0 +1,35 @@
+\OSPage{42}
+\noindent 放在一起处理。命令解释器或后面的程序可以利用这种错误级别来自动确定下个动作。
+
+一个执行程序的进程可能需要加载（\texttt{load()}）和执行（\texttt{execute()}）另一个程序。这种功能允许命令解释器来执行一个程序，该命令可以通过用户命令和鼠标点击来给定。一个有趣的问题是：加载程序的终止会将控制返回到哪里？与之相关的问题是：原有程序是否失去或保存了，或者可与新的程序并发执行。
+
+\noindent\colorbox{black!10}{\parbox{\dimexpr\linewidth-2\fboxsep}{\bfseries{\centering Windows 和 UNIX 系统调用示例\par}\hspace*{2em}下面说明了 Windows 和 UNIX 操作系统的各种等效系统调用。\par\smallskip
+{\centering\renewcommand{\arraystretch}{.98}\small\begin{tabular}{@{}l@{\hspace{2.6em}}l@{\hspace{2.9em}}l@{}}
+& Windows & UNIX\\[.5em]
+进程控制 &\texttt{CreateProcess()}&\texttt{fork()}\\
+&\texttt{ExitProcess()}&\texttt{exit()}\\
+&\texttt{WaitForSingleObject()}&\texttt{wait()}\\[.6em]
+文件管理&\texttt{CreateFile()}&\texttt{open()}\\
+&\texttt{ReadFile()}&\texttt{read()}\\
+&\texttt{WriteFile()}&\texttt{write()}\\
+&\texttt{CloseHandle()}&\texttt{close()}\\[.6em]
+设备管理&\texttt{SetConsoleMode()}&\texttt{ioctl()}\\
+&\texttt{ReadConsole()}&\texttt{read()}\\
+&\texttt{WriteConsole()}&\texttt{write()}\\[.6em]
+信息维护&\texttt{GetCurrentProcessID()}&\texttt{getpid()}\\
+&\texttt{SetTimer()}&\texttt{alarm()}\\
+&\texttt{Sleep()}&\texttt{sleep()}\\[.6em]
+通信&\texttt{CreatePipe()}&\texttt{pipe()}\\
+&\texttt{CreateFileMapping()}&\texttt{shm\_open()}\\
+&\texttt{MapViewOfFile()}&\texttt{mmap()}\\[.6em]
+保护&\texttt{SetFileSecurity()}&\texttt{chmod()}\\
+&\texttt{InitializeSecurityDescriptor()}&\texttt{umask()}\\
+&\texttt{SetSecurityDescriptorGroup()}&\texttt{chown()}\\
+\end{tabular}\par}}}\par
+
+如果新程序终止时控制返回到现有程序，那么必须保存现有程序的内存映像。因此，事实上是创建了一种机制，以便一个程序调用另一个程序。如果两个程序并发继续执行，那么也就创建了一个新进程，以便多道执行。通常，有一个系统调用专门用于这一目的（\texttt{create\_process()}）。
+
+如果创建了一个新的进程或者一组进程，那么我们应能控制执行。这种控制要能判定和重置进程的属性，包括进程的优先级和最大允许执行时间等（\texttt{get\_process\_attributes()} 和 \texttt{set\_process\_attributes()}）。如果发现创建的进程不正确或者不再需要，那么也要能终止它（\texttt{terminate\_process()}）。
+
+\noindent\colorbox{black!10}{\parbox{\dimexpr\linewidth-2\fboxsep}{\bfseries{\centering 标准 C 语言程序库\par}
+\hspace*{2em}标准 C 语言程序库提供许多 UNIX 和 Linux 版本的部分系统调用接口。举个例子，假定 C 程序调用语句 \texttt{printf()}，C 程序库劫持这个调用，来调用必要的操作系统的系统调用（在本例中是 \texttt{write()} 系统调用）。C 程序库把 \texttt{write()} 的返回值传递给用户程序。如下所示：}}\par

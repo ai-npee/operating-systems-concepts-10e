@@ -1,0 +1,30 @@
+\OSPage{269}
+\noindent 由于多年来 Intel 已经发布了多个版本及其变体，我们不能提供所有芯片的内存管理结构的全部介绍。也不能提供所有的 CPU 细节，因为这些信息最好留给计算机体系结构的书籍。我们在此只讨论这些 Intel CPU 内存管理的主要概念。
+
+\OSSubsection{9.6.1}{IA-32 架构}
+IA-32 系统的内存管理可分为分段和分页两个部分。CPU 生成逻辑地址，并交给分段单元。分段单元为每个逻辑地址生成一个线性地址，然后，线性地址交给分页单元，以生成内存的物理地址。因此，分段和分页单元组成了内存管理单元（MMU）。这个方案如图9.21所示。
+{\centering\input{pages/figures/p293-fig21.tex}\OSFigCaption{9.21}{IA-32 的逻辑地址到物理地址转换}\par}\medskip
+
+{\heiti\bfseries 9.6.1.1\quad IA-32 分段}\par
+IA-32 架构允许一个段的大小最多可达4GB，每个进程的段的最多数量为16K。进程的逻辑地址空间分为两部分。第一部分最多由大小为8K的段组成，这部分为单个进程私有。第二个部分最多由大小为8K的段组成，这部分为所有进程所共享。第一部分的信息保存在\textbf{局部描述符表}（Local Descriptor Table，LTD）中，第二部分的信息保存在\textbf{全局描述符表}（Global Descriptor Table，GDT）中。LDT 和 GDT 的每个条目由8字节组成，包括一个段的详细信息，如基位置和段界限等。
+
+逻辑地址为二元组（选择器，偏移），选择器是一个16位的数：
+
+\noindent 其中 $s$ 表示段号，$g$ 表示段是在 GDT 还是在 LDT 中，$p$ 表示保护信息。偏移是一个32位的数，用来表示字节（或字）在段内的位置。
+
+\noindent\begin{minipage}[t]{.614\linewidth}\vspace{0pt}
+CPU 有6个段寄存器，允许一个进程同时访问6个段。它还有6个8字节微程序寄存器，用来保存相应的
+\end{minipage}\hfill\begin{minipage}[t]{.37\linewidth}\vspace{0pt}\centering
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc@{}}$s$&$g$&$p$\\\hline 13&1&2\end{tabular*}}\end{minipage}\par
+\noindent 来自 LDT 或 GDT 的描述符。这一缓存使得奔腾处理器不必在每次引用内存时都从内存中读取描述符。
+
+IA-32 的线性地址为32位，按如下方式来形成：段寄存器指向 LDT 或 GDT 中的适当条目，段的基址和界限信息用来产生线性地址。首先，界限信息用来检查地址的合法性。如果地址无效，则产生内存出错，导致陷入操作系统。如果地址有效，则偏移值与基址的值相加，产生32位的线性地址，如图9.22所示。下面将会讨论分页单元如何将线性地址转换成物理地址。
+
+{\heiti\bfseries 9.6.1.2\quad IA-32 分页}\par
+IA-32 架构的页可为4KB或4MB。对于4KB的页，IA-32采用二层分页方法，其中32位线性地址的划分如下：
+{\centering\small\begin{tabular}{ccc}\multicolumn{2}{c}{页码}&页偏移\\\hline\makebox[4em]{$p_1$}&\makebox[4em]{$p_2$}&\makebox[4em]{$d$}\\10&10&12\end{tabular}\par}
+\noindent 这种架构的地址转换方案类似于图9.16。IA-32 地址转换的更多细节如图9.23所示。最高10位引用外部页表的条目，IA-32 称外层页表为\textbf{页目录}（page directory），CR3 寄存器指向当前进程的页目录。页目录内的条目指向由线性地址中间10位索引的内部页表（简称页表）。最后，最低的12位（0～11位）为页表条目指向的4KB页内的偏移。
+
+页目录的条目有一个标志 \texttt{Page\_Size}，如果设置了它，则表示页帧的大小为4MB，而不是标准的4KB。如果设置了该标志，则页目录条目会绕过内层页表直接指向4MB的页帧，并且线性地址的最低22位指向4MB页帧内的偏移。
+
+为了提高物理内存的使用效率，IA-32的页表可以被交换到磁盘。因此，页目录的条%

@@ -1,0 +1,23 @@
+\OSPage{387}\noindent 和 Jill）来帮忙。该书的文本保存在名为 \texttt{book.tex} 的文件中。这个文件的关联保护如下：
+\begin{OSBullets}
+\item Sara 应该能够调用这个文件的所有操作。
+\item Jim、Dawn 和 Jill 应该只能读和写这个文件，不允许删除文件。
+\item 所有其他用户应该能够读取但不能写入这个文件（Sara 乐于让尽可能多的人阅读文件，以便获得反馈）。
+\end{OSBullets}
+为了实现这样的保护，我们必须创建一个新的组（如 \texttt{text}），它的成员为 Jim、Dawn 和 Jill。组名 \texttt{text} 必须与文件 \texttt{book.tex} 相关联，并且必须根据前面所述策略来设定访问权限。
+
+现在，假定有一个访问者，Sara 希望允许其暂时访问第1章。不能将该访问者增加到组 \texttt{text} 中，因为这样他将可以访问所有章节。因为一个文件只能在一个组中，Sara 也不能为第1章另增加一个组。然而，由于访问控制列表功能的存在，可以将访问者增加到第1章的访问控制列表中。
+
+为了使这种方案正常工作，必须严格控制许可和访问列表。这种控制的实现有多种方式。例如，对于 UNIX 系统，只有管理员或超级用户可以创建和修改组。因此，控制是通过人机交互实现的。17.6.2节将更深入地讨论访问列表。
+
+对于更为有限的保护分类，只需要三个域就可定义保护。通常，每个域为一组位，其中每位允许或拒绝相关的访问。例如，UNIX 系统定义了三个域，每个域为 \texttt{rwx} 三个位，其中 \texttt{r} 控制读访问，\texttt{w} 控制写访问，\texttt{x} 控制执行。文件的所有者、组以及所有其他用户各有一个单独的域。采用这种方法，每个文件需要9位来记录保护信息。因此，对上面的例子，
+\par\noindent\begin{minipage}[t]{.385\linewidth}\setlength{\parindent}{2em}\noindent\texttt{book.tex} 的保护域如下：对于所有者 Sara，所有三个位都设置；对于组 \texttt{text}，\texttt{r} 和 \texttt{w} 位设置；而对于其他用户，只有 \texttt{r} 位设置。
+
+组合方法的困难之一是用户接口。用户必须能够区分一个文件是否有可选的 ACL 许可。在 Solaris 中，普通许可之后的“+”表示有可选的 ACL 许可，如：
+{\footnotesize\ttfamily\noindent 19 -rw-r--r--+ 1 jim staff 130 May 25 22:13 file1\par}
+\noindent 一组独立命令 \texttt{setfacl}（set file acl）和 \texttt{getfacl}（get file acl）用来管理 ACL。
+
+Windows 用户通常通过 GUI 管理访问控制列表。图13.12显示了 Windows 10 系统上的文件权限窗口。
+
+另一个困难在于，当权限和 ACL 冲突时哪个优先？例如，如果 Walter 在一个文件的组中，该组具有读权限，但是该文件有一个 ACL 允许 Walter 读和写，那么 Walter 能写吗？Solaris 允许 ACL 优先（因为 ACL 更为细粒度并且默认未分配）。这遵循特殊性应该优先的一般规则。
+\end{minipage}\hfill\begin{minipage}[t]{.595\linewidth}\vspace{0pt}\input{pages/figures/p411-fig01}\OSFigCaption{13.12}{Windows 10 访问控制列表管理}\end{minipage}

@@ -1,0 +1,46 @@
+\OSPage{604}
+\begin{OSCode}[frame=single,fontsize=\footnotesize]
+//reserve 16 MB at the top of our address space
+PVOID pBuf = VirtualAlloc(NULL,0x1000000,
+    MEM_RESERVE |MEM_TOP_DOWN,PAGE_READWRITE);
+//commit the upper 8 MB of the allocated space
+VirtualAlloc((LPVOID)((DWORD_PTR)pBuf+0x800000),0x800000,
+    MEM_COMMIT,PAGE_READWRITE);
+//do something with the memory
+...
+//now decommit the memory
+VirtualFree((LPVOID)((DWORD_PTR)pBuf+0x800000),0x800000,
+    MEM_DECOMMIT);
+//release all of the allocated address space
+VirtualFree(pBuf,0,MEM_RELEASE);
+\end{OSCode}
+\OSFigCaption{21.11}{分配虚拟内存的代码片段}
+\vspace{2ex}
+\begin{OSCode}[frame=single,fontsize=\footnotesize]
+//set the file mapping size to 8 MB
+DWORD dwSize=0x800000;
+//open the file or create it if it does not exist
+HANDLE hFile=CreateFile(L"somefile.ext",
+   GENERIC_READ |GENERIC_WRITE,
+   FILE_SHARE_READ |FILE_SHARE_WRITE,NULL,
+   OPEN_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
+//create the file mapping
+HANDLE hMap=CreateFileMapping(hFile,
+   PAGE_READWRITE |SEC_COMMIT,0,dwSize,L"SHM 1");
+//now get a view of the space mapped
+PVOID pBuf=MapViewOfFile(hMap,FILE_MAP_ALL_ACCESS,
+   0,0,0,dwSize);
+//do something with the mapped file
+...
+//now unmap the file
+UnmapViewOfFile(pBuf);
+CloseHandle(hMap);
+CloseHandle(hFile);
+\end{OSCode}
+\OSFigCaption{21.12}{文件内存映射的代码片段}
+\vspace{1.5ex}
+如果进程想映射一些地址空间，只是为了与另一个进程共享内存区域，则不需要文件。进程采用 \texttt{0xffffffff} 的文件句柄、特定大小和（可选）名称来调用函数 \texttt{CreateFileMapping()}。生成的文件映射对象可以通过继承、名称查找（如果已命名）或句柄复制等来实现共享。
+\par\OSMark{4}{os.sss.21.7.5.3}{21.7.5.3　堆}\textbf{21.7.5.3　堆}\par
+堆是应用程序使用内存的第三种方式，如同标准 C 语言的 \texttt{malloc()} 和 \texttt{free()}，或 C++ 语言的 \texttt{new()} 和 \texttt{delete()}。Win32 环境的堆是预提交地址空间的区域。Win32 进程初始化时会创建\textbf{默认堆}（default heap）。因为大多数 Win32 应用程序是多线程的，所以访问堆需要同步，以保护堆的空间分配数据结构不被多线程的并发更新所破坏。堆的优点是可以用来做小到 1 字节的分配，因为底层内存页面已经提交。不幸的是，堆内存不能共享或标记为只读，因为所有堆分配共享相同的页面。然而，通过 \texttt{HeapCreate()}，程序员可以创建自己的堆，这个堆可以通过 \texttt{HeapProtect()} 被标记为只读，或被创建为可执行堆，甚至可以在特定的 NUMA 节点上分配。
+
+Win32 提供多个堆管理函数，以便进程分配和管理私有堆。这些函数是 \texttt{HeapCreate()}、\texttt{HeapAlloc()}、\texttt{HeapRealloc()}、\texttt{HeapSize()}、\texttt{HeapFree()} 和 \texttt{HeapDestroy()}。

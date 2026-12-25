@@ -1,0 +1,10 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=.93cm,font=\footnotesize]
+\draw (0,0) rectangle (3.25,4.58);
+\foreach \y in {1.06,3.16}{\draw[dashed] (0,\y)--(3.25,\y);}
+\foreach \x/\y in {.52/3.76,1.18/3.76,1.88/3.76,2.59/3.76,1.15/1.82,2.14/1.82}{\draw (\x,\y+.58) .. controls (\x+.22,\y+.58) and (\x+.2,\y+.48) .. (\x+.05,\y+.44) .. controls (\x-.12,\y+.40) and (\x-.03,\y+.35) .. (\x+.05,\y+.30) .. controls (\x+.19,\y+.23) and (\x+.08,\y+.19) .. (\x+.04,\y+.11)--(\x+.04,\y-.04);}
+\foreach \x in {.56,1.22,1.92,2.63}{\draw[dashed] (\x,3.70)--(1.65,3.16);}
+\foreach \x in {1.19,2.18}{\draw[dashed] (1.65,3.16)--(\x,2.48) (\x,1.72)--(1.65,1.06);}
+\draw[dashed] (1.65,1.06)--(1.65,.79);\node[draw,fill=gray!30,minimum width=1.2cm,minimum height=.48cm] at (1.65,.55){处理核};
+\node[anchor=west] at (3.42,4){软件线程};\node[align=center,anchor=west] at (3.30,2.1){硬件线程\\（逻辑处理器）};
+\foreach \y/\n in {3.16/1,1.06/2}{\draw[-{Stealth}] (-.2,\y+.37)--(-.2,\y-.3);\node[anchor=east] at (-.28,\y){\n 级};}
+\end{tikzpicture}}

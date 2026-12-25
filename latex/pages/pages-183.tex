@@ -1,0 +1,33 @@
+\OSPage{183}
+\begingroup\emergencystretch=5em\relax
+\begin{OSCode}
+    count--;
+
+    /*consume the item in next_consumed */
+}
+\end{OSCode}
+\noindent 虽然以上所示的生产者和消费者程序都各自正确，但是在并发执行时它们可能不能正确执行。为更好地说明，假设变量 \texttt{count} 的值现为5，而且生产者进程和消费者进程并发执行语句“\texttt{count++}”和“\texttt{count-{}-}”。通过这两条语句的执行，变量 \texttt{count} 的值可能是4、5或6。不过，唯一正确结果是 \texttt{count==5}，如果生产者和消费者分开执行，则自当正确。
+
+我们可以这样解释，\texttt{count} 值有可能不正确。注意，语句“\texttt{count++}”可按如下方式通过机器语言（在一个典型机器上）来实现：
+\[\begin{array}{l}\mathit{register}_1=\texttt{count}\\ \mathit{register}_1=\mathit{register}_1+1\\\texttt{count}=\mathit{register}_1\end{array}\]
+\noindent 其中 $\mathit{register}_1$ 为 CPU 本地寄存器。类似地，语句“\texttt{count-{}-}”可按如下方式来实现：
+\[\begin{array}{l}\mathit{register}_2=\texttt{count}\\ \mathit{register}_2=\mathit{register}_2-1\\\texttt{count}=\mathit{register}_2\end{array}\]
+\noindent 其中 $\mathit{register}_2$ 为 CPU 本地寄存器。尽管 $\mathit{register}_1$ 和 $\mathit{register}_2$ 可以为同一寄存器，但是记住中断处理程序会保存和恢复该寄存器的内容（见1.2.3节）。
+
+并发执行“\texttt{count++}”和“\texttt{count-{}-}”相当于按任意顺序来交替执行上面表示的低级语句（但是每条高级语句内的顺序是不变的）。一种这样交替如下：
+\[\begin{array}{lllll}
+T_0: &\mathit{producer}&\text{execute}&\mathit{register}_1=\texttt{count}&\{\mathit{register}_1=5\}\\
+T_1: &\mathit{producer}&\text{execute}&\mathit{register}_1=\mathit{register}_1+1&\{\mathit{register}_1=6\}\\
+T_2: &\mathit{consumer}&\text{execute}&\mathit{register}_2=\texttt{count}&\{\mathit{register}_2=5\}\\
+T_3: &\mathit{consumer}&\text{execute}&\mathit{register}_2=\mathit{register}_2-1&\{\mathit{register}_2=4\}\\
+T_4: &\mathit{producer}&\text{execute}&\texttt{count}=\mathit{register}_1&\{\texttt{count}=6\}\\
+T_5: &\mathit{consumer}&\text{execute}&\texttt{count}=\mathit{register}_2&\{\texttt{count}=4\}
+\end{array}\]
+\noindent 注意，我们得到了不正确的状态“\texttt{counter==4}”，表示缓冲区有4项，而事实上有5项。如果交换 $T_4$ 和 $T_5$ 两条语句，那么会得到不正确的状态“\texttt{counter==6}”。
+
+因为我们允许两个进程并发操作变量 \texttt{count}，所以得到不正确的状态。像这样的情况（即多个进程并发访问和操作同一数据并且执行结果与特定访问顺序有关）称为\textbf{竞争条件}（race condition）。为了防止竞争条件，需要确保一次只有一个进程可以操作变量 \texttt{count}。为了做出这种保证，要求这些进程按一定方式来同步。
+
+由于操作系统的不同部分都操作资源，这种情况在系统内经常出现。此外，正如前面章节所强调的，多核系统的日益流行强调了开发多线程应用的重要性。在这类应用中，多个线程很可能共享数据，并在不同的处理核上并行运行。显然，我们要求由这些活动导致的任何改变不会互相干扰。由于这个问题的重要性，本章的大部分内容都是关于协作进程如何进行\textbf{进程同步}（process synchronization）和\textbf{进程协调}（process coordination）的。
+\OSSection{6.2}{临界区问题}
+下面从临界区问题开始，讨论进程同步。假设某个系统有 $n$ 个进程 $\{P_0,\ P_1,\ \cdots,\ P_{n-1}\}$。每个进程都有一段代码，称为\textbf{临界区}（critical section），其中进程可能正在访问（和更新）与至少一个其他进程共享的数据。该系统的重要特征是：当一个进程在临界区内执行
+\par\endgroup

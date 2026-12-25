@@ -1,0 +1,21 @@
+\OSPage{41}
+\noindent\colorbox{black!10}{\parbox{\dimexpr\linewidth-2\fboxsep}{\bfseries
+{\centering 标准 API 的例子\par}
+\hspace*{2em}作为标准 API 的一个例子，分析一下用于 UNIX 和 Linux 系统的函数 \texttt{read()}。这个函数的 API 信息，可以在命令行上键入如下命令，得到在线帮助：\par
+\hspace*{2em}\texttt{man read}\par
+该 API 描述如下：\par
+\hspace*{2em}\texttt{\#include <unistd.h>}\par
+\hspace*{2em}\(\underbrace{\mathtt{ssize\_t}}_{\text{返回值}}\ \underbrace{\mathtt{read}}_{\text{函数名}}\underbrace{\texttt{(int fd, void *buf, size\_t count)}}_{\text{参数}}\)\par\smallskip
+调用函数 \texttt{read()} 的程序应包括头文件 \texttt{unistd.h}，这是因为该文件定义了数据类型 \texttt{ssize\_t} 和 \texttt{size\_t}（还有许多其他数据类型）。\texttt{read()} 的传入参数如下：\par
+\hspace*{2em}\textbullet\ \texttt{int fd}——要读的文件描述符。\par
+\hspace*{2em}\textbullet\ \texttt{void *buf}——数据读到的缓冲区。\par
+\hspace*{2em}\textbullet\ \texttt{size\_t count}——读到缓冲区的字节数。\par
+当成功读入后，会返回读取的字节数。返回值为0，表示文件结束。如果出错，会返回$-1$。}}\par\medskip
+
+\noindent\begin{minipage}[t]{.588\linewidth}\vspace{0pt}\setlength{\parindent}{2em}
+\OSSubsection{2.3.3}{系统调用的类型}
+系统调用大致可分为六大类：进程控制（process control）、文件管理（file management）、设备管理（device management）、信息维护（information maintenance）、通信（communication）和保护（protection）。下面简要描述操作系统可能提供的各种类型的系统调用。大多数系统调用都与后面几章讨论的概念和功能有关。图2.8概括了操作系统通常提供的多种类型的系统调用。如前所述，本书讨论的系统调用通常为通用名称。不过，举例时，采用 UNIX、Linux 和 Windows 的系统调用的实际名称。
+
+\OSMark{4}{os.sss.2.3.3.1}{2.3.3.1　进程控制}\hspace*{2em}\textbf{2.3.3.1\quad 进程控制}\par
+执行程序应能正常（\texttt{end()}）或异常（\texttt{abort()}）地停止执行。如果一个执行系统以异常的方式停止当前运行的程序，或者程序运行遇到问题并引起错误陷阱，那么可能转储内存到磁盘，并生成错误消息。内存信息转储到磁盘后生成一个特殊日志文件，可用\textbf{调试器}（debugger）来确定问题原因（调试器为系统程序，用以帮助程序员发现和纠正\textbf{错误}）。无论是正常情况还是异常情况，操作系统都应将控制转到调用命令解释器。命令解释器接着读入下个命令。对于交互系统，命令解释器只是简单读入下个命令，而假定用户会采取合适命令以处理错误。对于 GUI 系统，弹出窗口可用于提醒用户出错，并请求指引。当出现错误时，有的系统可能允许特殊的恢复操作。如果程序发现输入有错并且想要异常终止，那么它也可能需要定义错误级别。错误越严重，错误参数的级别也越高。通过将正常终止的错误级别定义为0，可以把正常和异常终止
+\end{minipage}\hfill\begin{minipage}[t]{.39\linewidth}\vspace{0pt}\input{pages/figures/p065-fig08.tex}\OSFigCaption{2.8}{系统调用的类型}\end{minipage}\par

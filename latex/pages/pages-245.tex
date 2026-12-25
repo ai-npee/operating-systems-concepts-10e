@@ -1,0 +1,33 @@
+\OSPage{245}
+\begingroup\fontsize{9.45bp}{12.65bp}\selectfont
+\begin{enumerate}[label=\arabic*.,leftmargin=3.3em,nosep]
+\item \textbf{选择牺牲进程}。抢占哪些资源和哪些进程？与进程终止一样，应确定抢占的顺序，使得代价最小。代价因素可包括这样的参数，如死锁进程拥有的资源数量、死锁进程到现在为止所消耗的时间等。
+\item \textbf{回滚}。如果从一个进程那里抢占了一个资源，那么应对该进程做些什么安排？显然，该进程不能继续正常执行，因为它缺少所需的某些资源。我们应将该进程回滚到某个安全状态，以便从该状态重启进程。
+
+因为一般来说，很难确定什么是安全状态，最简单的解决方案是完全回滚，即中止进程并重新执行。然而，更为有效的方法是回滚进程直到足够打破死锁，但是这种方法要求系统维护有关运行进程的更多状态信息。
+\item \textbf{饥饿}。如何确保不会发生饥饿？也就是如何保证资源不会总是从同一进程中被抢占？
+\end{enumerate}
+\noindent 如果一个系统是基于代价来选择牺牲进程，那么同一进程可能总是被选为牺牲的。那么这个进程永远不能完成指定任务，任何实际系统都需要处理这种饥饿情况。显然，应确保一个进程只能有限次数地被选为牺牲进程。最为常用的方法是在代价因素中加上回滚次数。
+
+\OSSection{8.9}{本章小结}
+\begin{OSBullets}
+\item 当一组进程的每个进程都在等待一个只能由该组的另一进程引起的事件时，这组进程就会发生死锁。
+\item 死锁有四个必要条件：互斥、占有并等待、非抢占和循环等待。只有当所有四个条件都存在时才有可能发生死锁。
+\item 死锁可以用资源分配图建模，其中一个环表示死锁发生的可能性。
+\item 可以通过确保不会发生死锁的四个必要条件之一来防止死锁。在四个必要条件中，消除循环等待是唯一可行的方法。
+\item 使用银行家算法可以避免死锁，如果这样做会导致系统进入可能出现死锁的不安全状态，则不会授予资源。
+\item 死锁检测算法可以评估正在运行的系统上的进程和资源，以确定一组进程是否处于死锁状态。
+\item 如果确实发生了死锁，系统可以通过终止循环等待中的进程之一或抢占已分配给死锁进程的资源，来尝试从死锁中恢复。
+\end{OSBullets}
+\OSSection{8.10}{推荐读物}
+大多数涉及死锁的研究都是多年前进行的。［Dijkstra（1965）］是死锁领域最早也是最有影响力的贡献者之一。
+
+有关 MySQL 数据库如何管理死锁的详细信息，请访问 \url{http://dev.mysql.com/}。
+
+关于 \texttt{lockdep} 工具的详细信息，请访问\linebreak \url{https://www.kernel.org/doc/Documentation/locking/lockdep-design.txt}。
+
+\OSSection{8.11}{参考文献}
+{\fontsize{8.8bp}{12bp}\selectfont\noindent\hangindent=2em ［Dijkstra（1965）］\quad E. W. Dijkstra, “Cooperating Sequential Processes”, Technical report, Technological University, Eindhoven, the Netherlands (1965).\par}
+\OSSection{8.12}{练习}
+\OSExercise{8.1}{列出三个与计算机系统环境无关的死锁的例子。}
+\par\endgroup

@@ -1,0 +1,4 @@
+\resizebox{.71\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\foreach \th/\y in {0/0,1/.72}{\draw[-{Stealth}] (-1.35,\y+.25)--(\th-.07,\y+.25);\node[anchor=west] at (-1.33,\y+.49){线程$_{\th}$};
+\foreach \i/\s/\f in {0/C/22,1/M/58,2/C/22,3/M/58,4/C/22,5/M/58,6/C/22}{\draw[fill=gray!\f] (\i+\th,\y) rectangle (\i+\th+1,\y+.52);\node at (\i+\th+.5,\y+.26){\s};}}
+\draw[-{Stealth}] (0,-.23)--(8,-.23) node[midway,below]{时间};\end{tikzpicture}}

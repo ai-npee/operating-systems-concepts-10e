@@ -1,0 +1,19 @@
+\OSPage{557}\OSRun{第九部分　案例研究}{第21章　Windows 10}\OSChapter{21}{Windows 10}
+由 Alex Ionescu 更新
+
+Microsoft Windows 10 为抢占式、多任务、客户端操作系统，用于 Intel IA-32、AMD 64、ARM 和 ARM 64 指令集架构（Instruction Set Architecture，ISA）的处理器。Microsoft 的对应服务器操作系统为 Windows Server 2016，基于与 Windows 10 相同的代码，但仅支持 64 位的 AMD64 ISA。Windows 10 是基于 NT 代码的，NT 代码取代了基于 Windows 95/98 的早期系统。本章讨论 Windows 10 的主要目标、易于使用的分层架构、文件系统、网络功能和编程接口等。
+
+\textbf{本章目标}
+\begin{OSBullets}
+\item 探讨 Windows 10 设计的基本原理和系统的特定组件。
+\item 详细讨论 Windows 10 的文件系统。
+\item 描述 Windows 10 支持的网络协议。
+\item 描述 Windows 10 的系统和应用程序接口。
+\item 描述实现 Windows 10 的重要算法。
+\end{OSBullets}
+\OSSection{21.1}{历史}
+在 20 世纪 80 年代中期，Microsoft 和 IBM 合作开发了 \textbf{OS/2 操作系统}，该系统采用汇编语言编写，用于单处理器 Intel 80286 系统。1988 年，Microsoft 决定结束与 IBM 的共同开发，转而单独开发“NT”（new technology）可移植操作系统，以支持 OS/2 和 POSIX 的应用程序编程接口（Application Programming Interface，API）。1988 年 10 月，DEC VAX/VMS 操作系统的架构师 Dave Cutler 受聘构建微软新的操作系统。
+
+最初，该团队计划采用 OS/2 API 作为 NT 的本地环境，但是在开发过程中，Windows NT 改为使用新的 32 位 Windows API（称为 Win32）——基于流行的 Windows 3.0 的 16 位 API。NT 的首个版本是 Windows NT 3.1 和 Windows NT 3.1 Advanced Server。（当时，16 位 Windows 的版本是 3.1。）Windows NT V4.0 采用 Windows 95 的用户界面，并且集成了 Internet Web 服务器和 Web 浏览器软件。此外，将用户接口程序和所有图形代码移进内核以提高性能，但是带来的副作用是可靠性和安全性的降低。尽管之前版本的 NT 已经被移植到其他微处理器架构（包括针对 Alpha AXP 64 的一个简短的 64 位移植），但是由于市场因素，2000 年 2 月发布的 Windows 2000 只支持 Intel（或兼容的）处理器。Windows 2000 进行了重大修改，增加了 Active Directory（基于 X.500 的目录服务）、更好的网络、对笔记本的支持、对即插即用设备的支持、分布式文件系统以及对更多处理器和更多内存的支持等。
+\OSSubsection{21.1.1}{Windows XP、Windows Vista 和 Windows 7}
+2001 年 10 月，Windows XP 发布，它是 Windows 2000 桌面操作系统的升级，替代了 Windows 95/98。2003 年 4 月，Windows XP 的服务器版本（称为 Windows Server 2003）发布。Windows XP 基于新的硬件技术，采用可视化设计，更新了图形用户界面（GUI）和很多新的易用功能（ease-of-use feature）。Windows XP 添加了许多功能，以自动修复应用程序和操作系统本身的问题。由于这些改动，Windows XP 可提供更好的网络和设备体验（包括零配置无线、即时通信、流媒体和数码摄影/视频）。Windows Server 2003 提供针对大型多处理器系统

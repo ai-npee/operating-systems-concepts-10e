@@ -1,0 +1,18 @@
+\OSPage{55}
+\noindent 以及其他可用于开发 macOS 应用程序的专有 Apple 框架是闭源的。
+\OSMark{4}{os.sss.2.8.5.2}{2.8.5.2　Android}\par\noindent\hspace*{2em}\textbf{2.8.5.2　Android}\par
+Android 操作系统由开放手机联盟（Open Handset Alliance，主要由谷歌领导）设计，是为安卓智能手机和平板电脑开发的。鉴于 iOS 设计为在 Apple 移动设备上运行并且是闭源的，Android 可以在各种移动平台上运行并且是开源的，这在一定程度上解释了它迅速普及的原因。Android 的结构如图2.18所示。
+
+\noindent\hfil\begin{minipage}[b]{.414\linewidth}\centering\input{pages/figures/p079-fig17.tex}\OSFigCaption{2.17}{Darwin 的结构}\end{minipage}\hfil\begin{minipage}[b]{.432\linewidth}\centering\input{pages/figures/p079-fig18.tex}\OSFigCaption{2.18}{Android 的架构}\end{minipage}\hfil\par
+
+Android 与 iOS 的相似之处在于：它是一个分层的软件堆栈，提供了一组丰富的框架，支持图形、音频和硬件功能。反过来，这些功能为开发在众多支持 Android 的设备上运行的移动应用程序提供了一个平台。
+
+Android 设备的软件设计人员使用 Java 语言开发应用程序，但他们通常不使用标准的 Java API。Google 为 Java 开发设计了一个单独的 Android API。Java 应用程序被编译成可以在 Android RunTime ART 上执行的形式，这是为 Android 设计的虚拟机，并针对内存和 CPU 处理能力有限的移动设备进行了优化。Java 程序首先被编译成 Java 字节码 .class 文件，然后翻译成可执行的 .dex 文件。许多 Java 虚拟机执行即时（JIT）编译以提高应用程序效率，而 ART 执行提前（AOT，ahead-of-time）编译。在这里，.dex 文件在安装到设备上时被编译为本机机器代码，它们可以在 ART 上执行。AOT 编译允许更高效的应用程序执行以及降低功耗，这些特性对于移动系统至关重要。
+
+Android 开发人员还可以编写使用 Java 原生接口（Java Native Interface，JNI）的 Java 程序，它允许开发人员绕过虚拟机，从而可以编写访问特定硬件功能的 Java 程序。使用 JNI 编写的程序通常不能从一个硬件设备移植到另一个硬件设备。
+
+可用于 Android 应用程序的本机库集包括：用于开发 Web 浏览器（webkit）、数据库支持（SQLite）和网络支持的框架，例如安全套接字（SSL）。
+
+因为 Android 可以在几乎无限数量的硬件设备上运行，Google 选择通过硬件抽象层（HAL）来抽象物理硬件。通过抽象所有硬件，例如摄像头、GPS 芯片和其他传感器，HAL 为应用程序提供了独立于特定硬件的一致视图。当然，此功能允许开发人员编写可跨不同硬件平台移植的程序。Linux 系统使用的标准 C 库是 GNU C 库（\texttt{glibc}）。不过，Google 为 Android 开发了标准 C 库 Bionic。Bionic 不仅内存占用比 \texttt{glibc} 小，它也被设计用于移动设备的速度较慢的 CPU。（此外，Bionic 允许 Google 绕过 \texttt{glibc} 的 GPL 许可。）
+
+Android 软件堆栈的底部是 Linux 内核。谷歌已经在多个领域修改了 Android 中使用的

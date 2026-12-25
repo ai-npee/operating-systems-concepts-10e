@@ -1,0 +1,61 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{osconcepts-style}[2026/12/24 Chinese translation, tenth original edition]
+\RequirePackage[paperwidth=185mm,paperheight=260mm,inner=19.8mm,outer=19.4mm,top=25mm,bottom=12.7mm,headheight=4.6mm,headsep=6.5mm,footskip=5mm]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,graphicx,xcolor,tikz,tabularx,booktabs,enumitem,fancyhdr,wrapfig,fvextra}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,shapes.geometric}
+\RequirePackage[unicode,hidelinks,pdfpagelabels=false,hypertexnames=false]{hyperref}
+\RequirePackage{bookmark}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}
+\setCJKfamilyfont{zhhei}[BoldFont=SimHei]{SimHei}
+\RequirePackage{newunicodechar}
+\newfontfamily\OSCircled{Segoe UI Symbol}
+\newunicodechar{①}{{\OSCircled\symbol{"2460}}}
+\newunicodechar{②}{{\OSCircled\symbol{"2461}}}
+\newunicodechar{③}{{\OSCircled\symbol{"2462}}}
+\newunicodechar{④}{{\OSCircled\symbol{"2463}}}
+\newunicodechar{⑤}{{\OSCircled\symbol{"2464}}}
+\newunicodechar{⑥}{{\OSCircled\symbol{"2465}}}
+\newunicodechar{⑦}{{\OSCircled\symbol{"2466}}}
+\newunicodechar{⑧}{{\OSCircled\symbol{"2467}}}
+\newunicodechar{⑨}{{\OSCircled\symbol{"2468}}}
+\newunicodechar{⑩}{{\OSCircled\symbol{"2469}}}
+\newunicodechar{⑪}{{\OSCircled\symbol{"246A}}}
+\newunicodechar{⑫}{{\OSCircled\symbol{"246B}}}
+\newunicodechar{⑬}{{\OSCircled\symbol{"246C}}}
+\newunicodechar{⑭}{{\OSCircled\symbol{"246D}}}
+\newunicodechar{⑮}{{\OSCircled\symbol{"246E}}}
+\newunicodechar{⑯}{{\OSCircled\symbol{"246F}}}
+\newunicodechar{⑰}{{\OSCircled\symbol{"2470}}}
+\newunicodechar{⑱}{{\OSCircled\symbol{"2471}}}
+\newunicodechar{⑲}{{\OSCircled\symbol{"2472}}}
+\newunicodechar{⑳}{{\OSCircled\symbol{"2473}}}
+\definecolor{OSgray}{gray}{.32}
+\newcommand\OSBodyFont{\linespread{1}\fontsize{10bp}{13.55bp}\selectfont}
+\newcommand\OSPartRun{}
+\newcommand\OSChapterRun{}
+\newcommand\OSRun[2]{\gdef\OSPartRun{#1}\gdef\OSChapterRun{#2}}
+\newcommand\OSHeadFont{\fontsize{9bp}{10bp}\selectfont}
+\fancypagestyle{osbody}{\fancyhf{}\fancyhead[LE]{{\OSHeadFont\textit{\thepage}\hspace{1.2em}\OSPartRun}}\fancyhead[RO]{{\OSHeadFont\OSChapterRun\hspace{1.2em}\textit{\thepage}}}\renewcommand{\headrulewidth}{.35pt}}
+\fancypagestyle{osfront}{\fancyhf{}\fancyhead[LE,RO]{\OSHeadFont\thepage}\renewcommand{\headrulewidth}{0pt}}
+\AtBeginDocument{\OSBodyFont\pagestyle{osbody}\setlength{\parindent}{2em}\setlength{\parskip}{0pt}\raggedbottom}
+\newif\ifOSopened
+\newcommand\OSPage[1]{\ifOSopened\clearpage\fi\global\OSopenedtrue\renewcommand\thepage{\arabic{page}}\setcounter{page}{#1}\pagestyle{osbody}\hypertarget{os.p.#1}{}\ignorespaces}
+\newcommand\OSMark[3]{\hypertarget{#2}{}\bookmark[level=#1,dest=#2]{#3}}
+\newcommand\OSPart[2]{\gdef\OSPartRun{第#1部分\quad #2}\thispagestyle{empty}\bookmark[level=0,dest=os.p.\thepage]{第#1部分　#2}\vspace*{39.5mm}\par
+{\raggedleft\color{OSgray}\rule[-1pt]{.35pt}{13pt}\hspace{.5em}{\heiti\bfseries\fontsize{12bp}{14bp}\selectfont 第#1部分}\hspace{.45em}\rule[-1pt]{.35pt}{13pt}\par
+{\fontsize{7bp}{9bp}\selectfont Operating System Concepts,\enspace Tenth Edition}\enspace\par\vspace{1.8mm}{\bfseries\fontsize{23bp}{25bp}\selectfont #2}\enspace\par}
+\vspace{13.3mm}}
+\newcommand\OSChapter[2]{\gdef\OSChapterRun{第#1章\quad #2}\thispagestyle{empty}\OSMark{1}{os.ch.#1}{第#1章　#2}\par\noindent
+{\color{OSgray}\ifodd\value{page}\hfill\begin{minipage}[t]{.85\linewidth}\raggedleft\rule{.35pt}{9pt}\hspace{.4em}{\heiti\bfseries\fontsize{12bp}{14bp}\selectfont 第\,#1\,章}\par
+{\fontsize{7bp}{9bp}\selectfont Operating System Concepts,\enspace Tenth Edition}\end{minipage}\hspace{1.3mm}\rule[-4mm]{.35pt}{8mm}\else
+\rule[-4mm]{.35pt}{8mm}\hspace{1.3mm}\begin{minipage}[t]{.85\linewidth}{\heiti\bfseries\fontsize{12bp}{14bp}\selectfont 第\,#1\,章}\hspace{.4em}\rule{.35pt}{9pt}\par
+{\fontsize{7bp}{9bp}\selectfont Operating System Concepts,\enspace Tenth Edition}\end{minipage}\fi}\par
+\vspace{1mm}\noindent\ifodd\value{page}\hfill\fi{\heiti\bfseries\fontsize{17.5bp}{20bp}\selectfont\hyperlink{os.front.contents}{#2}}\par\vspace{12.4mm}}
+\newcommand\OSSection[2]{\par\addvspace{1.45\baselineskip}\OSMark{2}{os.s.#1}{#1　#2}\noindent{\heiti\bfseries\fontsize{11.4bp}{14bp}\selectfont #1\quad #2}\par\nobreak\vspace{.85\baselineskip}}
+\newcommand\OSSubsection[2]{\par\addvspace{.7\baselineskip}\OSMark{3}{os.ss.#1}{#1　#2}\noindent{\heiti\bfseries\fontsize{10.6bp}{14bp}\selectfont #1\quad #2}\par\nobreak\vspace{.45\baselineskip}}
+\newcommand\OSExercise[2]{\par\noindent\hangindent=3.25em\hangafter=1\makebox[3.25em][l]{#1}#2\par}
+\newcommand\OSFigCaption[2]{\par{\centering\fontsize{8.25bp}{10.5bp}\selectfont 图\,#1\quad #2\par}}
+\newcommand\OSTabCaption[2]{\par{\centering\fontsize{8.25bp}{10.5bp}\selectfont 表\,#1\quad #2\par}}
+\DefineVerbatimEnvironment{OSCode}{Verbatim}{fontsize=\small,breaklines=true,breakanywhere=false,tabsize=4}
+\newenvironment{OSBullets}{\begin{itemize}[leftmargin=3em,label=\textbullet,labelsep=.4em,itemsep=0pt,topsep=0pt,parsep=0pt,partopsep=0pt]}{\end{itemize}}

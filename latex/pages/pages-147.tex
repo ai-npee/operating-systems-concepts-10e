@@ -1,0 +1,21 @@
+\OSPage{147}
+\begingroup\emergencystretch=5em\relax
+FCFS 策略的缺点是，平均等待时间往往很长。假设有如下一组进程，到达时间为0，CPU 突发长度按毫秒计：
+
+\noindent\begin{minipage}[t]{.72\linewidth}\parindent=2em\indent 如果进程按 $P_1$、$P_2$、$P_3$ 的顺序到达，并且按 FCFS 顺序处理，那么得到如下 \textbf{Gantt 图}所示的结果（这种 Gantt 图为条形图，用于显示调度情况，包括每个进程的开始与结束时间）：\end{minipage}\hfill\begin{minipage}[t]{.25\linewidth}\centering\small\begin{tabular}{cc}进程&突发时长\\\hline $P_1$&24\\$P_2$&3\\$P_3$&3\end{tabular}\end{minipage}\par
+\input{pages/figures/p171-fig01.tex}
+\noindent 进程 $P_1$ 的等待时间为0ms，进程 $P_2$ 的等待时间为24ms，而进程 $P_3$ 的等待时间为27ms。因此，平均等待时间为 $(0+24+27)/3=17\mathrm{ms}$。不过，如果进程按 $P_2$、$P_3$、$P_1$ 的顺序到达，那么结果如以下 Gantt 图所示：
+\input{pages/figures/p171-fig02.tex}
+\noindent 现在平均等待时间为 $(6+0+3)/3=3\mathrm{ms}$。时间大幅缩短。因此，FCFS 策略的平均等待时间通常不是最小的，而且如果进程的 CPU 突发时间变化很大，那么平均等待时间的变化也会很大。
+
+另外，考虑动态情况下的 FCFS 调度性能。假设有一个 CPU 密集型进程和多个 I/O 密集型进程。随着进程在系统中运行，可能发生如下情况：CPU 密集型进程得到 CPU，并使用它。在这段时间内，所有其他进程会处理完它们的 I/O，并转移到就绪队列来等待 CPU。当这些进程在就绪队列中等待时，I/O 设备空闲。最终，CPU 密集型进程完成 CPU 突发并且移到 I/O 设备。所有 I/O 密集型进程由于只有很短的 CPU 突发，故很快执行完并移回到 I/O 队列，这时 CPU 空闲。之后，CPU 密集型进程会移回到就绪队列并分配到 CPU。再次，所有 I/O 进程会在就绪队列中等待 CPU 密集型进程的完成。由于所有其他进程都等待一个大进程释放 CPU，故称之为\textbf{护航效果}（convoy effect）。与让较短进程先进行相比，这会导致 CPU 和设备的利用率降低。
+
+另外还要注意，FCFS 调度算法是非抢占的。一旦 CPU 分配给了一个进程，该进程就会使用 CPU 直到释放 CPU 为止，即程序终止或是请求 I/O。FCFS 算法对于交互系统（每个进程需要定时得到一定的 CPU 时间）是特别麻烦的。允许一个进程使用 CPU 时间过长将是个严重错误。
+\OSSubsection{5.3.2}{最短作业优先调度}
+另一个不同的 CPU 调度方法是\textbf{最短作业优先}（Shortest-Job-First，SJF）调度算法。这个算法将每个进程与其下次 CPU 突发的长度关联起来。当 CPU 变为空闲时，它会被赋给具有最短 CPU 突发的进程。如果两个进程具有同样长度的 CPU 突发，那么可以由 FCFS 来处理。注意，一个更为恰当的表示是最短下次 CPU 突发（shortest-next-CPU-burst）算法，这是因为调度取决于进程的下次 CPU 突发的长度，而不是其总的长度。我们使用 SJF 一词，主要由于大多数教科书和有关人员都这么称呼这种类型的调度算法。
+
+\noindent\begin{minipage}[t]{.72\linewidth}\parindent=2em\indent 作为一个 SJF 调度的例子，假设有如下一组进程，CPU 突发长度以毫秒计：
+
+采用 SJF 调度，就会根据如下 Gantt 图来调度这些进程：\end{minipage}\hfill\begin{minipage}[t]{.25\linewidth}\centering\small\begin{tabular}{cc}进程&突发时长\\\hline $P_1$&6\\$P_2$&8\\$P_3$&7\\$P_4$&3\end{tabular}\end{minipage}\par
+\input{pages/figures/p171-fig03.tex}
+\par\endgroup

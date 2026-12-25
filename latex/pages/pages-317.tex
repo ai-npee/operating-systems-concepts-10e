@@ -1,0 +1,17 @@
+\OSPage{317}
+\noindent 16位的地址，因此应屏蔽每个逻辑地址的最右边16位。这16位被分成8位的页码和8位的页偏移。因此，地址的结构如图所示。
+
+\noindent\begin{minipage}[t]{.50\linewidth}\vspace{0pt}\hspace*{2em}其他细节如下：
+\begin{OSBullets}\item 页表有 $2^8$ 个条目。\item 页面大小为 $2^8$ 字节。\item TLB 有16个条目。\item 帧大小为 $2^8$ 字节。\item 帧数为256。\end{OSBullets}\end{minipage}\hfill\begin{minipage}[t]{.48\linewidth}\vspace{0pt}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p341-fig00.tex}}\end{minipage}\par
+\begin{OSBullets}\item 物理内存为65 536字节（256帧$\times$256字节/帧）。\end{OSBullets}
+此外，你的程序只需要关注读取逻辑地址，并将它们转换为相应的物理地址。你不需要支持写出逻辑地址空间。\par\noindent\textbf{地址转换}
+
+你的程序采用9.3节所述的 TLB 和页表来将逻辑地址转换为物理地址。首先，从逻辑地址提取页码，并且查阅 TLB。在 TLB 命中的情况下，从 TLB 中获得帧码。在 TLB 未命中的情况下，应查阅页表。在后一种情况下，从页表获得帧码或发生缺页错误。地址转换过程如图所示。\par
+{\centering\resizebox{.86\linewidth}{!}{\input{pages/figures/p341-fig01.tex}}\par}\medskip
+\noindent\textbf{处理缺页错误}
+
+你的程序应实现10.2节所述的请求调页。后备存储由文件 \texttt{BACKING\_STORE.bin} 表示，这是一个大小为65 356字节的二进制文件。当发生缺页错误时，你将从文件的 \texttt{BACKING\_STORE} 中读取一个256字节的页面，并将其存储在物理内存的可用页帧中。例如，如果页码为15的逻辑地址导致缺页错误，则程序将从 \texttt{BACKING\_STORE} 中读取第15页（请记住页面从0开始，大小为256字节），并且将其存储在物理内存的页帧中。一旦该帧被存储（并且页表和 TLB 也被更新），对第15页的后续访问将由 TLB 或页表来解决。
+
+你需要将 \texttt{BACKING\_STORE.bin} 作为随机访问文件来处理，以便可以随机寻找文件的特定位置来读取。我们建议采用执行 I/O 的标准 C 库函数，包括 \texttt{fopen()}、\texttt{fread()}、\texttt{fseek()} 以及 \texttt{fclose()}。
+
+物理内存的大小与虚拟地址空间的大小相同（65 356字节），因此你无须关心缺页错误%

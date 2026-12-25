@@ -1,0 +1,32 @@
+\OSPage{100}
+\begingroup\fontsize{9.7bp}{12.4bp}\selectfont
+\begin{OSBullets}
+\item 当操作系统从运行一个进程切换到运行另一个进程时，它会执行上下文切换。
+\item 系统分别调用 \texttt{fork()} 和 \texttt{CreateProcess()} 用于在 UNIX 和 Windows 系统上创建进程。
+\item 当共享内存用于进程之间的通信时，两个（或更多）进程共享相同的内存区域。POSIX 为共享内存提供了一个 API。
+\item 两个进程可以通过使用消息传递相互交换消息进行通信。Mach 操作系统使用消息传递作为其进程间通信的主要形式。Windows 也提供了一种消息传递形式。
+\item 管道为两个进程通信提供了通道。管道有两种形式：普通的和命名的。普通管道是为具有父子关系的进程间通信而设计的。命名管道更通用，允许多个进程进行通信。
+\item UNIX 系统通过 \texttt{pipe()} 系统调用提供普通管道。普通管道有一个读出端和一个写入端。例如，父进程可以使用其写入端向管道发送数据，而子进程可以从其读出端读取数据。UNIX 中的命名管道称为 FIFO。
+\item Windows 系统还提供了两种形式的管道：无名管道和命名管道。无名管道类似于 UNIX 普通管道。它们是单向的，并在通信进程之间采用父子关系。命名管道提供了比 UNIX 对应的 FIFO 更丰富的进程间通信形式。
+\item 两种常见的客户端--服务器通信形式是套接字和远程过程调用（RPC）。套接字允许不同机器上的两个进程通过网络进行通信。RPC 抽象了函数（过程）调用的概念，这样函数就可以在另一台计算机的另一个进程上被调用。
+\item Android 操作系统使用 RPC 作为一种使用 binder 框架的进程间通信形式。
+\end{OSBullets}
+\OSSection{3.10}{推荐读物}
+［Robbins and Robbins（2003）］和［Russinovich et al.（2017）］分别讨论了 UNIX 和 Windows 系统的进程创建、管理和 IPC。［Love（2010）］讨论了 Linux 内核的进程支持，［Hart（2005）］详细讨论了 Windows 系统编程。Google Chrome 采用多进程模型的讨论参见 \nolinkurl{http://blog.chromium.org/2008/09/multi-process-architecture.html}。
+
+［Holland and Seltzer（2011）］讨论了多核系统的消息传递。［Levin（2013）］描述了 Mach 系统中的消息传递，特别是关于 macOS 和 iOS。
+
+［Harold（2005）］讨论了 Java 套接字编程。有关 Android RPC 的详细信息，可参见 \nolinkurl{https://developer.android.com/guide/components/aidl.html}。［Hart（2005）］和［Robbins and Robbins（2003）］分别讨论了 Windows 和 UNIX 系统的管道。
+
+Android 开发指南可参见 \nolinkurl{https://developer.android.com/guide/}。
+\OSSection{3.11}{参考文献}
+{\small\parindent=0pt\sloppy
+[Harold (2005)]\quad E. R. Harold, \textit{Java Network Programming}, Third Edition, O'Reilly \& Associates (2005).\par
+[Hart (2005)]\quad J. M. Hart, \textit{Windows System Programming}, Third Edition, AddisonWesley (2005).\par
+[Holland and Seltzer (2011)]\quad D. Holland and M. Seltzer, “Multicore OSes: Looking Forward from 1991, er, 2011”, \textit{Proceedings of the 13th USENIX conference on Hot topics in operating systems} (2011), pages 33--33.\par
+[Levin (2013)]\quad J. Levin, \textit{Mac OS X and iOS Internals to the Apple's Core}, Wiley (2013).\par
+[Love (2010)]\quad R. Love, \textit{Linux Kernel Development}, Third Edition, Developer's Library (2010).\par
+[Robbins and Robbins (2003)]\quad K. Robbins and S. Robbins, \textit{Unix Systems Programming: Communication, Concurrency and Threads}, Second Edition, Prentice Hall (2003).\par
+[Russinovich et al. (2017)]\quad M. Russinovich, D. A. Solomon, and A. Ionescu, \textit{Windows Internals--Part 1}, Seventh Edition, Microsoft Press (2017)\par}
+\OSSection{3.12}{练习}
+\OSExercise{3.1}{使用图3.30所示的程序，解释 \texttt{LINE A}（行A）的输出。}\par\endgroup

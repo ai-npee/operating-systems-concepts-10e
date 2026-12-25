@@ -1,0 +1,8 @@
+\OSPage{79}
+\begin{sloppypar}\noindent 父进程的已有环境块和启动目录。最后，提供了两个指向程序刚开始时所创建的结构 \texttt{STARTUPINFO} 和 \texttt{PROCESS\_INFORMATION} 的指针。在图3.8中，父进程通过调用 \texttt{wait()} 系统调用等待子进程的完成，而在 Windows 中与此相当的是 \texttt{WaitForSingleObject()}，用于等待进程完成，它的参数指定了子进程的句柄，即 \texttt{pi.hProcess}。一旦子进程退出，控制会从函数 \texttt{WaitForSingleObject()} 回到父进程。\end{sloppypar}
+
+\input{pages/figures/p103-fig10.tex}\OSFigCaption{3.10}{采用 Windows API 创建一个单独进程}
+\OSSubsection{3.3.2}{进程终止}
+当进程执行完最后一条语句并且通过系统调用 \texttt{exit()} 请求操作系统删除自身时，进程终止。这时，进程可以将状态值（通常为整数）返回到父进程（通过系统调用 \texttt{wait()}）。所有进程资源（如物理和虚拟内存、打开文件和 I/O 缓冲区等）会由操作系统释放并回收。
+
+\begin{sloppypar}在其他情况下也会出现进程终止。进程通过适当系统调用（如 Windows 的 \texttt{TerminateProcess()}）终止另一进程。通常，只有终止进程的父进程才能执行这一系统调用，否则，用户（或出错程序）可以任意终止彼此的进程。记住，如果终止子进程，则父进程需要知道这些子进程的标识符。因此，当一个进程创建新进程时，新创建进程的标识符要传递到父进程。\end{sloppypar}

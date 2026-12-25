@@ -1,0 +1,16 @@
+\resizebox{.76\linewidth}{!}{\begin{tikzpicture}[x=11mm,y=11mm,font=\small,>=stealth,entry/.style={draw,fill=black!35,minimum width=1.3cm,minimum height=7mm,align=center}]
+\draw(-.2,5.3)rectangle(6.7,6.7);\node at (3.25,6.4){页目录指针表};
+\foreach \i in {0,1,2,3}{\node[entry,minimum width=1.4cm] (p\i) at ({.7+1.7*\i},5.75){指针\i};}
+\foreach \x/\t/\k in {-2/页目录/0,3.7/页目录/3}{
+\draw(\x,3.5)rectangle({\x+5.2},5);
+\node[entry,minimum height=1cm] (d\k a) at ({\x+1.02},4.25){\t\\条目 0};\node[entry,minimum height=1cm] (d\k b) at ({\x+4.18},4.25){\t\\条目 511};
+\node (d\k) at ({\x+2.6},4.25){\t\k};}
+\draw[->](p0.south)--(d0.north |- 0,5);\draw[->](p3.south)--(d3.north |- 0,5);
+\foreach \x/\k in {-2/0,3.7/511}{
+\draw(\x,1.8)rectangle({\x+5.2},3.1);
+\node[entry,minimum height=9mm] (t\k a) at ({\x+1.02},2.45){页表\\条目 0};\node[entry,minimum height=9mm] (t\k b) at ({\x+4.18},2.45){页表\\条目 511};
+\node (t\k) at ({\x+2.6},2.45){页表\k};
+\node[entry,minimum width=1.1cm] (f\k a) at ({\x+1.02},.85){4KB\\页};\node[entry,minimum width=1.1cm] (f\k b) at ({\x+4.18},.85){4KB\\页};
+\draw[->](t\k a)--(f\k a);\draw[->](t\k b)--(f\k b);}
+\draw[->](d0a.south)--(t0.north);\draw[->](d3b.south)--(t511.north);
+\end{tikzpicture}}

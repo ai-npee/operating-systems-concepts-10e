@@ -1,0 +1,20 @@
+\OSPage{85}
+\begingroup\leftskip=3em\noindent 但不能两个都可以）。系统同样可以定义一个算法来选择哪个进程是接收者（如轮转，进程轮流接收消息），系统也可以让发送者指定接收者。\par\endgroup
+邮箱可以由进程或操作系统拥有。如果邮箱为进程拥有（即邮箱是进程地址空间的一部分），那么需要区分所有者（只能从邮箱接收消息）和使用者（只能向邮箱发送消息）。由于每个邮箱都有唯一的标识符，所以关于谁能接收发到邮箱的消息没有任何疑问。当拥有邮箱的进程终止，那么邮箱消失。任何进程后来向该邮箱发送消息都应得知邮箱不再存在。
+
+与此相反，操作系统拥有的邮箱是独立存在的，它不属于某个特定进程。因此，操作系统必须提供机制，以便允许进程进行如下操作：
+\begin{OSBullets}\item 创建新的邮箱。\item 通过邮箱发送和接收消息。\item 删除邮箱。\end{OSBullets}
+\noindent 创建新邮箱的进程默认为邮箱的所有者。开始时，所有者是唯一能通过该邮箱接收消息的进程。不过，通过系统调用，所有权和接收权可以传给其他进程。当然，这样会导致每个邮箱具有多个接收者。
+\OSSubsection{3.6.2}{同步}
+进程间通信可以通过调用原语 \texttt{send()} 和 \texttt{receive()} 来进行，实现这些原语有不同的设计方案。消息传递可以是\textbf{阻塞的}（blocking）或\textbf{非阻塞的}（nonblocking），也称为\textbf{同步的}（synchronous）或\textbf{异步的}（asynchronous）。（本书的多种操作系统算法会涉及同步和异步行为的概念。）
+\begin{OSBullets}\item 阻塞发送（blocking send）。发送进程阻塞，直到消息由接收进程或邮箱所接收。\item 非阻塞发送（nonblocking send）。发送进程发送消息，并且恢复操作。\item 阻塞接收（blocking receive）。接收进程阻塞，直到有消息可用。\item 非阻塞接收（nonblocking receive）。接收进程收到一个有效消息或空消息。\end{OSBullets}
+\noindent\begin{minipage}[t]{.393\linewidth}\vspace{0pt}\sloppy\hspace*{2em}可以使用不同的 \texttt{send()} 和 \texttt{receive()} 组合。当 \texttt{send()} 和 \texttt{receive()} 都是阻塞的时，在发送者和接收者之间就有一个\textbf{交会}（rendezvous）。当采用阻塞的 \texttt{send()} 和 \texttt{receive()} 时，生产者--消费者问题的解决就简单了。生产者仅需调用阻塞 \texttt{send()} 并且等待，直到消息被送到接收者或邮箱。同样，当消费者调用 \texttt{receive()} 时，它会阻塞直到有一个消息可用。这种情况见图3.14和图3.15。
+\OSSubsection{3.6.3}{缓冲}
+不管通信是直接的还是间接
+\end{minipage}\hfill\begin{minipage}[t]{.588\linewidth}\vspace{0pt}\input{pages/figures/p109-fig14.tex}\OSFigCaption{3.14}{采用消息传递的生产者进程}\medskip\input{pages/figures/p109-fig15.tex}\OSFigCaption{3.15}{采用消息传递的消费者进程}\end{minipage}\par
+\noindent 的，通信进程交换的消息总是驻留在临时队列中。简单地讲，队列实现有三种方法：
+\begin{OSBullets}
+\item 零容量（zero capacity）。队列的最大长度为0，因此，链路中不能有任何消息处于等待。对于这种情况，发送者应阻塞，直到接收者接收到消息。
+\item 有限容量（bounded capacity）。队列长度为有限的 $n$，因此，最多只能有 $n$ 个消息驻留其中。如果在发送新消息时队列未满，那么该消息可以放进队列（或者复制消息或者保存消息的指针），且发送者可以继续执行而不必等待。然而，链路容量是有限的。如果链路已满，那么发送者应当阻塞，直到队列空间可用为止。
+\item 无限容量（unbounded capacity），队列长度可以无限，因此，不管多少消息都可在其中
+\end{OSBullets}

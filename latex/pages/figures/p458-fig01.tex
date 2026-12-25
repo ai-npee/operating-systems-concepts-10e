@@ -1,0 +1,4 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[>=stealth,font=\small,x=9mm,y=6mm]
+\node[draw,fill=black!25,minimum width=3cm]at(-3.7,1.5){攻击类型};\node[draw,fill=black!25,minimum width=3cm]at(3.75,1.5){攻击预防方法};
+\foreach \y/\a/\b/\c in {0/逻辑炸弹、设计缺陷、代码注入/应用程序/沙箱、软件限制,-1/不安全的默认值、平台漏洞/操作系统/补丁、重新配置、加固,-2/嗅探、欺骗、伪装/网络/加密、认证、过滤,-3/控制台访问、基于硬件的攻击/物理/警戒、保险库、设备数据加密}{\draw(-1.05,\y-.5)rectangle(1.05,\y+.5);\node at(0,\y){\b};\node[anchor=east]at(-1.5,\y){\a};\node[anchor=west]at(1.5,\y){\c};\draw[->](-1.45,\y)--(-1.06,\y);\draw[->](1.45,\y)--(1.06,\y);}
+\end{tikzpicture}}

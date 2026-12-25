@@ -1,0 +1,30 @@
+\OSPage{605}
+\noindent Win32 API 还提供函数 \texttt{HeapLock()} 和 \texttt{HeapUnlock()}，使线程能够获得对堆的独占访问。请注意，这些函数仅执行同步，它们并没有真正“锁定”页面以防止绕过堆层的恶意或错误代码。
+
+最初的 Win32 堆已经过优化，以便有效利用空间。对于长时间运行的大型服务器程序，地址空间的碎片问题更为严重。Windows XP 引入的\textbf{低碎片堆}（Low-Fragmentation Heap，LFH）的新设计，极大地缓解了碎片问题。Windows 7 和更高版本中的堆管理器会根据需要自动打开 LFH。此外，堆是使用漏洞的攻击者的主要目标，例如双重释放、释放后使用和其他与内存损坏相关的攻击。每个版本的 Windows（包括 Windows 10）都增加了更多的随机性、熵和安全缓解措施，以防止攻击者猜测堆分配的顺序、大小、位置和内容。
+\par\OSMark{4}{os.sss.21.7.5.4}{21.7.5.4　线程本地存储}\textbf{21.7.5.4　线程本地存储}\par
+应用程序使用内存的第四种方式是采用\textbf{线程本地存储}（Thread-Local Storage，TLS）机制。依赖全局或静态数据的函数通常在多线程环境中不能正常工作。例如，C 语言的运行时函数 \texttt{strtok()} 采用静态变量，以便在解析字符串时跟踪其当前位置。为使两个并发线程正确执行 \texttt{strtok()}，每个线程都需要各自的\textit{当前位置}（current position）变量。TLS 提供了一种方法来维护变量实例，这些变量对于正在执行的函数是全局的，但是不与任何其他线程共享。
+
+TLS 提供动态和静态的方法来创建线程本地存储。动态方法如图 21.13 所示。TLS 机制分配全局堆存储，并将其附加到 TEB（Windows 为每个用户模式线程分配一个 TEB）。TEB 随时可以被线程访问，不仅用于 TLS，而且用于用户模式中的所有每个线程状态信息。
+\begin{OSCode}[frame=single,fontsize=\footnotesize]
+//reserve a slot for a variable
+DWORD dwVarIndex=TlsAlloc();
+//make sure a slot was available
+if (dwVarIndex==TLS_OUT_OF_INDEXES)
+return;
+//set it to the value 10
+TlsSetValue(dwVarIndex,(LPVOID)10);
+//get the value
+DWORD dwVar=(DWORD)(DWORD_PTR)TlsGetValue(dwVarIndex);
+//release the index
+TlsFree(dwVarIndex);
+\end{OSCode}
+\OSFigCaption{21.13}{动态线程本地存储的代码}
+\vspace{1.5ex}
+\par\OSMark{4}{os.sss.21.7.5.5}{21.7.5.5　AWE 内存}\textbf{21.7.5.5　AWE 内存}\par
+应用程序使用内存的最后一种方式是通过\textbf{地址窗口化扩展}（Address Windowing Extension，AWE）功能。这种机制允许开发人员直接从内存管理器请求空闲的 RAM 物理页面（通过\linebreak[4]\texttt{AllocateUser\allowbreak PhysicalPages()}），然后使用 \texttt{VirtualAlloc()} 在物理页面上提交虚拟内存。通过请求物理内存的各个区域（包括分散-聚集支持），用户模式应用程序可以访问比虚拟地址空间更多的物理内存——这在 32 位系统上很有用，该系统可能有超过 4GB 的 RAM。此外，应用程序可以绕过内存管理器的缓存、分页和着色算法。与 UMS 类似，AWE 可能因此提供了一种方法，以便某些应用程序获得超出 Windows 默认提供的额外性能或定制功能。例如，SQL Server 使用 AWE 内存。
+
+需要使用线程局部静态变量时，应用程序按如下方式来声明变量，确保每个线程都有自己的私有副本：
+\begin{OSCode}
+__declspec(thread)DWORD cur_pos=0;
+\end{OSCode}

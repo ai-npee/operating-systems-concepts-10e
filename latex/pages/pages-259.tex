@@ -1,0 +1,21 @@
+\OSPage{259}
+{\centering\input{pages/figures/p283-fig08.tex}\OSFigCaption{9.8}{分页硬件}\par}
+\smallskip
+\noindent\begin{minipage}[t]{.553\linewidth}\vspace{0pt}
+\begin{enumerate}[label=\arabic*.,leftmargin=3.3em,nosep,start=3]\item 将逻辑地址中的页码 $p$ 替换为帧码 $f$。\end{enumerate}
+\noindent 由于偏移量 $d$ 没有改变，因此不会被替换，帧码和偏移量现在构成了物理地址。
+
+页大小（与帧大小一样）是由硬件来决定的。页的大小为2的幂，根据计算机体系结构的不同，页大小可从4KB到1GB不等。将页的大小选为2的幂可以方便地将逻辑地址转换为页码和页偏移。如果逻辑地址空间为 $2^m$，且页大小为 $2^n$ 字节，那么逻辑地址的高 $m-n$ 位表示页码，而低 $n$ 位表示页偏移。这样，逻辑地址就如下图所示：
+\medskip{\centering\small\begin{tabular}{cc}\makebox[4em]{页码}&\makebox[4em]{页偏移}\\\hline $p$&$d$\\$m-n$&$n$\end{tabular}\par}\medskip
+\noindent 其中 $p$ 作为页表的索引，而 $d$ 作为页的偏移。
+
+举一个具体的例子，假设如图9.10所示的内存。这里，逻辑地址的 $n$ 为2，$m$ 为4。采用4字节的页大小和32字节的物理内存（8页），我们说明程序员的内存视图如何映射到物理内存。逻辑地址0的页码为0，页偏移为0。根据页表，可以查到页码0对应帧5，因此逻辑地址0映射到物理地址20［$=(5\times4)+0$］。逻辑地址3（页码为0，页偏移为3）映射到物理地址23［$=(5\times4)+3$］。逻辑地址4的页码为1，页偏移为0，根据页表，页码1对应为帧6。因此，逻辑地址4映射到物理地址24［$=(6\times4)+0$］。逻辑地址13映射到物理地址9。
+
+读者可能注意到，分页本身是一种动态的重定位。每个逻辑地址由分页硬件绑定为某个物理地址。采用分页类似于采用一组基址（重定位）寄存器，每个基址对应着一个内存帧。
+
+每个空闲帧都可以分配给需要它的进程，因此
+\end{minipage}\hfill\begin{minipage}[t]{.427\linewidth}\vspace{0pt}\centering
+\resizebox{\linewidth}{!}{\input{pages/figures/p283-fig09.tex}}\OSFigCaption{9.9}{逻辑内存和物理内存的分页模型}
+\smallskip
+\resizebox{\linewidth}{!}{\input{pages/figures/p283-fig10.tex}}\OSFigCaption{9.10}{32字节内存和4字节页面的分页示例}
+\end{minipage}

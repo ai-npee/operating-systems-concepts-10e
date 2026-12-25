@@ -1,0 +1,30 @@
+\OSPage{107}
+\noindent 户的下一个命令 \texttt{cat prog.c}（这个命令采用 UNIX 的 \texttt{cat} 在终端上显示文件 \texttt{prog.c}）。
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+osh>cat prog.c
+\end{Verbatim}
+\noindent 实现外壳接口的一种技术是父进程首先读取用户命令行的输入（即 \texttt{cat prog.c}），然后创建一个单独子进程来完成这个命令。除非另作说明，父进程在继续之前等待子进程退出。这种功能有点类似于图3.9所示的进程创建。然而，UNIX 外壳一般也允许子进程在后台或并发运行。为了实现这个，通过在命令尾部使用 \texttt{\&} 符号。因此，如果我们将上面的命令重写为
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+osh>cat prog.c &
+\end{Verbatim}
+\noindent 那么父进程和子进程就可以并发执行了。
+
+通过系统调用 \texttt{fork()} 创建单独的子进程。通过系统调用 \texttt{exec()} 类型执行用户命令（如3.3.1节所述）。
+
+图3.36是提供命令行外壳的一般操作的 C 程序框架。函数 \texttt{main()} 提供提示符 \texttt{osh>}，并概述了从读取用户输入后采取的步骤。只要 \texttt{should\_run} 等于1，这个 \texttt{main()} 函数就不断循环，当用户在提示符后输入 \texttt{exit} 时，程序将 \texttt{should\_run} 设置为0并且终止。
+\input{pages/figures/p131-fig36.tex}\OSFigCaption{3.36}{简单外壳（shell）示意图}
+
+该项目分为多个部分：
+\begin{OSBullets}
+\item 创建子进程并且在子进程中执行命令。
+\item 支持历史功能。
+\item 添加对输入和输出重定向的支持。
+\item 允许父进程和子进程通过管道进行通信。
+\end{OSBullets}
+\textbf{Ⅱ．通过子进程执行命令}
+
+第一个任务是修改图3.36的函数 \texttt{main()}，以便复刻（fork）一个子进程并执行用户指定命令。这将需要解析用户已输入到单独令牌中的内容，并将令牌存储在字符串数组中（图3.36中的 \texttt{args}）。例如，如果用户在提示符 \texttt{osh>} 后输入命令 \texttt{ps -ael}，则数组 \texttt{args} 存储的值为：
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+args[0]="ps"
+args[1]="-ael"
+\end{Verbatim}

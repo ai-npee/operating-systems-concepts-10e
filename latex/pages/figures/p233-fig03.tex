@@ -1,0 +1,15 @@
+\begin{OSCode}[frame=single,framesep=2bp,fontsize=\fontsize{6.9bp}{8.3bp}\selectfont]
+while (true) {
+  wait(chopstick[i]);
+  wait(chopstick[(i+1) % 5]);
+    ...
+  /* eat for a while */
+    ...
+  signal(chopstick[i]);
+  signal(chopstick[(i+1) % 5]);
+    ...
+  /* think for a while */
+    ...
+}
+\end{OSCode}
+\OSFigCaption{7.6}{哲学家 $i$ 的结构}

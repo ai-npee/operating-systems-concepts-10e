@@ -1,0 +1,28 @@
+\begin{OSCode}[frame=single,framesep=2bp,fontsize=\fontsize{7.5bp}{8.3bp}\selectfont]
+while (true) {
+  while (true) {
+    flag[i] = want_in;
+    j = turn;
+    while (j != i) {
+      if (flag[j] != idle) {
+        j = turn;
+      else
+        j = (j + 1) % n;
+    }
+    flag[i] = in_cs;
+    j = 0;
+    while ((j < n) && (j == i || flag[j] != in_cs))
+      j++;
+    if ((j >= n) && (turn == i || flag[turn] == idle))
+      break;
+  }
+    /* critical section */
+  j = (turn + 1) % n;
+  while (flag[j] == idle)
+    j = (j + 1) % n;
+  turn = j;
+  flag[i] = idle;
+    /* remainder section */
+}
+\end{OSCode}
+\OSFigCaption{6.19}{Eisenberg 和 McGuire 算法的进程 $P_i$ 的结构}

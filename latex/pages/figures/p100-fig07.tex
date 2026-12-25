@@ -1,0 +1,4 @@
+\resizebox{.83\linewidth}{!}{\begin{tikzpicture}[x=8.4mm,y=8mm,proc/.style={ellipse,draw,fill=gray!28,align=center,minimum width=1.76cm,minimum height=.81cm,font=\small,inner sep=1pt}]
+\foreach \a/\x/\y/\t/\p in{a/7.0/4.84/systemd/1,b/4.0/3.27/logind/8415,c/7.0/3.27/python/2808,d/10.10/3.27/sshd/3028,e/1.64/1.87/bash/8416,f/11.60/1.87/sshd/3610,g/.12/.36/ps/9298,h/2.99/.36/vim/9204,i/12.22/.36/tcsh/4005}{\node[proc](\a)at(\x,\y){\t\\pid = \p};}
+\foreach \a/\b in{a/b,a/c,a/d,b/e,d/f,e/g,e/h,f/i}{\draw(\a)--(\b);}
+\end{tikzpicture}}

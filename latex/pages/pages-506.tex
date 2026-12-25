@@ -1,0 +1,35 @@
+\OSPage{506}
+\noindent 该名称服务器接受名称并返回负责该名称的名称服务器的地址。最后，与有关主机的名称服务器通信，并且返回一个主机 ID。例如，系统 A 上的进程在发出与 eric.cs.yale.edu 通信的请求时，将发生以下步骤：
+\begin{enumerate}[leftmargin=3.3em,label=\arabic*.,nosep]
+\item 系统库或系统 A 的内核向域 edu 的名称服务器发出请求，询问 yale.edu 的名称服务器的地址。域 edu 的名称服务器必须位于已知地址，以便可以查询。
+\item edu 名称服务器返回 yale.edu 名称服务器所在主机的地址。
+\item 然后，系统 A 查询这个地址的名称服务器，并询问 cs.yale.edu。
+\item {\emergencystretch=4em 返回一个地址。最后，对这个地址的 eric.cs.yale.edu 请求返回相应的 IP 地址（例如128.148.31.100）。\par}
+\end{enumerate}
+这个协议似乎效率低下，但是单个主机会缓存已解析的 IP 地址以加快处理速度。（当然，这些缓存的内容必须随着时间刷新，以防名称服务器的移动或地址的更改。）实际上，该协议是如此重要，以致优化了多次，并增加了许多防护措施。考虑一下，如果 edu 名称服务器崩溃了会发生什么。edu 的主机可能无法解析地址，从而使其变得无法到达！解决方法是使用辅助的备份名称服务器，这些服务器会复制主服务器的内容。
+
+在引入域名服务之前，Internet 上的所有主机都需要一个文件（如上所述），以便包含网络上每个主机的名称和地址。对该文件的所有更改必须在一个站点（主机 SRI-NIC）上注册，并且从 SRI-NIC 上定期将已更新的文件复制到所有主机，以便能够与新的系统通信或查找已更改地址的主机。有了域名服务，每个名称服务器负责更新该域的主机信息。例如，耶鲁大学的任何主机的更改，由 yale.edu 的名称服务器负责，无须在其他任何地方报告。DNS 查找会自动检索更新的信息，因为其直接与 yale.edu 通信。域可能包含自治的子域，以便分配更改主机名和主机 ID 的责任。
+
+Java 提供了必要的 API，以便将 IP 名称映射到 IP 地址。图19.4所示的程序根据命令行上的名称（例如 eric.cs.yale.edu）输出主机的 IP 地址，或者返回消息以指示无法解析主机名称。\texttt{InetAddress} 是代表 IP 名称或地址的 Java 类。属于 \texttt{InetAddress} 类的静态方法 \texttt{getByName} 根据所传递名称的字符串返回相应的 \texttt{InetAddress}。然后，程序调用 \texttt{getHostAddress} 方法，通过内部使用 DNS 查找指定主机的 IP 地址。
+\begin{OSCode}
+/**
+ * Usage: java DNSLookUp <IP name>
+ * i.e. java DNSLookUp www.wiley.com
+ */
+public class DNSLookUp {
+   public static void main(String[] args) {
+      InetAddress hostAddress;
+
+      try {
+         hostAddress = InetAddress.getByName(args[0]);
+         System.out.println(hostAddress.getHostAddress());
+      }
+      catch(UnknownHostException uhe) {
+         System.err.println("Unknown host: "+args[0]);
+      }
+   }
+}
+\end{OSCode}
+\OSFigCaption{19.4}{演示 DNS 查找的 Java 程序}
+
+一般来说，操作系统负责从进程中接收发往$\langle$主机名，标识符$\rangle$的消息，并将其发送到适当的主机。然后，目标主机上的内核负责将消息传输到由标识符命名的进程。整个过程将在19.3.4节中描述。

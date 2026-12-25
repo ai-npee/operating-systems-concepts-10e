@@ -1,0 +1,45 @@
+\OSPage{125}
+\begingroup\emergencystretch=5em\relax
+\noindent 并发客户请求数量的期望值等。更为高级的线程池架构可以根据使用模式动态调整池内线程数量。这类架构在系统负荷低时，提供了较小的池，从而减少内存消耗。本节后面会讨论这样的一个架构，即 Apple 的大中央调度。
+
+Windows API 提供了与线程池有关的多个函数。使用线程池 API 类似于通过函数 \texttt{Thread\_\allowbreak Create()} 来创建线程，参见4.4.2节。这里定义一个函数，以作为单独线程来运行。这样一个函数如下所示：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+DWORD WINAPI PoolFunction(PVOID Param) {
+    /*this function runs as a separate thread. */
+}
+\end{OSCode}
+\noindent \texttt{PoolFunction()} 的指针会被传给线程池 API 中的一个函数，池内的某个线程会执行该函数。线程池 API 的一个这种函数为 \texttt{QueueUserWorkItem()}，它需要三个参数：
+\begin{OSBullets}
+\item \texttt{LPTHREAD\_START\_ROUTINE Function}——作为一个单独线程来运行的函数指针。
+\item \texttt{PVOID Param}——传递给 \texttt{Function} 的参数。
+\item \texttt{ULONG Flags}——一个标志，用于指示多线程池如何创建线程和管理线程执行。
+\end{OSBullets}
+\noindent 这个函数的调用示例如下：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+QueueUserWorkItem(&PoolFunction, NULL, 0);
+\end{OSCode}
+\noindent 这让线程池的一个线程代替程序员来调用 \texttt{PoolFunction()}。这里并没有传递参数给 \texttt{PoolFunction()}。由于标志设为0，因此针对线程池如何创建线程没有特殊指令。
+
+Windows 线程池 API 中的其他成员还包括按周期性间隔或在一个异步 I/O 请求结束时调用函数的实用程序。
+
+\medskip\noindent\colorbox{gray!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\centering\textbf{Android 线程池}\par\raggedright\setlength{\parindent}{2em}
+在3.8.2.1节中，我们介绍了 Android 操作系统中的 RPC。你可能回忆起：Android 使用 Android 接口定义语言（AIDL），这是一种指定客户端在服务器上与之交互的远程接口的工具。AIDL 还提供了一个线程池。使用线程池的远程服务可以处理多个并发请求，使用池中的单独线程为每个请求提供服务。
+\end{minipage}}\par\medskip
+\OSMark{4}{os.sss.4.5.1.1}{4.5.1.1　Java 线程池}{\heiti\bfseries 4.5.1.1\quad Java 线程池}\par
+\texttt{java.util.concurrent} 包具有用于多种线程池架构的 API。这里重点关注以下三个模型：
+\begin{enumerate}[leftmargin=3.3em,nosep]
+\item 单线程执行器——\texttt{newSingleThreadExecutor()}——创建一个大小为1的池。
+\item 固定线程执行器——\texttt{newFixedThreadPool(int size)}——创建指定线程数的线程池。
+\item 缓存线程执行器——\texttt{newCachedThreadPool()}——创建一个无限线程池，在很多情况下复用线程。
+\end{enumerate}
+事实上，我们已经在4.4.3节中看到了 Java 线程池的使用，当时在图4.14所示的程序示例中创建了一个 \texttt{newSingleThreadExecutor}。在该部分中，注意到 Java 执行器框架可用于构建更强大的线程工具。下面描述如何使用它来创建线程池。
+
+线程池是使用 \texttt{Executors} 类中的一种工厂方法创建的：
+{\fontsize{8bp}{10bp}\selectfont\begin{OSBullets}
+\item \texttt{static ExecutorService newSingleThreadExecutor()}
+\item \texttt{static ExecutorService newFixedThreadPool(int size)}
+\item \texttt{static ExecutorService newCachedThreadPool()}
+\end{OSBullets}}
+\noindent 这些工厂方法中的每一个都创建并返回一个实现 \texttt{ExecutorService} 接口的对象实例。\texttt{ExecutorService} 扩展了 \texttt{Executor} 接口，允许在这个对象上调用 \texttt{execute()} 方法。此外，\texttt{ExecutorService} 提供了管理线程池终止的方法。
+\par\endgroup

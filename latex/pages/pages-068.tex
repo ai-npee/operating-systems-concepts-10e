@@ -1,0 +1,18 @@
+\OSPage{68}\begingroup\sloppy
+\noindent \texttt{World\textbackslash n"}），即进入相应的 \texttt{/proc/hello} 文件。
+
+最后，注意 \texttt{/proc/hello} 文件在模块退出点 \texttt{proc\_exit()} 中使用函数 \texttt{remove\_proc\_entry()} 被删除。
+
+\textbf{IV．任务}
+
+这项任务将涉及设计两个内核模块：
+
+1）设计一个内核模块，创建一个名为 \texttt{/proc/jiffies} 的 \texttt{/proc} 文件，该文件在读取 \texttt{/proc/jiffies} 文件时报告 \texttt{jiffies} 的当前值，例如使用命令
+
+{\small\ttfamily\noindent\hspace*{2em}cat /proc/jiffies\par}
+\noindent 删除模块时，请务必删除 \texttt{/proc/jiffies}。
+
+2）设计一个内核模块，创建一个名为 \texttt{/proc/seconds} 的 \texttt{proc} 文件，该文件报告自加载内核模块以来经过的秒数。这将涉及使用 \texttt{jiffies} 的值以及 \texttt{HZ} 速率。当用户输入命令
+
+{\small\ttfamily\noindent\hspace*{2em}cat /proc/seconds\par}
+\noindent 你的内核模块将报告自内核模块首次加载以来经过的秒数。当模块被移除时，请务必删除 \texttt{/proc/seconds}。\par\endgroup

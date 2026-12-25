@@ -1,0 +1,12 @@
+\resizebox{.86\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm, font=\small,base/.style={align=left,anchor=west}]
+\node at (1.23,4.95){$\vdots$};
+\node[base] at (.28,4.28){加载变量\\增加变量\\从文件中读取};
+\node[draw,fill=gray!55,minimum width=2.18cm,minimum height=.56cm] at (1.25,3.52){等待I/O};
+\node[base] at (.28,2.82){保存增加\\索引\\写入文件};
+\node[draw,minimum width=2.18cm,minimum height=.55cm] at (1.25,2.12){等待I/O};
+\node[base] at (.28,1.32){加载变量\\增加变量\\从文件中读取};
+\node[draw,fill=gray!68,minimum width=2.18cm,minimum height=.55cm] at (1.25,.42){等待I/O};
+\node at (1.23,-.08){$\vdots$};
+\foreach \hi/\lo/\caption in {4.88/3.86/CPU突发,3.86/3.16/I/O突发,3.16/2.47/CPU突发,2.47/1.81/I/O突发,1.81/.82/CPU突发,.82/.02/I/O突发}{
+\draw (3.21,\hi) .. controls (3.34,\hi) and (3.34,\hi) .. (3.34,{\hi-.09}) --(3.34,{(\hi+\lo)/2+.06}) .. controls (3.34,{(\hi+\lo)/2}) and (3.40,{(\hi+\lo)/2}) .. (3.44,{(\hi+\lo)/2}) .. controls (3.34,{(\hi+\lo)/2}) and (3.34,{(\hi+\lo)/2-.06}) .. (3.34,{(\hi+\lo)/2-.06}) -- (3.34,{\lo+.09}) .. controls (3.34,\lo) and (3.34,\lo) .. (3.21,\lo); \node[anchor=west] at (3.46,{(\hi+\lo)/2}){\caption};}
+\end{tikzpicture}}

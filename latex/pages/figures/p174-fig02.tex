@@ -1,0 +1,9 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=.52cm,y=.9cm,font=\footnotesize]
+\fill[gray!12] (1,8) rectangle (8,13);
+\foreach \x in {1,...,7}{\draw[gray] (\x,8)--(\x,13);\node[below] at (\x,8){\x};}
+\foreach \y in {9,9.5,10,10.5,11,11.5,12,12.5}{\draw[gray] (1,\y)--(8,\y);\node[left] at (1,\y){\pgfmathprintnumber[fixed,precision=1,fixed zerofill]{\y}};}
+\draw (1,8) rectangle (8,13);\draw[thick] plot coordinates {(1,11)(2,11.5)(3,10.8)(4,11.5)(5,12.25)(6,10.5)(7,10.5)};
+\foreach \x/\y in {1/11,2/11.5,3/10.8,4/11.5,5/12.25,6/10.5,7/10.5}{\fill (\x,\y) circle (2pt);}
+\node[below] at (4.5,7.52){时间配额};\node[rotate=90] at (-.52,10.5){平均周转时间};
+\node[anchor=north west,draw,inner sep=1pt] at (8.65,13){\begin{tabular}{c|c}进程&时间\\\hline $P_1$&6\\$P_2$&3\\$P_3$&1\\$P_4$&7\end{tabular}};
+\end{tikzpicture}}

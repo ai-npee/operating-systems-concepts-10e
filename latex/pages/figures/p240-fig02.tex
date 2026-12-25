@@ -1,0 +1,8 @@
+\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[>=stealth,font=\small]
+\draw (0,0)--(4.8,0); \foreach \a in {0,1,2,3}{\draw[fill=black!24] (\a-.39,-.39) rectangle (\a+.39,.39);\draw[thick] (\a-.06,-.28) .. controls +(.33,.23) and +(-.24,-.08) .. (\a+.03,.04) .. controls +(.37,.24) and +(.01,-.15) .. (\a-.06,.27);}
+\draw (-.47,-.44)--(-.47,-.55)--(3.47,-.55)--(3.47,-.44);
+\node[below] at(1.5,-.47){入口集};\draw[fill=black!50] (4.5,0) ellipse(.62 and .9);\draw[fill=white] (4.43,0) ellipse(.58 and .88);
+\node at(4.43,.25){对象锁};\node at(4.43,-.18){所有者};
+\draw[->] (2.0,.67)node[left]{获取锁}--(4.03,.67);
+\end{tikzpicture}}
+\OSFigCaption{7.10}{锁的入口集}

@@ -1,0 +1,42 @@
+\OSPage{194}
+\begingroup\emergencystretch=5em\relax
+\OSSubsection{6.7.1}{管程的使用}
+\textbf{抽象数据类型}（Abstract Data Type，ADT）封装了数据及对其操作的一组函数，这一类型独立于任何特定的 ADT 实现。管程类型（monitor type）属于 ADT 类型，提供一组由程序员定义的、在管程内互斥的操作。管程类型也包括一组变量，用于定义这一类型的实例状态，也包括操作这些变量的函数实现。管程类型的语法如图6.11所示。管程类型的表示不能直接由各种进程所使用。因此，只有管程内定义的函数才能访问管程内局部声明的变量和形式参数。类似地，管程的局部变量只能被局部函数所访问。
+
+\noindent\begin{minipage}[t]{.47\linewidth}\parindent=2em\indent 管程结构确保每次只有一个进程在管程内处于活动状态。因此，程序员不需要明确编写同步约束（见图6.12）。然而，目前为止所定义的管程结构，在处理某些同步问题时还不够强大。为此，我们需要定义附加的同步机制，这些可由条件（\texttt{condition}）结构来提供。当程序员需要编写定制的同步方案时，可以定义一个或多个类型为 \texttt{condition} 的变量：
+\begin{center}\texttt{condition x,y;}\end{center}
+\noindent 对于条件变量，只有操作 \texttt{wait()} 和 \texttt{signal()} 可以调用。操作
+\begin{center}\texttt{x.wait();}\end{center}
+\noindent 意味着调用这一操作的进程会被挂起，直到另一进程调用
+\begin{center}\texttt{x.signal();}\end{center}
+操作 \texttt{x.signal()} 恰好重新恢复一个挂起进程。如果没有挂起进程，那么操作 \texttt{signal()} 就没有作用，即 \texttt{x} 的状态如同没\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\vspace{0pt}
+\begin{OSCode}[frame=single,framesep=3bp,fontsize=\fontsize{7.7bp}{9.1bp}\selectfont]
+monitor monitor name
+{
+    /* shared variable declarations */
+
+    function P1 (...) {
+        ...
+    }
+
+    function P2 (...) {
+        ...
+    }
+            .
+            .
+            .
+    function Pn (...) {
+        ...
+    }
+
+    initialization code (...) {
+        ...
+    }
+}
+\end{OSCode}
+\OSFigCaption{6.11}{管程的示意图}\end{minipage}\par
+\noindent 有执行任何操作（见图6.13）。这一操作与信号量的操作 \texttt{signal()} 不同，后者始终影响信号量的状态。
+
+现在，假设当操作 \texttt{x.signal()} 被一个进程 $P$ 调用时，在条件变量 \texttt{x} 上有一个挂起进程 $Q$。显然，如果挂起进程 $Q$ 允许重执行，那么进程 $P$ 必须等待。否则，管程内有两个进程 $P$
+\par\noindent\begin{minipage}[t]{.41\linewidth}\input{pages/figures/p218-fig02}\end{minipage}\hfill\begin{minipage}[t]{.53\linewidth}\input{pages/figures/p218-fig03}\end{minipage}
+\par\endgroup

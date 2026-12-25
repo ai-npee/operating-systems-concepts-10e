@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=7mm,y=7mm,font=\scriptsize,>=stealth]
+\filldraw[fill=black!25](0,2)rectangle(4.8,2.55);\filldraw[fill=black!25](0,0)rectangle(4.8,.55);
+\node at(.3,2.28){后};\node at(4.5,2.28){前};\node at(.3,.27){前};\node at(4.5,.27){后};\node at(2.5,1.7){活动列表};\node at(2.5,-.3){非活动列表};
+\draw[->] (-.65,2.28)node[left]{新页面}--(-.12,2.28);\draw[->](4.8,2.28)--(5.15,2.28)|-(4.87,.27);
+\draw[dashed,->](2.2,2.6)--(2.2,3.1)--(.23,3.1)--(.23,2.63);\node at(1.3,3.35){引用过};\draw[dashed,->](1.38,.56)--(.23,1.95);\node at(1.63,1.05){引用过};
+\end{tikzpicture}

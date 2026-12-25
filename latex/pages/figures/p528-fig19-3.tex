@@ -1,0 +1,6 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=.67cm,y=.67cm,font=\scriptsize,align=center]
+\draw(2.20,3.36) rectangle(4.92,5.08);\node at(3.58,4.91){用户进程};\foreach \x in {2.86,3.58,4.27}{\node[draw,fill=black!30,circle,inner sep=2.8pt] at (\x,4.50){};\draw(\x,4.35)--(\x,4.02);}\draw(2.47,3.49) rectangle(4.63,4.02);\node at (3.55,3.76){主机操作系统};\node[anchor=west] at(4.94,4.15){网络主机};
+\draw[rounded corners=5pt,fill=black!9] (1.69,2.41)--(2.55,3.02)--(3.44,3.18)--(4.36,3.10)--(5.15,2.84)--(5.61,2.44)--(5.61,1.82)--(5.12,1.26)--(4.36,1.04)--(3.46,1.01)--(2.41,1.14)--(1.69,1.67)--cycle;
+\foreach \x/\y/\lbl/\nm in {2.17/2.09/R/rl,3.54/2.80/R/rt,3.54/1.29/R/rb,4.95/2.09/R/rr,.92/2.09/H/hl,5.99/2.43/H/ht,5.99/1.77/H/hb,3.54/.48/H/hd}{\node[draw,fill=black!33,minimum width=.34cm,inner sep=1pt](\nm) at (\x,\y){\lbl};}
+\draw(rl)--(rt)--(rr)--(rb)--(rl);\draw(rt)--(rb);\draw(hl)--(rl);\draw(rr)--(ht);\draw(rr)--(hb);\draw(rb)--(hd);\draw(rt)--(3.54,3.36);\draw(2.20,2.74)--(1.34,3.31);\node at (.91,3.37){通信子系统\\（网络）};\draw(rb)--(5.45,.90);\node[anchor=west] at (5.46,.90){路由器};\node[anchor=west] at (6.23,2.43){网络主机};
+\end{tikzpicture}}

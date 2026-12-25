@@ -1,0 +1,32 @@
+\OSPage{140}
+\begingroup\emergencystretch=5em\relax
+{\leftskip=3.25em\noindent 定最大值，第三个将确定最小值。例如，假设你的程序传递了整数\par
+\hspace{7em}90 81 78 95 79 72 85\par\noindent 程序将报告\par}
+\begin{OSCode}[xleftmargin=5.25em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+The average value is 82
+The minimum value is 72
+The maximum value is 95
+\end{OSCode}
+{\leftskip=3.25em\noindent 代表平均值、最小值和最大值的变量将按全局存储。工作线程将设置这些值，一旦工作线程退出，父线程将输出这些值。（我们显然可以通过创建额外的线程确定其他统计值来扩展这个程序，例如中位数和标准差。）\par}
+\OSExercise{4.23}{编写一个多线程程序，以输出素数。这个程序应像下面这样工作：用户运行这个程序，并在命令行上输入一个数字。该程序将创建一个单独线程，输出小于或等于用户输入数字的所有素数。}
+\noindent\begin{minipage}[t]{.53\linewidth}
+\OSExercise{4.24}{计算 $\pi$ 的一个有趣方法是使用一个称为 Monte Carlo 的技术，这种技术涉及随机化。该技术工作如下：假设有一个圆，它内嵌一个正方形，如图4.25所示（假设这个圆的半径为1）。}
+\begin{itemize}[leftmargin=4.35em,nosep,label=\textbullet]
+\item 首先，通过 $(x,y)$ 坐标生成一系列随机点。这些点应在正方形内。在这些随机产生的点中，有的会落在圆内。
+\item 接着，根据下面公式，估算 $\pi$：
+\end{itemize}
+\hfill{\small $\pi=4\times(\text{圆中点的数量})/(\text{点的总数})$}\par
+{\leftskip=3.25em\noindent 编写这个算法的多线程版本，它创建一个单独线程以产生一组随机点。该线程\par}
+\end{minipage}\hfill\begin{minipage}[t]{.46\linewidth}\centering\vspace{.5em}
+\resizebox{\linewidth}{!}{\input{pages/figures/p164-fig01.tex}}
+\OSFigCaption{4.25}{Monte Carlo 技术计算 $\pi$}
+\end{minipage}\par
+{\leftskip=3.25em\noindent 计算圆内点的数量，并将结果存储到一个全局变量中。当这个线程退出时，父线程将计算并输出 $\pi$ 的估计值。用生成的随机点的数量做试验是值得的。作为一般性规律，点的数量越多，也就越接近 $\pi$。\par\noindent
+在与本书配套的可下载的源代码中，我们提供了一个示例程序，它提供了一种技术，用于产生随机数并判定随机点 $(x,y)$ 是否落在圆内。对采用 Monte Carlo 方法估算 $\pi$ 的细节有兴趣的读者，可参考本章末尾的参考文献。在第6章，我们使用该章节的相关材料来修改这个习题。\par}
+\OSExercise{4.25}{重复习题4.24，但不是使用一个单独线程来生成随机点，而是采用 OpenMP 并行化点的生成。注意：不要把 $\pi$ 的计算放在并行区域，因为你只需要计算 $\pi$ 一次。}
+\OSExercise{4.26}{修改基于套接字的日期服务器（图3.27），以便服务器在一个单独线程中处理每个客户端请求。}
+\OSExercise{4.27}{Fibonacci 序列为0，1，1，2，3，5，8，…。形式上，它可以表示为：}
+{\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\[\begin{aligned}\mathrm{fib}_0&=0\\\mathrm{fib}_1&=1\\\mathrm{fib}_n&=\mathrm{fib}_{n-1}+\mathrm{fib}_{n-2}\end{aligned}\]}
+{\leftskip=3.25em\noindent 编写一个多线程程序来生成 Fibonacci 序列。\par\noindent
+这个程序工作如下：在命令行输入需要生成 Fibonacci 序列的长度，然后创建一个新线程来产生 Fibonacci 数，把这个序列放到线程可以共享的数据结构中（一种最方便的数据结构可能是数组），当线程完成执行后，父线程将输出由子线程生成的序列。由于在子线程结束前，父线程不能输出 Fibonacci 序列，因此父线程应等待子线程的结束，这\par}
+\par\endgroup

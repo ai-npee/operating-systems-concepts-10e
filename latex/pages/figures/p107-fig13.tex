@@ -1,0 +1,13 @@
+\begin{Verbatim}[frame=single,framesep=3pt,fontsize=\scriptsize]
+item next_consumed;
+
+while (true) {
+    while (in == out)
+        ; /* do nothing */
+
+    next_consumed = buffer[out];
+    out = (out + 1) % BUFFER_SIZE;
+
+    /* consume the item in next_consumed */
+}
+\end{Verbatim}

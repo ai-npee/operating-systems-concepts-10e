@@ -1,0 +1,44 @@
+\OSPage{123}
+\begingroup\emergencystretch=5em\relax
+\texttt{Executor} 框架基于生产者–消费者模型，生成实现 \texttt{Runnable} 接口的任务，执行这些任务的线程则消耗它们。这种方法的优点是：不仅将线程创建与执行分开，而且还提供了并发任务之间的通信机制。
+
+属于同一进程的线程之间的数据共享在 Windows 和 Pthreads 中很容易发生，因为共享数据是全局声明的。作为一种纯粹的面向对象语言，Java 没有这种全局数据的概念。我们可以将参数传递给实现 \texttt{Runnable} 的类，但 Java 线程无法返回结果。为了解决这个需求，\texttt{java.util.concurrent} 包额外定义了 \texttt{Callable} 接口，它的行为与 \texttt{Runnable} 类似，只是可以返回结果。从 \texttt{Callable} 任务返回的结果称为 \texttt{Future} 对象。可以从 \texttt{Future} 接口中定义的 \texttt{get()} 方法检索结果。图4.14所示的程序说明了使用这些 Java 特性的求和程序。
+\begin{OSCode}[frame=single,fontsize=\fontsize{8bp}{9.5bp}\selectfont,commandchars=~!?]
+import java.util.concurrent.*;
+
+class Summation implements Callable<Integer>
+{
+    private int upper;
+    public Summation(int upper) {
+        this.upper = upper;
+    }
+
+    /* The thread will execute in this method */
+    public Integer ~textbf!call?() {
+        int sum = 0;
+        for (int i = 1; i <= upper; i++)
+            sum += i;
+
+        return new Integer(sum);
+    }
+}
+
+public class Driver
+{
+    public static void main(String[] args) {
+        int upper = Integer.parseInt(args[0]);
+
+        ExecutorService pool = ~textbf!Executors.newSingleThreadExecutor?();
+        Future<Integer> result = pool.~textbf!submit?(new Summation(upper));
+
+        try {
+            System.out.println("sum = " + result.~textbf!get?());
+        } catch (InterruptedException | ExecutionException ie) { }
+    }
+}
+\end{OSCode}
+\OSFigCaption{4.14}{Java Executor 框架 API 示意图}\medskip
+\texttt{Summation} 类实现了 \texttt{Callable} 接口，它指定了方法 \texttt{V call()}，它是这个 \texttt{call()} 方法中的代码，在单独的线程中执行。为了执行这段代码，我们创建了一个 \texttt{newSingleThreadExecutor} 对象（在 \texttt{Executors} 类中作为静态方法提供），它是 \texttt{ExecutorService} 类型，并使用它的 \texttt{submit()} 方法传递给它一个 \texttt{Callable} 任务。（\texttt{execute()} 和 \texttt{submit()} 方法的主要区别在于前者不返回结果，而后者将结果作为 \texttt{Future} 返回。）一旦将可调用任务提交给线程，就可通过调用它返回的 \texttt{Future} 对象的 \texttt{get()} 方法来等待它的结果。
+
+很容易注意到，这种线程创建模型不是简单创建一个线程并在终止时加入，它看起来更复杂。不过，这种适度的并发也会带来好处。正如我们所见，使用 \texttt{Callable} 和 \texttt{Future} 允许线程返回结果。此外，这种方法将线程的创建与它们产生的结果分开，不是在检索结果之
+\par\endgroup

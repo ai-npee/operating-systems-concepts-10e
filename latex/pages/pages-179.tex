@@ -1,0 +1,45 @@
+\OSPage{179}
+\begingroup\emergencystretch=5em\relax
+\noindent 根据选定的调度算法调度任务。每个任务都被分配了一个优先级和 CPU 执行。将实现以下调度算法：
+\begin{OSBullets}
+\item 先到先服务（FCFS），它按照任务请求 CPU 的顺序安排任务。
+\item 最短作业优先（SJF），它按照任务的下一个 CPU 突发长度的顺序来调度任务。
+\item 优先级调度，根据优先级调度任务。
+\item 循环（RR）调度，其中每个任务运行一个时间配额（或其 CPU 突发的剩余部分）。
+\item 按优先级顺序调度任务，对同等优先级的任务使用轮询调度。
+\end{OSBullets}
+\noindent 优先级范围为1～10，其中数值越大表示相对优先级越高。对于循环调度，时间配额的长度为10ms。
+
+\textbf{Ⅰ．实现}\par
+该项目的实现可以用 C 或 Java 完成，本书可下载源代码提供了支持这两种语言的程序文件。这些支持文件读入任务调度，将任务插入列表，并调用调度程序。
+
+任务调度的格式为［任务名称］［优先级］［CPU 突发长度］，如下所示：
+\begin{OSCode}
+T1,4,20
+T2,2,25
+T3,3,25
+T4,3,15
+T5,10,10
+\end{OSCode}
+\noindent 因此，任务 T1 具有优先级4和20ms的 CPU 突发，依此类推。假设所有任务同时到达，调度程序算法不必支持优先级较高的进程抢占优先级较低的进程。此外，任务不必以任何特定顺序放入队列或列表中。
+
+正如5.1.2节中首次介绍的那样，有几种不同的策略可以用来组织任务列表。一种方法是将所有任务放在一个无序列表中，其中任务选择的策略取决于调度算法。例如，SJF 调度将搜索列表以找到具有最短下一个 CPU 突发的任务。或者，可以根据调度标准（即按优先级）对列表进行排序。另一种策略是为每个唯一优先级设置一个单独的队列，如图5.7所示。这些方法将在5.3.6节中简要讨论。还需要强调的是，我们使用的术语列表和队列有些互换。但是，队列具有非常特定的 FIFO 功能，而列表没有如此严格的插入和删除要求。完成此项目时，可能会发现通用列表的功能更合适。
+
+\textbf{Ⅱ．C 程序实现细节}\par
+文件 \texttt{driver.c} 读入任务调度，将每个任务插入到一个链表中，并通过调用 \texttt{schedule()} 函数调用进程调度程序。函数 \texttt{schedule()} 根据指定的调度算法执行每个任务。选择在 CPU 上执行的任务由 \texttt{pickNextTask()} 函数确定，并通过调用 \texttt{CPU.c} 文件中定义的 \texttt{run()} 函数来执行。\texttt{Makefile} 用于确定驱动程序将调用的特定调度算法。例如，要构建 FCFS 调度程序，我们将输入
+\begin{OSCode}
+make fcfs
+\end{OSCode}
+\noindent 执行调度程序（使用任务 \texttt{schedule.txt} 的调度），如下所示：
+\begin{OSCode}
+./fcfs schedule.txt
+\end{OSCode}
+\noindent 有关详细信息，请参阅可下载源代码的 \texttt{README} 文件。在继续之前，请务必熟悉所提供的源代码以及 \texttt{Makefile}。
+
+\textbf{Ⅲ．Java 实现细节}\par
+文件 \texttt{Driver.java} 读入任务调度，将每个任务插入到 Java 的 \texttt{ArrayList} 中，并通过调用 \texttt{schedule()} 方法调用进程调度程序。以下接口标识了一种通用调度算法，五种不同的调度算法将实现该算法：
+\begin{OSCode}
+public interface Algorithm
+{
+\end{OSCode}
+\par\endgroup

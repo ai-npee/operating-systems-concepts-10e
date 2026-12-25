@@ -1,0 +1,27 @@
+\OSPage{204}
+\begingroup\emergencystretch=5em\relax
+\noindent 时间更长，那么互斥锁（等待线程应睡眠）会更好。
+\OSExercise{6.21}{一个多线程的服务器希望跟踪服务过的请求数量（称为命中）。考虑如下两个策略，以防止变量 \texttt{hits} 的竞争条件。第一个策略是在更新 \texttt{hits} 时采用基本的互斥锁：}
+\begin{OSCode}
+    int hits;
+    mutex_lock hit lock;
+    hit_lock.acquire();
+    hits++;
+    hit_lock.release();
+\end{OSCode}
+第二个策略采用原子整数：
+\begin{OSCode}
+                         atomic_t hits;
+                         atomic_inc(&hits);
+\end{OSCode}
+请解释哪一种策略更加有效。
+\OSExercise{6.22}{考虑如图 6.20 所示的分配和释放进程的代码。}
+\begin{enumerate}[nosep,leftmargin=3em,label=\alph*.]
+\item 指出竞争条件。\item 假设有一个名为 \texttt{mutex} 的互斥锁，它有操作 \texttt{acquire()} 和 \texttt{release()}。指出应在哪里加锁，以便防止竞争条件。\item 能否采用原子整数
+\begin{center}\ttfamily int number\_of\_processes=0\end{center}
+来取代整数
+\begin{center}\ttfamily atomic t number\_of\_processes=0\end{center}
+以防止竞争条件？\end{enumerate}
+\input{pages/figures/p228-fig01}
+\OSExercise{6.23}{服务器的打开连接的数量可通过设计来加以限制。例如，一个服务器可能只希望同时有 $N$ 个套接字连接。只要已有 $N$ 个连接，服务器就不再接受另一个接入连接，直到一个现有连接得到释放。请解释服务器如何能采用信号量来限制并发连接的数量。}
+\par\endgroup

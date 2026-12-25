@@ -1,0 +1,40 @@
+\OSPage{120}
+\begingroup\emergencystretch=5em\relax
+下面深入分析这个程序。所有的 Pthreads 程序都要包括头文件 \texttt{pthread.h}。语句 \texttt{pthread\_t tid} 声明了创建线程的标识符。每个线程都有一组属性，包括堆栈大小和调度信息。声明 \texttt{pthread\_attr\_t attr} 表示线程属性，通过调用函数 \texttt{pthread\_attr\_init(\&attr)} 可以设置这些属性。由于没有明确设置任何属性，所以使用默认属性（第5章讨论由 Pthreads API 提供的一些调度属性）。通过调用函数 \texttt{pthread\_create()} 可以创建一个单独线程。除了传递线程标识符和线程属性外，还要传递函数名称，这里用 \texttt{runner()} 函数，以便新线程可以开始执行这个函数。最后，还要传递由命令行参数 \texttt{argv[1]} 提供的整型参数。
+
+这时，本程序已有两个线程：初始（父）线程 \texttt{main()} 和执行累加和（子）线程 \texttt{runner()}。这个程序采用上面所述的创建/连接策略，在创建了累加和线程之后，父线程通过调用 \texttt{pthread\_join()} 函数等待 \texttt{runner()} 线程的完成。累加和线程在调用了函数 \texttt{pthread\_exit()} 之后就会终止。一旦累加和线程返回，父线程就输出累加和的值。
+
+这个案例程序只创建了一个线程。随着越来越多的多核系统的出现，编写包含多个线程\par
+\noindent\begin{minipage}[t]{.419\linewidth}
+的程序也变得越来越普遍。通过 \texttt{pthread\_join()} 等待多个线程的一个简单方法是将这个操作包含在一个简单的 \texttt{for} 循环中。例如，通过如图4.12所示的 Pthreads 代码，你能连接十个线程。
+\end{minipage}\hfill\begin{minipage}[t]{.562\linewidth}
+\begin{OSCode}[frame=single,fontsize=\fontsize{7.1bp}{8.2bp}\selectfont]
+#define NUM_THREADS 10
+
+/* an array of threads to be joined upon */
+pthread_t workers[NUM_THREADS];
+
+for (int i = 0; i < NUM_THREADS; i++)
+    pthread_join(workers[i], NULL);
+\end{OSCode}
+\OSFigCaption{4.12}{连接十个线程的 Pthread 代码}
+\end{minipage}
+\OSSubsection{4.4.2}{Windows 线程}
+采用 Windows 线程库创建线程的技术，在许多方面都类似于 Pthreads 技术。如图4.13所示的 C 程序说明了 Windows 线程 API。注意，在使用 Windows API 时，我们应包括头文件 \texttt{windows.h}。
+
+正如图4.11所示的 Pthreads 的例子，各个线程共享的数据（这里为 \texttt{Sum}）需要声明为全局变量（数据类型 \texttt{DWORD} 是一个无符号的32位整型数据）。我们还定义了一个函数 \texttt{Summation()} 以便在单独线程中执行，该函数还要传递一个 \texttt{void} 指针，Windows 将其定义为 LPVOID。执行这个函数的线程将全局数据 \texttt{Sum} 赋值为从0到 \texttt{Param} 的累加和的值，这里 \texttt{Param} 为传递到函数 \texttt{Summation()} 的参数。
+
+创建线程的 Windows API 为函数 \texttt{CreateThread()}，与 Pthreads 一样，还要传给这个函数一组线程属性。这些属性包括安全信息、堆栈大小、用于表示线程是否处于暂停状态的标志。这个程序采用这些属性的默认值（在默认情况下，新创建线程的状态不是暂停的，而是由 CPU 调度程序来决定它是否可以运行）。在创建累加和线程后，父线程在输出累加和 \texttt{Sum} 之前应等待累加和线程执行完成，因为该值是累加和线程赋值的。回想一下 Pthreads 程序（见图4.11）：通过 \texttt{pthread\_join()} 语句，父线程等待累加和线程。执行对应功能的 Windows API 为函数 \texttt{WaitForSingleObject()}，它导致创建者线程阻塞，直到累加和线程退出。
+
+在需要等待多个线程完成的情况下，可以采用函数 \texttt{WaitForMultipleObjects()}。这个函数需要4个参数：
+\begin{enumerate}[label=\arabic*.,leftmargin=3.3em,nosep]
+\item 等待对象的数量。
+\item 对象数组的指针。
+\item 是否等待所有对象信号的标志。
+\item 超时时长（或 \texttt{INFINITE}）。
+\end{enumerate}
+\noindent 例如，如果 \texttt{THandles} 为线程 \texttt{HANDLE} 对象的数组，大小为 \texttt{N}，那么父线程可以通过如下语句等待所有子线程完成：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8.2bp}{10bp}\selectfont]
+WaitForMultipleObjects(N,THandles,TRUE,INFINITE);
+\end{OSCode}
+\par\endgroup

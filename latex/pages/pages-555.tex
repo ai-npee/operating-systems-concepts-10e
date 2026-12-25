@@ -1,0 +1,30 @@
+\OSPage{555}
+{\emergencystretch=4em\Urlmuskip=0mu plus 3mu\def\UrlBreaks{\do\/\do\.\do\-\do\_\do\:}
+\noindent\hspace*{3.2em}浏览，而且完全实现了交叉引用。
+\begin{OSBullets}
+\item 内核骇客指南提供了有关 Linux 内核组件和内部组件的有用概述，位于 \nolinkurl{http://tldp.org/LDP/tlk/tlk.html}。
+\item Linux 周刊新闻（\nolinkurl{http://lwn.net}）每周提供一次 Linux 相关新闻，包括有关 Linux 内核的非常好的研究小结。
+\end{OSBullets}
+有许多致力于 Linux 的邮件列表。最重要的是由邮件列表管理器来维护的，这可以通过 majordomo@vger.rutgers.edu 来获得。有关如何访问列表服务器和订阅任何列表的信息，请给这个地址发一封电子邮件，正文只要一句“help”就可以了。
+
+Linux 系统本身可以通过互联网获得。完整的 Linux 发行可从有关公司的主页获得。Linux 社区在 Internet 的多个站点维护了当前系统组件的备份，其中最重要的是 \nolinkurl{ftp://ftp.kernel.org/pub/linux}。
+
+除了查找互联网资源，关于 Linux 内核的细节可以参阅［Mauerer（2008）］和［Love（2010）］。
+
+\texttt{/proc} 文件系统的简介与扩展可参见 \nolinkurl{http://lucasvr.gobolinux.org/etc/Killian84-Procfs-USENIX.pdf} 和 \nolinkurl{http://https://www.usenix.org/sites/default/files/usenix_winter91_faulkner.pdf}。
+\par}
+\OSSection{20.14}{参考文献}
+\noindent{\small [Love（2010）]\quad R. Love, \textit{Linux Kernel Development}, Third Edition, Developer's Library (2010).\par
+\noindent[Mauerer（2008）]\quad W. Mauerer, \textit{Professional Linux Kernel Architecture}, John Wiley and Sons (2008).\par}
+\OSSection{20.15}{练习}
+\OSExercise{20.1}{在将驱动程序添加到系统时，动态可加载内核模块提供了灵活性，但它们是否也有缺点？在什么情况下，内核应被编译成一个二进制文件；在什么情况下，最好将其拆分为模块？解释你的答案。}
+\OSExercise{20.2}{多线程是一种常用的编程技术。描述实现线程的三种不同方式，并将这三种方式与 Linux 的 \texttt{clone()} 机制进行比较。这些替代方案在什么情况下比使用 \texttt{clone()} 更好或更差？}
+\OSExercise{20.3}{Linux 内核不允许分页调出内核内存。这个限制对内核设计有什么影响？这个设计决策的两个优点和两个缺点是什么？}
+\OSExercise{20.4}{讨论动态（共享）链接库相比静态链接库的三个优势。描述静态链接库更优的两种情况。}
+\OSExercise{20.5}{分别使用网络套接字和共享内存作为单个计算机上进程之间的数据通信机制。比较这两种方法，每种方法的优点是什么？两种方法分别在什么情况下可能更优？}
+\OSExercise{20.6}{UNIX 系统曾经使用基于磁盘数据旋转位置的磁盘布局优化，但是包括 Linux 在内的现代实现只是针对顺序数据访问进行了优化。为什么要这样做？顺序访问是否利用了硬件特性？为什么旋转优化不再那么有用？}
+\OSSection{20.16}{习题}
+\OSExercise{20.7}{采用高级语言（例如 C）编写操作系统的优缺点是什么？}
+\OSExercise{20.8}{系统调用序列 \texttt{fork() exec()} 在什么情况下最合适？\texttt{vfork()} 什么时候更可取？}
+\OSExercise{20.9}{应该使用哪种套接字类型来实现计算机间的文件传输程序？对于定期测试以查看另一台计算机是否在网络上运行的程序，应该使用哪种类型？解释你的答案。}
+\OSExercise{20.10}{Linux 可以运行在多种硬件平台上。Linux 开发人员必须采取哪些步骤来确保系统可移}

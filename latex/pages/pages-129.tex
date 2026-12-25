@@ -1,0 +1,38 @@
+\OSPage{129}
+\begingroup\emergencystretch=5em\relax
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+#pragma omp parallel
+\end{OSCode}
+\noindent 时，它会创建与系统处理核一样多的线程。因此，对于一个双核系统，它会创建两个线程；对于一个四核系统，它会创建四个线程；以此类推。然后所有线程同时执行并行区域。当每个线程退出并行区域时，进程终止。
+
+OpenMP 提供了一些其他指令，包括循环并行化，用于运行并行区域的代码。例如，假设有大小为 \texttt{N} 的两个数组 \texttt{a} 和 \texttt{b}，我们希望求它们的内容之和，并把结果放在数组 \texttt{c} 中。可以通过使用下面的代码段来并行运行这个任务，这里采用了 \texttt{for} 循环的并行化指令：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+#pragma omp parallel for
+for (i = 0; i < N; i++) {
+    c[i] = a[i] + b[i];
+}
+\end{OSCode}
+\noindent OpenMP 会将这个 \texttt{for} 循环的工作分配到多个线程。这些线程由如下指令生成：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+#pragma omp parallel for
+\end{OSCode}
+除了提供并行化的指令，OpenMP 允许开发人员在多个级别的并行化中进行选择。例如，他们可以手工设置线程数量。它还允许开发人员指定哪些数据可以在线程间共享，哪些只能属于某个线程。OpenMP 可以用于多个开源的或商用的编译器，所支持的操作系统包括 Linux、Windows 和 macOS。有兴趣学习更多 OpenMP 的读者，可参考本章后面的推荐读物。
+\OSSubsection{4.5.4}{大中央调度}
+大中央调度（Grand Central Dispatch，GCD）是 Apple 为 macOS 和 iOS 操作系统开发的一项技术。它包括运行时库、API 和语言扩展，允许开发人员识别并行运行的代码（\textit{任务}）。与 OpenMP 一样，GCD 管理线程的大部分细节。
+
+GCD 通过将任务放置在\textbf{调度队列}（dispatch queue）中，来安排运行时执行的任务。当它从队列中删除任务时，会将任务分配给所管理的线程池内的可用线程。GCD 标识了两种类型的调度队列：串行（serial）和并发（concurrent）。
+
+放置在一个串行队列上的块按照先进先出的顺序删除。从队列中删除任务后，它必须在另一个任务之前完成执行。每个进程都有自己的串行队列（称为它的\textbf{主队列}），开发人员可以创建属于本进程的其他串行队列。（这就是串行队列也称为私有调度队列的原因。）串行队列用于确保顺序执行多个任务。
+
+放置在一个并行队列上的块也按照先进先出的顺序删除，但可以同时删除多个任务，因此允许多个任务并行运行。有多个系统级的并发队列（也称为\textit{全局调度队列}）可分为四个主要的服务质量等级：
+\begin{OSBullets}
+\item \texttt{QOS\_CLASS\_USER\_INTERACTIVE}——\textbf{用户交互}类表示与用户交互的任务，例如用户界面和事件处理，以确保响应用户界面。完成属于此类的任务应该只需要少量的工作。
+\item \texttt{QOS\_CLASS\_USER\_INITIATED}——\textbf{用户启动}类如同用户交互类，因为任务与响应式用户界面相关联。但是，用户启动的任务可能需要更长的处理时间。例如，打开文件或 URL 是用户启动的任务。属于此类的任务必须完成，用户才能继续与系统交互，但它们不需要像用户交互队列中的任务那样快速地得到服务。
+\item \texttt{QOS\_CLASS\_UTILITY}——\textbf{实用程序}类表示需要较长时间才能完成但不需要立即得出结果的任务。此类包括导入数据等工作。
+\item \texttt{QOS\_CLASS\_BACKGROUND}——属于\textbf{后台}类的任务对用户不可见并且对时间不敏感。例如，索引邮箱系统和执行备份。
+\end{OSBullets}
+提交到调度队列的任务可以用两种不同方式来表示：
+\begin{enumerate}[leftmargin=1.3em,nosep]
+\item GCD 为 C、C++ 和 Objective-C 语言增加了\textbf{块}（block）的扩展，每块只是工作的一个独立单元。它用花括号将代码括起来，然后前面加上字符“\textasciicircum”。一个简单例子如下：
+\end{enumerate}
+\par\endgroup

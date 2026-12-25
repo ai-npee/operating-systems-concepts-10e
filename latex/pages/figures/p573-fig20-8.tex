@@ -1,0 +1,9 @@
+\resizebox{.75\linewidth}{!}{\begin{tikzpicture}[x=.8cm,y=.76cm,font=\small,line width=.5pt,align=center]
+\draw(0,0) rectangle(4.4,3.5) (4.9,0)rectangle(7.27,3.5) (8.91,0)rectangle(11.27,3.5);
+\draw[dashed](0,1.47)--(4.4,1.47) (0,2.55)--(4.4,2.55) (2.2,2.55)--(2.2,3.5) (1.47,0)--(1.47,1.47) (1.47,.94)--(4.4,.94);
+\node at(1.1,2.99){文件系统};\node at(3.3,3.02){块设备\\文件};\node at(2.2,2.01){I/O 调度程序};
+\node at(.73,.73){块设备\\驱动\\程序};\node at(2.96,1.2){SCSI 管理器};\node at(2.96,.48){SCSI 设备\\驱动程序};
+\foreach \x/\endx in {4.9/7.27,8.91/11.27}{\draw[dashed](\x,1.19)--(\endx,1.19) (\x,2.33)--(\endx,2.33);}
+\node at(6.08,2.9){字符设备\\文件};\node at(6.08,.59){字符设备\\驱动程序};\node at(10.09,2.9){网络套\\接字};\node at(10.09,1.77){协议\\驱动程序};\node at(10.09,.59){网络设备\\驱动程序};
+\draw[fill=black!24,dashed](5.42,1.32)rectangle(9.14,2.18);\node at(7.29,1.75){TTY 驱动程序　线路规程};\node at(6.08,3.93){用户应用程序};
+\end{tikzpicture}}

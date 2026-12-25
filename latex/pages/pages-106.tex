@@ -1,0 +1,24 @@
+\OSPage{106}
+\noindent\hspace*{2.5em}\texttt{wait()}：父进程调用 \texttt{wait()} 以便阻塞自己，直到子进程退出。
+\OSExercise{3.23}{3.8.1节说明了小于1024的端口为众所周知的，即用于提供标准服务。端口17为 quote-of-the-day（当日名句）服务。当客户端连接到服务器的端口17时，服务器会返回当天的名句。}
+修改图3.27所示的日期服务器，令它返回当天的名句而不是日期。名句应为可输出的 ASCII 字符，长度应小于512字节，但支持多行。端口17为众所周知的，因此不可用，所以可让服务器监听端口6017。图3.28所示的日期客户端可用于读取服务器返回的名句。
+\OSExercise{3.24}{haiku 是三行诗，其中第1～3行分别有5、7、5个音节。写一个监听端口5575的 haiku 服务器，当客户端连接到这个端口时，服务器返回一个 haiku。如图3.28所示的日期客户端可以用于读取由 haiku 服务器返回的诗句。}
+\OSExercise{3.25}{回显服务器返回从客户端收到的内容。例如，如果客户端将字符串 \texttt{"Hello there!"} 发送给服务器，而服务器则返回 \texttt{"Hello there!"}。}
+利用3.8.1节所描述的 Java 网络 API，写一个回显服务器。该服务器将使用 \texttt{accept()} 方法等待客户端连接。当收到客户端连接后，服务器会循环执行下列步骤：
+\begin{OSBullets}\item 从端口读入数据到缓冲区。\item 写出缓冲内容到客户端。\end{OSBullets}
+服务器只有判定客户已关闭连接后，才会退出循环。
+
+\begin{sloppypar}图3.27所示的日期服务器，采用类 \texttt{java.io.BufferedReader}。\texttt{BufferedReader} 扩展了用于读取字符流的 \texttt{java.io.Reader} 类。不过，回显服务器不能保证它从客户收到的只是字符型数据而非二进制数据。\texttt{java.io.Inputstream} 类处理字节数据而非字符数据。因此，回显服务器必须使用一个 \texttt{java.io.Inputstream} 的对象。当客户关闭了套接字连接的端口后，\texttt{java.io.Inputstream} 类的方法 \texttt{read()} 会返回$-1$。\end{sloppypar}
+\OSExercise{3.26}{设计一个程序通过普通管道，让一个进程发送一个字符串消息到第二个进程；而第二个进程改变收到字符串的大小写，然后发送到第一个进程。例如，如果第一个进程发送消息“\texttt{Hi There}”，那么第二个进程会返回“\texttt{hI tHERE}”。这将需要使用两个管道，一个用于从第一个进程发送原始消息到第二个进程，另一个用于从第二个进程发送修改后的消息到第一个进程。你可以利用 UNIX 或 Windows 管道来写这个程序。}
+\OSExercise{3.27}{利用普通管道设计一个文件复制程序 \texttt{filecopy.c}。此程序有两个参数：原文件名称和新文件名称。该程序将创建一个普通管道，并将需要复制的文件内容写入管道。子进程将从管道中读取该文件，并将它写入目标文件。}
+\begin{Verbatim}[fontsize=\small,xleftmargin=4em]
+./filecopy input.txt copy.txt
+\end{Verbatim}
+\begin{sloppypar}那么文件 \texttt{input.txt} 将被写入管道。子进程将读取这个文件的内容，然后写入目标文件 \texttt{copy.txt}。你可以利用 UNIX 或 Windows 管道来写这个程序。\end{sloppypar}
+\OSSection{3.15}{编程项目}
+\noindent{\large\bfseries 项目1：UNIX 外壳}\par
+该项目设计一个 C 程序作为外壳接口，接受用户命令，然后在单独的进程中执行每个命令。你的实现将支持输入和输出重定向，以及管道作为一对命令之间的 IPC 形式。完成这个项目涉及使用 UNIX 系统调用 \texttt{fork()}、\texttt{exec()}、\texttt{wait()}、\texttt{dup2()} 和 \texttt{pipe()}，可以在任何 Linux、UNIX 和 macOS 系统上完成。
+
+\textbf{Ⅰ．概述}
+
+外壳接口为用户提供提示符，以便输入下一个命令。下面的例子说明了提示符 \texttt{osh>} 和用

@@ -1,0 +1,39 @@
+\OSPage{145}
+\begingroup\emergencystretch=5em\relax
+\noindent 定会导致混乱。正如我们将在6.2节讨论的那样，操作系统内核可以设计为非抢占式或抢占式。非抢占式内核将等待系统调用完成或进程阻塞，同时等待 I/O 完成，然后再进行上下文切换。这种方案确保内核结构简单，这是因为在内核数据结构处于不一致状态时，内核不会抢占进程。遗憾的是，这种内核执行模式对于实时计算的支持较差（实时系统的任务应在给定时间内执行完成）。5.6节探讨实时系统的调度需求。抢占式内核需要诸如互斥锁之类的机制，来防止在访问共享内核数据结构时出现竞争条件。现在，大多数现代操作系统在内核模式下运行时都是完全抢占式的。
+
+因为根据定义，中断可能随时发生，而且不能总是被内核所忽视，所以受中断影响的代码段应加以保护，从而避免同时使用。操作系统需要在几乎任何时候都能接受中断，否则输入会丢失或者输出会被改写。为了这些代码段不被多个进程同时访问，在进入时禁用中断而在退出时启用中断。重要的是，要注意禁用中断的代码段并不经常发生，而且常常只有少量指令。
+\OSSubsection{5.1.4}{分派程序}
+与 CPU 调度功能有关的另一个组件是\textbf{分派程序}（dispatcher）或分派器。分派程序是一个模块，用来将 CPU 核控制交给由 CPU 调度程序选择的进程。这个功能包括：
+
+\noindent\begin{minipage}[t]{.64\linewidth}\begin{OSBullets}
+\item 切换上下文。
+\item 切换到用户模式。
+\item 跳转到用户程序的合适位置，以便继续执行程序。
+\end{OSBullets}
+\par\indent 分派程序应尽可能快，因为在每次上下文切换时都要使用。分派程序停止一个进程而启动另一个所需的时间称为\textbf{分派延迟}（dispatch latency），如图5.3所示。
+
+需要考虑的一个问题是：上下文切换多久发生一次？在系统范围内，上下文切换的数量可以通过使用 Linux 系统上可用的 \texttt{vmstat} 命令获得。下面是这个命令的输出（已被修整）：\end{minipage}\hfill\begin{minipage}[t]{.335\linewidth}\vspace{0pt}\centering\input{pages/figures/p169-fig01.tex}\OSFigCaption{5.3}{分派器的角色}\end{minipage}\par
+\begin{OSCode}[xleftmargin=2em]
+vmstat 1 3
+\end{OSCode}
+\noindent 此命令在1秒延迟内提供3行输出：
+\begin{OSCode}[xleftmargin=2em]
+------cpu-----
+24
+225
+339
+\end{OSCode}
+第一行给出了自系统启动后1秒内的平均上下文切换次数，接下来的两行给出了两个1秒间隔内的上下文切换次数。自从这台机器启动以来，它平均每秒进行24次上下文切换。在过去的一秒中，进行了225次上下文切换，在此之前的第二次进行了339次上下文切换。
+
+我们还可以使用 \texttt{/proc} 文件系统来确定给定进程的上下文切换次数。例如，文件 \texttt{/proc/2166/status} 的内容将列出 \texttt{pid=2166} 的进程的各种统计信息。命令
+\begin{OSCode}[xleftmargin=2em]
+cat /proc/2166/status
+\end{OSCode}
+\noindent 提供以下修整后的输出：
+\begin{OSCode}[xleftmargin=2em]
+voluntary_ctxt_switches       150
+nonvoluntary_ctxt_switches    8
+\end{OSCode}
+\noindent 此输出显示进程生命周期内的上下文切换次数。请注意，自愿（voluntary）和非自愿（nonvoluntary）上下文切换之间的区别。当进程放弃对 CPU 的控制时，会发生自愿上下文切换，因为它需要当前不可用的资源（例如 I/O 阻塞）。非自愿上下文切换发生在 CPU 已从进程中取出时，例如当其时间片已过期或已被更高优先级的进程抢占时。
+\par\endgroup

@@ -1,0 +1,11 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=8.5mm,y=7.7mm,every node/.style={align=center,font=\small,inner sep=1pt}]
+\draw[fill=gray!35](0,7.7)rectangle(6.6,8.66);\node at(3.3,8.18){应用程序};
+\draw(0,6.03)rectangle(6.6,7.05);\node at(3.3,6.54){库接口};
+\draw[fill=gray!35](0,3.81)rectangle(3.3,5.39);\draw(3.3,3.81)rectangle(6.6,5.39);
+\node at(1.65,4.6){Mach 陷阱};\node at(4.95,4.6){BSD（POSIX）\\系统调用};
+\draw[fill=gray!35](0,0)rectangle(6.6,3.1);
+\draw[fill=white](.93,2.03)rectangle(6.6,3.1);\draw(3.12,2.03)--(3.12,3.1) (4.06,2.03)--(4.06,3.1);
+\node at(2.04,2.56){调度};\node at(3.6,2.56){IPC};\node at(5.35,2.56){内存管理};
+\draw[fill=white](0,.30)rectangle(1.86,1.86);\draw(0,1.08)--(1.86,1.08);\node at(.93,1.47){iokit};\node at(.93,.69){kexts};\node at(3.72,1.08){Mach 内核};
+\foreach \x in{1.65,4.95}{\draw[-Stealth](\x,7.68)--(\x,7.08);\draw[-Stealth](\x,6)--(\x,5.42);\draw[-Stealth](\x,3.78)--(\x,3.13);}
+\end{tikzpicture}}

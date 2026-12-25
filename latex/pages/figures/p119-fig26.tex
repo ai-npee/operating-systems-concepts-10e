@@ -1,0 +1,15 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\scriptsize]
+\foreach \x/\y/\ip/\labeltext/\port in {0/0/146.86.5.20/主机X/1625,4/-1.25/161.25.19.8/Web服务器/80}{
+\begin{scope}[shift={(\x,\y)}]
+\draw[fill=black!12] (-1.23,-.45) .. controls (-1.6,-.4) and (-1.64,-.08) ..(-1.49,.04)
+ .. controls (-1.62,.48) and (-1.13,.7) ..(-.82,.56)
+ .. controls (-.54,.87) and (-.07,.75) ..(.08,.65)
+ .. controls (.38,.88) and (.75,.75) ..(.86,.52)
+ .. controls (1.23,.63) and (1.54,.44) ..(1.48,.17)
+ .. controls (1.77,-.04) and (1.55,-.4) ..(1.28,-.4)
+ .. controls (1.2,-.65) and (.79,-.73) ..(.55,-.58)
+ .. controls (.21,-.85) and (-.15,-.8) ..(-.37,-.63)
+ .. controls (-.74,-.77) and (-1.1,-.68) ..cycle;
+\node[align=center] at(0,0){套接字\\（\ip:\port）};
+\node[align=center,above] at (0,.76){\labeltext\\（\ip）};\end{scope}}
+\draw(1.52,-.18)--(2.50,-.85);\end{tikzpicture}}

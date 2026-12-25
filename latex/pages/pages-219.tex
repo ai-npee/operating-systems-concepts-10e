@@ -1,0 +1,14 @@
+\OSPage{219}
+\begingroup\emergencystretch=5em\relax
+\OSSubsection{7.4.4}{条件变量}
+我们所述 Java API 的最后一个实用功能是条件变量。就像 \texttt{ReentrantLock} 类似于 Java 的 \texttt{synchronized} 语句一样，条件变量提供类似于 \texttt{wait()} 和 \texttt{notify()} 方法的功能。因此，为了提供互斥，条件变量必须与重入锁相关联。
+\par 我们首先创建一个 \texttt{ReentrantLock}，并调用它的 \texttt{newCondition()} 方法来创建一个条件变量，它返回一个 \texttt{Condition} 对象，表示关联 \texttt{ReentrantLock} 的条件变量。以下语句说明了这一点：
+\begin{OSCode}
+                      Lock key = new ReentrantLock();
+                      Condition condVar = key.newCondition();
+\end{OSCode}
+一旦获得条件变量后，就可以调用它的 \texttt{await()} 和 \texttt{signal()} 方法，其功能与 6.7 节所述的 \texttt{wait()} 和 \texttt{signal()} 命令相同。
+\par 回想一下 6.7 节所述的管程，操作 \texttt{wait()} 和 \texttt{signal()} 可以应用于命名条件变量，允许线程等待特定条件或在满足特定条件时收到通知。在语言级别，Java 不提供对命名条件变量的支持。每个 Java 管程只与一个无名条件变量相关联，并且 6.7 节所述的操作 \texttt{wait()} 和 \texttt{notify()} 仅适用于这个单个条件变量。当一个 Java 线程通过 \texttt{notify()} 被唤醒时，不会收到关于为何被唤醒的信息，由重新激活的线程自行检查是否满足了其等待条件。条件变量通过允许通知特定线程来解决这个问题。
+\par 我们用下面的例子来说明。假设有五个线程，编号为 0 到 4，还有一个共享变量 \texttt{turn} 指示轮到哪个线程。当一个线程想要工作时，它调用图 7.13 中的 \texttt{doWork()} 方法，并传递它的线程号。只有 \texttt{threadNumber} 的值与 \texttt{turn} 的值匹配的线程才能继续，其他线程必须等待轮到它们。
+\input{pages/figures/p243-fig01}
+\par\endgroup

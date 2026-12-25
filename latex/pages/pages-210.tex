@@ -1,0 +1,18 @@
+\OSPage{210}
+\begingroup\emergencystretch=5em\relax
+\begin{OSBullets}\item 使用非对称解决方案——单号的哲学家先拿起左边的筷子，接着拿起右边的筷子，而双号的哲学家先拿起右边的筷子，接着拿起左边的筷子。\end{OSBullets}
+我们可以利用 6.7 节提到的管程来确保没有死锁。但请注意，任何令人满意的哲学家就餐问题的解决都应确保没有一位哲学家可能会被饿死。没有死锁的解决方案不一定能消除饥饿的可能性。
+\par\OSMark{4}{os.sss.7.1.3.2}{7.1.3.2　采用管程的解决方案}\textbf{7.1.3.2\quad 采用管程的解决方案}
+\par 下面，我们通过哲学家就餐问题的一个无死锁解答说明管程概念。这个解答强加了以下限制：只有当一位哲学家的两根筷子都可用时，他才能拿起筷子。为了编写这个解决方案，我们需要区分哲学家所处的三种状态。为此，引入如下数据结构：
+\begin{OSCode}
+    enum {THINKING, HUNGRY, EATING} state[5];
+\end{OSCode}
+哲学家 $i$ 只有在其两个邻居不在就餐时，才能设置变量 \texttt{state[i] = EATING} 为（\texttt{state[(i+4) \% 5] != EATING}）和（\texttt{state[(i+1) \% 5] != EATING}）。
+\par 我们还需要声明
+\begin{OSCode}
+    condition self[5];
+\end{OSCode}
+这让哲学家 $i$ 在饥饿且又不能拿到所需筷子时，可以延迟自己的请求。
+\par 现在，我们可以描述哲学家就餐问题的解决方案。筷子分布是由管程 \texttt{DiningPhilosophers} 来控制的，其定义如图 7.7 所示。每位哲学家在用餐之前，应调用 \texttt{pickup()} 操作。这可能挂起该哲学家进程。在 \texttt{pickup()} 操作成功之后，他就可以就餐。就餐结束后，他调用 \texttt{putdown()} 操作。因此，哲学家 $i$ 应按如下顺序来调用 \texttt{pickup()} 操作和 \texttt{putdown()} 操作；
+\input{pages/figures/p234-fig01}
+\par\endgroup

@@ -1,0 +1,25 @@
+\OSPage{500}
+{\fontsize{9.65bp}{12.65bp}\selectfont\emergencystretch=4em \Urlmuskip=0mu plus 2mu\relax \def\UrlBreaks{\do\/\do\.\do\-\do\_\do\?\do\=\do\&\do\:\do\#}
+\begin{OSBullets}
+\item[] 系统上，每个客户机都自以为是本机操作系统，并且能够完全控制。
+\item 虚拟化最初作为一种允许 IBM 隔离用户的方法，并且在 IBM 大型机上为用户提供自己的执行环境。从那时起，由于系统与 CPU 的性能改进以及软件技术的创新，虚拟化已成为数据中心甚至个人计算机的常见功能。由于其受欢迎程度的提高，CPU 设计人员增加了支持虚拟化的功能。随着虚拟化及其硬件支持的不断增加，这种滚雪球效应可能会持续下去。
+\item 虚拟机管理器或管理程序创建并且运行虚拟机。类型0虚拟机管理器采用硬件实现，需要修改操作系统以确保正常运行。有些类型0虚拟机管理器支持半虚拟化，也就是说操作系统了解虚拟化并且协助执行。
+\item 类型1虚拟机管理器提供创建、运行和管理客户虚拟机所需的环境和功能。每个客户机都包含通常与完整本机系统关联的所有软件，包括操作系统、设备驱动程序、应用程序、用户账户等。
+\item 类型2虚拟机管理器只是运行在其他操作系统上的应用程序，因此并不知道正在进行虚拟化。这些虚拟机管理器没有硬件或主机支持，因此必须在进程上下文中执行所有虚拟化活动。
+\item 编程环境虚拟化是编程语言设计的一部分。该语言指定为执行程序所需包含的应用程序，这个应用程序为其他程序提供服务。
+\item 当主机系统有一个体系结构，而客户机是为另一个体系结构而编译时，就可使用仿真。客户机想要执行的每条指令都要从原来的指令集转换到本机硬件的指令集。尽管这种方法会带来一些性能损失，但好处是能够在更新的、不兼容的硬件上运行旧程序，或者在现代硬件上运行为旧控制台设计的游戏。
+\item 实现虚拟化具有挑战性，尤其是在硬件支持很少的情况下。系统提供的功能越多，虚拟化的实现就越容易，客户机的性能也就越好。
+\item VMM 在优化 CPU 调度、内存管理和 I/O 模块时，利用任何可用的硬件支持为客户机提供最优资源使用，同时保护 VMM 免受客户机的影响，并且控制客户机之间的影响。
+\item 目前的研究在不断扩展着虚拟化的应用。为了运行在虚拟机中，unikernel 将应用程序、所用的库和应用程序所需的内核资源，编译成一个具有同一地址空间的二进制文件，从而提高效率并减少安全攻击面。分区虚拟机管理器提供安全执行、实时操作以及其他功能，传统上这些功能是运行在专用硬件上的应用程序才具有的。
+\end{OSBullets}
+\OSSection{18.10}{推荐读物}
+［Meyer and Seawright（1970）］讨论了最初的 IBM 虚拟机。［Popek and Goldberg（1974）］提出了有助于定义 VMM 的特征。［Agesen et al.（2010）］讨论了虚拟机的实现方法。
+
+［Neiger et al.（2006）］描述了 Intel x86 对虚拟化的硬件支持。关于 AMD 对虚拟化的硬件支持参见白皮书，网址为 \nolinkurl{http://developer.amd.com/assets/NPT-WP-1%201-final-TM.pdf}。
+
+［Waldspurger（2002）］描述了 VMware 的内存管理。［Gordon et al.（2012）］提出了解决虚拟化环境中 I/O 开销问题的方法。［Wojtczuk and Ruthkowska（2011）］讨论了虚拟环境中一些保护和攻击方面的挑战。
+
+有关替代内核设计的早期工作，请参阅 \nolinkurl{https://pdos.csail.mit.edu/6.828/2005/readings/engler95exokernel.pdf}。有关 unikernel 的更多信息，请参见［West et al.（2016）］和 \nolinkurl{http://unikernel.org}。有关分区虚拟机管理器的讨论，请参见 \nolinkurl{http://ethdocs.org/en/latest/introduction/what-is-ethereum.html}，\nolinkurl{https://lwn.net/Articles/578295}，以及［Madhavapeddy et al.（2013）］。Quest-V 是一个分离虚拟机管理器，有关细节请参见 \nolinkurl{http://www.csl.sri.com/users/rushby/papers/sosp81.pdf} 与 \nolinkurl{https://www.cs.bu.edu/richwest/papers/west-tocs16.pdf}。
+
+关于开源项目 VirtualBox，请参见 \nolinkurl{http://www.virtualbox.org}。有关 LXC 的源代码，请参
+\par}

@@ -1,0 +1,4 @@
+\begin{tikzpicture}[x=1.7cm,y=1.7cm,font=\small]
+\draw[fill=gray!58](-1,-1) rectangle (1,1);\draw[fill=gray!27](0,0) circle(1);
+\foreach \x/\y/\pos in {-1/1/left,1/1/right,-1/-1/left,1/-1/right,0/0/right}{\fill (\x,\y)circle(1.65pt)node[\pos]{$(\x,\y)$};}
+\end{tikzpicture}

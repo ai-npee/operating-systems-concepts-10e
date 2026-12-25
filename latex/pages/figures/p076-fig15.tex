@@ -1,0 +1,13 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=9mm,y=8.5mm,every node/.style={font=\small,align=center,inner sep=1pt}]
+\foreach \x/\t in{.08/应用程序,3.16/文件系统,5.98/{设备驱动\\程序}}{\draw(\x,4.22)rectangle ++(1.7,1.16);\node at(\x+.85,4.8){\t};}
+\draw[fill=gray!40](-.1,1.32)rectangle(8.1,3.62);
+\foreach \x/\t in{1.12/进程间通信,4.1/内存管理,6.8/CPU调度}{\draw[fill=white](\x,2.32)ellipse(.97 and .50);\node at(\x,2.32){\t};}
+\node at(4.1,1.62){微内核};\draw(-.1,.12)rectangle(8.1,.84);\node at(4,.48){硬件};
+\draw[densely dotted,<->,>=Stealth](1.5,4.24)--(1.5,3.1)--(3.42,3.1)--(3.42,4.24);
+\draw[densely dotted,<->,>=Stealth](4.58,4.24)--(4.58,3.1)--(6.27,3.1)--(6.27,4.24);
+\node at(2.46,3.33){消息};\node at(5.4,3.33){消息};
+\foreach \x in{1.67,6.25}{\draw[<->,>=Stealth](\x,1.64)--(\x,.54);}
+\draw(8.25,5.38)--(8.42,5.38)--(8.42,4.22)--(8.25,4.22);
+\draw(8.25,3.63)--(8.42,3.63)--(8.42,1.32)--(8.25,1.32);
+\node at(8.9,4.8){用户\\模式};\node at(8.9,2.48){内核\\模式};
+\end{tikzpicture}}

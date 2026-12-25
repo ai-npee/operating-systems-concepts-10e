@@ -1,0 +1,15 @@
+\OSPage{302}
+\begingroup\fontsize{9.5bp}{12.4bp}\selectfont
+\noindent 成更大的分段。例如，在图10.26中，当内核释放已被分配的 $C_L$ 时，系统可以将 $C_L$ 和 $C_R$ 合并成64KB的段。段 $B_L$ 继而可以与伙伴 $B_R$ 合并，以形成128KB段。最终，可以得到原来的256KB的段。
+
+伙伴系统的明显缺点是：由于圆整到下一个2的幂，很可能造成分配段内的碎片。例如，33KB的内存请求只能使用64KB段来满足。事实上，我们不能保证因产生内部碎片而浪费的单元一定少于50\%。下一节我们会探讨一种不会因产生碎片而损失空间的内存分配方案。
+\OSSubsection{10.8.2}{slab 分配}
+分配内核内存的第二种策略称为\textbf{slab 分配}（slab allocation）。每个 slab 由一个或多个物理连续的页面组成。每个\textbf{缓存}由一个或多个 slab 组成。每个内核数据结构都有一个缓存，例如，用于表示进程描述符、文件对象、信号量等的数据结构都有各自单独的缓存。每个缓存含有内核数据结构的对象（object）实例。例如，信号量缓存有信号量对象，进程描述符缓存有进程描述符对象，等等。图10.27显示了 slab、缓存及对象三者之间的关系。该图显示了2个大小为3KB的内核对象和3个大小为7KB的对象，它们位于各自的缓存中。
+\noindent\begin{minipage}[b]{.49\linewidth}\centering\resizebox{!}{34mm}{\input{pages/figures/p326-fig26.tex}}\OSFigCaption{10.26}{伙伴系统分配}\end{minipage}\hfill\begin{minipage}[b]{.49\linewidth}\centering\resizebox{!}{34mm}{\input{pages/figures/p326-fig27.tex}}\OSFigCaption{10.27}{slab 分配}\end{minipage}\par\medskip
+slab 分配算法采用缓存来存储内核对象。在创建缓存时，若干起初标记为 \texttt{free}（空闲）的对象被分配到缓存。缓存内的对象数量取决于相应 slab 的大小。例如，12KB的 slab（由3个连续的4KB页面组成）可以存储6个2KB对象。最初，缓存内的所有对象都标记为空闲。当需要内核数据结构的新对象时，分配器可以从缓存上分配任何空闲对象以便满足请求。从缓存上分配的对象标记为 \texttt{used}（被使用）。
+
+让我们考虑一个场景，这里内核为表示进程描述符的对象从 slab 分配器请求内存。在 Linux 系统中，进程描述符属于 \texttt{struct task\_struct} 类型，它需要大约1.7KB的内存。当 Linux 内核创建一个新任务时，它从缓存中请求 \texttt{struct task\_struct} 对象的必要内存。缓存利用已经在 slab 中分配的并且标记为 \texttt{free}（空闲）的 \texttt{struct task\_struct} 对象来满足请求。
+
+在 Linux 中，slab 可以处于三种可能状态之一：
+\begin{enumerate}[label=\arabic*.,nosep,leftmargin=3em]\item \textbf{满的}（full）。slab 的所有对象标记为被使用。\item \textbf{空的}（empty）。slab 上的所有对象标记为空闲。\item \textbf{部分}（partial）。slab 上的对象有的标记为被使用，有的标记为空闲。\end{enumerate}
+\noindent slab 分配器首先尝试在部分为空的 slab 中用空闲对象来满足请求。如果不存在，则从空的 slab 中分配空闲对象。如果没有空的 slab 可用，则从连续物理页面分配新的 slab，并将其分\par\endgroup

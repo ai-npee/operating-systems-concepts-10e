@@ -1,0 +1,8 @@
+{\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=8mm,y=8mm,font=\scriptsize]
+\draw(0,.05) arc[start angle=180,end angle=360,x radius=2cm,y radius=.35cm]--(5,8.8);\draw(0,.05)--(0,8.8);\draw(2.5,8.8)ellipse[x radius=2cm,y radius=.35cm];
+\foreach \b in {0,...,31}{\pgfmathtruncatemacro{\x}{mod(\b,4)}\pgfmathtruncatemacro{\y}{7-int(\b/4)}\pgfmathtruncatemacro{\on}{(\b<2)||(\b>=6&&\b<=7)||(\b>=14&&\b<=16)||(\b>=19&&\b<=24)||(\b>=28)}
+\ifnum\on=1\fill[gray!38](.15+1.18*\x,\y+.25)rectangle(1.32+1.18*\x,\y+.72);\fi
+\node[anchor=east]at(.71+1.18*\x,\y+.42){\b};\draw(.76+1.18*\x,\y+.33)rectangle(1.11+1.18*\x,\y+.66);}
+\foreach \x/\y/\t in {1.4/7.9/count,3.7/6.87/f,3.7/4.86/tr,2.5/2.86/mail,2.6/.88/list}{\node at(\x,\y){\t};}
+\node at(7.4,8.75){目录};\node[draw,anchor=north,inner sep=3pt]at(7.4,8.4){\begin{tabular}{lcc}文件&开始&长度\\count&0&2\\tr&14&3\\mail&19&6\\list&28&4\\f&6&2\end{tabular}};
+\end{tikzpicture}}\par}

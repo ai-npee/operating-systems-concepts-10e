@@ -1,0 +1,13 @@
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,>=stealth,every node/.style={align=center,inner sep=2pt}]
+\node[draw] (src) at (0,0) {消息 $m$};
+\node[draw] (e) at (2.3,0) {加密算法 $E$};
+\node (net) at (4.7,0) {非安全的信道\\密文 $c=E_k(m)$};
+\node[draw] (d) at (7,0) {解密算法 $D$};
+\node[draw] (dest) at (9.1,0) {消息 $m$};
+\node[draw,rounded corners] (key) at (4.7,.9) {密钥交换};
+\draw[->](src)--(e);\draw[->](e)--(net);\draw[->](net)--(d);\draw[->](d)--(dest);
+\draw[->](key)--node[above left]{加密密钥 $k$}(e);\draw[->](key)--node[above right]{解密密钥 $k$}(d);
+\end{tikzpicture}\end{center}
+\OSFigCaption{16.7}{在非安全介质上的安全通信}
+\centerline{\scriptsize 引自 Lorelyn Medina/Shutterstock。}

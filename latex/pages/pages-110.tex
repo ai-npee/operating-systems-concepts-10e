@@ -1,0 +1,46 @@
+\OSPage{110}
+\textit{要求}
+
+设计一个内核模块，通过宏 \texttt{for\_each\_process()} 迭代系统内的所有任务。特别是针对每个任务，输出任务名称（称为可执行的名称）、状态及进程标识符（通过查看 \texttt{<linux/sched.h>} 中的结构 \texttt{task\_struct}，可以获得这些域的名称）。编写模块入口点的代码，以便它的内容出现在内核日志缓冲区，这可通过 \texttt{dmesg} 命令查看。为验证代码是否正确工作，比较内核日志缓冲区的内容与以下命令的输出（它列出了系统内的所有任务）：
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+ps -el
+\end{Verbatim}
+\noindent 这两个应该是非常相似的。因为任务是动态的，所以可能有些任务会出现在一个列表中，而不在另一个中。
+
+\textbf{Ⅱ：采用深度优先搜索树的任务迭代}
+
+本项目的第二部分采用深度优先搜索（Depth-First Search，DFS）树迭代系统内的所有任务（例如，图3.7所示进程的 DFS 迭代为1，8415，8416，9298，9204，2，6，200，3028，3610，4005）。
+
+Linux 通过一系列链表来维护进程树。查看 \texttt{<linux/sched.h>} 中的结构 \texttt{task\_struct}，可以看到两个 \texttt{struct list\_head} 对象：
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+children
+\end{Verbatim}
+\noindent 和
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+sibling
+\end{Verbatim}
+\noindent 这两个对象是指向任务的子对象和兄弟对象的链表指针。Linux 还在系统中维护一个对初始任务的引用——\texttt{init\_task}——它的类型是 \texttt{task\_struct}。利用这个信息以及有关链表的宏操作，可按如下方式来迭代 \texttt{init\_task} 的子任务。
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+struct task_struct *task;
+struct list_head *list;
+list_for_each(list,&init_task->children){
+    task=list_entry(list,struct task_struct,sibling);
+    /*task points to the next child in the list */
+}
+\end{Verbatim}
+\noindent 宏 \texttt{list\_for\_each()} 传递两个参数，都属于 \texttt{struct list\_head} 类型：
+\begin{OSBullets}\item 指向要遍历的列表头的指针。\item 指向要遍历的列表头节点的指针。\end{OSBullets}
+\noindent 每次迭代 \texttt{list\_for\_each()} 时，第一个参数设置为列表下一个子元素的 \texttt{list} 结构。通过宏 \texttt{list\_entry()}，我们利用上述 \texttt{list} 值可以得到列表的每个结构。
+
+\textit{要求}
+
+从任务 \texttt{init\_task} 开始，设计一个使用 DFS 树遍历系统中所有任务的内核模块。与本项目的第一部分一样，输出每个任务的名称、状态和 pid。在内核模块入口中执行这个迭代，使其输出到内核日志缓冲区。
+
+如果您在系统中输出所有任务，可以得到比用 \texttt{ps -ael} 命令显示更多的任务。这是因为有些线程虽作为子进程，但却不表现为普通进程。因此，为了检查 DFS 树的输出，可以使用命令
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+ps -eLf
+\end{Verbatim}
+\noindent 这个命令列出系统内的所有任务（包括线程）。为了验证确实执行了适当的 DFS 迭代，必须检查由 \texttt{ps} 命令输出的各个任务之间的关系。
+
+\noindent{\large\bfseries 项目4：内核数据结构}\par
+1.9节中我们讨论了操作系统的各种常见数据结构。Linux 内核提供了多种这样的结构。

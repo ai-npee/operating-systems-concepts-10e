@@ -1,0 +1,5 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\scriptsize,align=left,x=.67cm,y=.67cm,>=stealth]
+\draw[->](-1.95,2.4)--(-1.95,.91);\node[anchor=west] at(-1.91,1.4){时间};
+\node[anchor=east] at(.25,2.53){开始请求\\数据};\foreach \x/\txt in {0/客户端,1.95/服务器}{\draw[->](\x,2.41)--(\x,-.16);\node at(\x,-.49){\txt};}
+\draw[->](0,2.12)--(1.95,1.76);\draw[->](1.95,1.6)--(0,1.10);\draw[->](1.95,1.35)--(0,.85);\draw[->](1.95,1.05)--(1.12,.83);\node at(.96,.76){X};\draw[->](1.95,.73)--(0,.25);
+\node[anchor=west] at(1.97,1.70){服务器开始向\\客户端发送数据};\node[anchor=west] at(1.97,1.05){丢包！};\end{tikzpicture}}

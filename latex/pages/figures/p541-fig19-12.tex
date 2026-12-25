@@ -1,0 +1,7 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=.70cm,y=.70cm,font=\scriptsize]
+\def\machine#1#2#3{\begin{scope}[shift={(#1,#2)},scale=#3]\draw[fill=black!7](0,0)--(.32,-.15)--(.65,.02)--(.65,.61)--(.34,.79)--(0,.61)--cycle;\draw(0,.61)--(.32,.46)--(.65,.61);\draw(.32,.46)--(.32,-.15);\draw(.07,.13)--(.24,.06);\draw(.07,.23)--(.24,.16);\end{scope}}
+\foreach \y in {0,1.24,2.51}{\machine{0}{\y}{.9}\node at(.29,\y+.99){客户端};}
+\draw[fill=black!10] plot[smooth cycle,tension=.78] coordinates {(1.74,1.38)(1.95,2.02)(2.63,2.36)(3.33,2.26)(3.88,1.81)(4.01,1.32)(3.62,.79)(2.97,.61)(2.29,.72)(1.87,1.04)};
+\node at(2.89,1.52){网络};\draw(.63,2.83)--(2.14,1.78);\draw(.63,1.51)--(2.14,1.51);\draw(.63,.23)--(2.14,1.12);
+\draw(3.63,1.5)--(4.77,1.5);\machine{4.80}{1.14}{1.12}\node at(5.14,2.37){服务器};
+\end{tikzpicture}}

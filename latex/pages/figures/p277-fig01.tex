@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=5.2mm,y=6.8mm,font=\scriptsize,>=Stealth]
+\fill[gray!32](0,3.95)rectangle(2.95,4.97);\draw(0,0)rectangle(2.95,4.97);
+\foreach\y/\n in {0/0,.81/256000,1.94/300040,3.01/420940,3.95/880000,4.97/1024000}{\draw(0,\y)--(2.95,\y);\node[left,inner sep=1.5pt]at(0,\y){\n};}
+\node at (1.475,4.46){操作系统};\foreach\y in {3.48,2.5,1.39}{\node at(1.475,\y){进程};}
+\node[draw,fill=gray!27,inner sep=1.5pt,anchor=west](lim)at(4.23,3.01){基址+界限地址};\node[draw,fill=gray!27,inner sep=1.6pt,anchor=west](base)at(4.23,1.94){基址};\draw[->](lim.west)--(3.06,3.01);\draw[->](base.west)--(3.06,1.94);
+\end{tikzpicture}

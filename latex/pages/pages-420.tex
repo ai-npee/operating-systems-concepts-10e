@@ -1,0 +1,19 @@
+\OSPage{420}\OSSection{15.5}{虚拟文件系统}
+现代操作系统必须同时支持多种类型的文件系统。但是，操作系统如何才能将多种类型的文件系统集成到目录结构中？还有，用户如何在访问文件系统空间时，无缝地在文件系统类型之间迁移？下面讨论这些实现细节。
+
+实现多种类型的文件系统的一个简单但欠佳的方法是，为每种类型编写目录和文件程序。然而，大多数操作系统（包括 UNIX）采用面向对象的技术来简化、组织和模块化实现过程。通过采用这些方法，不同文件系统类型可通过同样的结构来实现，包括网络文件系统类型，如 NFS。用户访问的文件可以位于本地磁盘的多种类型的文件系统中，甚至位于网络上的可用文件系统中。
+
+数据结构和程序用于隔离基本系统调用的功能与实现细节。因此，文件系统的实现由三个主要层组成，如图15.5所示。第一层为文件系统接口，基于 \texttt{open()}、\texttt{read()}、\texttt{write()} 和 \texttt{close()} 调用及文件描述符。
+\par\noindent\begin{minipage}[t]{.493\linewidth}\setlength{\parindent}{2em}
+第二层称为\textbf{虚拟文件系统}（Virtual File System，VFS）层。VFS 层提供两个重要功能：
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em,nosep]\item 定义一个清晰的 VFS 接口，将文件系统的通用操作和实现分开。VFS 接口的多个实现可以共存在同一台机器上，允许透明访问本地挂载的不同类型的文件系统。
+\item 提供一种机制，用于唯一表示网络上的文件。VFS 基于称为虚拟节点或\textbf{v 节点}（vnode）的文件表示结构，它包含一个数字指示符以唯一表示网络上的文件。（在一个文件系统内，UNIX inode 是唯一的。）这种唯一性对于网络文件系统是必需的。内核为每个活动节点（文件或目录）保存一个 vnode 结构。\end{enumerate}\end{minipage}\hfill\begin{minipage}[t]{.494\linewidth}\vspace{0pt}\input{pages/figures/p444-fig01}\OSFigCaption{15.5}{虚拟文件系统的示意图}\end{minipage}
+
+因此，VFS 区分本地文件和远程文件，并根据文件系统类型进一步区分本地文件。
+
+VFS 根据文件系统类型调用特定文件类型的操作以处理本地请求，通过调用 NFS 协议程序（或其他网络文件系统的协议程序）来处理远程请求。文件句柄可以根据相应的 vnode 来构造，并作为参数传递给这些程序。实现文件系统类型或远程文件系统协议的层属于架构的第三层。
+
+下面简要分析 Linux 的 VFS 架构。Linux VFS 定义了4种主要对象类型：
+\begin{OSBullets}\item \textbf{inode 对象}表示一个单独的文件。\item \textbf{文件对象}表示一个已打开的文件。\item \textbf{超级块对象}表示整个文件系统。\item \textbf{目录条目对象}表示单个目录条目。\end{OSBullets}
+对于以上4种对象类型中的每一种，VFS 都定义了一组可以进行的操作。这些类型的每个对象都包含一个指向函数表的指针，而函数表包含实现该特定对象操作的实际函数的地址。例如，文件对象操作的一些 API 包括：
+\begin{OSBullets}\item \texttt{int open (...)} ——打开文件。\item \texttt{int close (...)} ——关闭已打开的文件。\item \texttt{ssize\_t read (...)} ——读文件。\item \texttt{ssize\_t write (...)} ——写文件。\end{OSBullets}

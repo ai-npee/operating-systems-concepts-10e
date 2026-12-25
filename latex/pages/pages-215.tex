@@ -1,0 +1,30 @@
+\OSPage{215}
+\begingroup\emergencystretch=5em\relax
+\begin{OSCode}[commandchars=\\\{\}]
+    pthread_mutex_init(&mutex,NULL);
+    \textbf{pthread_cond_init}(&cond_var,NULL);
+\end{OSCode}
+函数 \texttt{pthread\_cond\_wait()} 用于等待条件变量。以下代码采用 Pthreads 条件变量，说明一个线程如何等待条件 \texttt{a == b}：
+\begin{OSCode}[commandchars=\\\{\}]
+    pthread_mutex_lock(&mutex);
+    while (a != b)
+        \textbf{pthread_cond_wait}(&cond_var, &mutex);
+    pthread_mutex_unlock(&mutex);
+\end{OSCode}
+与条件变量关联的互斥锁在调用 \texttt{pthread\_cond\_wait()} 之前应加锁，因为它保护条件语句内的数据，避免竞争条件。一旦获得这个锁，线程就可检查条件。如果条件不成立，则线程调用 \texttt{pthread\_cond\_wait()}，传递互斥锁和条件变量作为参数。调用 \texttt{pthread\_cond\_wait()} 释放互斥锁以允许另一个线程访问共享变量，也可更新其值以便条件语句为真。（为了防止程序错误，注意要将条件语句放在循环中，以便在被唤醒后重新检查条件。）
+\par 修改共享数据的线程可以调用函数 \texttt{pthread\_cond\_signal()}，从而唤醒一个等待条件变量的线程。具体代码如下：
+\begin{OSCode}[commandchars=\\\{\}]
+    pthread_mutex_lock(&mutex);
+    a = b;
+    \textbf{pthread_cond_signal}(&cond_var);
+    pthread_mutex_unlock(&mutex);
+\end{OSCode}
+要特别注意，调用 \texttt{pthread\_cond\_signal()} 并不释放互斥锁。而是在随后调用 \texttt{pthread\_mutex\_unlock()} 时释放互斥锁。一旦互斥锁被释放，唤醒线程成为互斥锁的所有者，并将控制权返回到对 \texttt{pthread\_cond\_wait()} 的调用。
+\par 我们在本章末尾提供了几个编程题和项目，它们采用 Pthreads 互斥锁和条件变量，以及 POSIX 信号量。
+\OSSection{7.4}{Java 的同步}
+Java 语言及其 API 自发明出来，就为线程同步提供了丰富的支持。本节首先介绍 Java 管程，这是 Java 的原始同步机制。然后介绍 Java 1.5 版本引入的三种附加机制：可重入锁、信号量和条件变量。这么介绍是因为它们代表了最常见的锁定和同步机制。但是，Java API 提供了许多本书未涵盖的功能（例如，支持原子变量和 CAS 指令），希望感兴趣的读者查阅参考书目以获取更多信息。
+\OSSubsection{7.4.1}{Java 管程}
+Java 为线程同步提供一个类似于管程的并发机制。我们用 \texttt{BoundedBuffer} 类来说明这个机制（见图 7.9），它实现了有界缓冲区问题的解决方案，其中生产者和消费者分别调用 \texttt{insert()} 和 \texttt{remove()} 方法。
+\par Java 的每个对象都有一个单独的锁。当方法声明为 \texttt{synchronized} 时，调用方法需要拥有对象的锁。通过在方法定义中增加 \texttt{synchronized} 关键词，来声明一个同步方法，例如 \texttt{BoundedBuffer} 类的 \texttt{insert()} 和 \texttt{remove()} 方法。
+\par 调用同步方法需要在 \texttt{BoundedBuffer} 的对象实例上拥有锁。如果锁已被另一个线程拥有，则调用同步方法的线程会阻塞，并被放置在对象锁的\textbf{条目集}中。条目集表示等待锁可用的线程集。如果调用同步方法时锁可用，则调用线程将成为对象锁的所有者并可以进入该方法。当线程退出方法时，锁被释放。如果在释放锁时为该锁设置的条目不为空，则 JVM 会从
+\par\endgroup

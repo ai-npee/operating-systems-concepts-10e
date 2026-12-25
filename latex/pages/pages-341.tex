@@ -1,0 +1,14 @@
+\OSPage{341}
+\noindent 件系统。整个池的可用空间可用于该池的所有文件系统。ZFS 采用内存模型的 \texttt{malloc()} 和 \texttt{free()} 为每个文件系统分配和释放存储。因此，存储使用没有人为限制，无须在卷之间重定位文件系统或调整卷大小。ZFS 提供配额来限制文件系统的大小，并提供预留以确保文件系统可以增长指定数量，但是文件系统所有者可以随时改变这些变量。其他系统（如 Linux）有卷管理器，允许逻辑连接多个磁盘以创建大于磁盘的卷，来容纳大型文件系统。图11.18a描述了传统的卷和文件系统，图11.18b显示了 ZFS 模型。
+
+\medskip\noindent\begin{minipage}[c]{.43\linewidth}\centering\resizebox{.93\linewidth}{!}{\input{pages/figures/p365-fig17.tex}}\OSFigCaption{11.17}{ZFS 校验所有元数据和数据}\end{minipage}\hfill\begin{minipage}[c]{.43\linewidth}\centering\resizebox{.95\linewidth}{!}{\input{pages/figures/p365-fig18.tex}}\OSFigCaption{11.18}{传统卷和文件系统与 ZFS 模型的比较}\end{minipage}\par\medskip
+\OSSubsection{11.8.7}{对象存储}
+通用计算机通常使用文件系统为用户存储内容。另一种数据存储方法是从一个存储池开始，将对象放入该池中。此方法与文件系统的不同之处在于，无法遍历池并找到这些对象。因此，对象存储不是面向用户的，而是面向计算机的，旨在供程序使用。一个典型的顺序是：
+
+\noindent\hspace*{2em}1. 在存储池中创建一个对象，并接收一个对象 ID。\par
+\noindent\hspace*{2em}2. 需要时，通过对象 ID 来访问对象。\par
+\noindent\hspace*{2em}3. 通过对象 ID 来删除对象。
+
+对象存储管理软件（例如 \textsf{Hadoop 文件系统}（HDFS）和 Ceph）确定存储对象的位置，并管理对象保护。通常，这发生在商用硬件而不是 RAID 阵列上。例如，HDFS 可以在 $N$ 台不同的计算机上存储 $N$ 个对象副本。这种方法的成本可能低于存储阵列，并且可以提供对该对象的快速访问（至少在这 $N$ 个系统上）。Hadoop 集群中的所有系统都可以访问该对象，但只有拥有副本的系统才能通过副本进行快速访问。数据的计算发生在这些系统上，结果通过网络发送，例如，只发送给请求它们的系统。其他系统需要网络连接来读取和写入对象。因此，对象存储通常用于大容量存储，而不是高速随机访问。对象存储具有\textbf{水平可扩展性}（horizontal scalability）的优势。也就是说，虽然存储阵列具有固定的最大容量，但是当需要向对象存储添加容量时，只需添加更多带有内部磁盘或附加外部磁盘的计算机，然后将它们添加到池中。对象存储池的大小可以达到千兆字节。
+
+对象存储的另一个关键特性是：每个对象都是自描述的，包括对内容的描述。实际上，对象存储也称为\textbf{内容可寻址}（content-addressable storage）存储，因为可以根据内容检索对象。内容没有固定的格式，所以系统存储的是\textbf{非结构化数据}（unstructured data）。

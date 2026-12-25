@@ -1,0 +1,10 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=7mm,y=7mm,>=stealth,font=\scriptsize]
+\draw (.6,.75) ellipse (1.96 and .44);
+\draw (-1.36,.75)--(-1.36,-7.35) arc[start angle=180,end angle=360,x radius=13.72mm,y radius=3.1mm]--(2.56,.75);
+\foreach \i in {0,...,31}{\pgfmathtruncatemacro{\col}{mod(\i,4)}\pgfmathtruncatemacro{\row}{int(\i/4)}\path (\col*.91-.62,-.45-\row*.92) node[draw,minimum size=2.7mm,inner sep=0pt] (b\i) {}; \node[left,inner sep=.7pt] at(b\i.west){\i};}
+\foreach \i in {2,3,4,5,8,9,10,11,12,13,17,18,25,26,27}{\fill[black!40](b\i.south west)rectangle(b\i.north east);}
+\foreach \a/\b in {2/3,4/5,8/9,9/10,10/11,12/13,17/18,25/26,26/27}{\draw[->](b\a.north)to[bend left=31](b\b.north);}
+\foreach \a/\b in {3/4,5/8,11/12,18/25}{\draw[->](b\a.south)to[out=-90,in=80](b\b.north);}
+\draw[->](b13.south)--(b17.north);\draw(b27.east)--++(.23,0) node[right,inner sep=0pt]{\tiny +};
+\node[anchor=east] (h) at(-1.4,.12){可用空间列表之首};\draw[->](h.east)to[out=0,in=145](b2.north);
+\end{tikzpicture}}

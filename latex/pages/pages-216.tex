@@ -1,0 +1,9 @@
+\OSPage{216}
+\begingroup\emergencystretch=5em\relax
+\noindent 该集合中任意选择一个线程作为该锁的所有者。（当我们说“任意”时，意思是规范不要求该集合中的线程以任何特定顺序组织。但实际上，大多数虚拟机根据 FIFO 策略对条目集中的线程进行排序。）图 7.10 说明了条目集是如何运行的。
+\par 除了拥有锁之外，每个对象还关联了一个由一组线程组成的\textbf{等待集}。这个等待集最初是空的。当线程进入 \texttt{synchronized} 方法时，它拥有对象的锁。但是，该线程可能会因为未满足某个条件而确定无法继续。例如，如果生产者调用 \texttt{insert()} 方法并且缓冲区已满，就会发生这种情况。然后线程将释放锁并等待，直到满足允许它继续的条件。
+\par 当线程调用 \texttt{wait()} 方法时，会发生以下情况：
+\begin{enumerate}[nosep,leftmargin=3em]\item 线程释放对象的锁。\item 线程状态设置为阻塞。\item 线程被加到对象的等待集中。\end{enumerate}
+考虑图 7.11 中的示例。如果生产者调用 \texttt{insert()} 方法并看到缓冲区已满，则调用 \texttt{wait()} 方法。这个调用释放锁，阻塞生产者，并将生产者置于对象的等待集中。因为生产者释放了锁，消费者最终进入 \texttt{remove()} 方法，在那里它为生产者释放缓冲区中的空间。图 7.12 说明了锁的入口集和等待集。（请注意，虽然 \texttt{wait()} 可以抛出 \texttt{InterruptedException}，但为了代码的清晰和简单，这里选择忽略。）
+\par\noindent\begin{minipage}[t]{.495\linewidth}\input{pages/figures/p240-fig01}\vspace{6pt}\input{pages/figures/p240-fig02}\end{minipage}\hfill\begin{minipage}[t]{.48\linewidth}\input{pages/figures/p240-fig03}\end{minipage}
+\par\endgroup

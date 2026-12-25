@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=6.5mm,y=6.7mm,>=Stealth,font=\scriptsize,object/.style={ellipse,align=center,draw,fill=gray!27,minimum width=11mm,minimum height=6.2mm,inner sep=.45pt},op/.style={rounded corners=3pt,draw,minimum width=13.5mm,minimum height=4mm,inner sep=.6pt}]
+\node[object](src)at(0,8.3){源程序};\node[op](comp)at(0,7.0){编译器};\node[object](obj)at(0,5.68){目标\\文件};\node[op](link)at(0,4.37){链接器};\node[object](exe)at(0,3.03){可执行\\文件};\node[op](load)at(0,1.73){加载器};\node[object](pg)at(0,.38){内存中\\的程序};
+\foreach\a/\b in {src/comp,comp/obj,obj/link,link/exe,exe/load,load/pg}{\draw[->](\a)--(\b);}
+\node[object](other)at(-2.48,5.19){其他目标\\文件};\node[object](dyn)at(-2.48,1.20){动态\\链接库};\draw[dashed,->](other)--(link);\draw[dashed,->](dyn)--(pg);
+\foreach\y/\Y/\nam in {7.82/6.18/编译时,4.62/1.48/加载时}{\draw(1.15,\y)--(1.40,\y)--(1.40,\Y)--(1.15,\Y);\node[right] at(1.4,{(\y+\Y)/2}){\nam};}
+\draw(1.15,.75)--(1.4,.75)--(1.4,.02)--(1.15,.02);\node[right,align=center]at(1.4,.38){执行时\\（运行时）};
+\end{tikzpicture}

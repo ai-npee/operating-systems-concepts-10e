@@ -1,0 +1,5 @@
+\resizebox{.73\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \i/\s/\f in {0/C/20,1/M/56,2/C/20,3/M/56,4/C/20,5/M/56,6/C/20,7/M/56}{\draw[fill=gray!\f] (\i,0) rectangle (\i+1,.52);\node at (\i+.5,.26){\s};}
+\draw[-{Stealth}] (-1.25,.25)--(0,.25) node[midway,above]{线程};\draw[-{Stealth}] (0,-.18)--(8,-.18) node[midway,below]{时间};
+\foreach \x/\s/\t/\f in {.5/C/计算周期/20,4.5/M/内存停顿周期/56}{\draw[fill=gray!\f] (\x,.74) rectangle (\x+1,1.26);\node at (\x+.5,1){\s};\node[anchor=west] at (\x+1.05,1){\t};}
+\end{tikzpicture}}

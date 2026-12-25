@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=6.7mm,y=6.2mm,font=\scriptsize,>=Stealth]
+\foreach\x/\id/\pos/\bits in{0/a/2/{0,0,1,1,0,1,1},5.3/b/4/{0,0,0,0,0,1,1}}{
+\node[above]at(\x,6.63){引用位};\node[above]at(\x+1.54,6.99){页};
+\foreach\bit[count=\j from 0]in\bits{\pgfmathsetmacro\cy{6.23-\j-(\j>4 ? .20 : 0)}\node[draw,fill=gray!52,minimum size=3.6mm,inner sep=.5pt]at(\x,\cy){\bit};\node[draw,fill=gray!13,minimum size=4.8mm,inner sep=.5pt](\id\j)at(\x+1.54,\cy){};}
+\foreach\j/\k in{0/1,1/2,2/3,3/4,5/6}{\draw[->,thick](\id\j)--(\id\k);}
+\node at(\x,1.66){$\vdots$};\node at(\x+1.54,1.66){$\vdots$};
+\draw[->,rounded corners=3.6mm](\id6.south)--++(0,-.52)--++(.95,0)--(\x+2.49,6.97)--(\x+1.54,6.97)--(\id0.north);
+\draw[->,very thick](\x-.95,6.23-\pos)--(\x-.22,6.23-\pos);
+\node[below]at(\x+.8,-.80){页面循环队列};\node[below]at(\x+.8,-1.31){\id）};}
+\node[anchor=east]at(-1.04,4.23){下一牺牲页};
+\end{tikzpicture}

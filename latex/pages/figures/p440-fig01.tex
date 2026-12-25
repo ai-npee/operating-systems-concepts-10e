@@ -1,0 +1,8 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\scriptsize,x=7mm,y=6mm]
+\foreach \y in {0,2.55}{\draw[fill=black!28](0,\y)rectangle(1.38,\y+2.55);\draw[fill=white](0,\y+2.13)rectangle(1.38,\y+2.55);\node at(.69,\y+2.34){目录};\node[align=center]at(.69,\y+1.06){文\\件};}
+\draw[fill=black!28](7,-.85)rectangle(8.38,5.45);\draw[fill=white](7,5.02)rectangle(8.38,5.45);\node at(7.69,5.24){目录};\node[align=center]at(7.69,2.2){文\\件};
+\newcommand{\leftbr}[4]{\node[inner sep=0pt,anchor=east] at(#1,#2){$\left\{\rule{0pt}{#3mm}\right.$};\node[anchor=east]at(#1-.22,#2){#4};}
+\newcommand{\rightbr}[4]{\node[inner sep=0pt,anchor=west] at(#1,#2){$\left.\rule{0pt}{#3mm}\right\}$};\node[anchor=west]at(#1+.22,#2){#4};}
+\leftbr{0}{1.27}{7.7}{分区B}\leftbr{0}{3.82}{7.7}{分区A}\leftbr{-1.8}{1.27}{7.7}{卷2}\leftbr{-1.8}{3.82}{7.7}{卷1}\rightbr{1.38}{2.55}{15}{存储设备1}
+\leftbr{7}{.75}{9.7}{分区D}\leftbr{7}{3.9}{9.7}{分区C}\leftbr{5.4}{2.3}{18.5}{卷3}\rightbr{8.38}{.75}{9.7}{存储设备3}\rightbr{8.38}{3.9}{9.7}{存储设备2}
+\end{tikzpicture}}

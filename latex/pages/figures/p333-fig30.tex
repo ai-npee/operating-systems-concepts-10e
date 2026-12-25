@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=6.1mm,y=6.1mm,font=\scriptsize,>=stealth]
+\draw(0,0)rectangle(5.2,3.55);\draw[->](0,0)--(5.5,0);\draw[->](0,0)--(0,3.9);\draw[thick](0,3)--(4.45,.68)--(4.45,0);\node[rotate=90] at(-.38,1.7){扫描速度};\node at(2.7,-.85){可用内存量};
+\foreach \x/\name in {.47/minfree,2.2/desfree,4.45/lotsfree}{\draw(\x,-.09)--(\x,.09);\node[below]at(\x,-.1){\texttt{\name}};}
+\node[left]at(-.1,-.05){0};\foreach \y/\v/\k in {.68/100/slowscan,3/8192/fastscan}{\draw(-.1,\y)--(.11,\y);\node[left,align=center]at(-.16,\y){\v\\\texttt{\k}};}
+\end{tikzpicture}

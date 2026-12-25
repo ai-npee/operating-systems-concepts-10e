@@ -1,0 +1,52 @@
+\OSPage{196}
+\begingroup\emergencystretch=5em\relax
+\OSSubsection{6.7.3}{管程内的进程重启}
+现在讨论管程内的进程重新启动的顺序问题。如果多个进程已挂起在条件 \texttt{x} 上，并且有个进程执行了操作 \texttt{x.signal()}，那么如何选择哪个挂起进程应能重新运行？一个简单的解决方法是使用先来先服务（FCFS）顺序，这样等待最久的进程首先重新运行。但在许多情况下，这种简单调度方案是不够的。为此，可以使用\textbf{条件等待}（conditional-wait）结构。它具有如下形式：
+\begin{center}\texttt{x.wait(c);}\end{center}
+\noindent 其中 \texttt{c} 是整型表达式，需要在执行操作 \texttt{wait()} 时进行计算。值 \texttt{c} 称为\textbf{优先值}（priority number），与挂起进程的名称一起存储。当执行 \texttt{x.signal()} 时，具有最小优先值的进程会被重新启动。
+
+为了说明这种新机制，假设有一个如图6.14所示的管程 \texttt{ResourceAllocator}，多个进程用它来控制访问单个资源。每个进程在请求分配资源时，指定它计划使用资源的最大时间。管程分配资源给具有最短时间分配请求的进程。需要访问这个资源的进程应按如下顺序来进行：
+\par\noindent\begin{minipage}[t]{.595\linewidth}\parindent=2em
+\begin{OSCode}
+R.acquire(t);
+    ...
+    access the resource;
+    ...
+R.release();
+\end{OSCode}
+其中 R 是类型 \texttt{ResourceAllocator} 的一个实例。
+
+遗憾的是，管程概念不能保证就会遵守前面的顺序，而且可能引起如下问题：
+\begin{OSBullets}\item 进程可能在没有首先获得资源访问权限时，访问资源。\item 进程可能在获得资源访问权限之后，不再释放资源。\item 进程可能在没有请求之前，试图释放资源。\item 进程可能请求同一资源两次（中间没有释放资源）。\end{OSBullets}
+同样的困难在使用信号量时也会遇到，这些困难在本质上类似于起初支持管程结构时的困难。以前，我们不得不关注正确使用信号量。现在必须关注正确使用程序员定义的高级操作，对此编译器无能为力。\end{minipage}\hfill\begin{minipage}[t]{.38\linewidth}\vspace{0pt}
+\begin{OSCode}[frame=single,framesep=2bp,fontsize=\fontsize{7bp}{8.5bp}\selectfont]
+monitor ResourceAllocator
+{
+    boolean busy;
+    condition x;
+
+    void acquire(int time) {
+        if (busy)
+            x.wait(time);
+        busy = true;
+    }
+
+    void release() {
+        busy = false;
+        x.signal();
+    }
+
+    initialization_code() {
+        busy = false;
+    }
+}
+\end{OSCode}
+\OSFigCaption{6.14}{用于分配单个资源的管程}\end{minipage}\par
+这个问题的一个可能的解决方案是：将资源访问操作放在 \texttt{ResourceAllocator} 管程中。然而，采用这个解决方案意味着调度资源的算法只是管程的内置调度算法，而非我们自己编写的调度算法。
+
+为了确保进程遵守适当顺序，必须检查所有使用 \texttt{ResourceAllocator} 管程及其管理资源的程序。为了确保系统正确，我们必须检查两个条件。第一，用户进程必须总是按正确顺序来调用管程。第二，必须确保不合作的进程不能简单忽略管程提供的互斥关口，在不遵守协议的情况下不能试图直接访问共享资源。只有确保这两个条件，才能保证不会发生与时间相关的错误，并且调度算法不会失败。
+
+虽然这种检查对小的、静态的系统是可能的，但是对于大的或动态的系统是不现实的。这个访问控制问题只能通过采用附加机制来解决（如第17章所述）。
+\OSSection{6.8}{活性}
+使用同步工具来协调对临界区访问的后果之一是，试图进入临界区的进程可能无限等待。
+\par\endgroup

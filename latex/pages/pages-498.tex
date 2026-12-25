@@ -1,0 +1,12 @@
+\OSPage{498}
+\noindent 拟机。VMware 工作站是类型2虚拟机管理器的重要实例。它作为应用程序可运行在主机操作系统（如 Windows 或 Linux）上，并且允许主机系统并发运行多个不同的客户机操作系统来作为单独的客户机。
+
+这种系统的架构如图18.9所示。在这个场景中，Linux 作为主机操作系统运行，而 FreeBSD、Windows NT 和 Windows XP 作为客户机操作系统运行。VMware 的核心是虚拟化层，将物理硬件抽象为作为客户机操作系统运行的独立虚拟机。每个虚拟机都有自己的虚拟 CPU、内存、磁盘驱动器、网络接口等。
+\begin{center}\input{pages/figures/p522-fig18-9}\OSFigCaption{18.9}{VMware 工作站架构}\end{center}
+客户机拥有和管理的物理磁盘实际上只是主机操作系统文件系统中的一个文件。要创建相同的客户机，只需复制该文件即可。将文件复制到另一个位置可以保护客户机免受来自原来场所的灾难。将文件移动到另一个位置可以移动客户机系统。如前所述，这些功能可以提高系统管理的效率并优化系统资源的使用。
+\OSSubsection{18.7.2}{Java 虚拟机}
+Java 是 Sun Microsystems 在1995年推出的一种流行的面向对象编程语言。Java 不但提供语言规范和大量的 API 库，而且提供 Java 虚拟机（Java Virtual Machine，JVM）的规范。如18.5.6节所述，Java 是编程环境虚拟化的一个例子。
+
+Java 对象采用类构造来指定，Java 程序由一个或多个类组成。对于每个 Java 类，编译器生成一个与体系结构无关的\textbf{字节码}文件（\texttt{.class}），该文件可运行在任何 JVM 实现上。
+\begin{wrapfigure}{r}{.57\linewidth}\centering\vspace{-.6\baselineskip}\input{pages/figures/p522-fig18-10}\OSFigCaption{18.10}{Java 虚拟机}\end{wrapfigure}
+JVM 是抽象计算机的规范。它由一个\textbf{类加载器}（class loader）和一个 Java 解释器组成，Java 解释器执行与体系结构无关的字节码，如图18.10所示。类加载器加载从 Java 程序与 Java API 编译而来的 \texttt{.class} 文件，以供 Java 解释器执行。在加载类之后，验证器检查 \texttt{.class} 文件是否为有效的 Java 字节码，以及它是否能

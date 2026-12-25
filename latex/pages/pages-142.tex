@@ -1,0 +1,29 @@
+\OSPage{142}
+\begingroup\emergencystretch=5em\relax
+{\heiti\bfseries Ⅱ．将结果返回给父线程}\par
+每个工作线程被分配一个任务，以判定数独谜题的特定区域是否有效。一旦工作线程执行了这个检查，它就将结果传给父线程。处理这个问题的一个好方法就是创建一个整数的数组，这些值对每个线程都是可见的。这个数组的每个索引 $i$ 对应第 $i$ 个工作线程的结果。如果一个工作线程将它的值设置为1，这表示它检查的数独谜题的区域是有效的，而为0的值则表示无效。当所有工作线程完成后，父线程检查结果数组中的每项，以判定数独谜题是否有效。
+\par\medskip\noindent{\heiti\bfseries 项目2：多线程排序应用程序}\par\medskip
+编写一个多线程排序程序，它工作如下：一个整数列表分为两个大小相等的较小子列表。两个单独线程（我们称它们为\textit{排序线程}）采用你所选择的算法，对两个子列表进行排序。这两个子列表，由第三个线程（称为\textit{合并线程}）合并成一个已排好序的线程。
+
+\noindent\begin{minipage}[t]{.475\linewidth}\setlength{\parindent}{2em}
+因为全局数据在所有线程中都是共享的，也许最简单的设置数据的方法是创建一个全局数组。每个排序线程对这个数组的一半进行排序。还要创建第二个全局的整数数组，它与第一个全局数组一样大。合并线程会合并两个子列表到第二个数组。这个程序的原理如图4.27所示。
+
+这个编程项目需要传递参数给每个排序线程。特别地，有必要确定哪个线程应从哪个索引开始排序。关于传递线程参数的详细信息，请参照项目1的说明。
+
+当所有排序线程退出后，父线程会输出排好序的数组。
+\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\centering\vspace{0pt}
+\resizebox{\linewidth}{!}{\input{pages/figures/p166-fig01.tex}}
+\OSFigCaption{4.27}{多线程排序}
+\end{minipage}
+\par\medskip\noindent{\heiti\bfseries 项目3：复刻连接排序应用}\par\medskip
+使用 Java 的复刻连接并行 API 实现前面的项目（多线程排序应用程序）。该项目将开发两个不同的版本，每个版本都将实现不同的分治排序算法：
+\begin{enumerate}[leftmargin=3.3em,nosep]
+\item Quicksort
+\item Mergesort
+\end{enumerate}
+Quicksort 实现将使用 Quicksort 算法根据枢轴值的位置将要排序的元素列表分为左半部分和右半部分。Mergesort 法将列表分成大小均匀的两半。对于 Quicksort 和 Mergesort 算法，当要排序的列表在某个阈值内时（例如列表大小为100或更少），直接应用简单的算法，例如选择或插入排序。大多数数据结构文本都描述了这两种众所周知的分治排序算法。
+
+4.5.2.1节所示的 \texttt{SumTask} 类扩展了 \texttt{RecursiveTask}，它是一个结果承载的 \texttt{ForkJoinTask}。由于此分配将涉及对传递给任务的数组进行排序，但不返回任何值，你将创建一个扩展 \texttt{RecursiveAction} 类，这是一个非结果承载的 \texttt{ForkJoinTask}（参见图4.19）。
+
+传递给每个排序算法的对象都需要实现 Java 的 \texttt{Comparable} 接口，这需要反映在每个排序算法的类定义中。本书的源代码下载包括为开始这个项目提供基础的 Java 代码。
+\par\endgroup

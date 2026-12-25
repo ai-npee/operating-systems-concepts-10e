@@ -1,0 +1,28 @@
+\OSPage{343}
+\begingroup\emergencystretch=5em \noindent 一个方向，请参见 \nolinkurl{http://www.}\allowbreak{}\nolinkurl{tomsitpro.}\allowbreak{}\nolinkurl{com/articles}\allowbreak{}\nolinkurl{/}\allowbreak\nolinkurl{shingled-}\allowbreak{}\nolinkurl{magnetic-}\allowbreak{}\nolinkurl{recoding-}\allowbreak{}\nolinkurl{smr-101-}\allowbreak\nolinkurl{basics,2-}\allowbreak{}\nolinkurl{933.html}。\par\endgroup
+
+\begingroup\emergencystretch=5em RedHat（和其他）Linux 发行版，具有多个可选择的磁盘调度算法。有关详细信息，请参阅 \nolinkurl{https://}\allowbreak{}\nolinkurl{access.}\allowbreak{}\nolinkurl{redhat.com/}\allowbreak{}\nolinkurl{site/}\allowbreak{}\nolinkurl{documentatio}\allowbreak{}\nolinkurl{n/en-US/}\allowbreak\nolinkurl{Red_Hat_}\allowbreak{}\nolinkurl{Enterprise_}\allowbreak{}\nolinkurl{Linux/7/}\allowbreak{}\nolinkurl{html/}\allowbreak\nolinkurl{Performance_}\allowbreak{}\nolinkurl{Tuning_}\allowbreak{}\nolinkurl{Guide/index.}\allowbreak{}\nolinkurl{html}。\par\endgroup
+
+\begingroup\emergencystretch=5em 有关默认 Linux 引导加载程序的更多信息，请参见 \nolinkurl{https://www.}\allowbreak{}\nolinkurl{gnu.org/}\allowbreak{}\nolinkurl{software/}\allowbreak{}\nolinkurl{grub/manual/}\allowbreak{}\nolinkurl{grub.html/}。\par\endgroup
+
+\begingroup\emergencystretch=5em 有关一个相对较新的文件系统 BTRFS 的详细讨论，参见 \nolinkurl{https://}\allowbreak{}\nolinkurl{btrfs.wiki.}\allowbreak{}\nolinkurl{kernel.org/}\allowbreak{}\nolinkurl{index.php/}\allowbreak{}\nolinkurl{Btrfs_design}。\par\endgroup
+
+\begingroup\emergencystretch=5em 有关对象存储的历史，请参阅 \nolinkurl{http://www.}\allowbreak{}\nolinkurl{theregister.}\allowbreak{}\nolinkurl{co.uk/2016/}\allowbreak{}\nolinkurl{07/15/}\allowbreak\nolinkurl{the_history_}\allowbreak{}\nolinkurl{boys_cas_}\allowbreak{}\nolinkurl{and_object_}\allowbreak{}\nolinkurl{storage_map}。\par\endgroup
+\OSSection{11.11}{参考文献}
+{\small\setlength{\parindent}{0pt}
+\hangindent=2em [Kim et al. (2009)]\quad J. Kim, Y. Oh, E. Kim, J. C. D. Lee, and S. Noh, “Disk Schedulers for Solid State Drivers”, \textit{Proceedings of the seventh ACM international conference on Embedded software} (2009), pages 295--304.\par
+\hangindent=2em [Love (2010)]\quad R. Love, \textit{Linux Kernel Development}, Third Edition, Developer's Library (2010).\par
+\hangindent=2em [McDougall and Mauro (2007)]\quad R. McDougall and J. Mauro, \textit{Solaris Internals}, Second Edition, Prentice Hall (2007).\par
+\hangindent=2em [Mesnier et al. (2003)]\quad M. Mesnier, G. Ganger, and E. Ridel, “Object-based storage”, \textit{IEEE Communications Magazine}, Volume 41, Number 8 (2003), pages 84--99.\par
+\hangindent=2em [Patterson et al. (1988)]\quad D. A. Patterson, G. Gibson, and R. H. Katz, “A Case for Redundant Arrays of Inexpensive Disks (RAID)”, \textit{Proceedings of the ACM SIGMOD International Conference on the Management of Data} (1988), pages 109--116.\par
+\hangindent=2em [Russinovich et al. (2017)]\quad M. Russinovich, D. A. Solomon, and A. Ionescu, \textit{Windows Internals---Part 1}, Seventh Edition, Microsoft Press (2017).\par
+\hangindent=2em [Services (2012)]\quad E. E. Services, \textit{Information Storage and Management: Storing, Managing, and Protecting Digital Information in Classic, Virtualized, and Cloud Environments}, Wiley (2012).\par}
+\OSSection{11.12}{练习}
+\OSExercise{11.1}{除了 FCFS 调度之外，磁盘调度在单用户环境下有用吗？请解释你的答案。}
+\OSExercise{11.2}{为什么 SSTF 调度偏爱中间柱面而不是最里面和最外面的柱面？请解释。}
+\OSExercise{11.3}{为什么在磁盘调度时通常不考虑旋转延迟？如何修改 SSTF、SCAN 和 C-SCAN 使其包括旋转延迟的优化？}
+\OSExercise{11.4}{在多任务环境系统上，平衡磁盘和控制器之间的文件系统 I/O 为什么很重要？}
+\OSExercise{11.5}{从文件系统重新读取代码页面与使用交换空间来存储它们，有哪些权衡？}
+\OSExercise{11.6}{有没有方法实现真正稳定的存储？请解释你的答案。}
+\OSExercise{11.7}{有时我们说磁带是顺序存取介质，而硬盘是随机存取介质。事实上，存储设备对随机访问的适用性，取决于传输大小。术语“流传输速率（streaming transfer rate）”表示正在进行的数据传输的速率，不包括访问延迟的影响。相比之下，“有效传输速率（effective transfer rate）”是总字节数与总秒数的比例，包括访问延迟等开销时间。}
+\noindent\hspace*{3em}假设一台计算机具有以下特征：二级缓存的访问延迟为 8 纳秒，流传输速率为每秒 800 兆字节；主存的访问延迟为 60 纳秒，流传输速率为每秒 80 兆字节；硬盘具有 15 毫秒的访问延迟，流传输速率为每秒 5 兆字；磁带驱动器的访问延迟为 60 秒，流传输速率为每秒 2 兆字节。\begin{enumerate}[nosep,leftmargin=4.5em,label=\alph*.]\item 随机访问导致设备的有效传输速率降低，因为访问期间没有数据传输。对于所描述\end{enumerate}

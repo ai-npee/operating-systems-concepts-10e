@@ -1,0 +1,15 @@
+% Pair and stripe relations remain independent editable objects.
+\begin{tikzpicture}[x=11mm,y=10mm,line width=.7pt,font=\small,>=Stealth]
+\def\disk#1#2{\begin{scope}[shift={(#1,#2)}]
+\filldraw[fill=black!15](-.29,.33)--(-.29,-.36) arc[start angle=180,end angle=360,x radius=.29,y radius=.09]--(.29,.33)--cycle;
+\draw[fill=black!15](0,.33) ellipse (.29 and .09);
+\end{scope}}
+\foreach \x in {0,1.17,2.6,3.77}{\foreach \y in {0,-1.48,-3.13,-4.91}{\disk{\x}{\y}}}
+\foreach \y in {0,-1.48}{\node at (-.57,\y){条};\draw[<->] (0,\y)--(3.77,\y);}
+\node at (0,-.19){\scriptsize x};\draw[<->](1.92,-.38)--(1.92,-1.04)node[midway,right]{镜像};
+\node at (1.90,-2.22){a）具有单个磁盘故障的 RAID 0+1};
+\node at (0,-3.35){\scriptsize x};
+\draw[<->](-.26,-4.02)--(3.75,-4.02);\node at (-.57,-4.02){条};
+\foreach \x in {0,1.17,2.6,3.77}{\draw[<->](\x,-3.64)--(\x,-4.48) node[midway,below right,inner sep=1pt]{镜像};}
+\node at (1.9,-5.63){b）具有单个磁盘故障的 RAID 1+0};
+\end{tikzpicture}

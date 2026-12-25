@@ -1,0 +1,16 @@
+% 根据原书低分辨率窗口重建可读菜单、卷列表及分区；模糊的个别容量未推测。
+\begin{tikzpicture}[x=8mm,y=8mm,font=\tiny,inner sep=1pt]
+\draw[line width=1.4pt,gray](0,0)rectangle(15,5.45);\fill[black!62](0,5.14)rectangle(15,5.45);\node[white,right]at(.12,5.29){Computer Management};
+\node[right]at(.1,4.99){File\quad Action\quad View\quad Help};\draw[gray](0,4.62)--(15,4.62);
+\draw[gray](2.05,.18)--(2.05,4.62)(13.2,.18)--(13.2,4.62)(2.05,3.57)--(13.2,3.57); 
+\node[anchor=north west,align=left]at(.10,4.57){\resizebox{14.9mm}{!}{\shortstack[l]{Computer Management\\(Local)\\\quad System Tools\\\qquad Task Scheduler\\\qquad Event Viewer\\\qquad Shared Folders\\\qquad Local Users and Groups\\\qquad Performance\\\qquad Device Manager\\\quad Storage\\\qquad Disk Management\\\quad Services and Applications}}};
+\node[anchor=north west,align=left]at(13.24,4.58){\resizebox{12.2mm}{!}{\shortstack[l]{Actions\\Disk Management\\\quad More Actions}}};
+\node[anchor=north west]at(2.12,4.60){\resizebox{87mm}{!}{\begin{tabular}{@{}lllll@{}}Volume&Layout&Type&File System&Status\\\hline OSCV1 (E:)&Simple&Basic&NTFS&Healthy (Primary Partition)\\OSCV2 (F:)&Simple&Basic&NTFS&Healthy (Primary Partition)\\OSDisk (C:)&Simple&Basic&NTFS&Healthy (System, Boot, Page File, Active, Crash Dump, Primary Partition)\end{tabular}}};
+\foreach\y/\s in{3.42/{Disk 0\\Basic\\60.00 GB\\Online},2.37/{Disk 1\\Basic\\Online},1.35/{CD-ROM 0\\DVD (D:)\\No Media}}\node[anchor=north west,align=left]at(2.12,\y){{\fontsize{4pt}{4.2pt}\selectfont\shortstack[l]{\s}}};
+\def\partition#1#2#3#4{\draw[gray](#1,#2)rectangle++(#3,.88);\fill[black!65](#1,#2+.75)rectangle++(#3,.13);\node[anchor=north west,align=left,font=\fontsize{4pt}{4.3pt}\selectfont]at(#1+.04,#2+.72){#4};}
+\partition{3.18}{2.55}{9.5}{OSDisk (C:)\\60.00 GB NTFS\\Healthy (System, Boot, Page File, Active, Crash Dump, Primary Partition)}
+\partition{3.18}{1.52}{3.15}{OSCV1 (E:)\\19.53 GB NTFS\\Healthy (Primary Partition)}
+\partition{6.33}{1.52}{3.38}{OSCV2 (F:)\\39.06 GB NTFS\\Healthy (Primary Partition)}
+\partition{9.71}{1.52}{3.37}{Unallocated}
+\node[anchor=west]at(2.12,.27){$\blacksquare$ Unallocated\quad $\blacksquare$ Primary partition};
+\end{tikzpicture}

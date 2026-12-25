@@ -1,0 +1,28 @@
+\OSPage{345}
+\begin{enumerate}[nosep,leftmargin=4.5em,label=\alph*.,start=2]\item 在 a 中算出的时间里，可以寻道多少距离？\end{enumerate}
+\OSExercise{11.16}{比较 HDD 和 NVM 设备。每种类型的最佳应用是什么？}
+\OSExercise{11.17}{针对只用磁盘，采用 NVM 作为缓存和采用 NVM 作为驱动器具有哪些优点和缺点？}
+\OSExercise{11.18}{假设请求分布均衡，比较 C-SCAN 和 SCAN 调度的性能。考虑平均响应时间（从请求到达到请求完成的时间）、响应时间的变化，以及有效带宽。性能如何依赖寻道时间和旋转延迟的相对大小？}
+\OSExercise{11.19}{请求通常不是均匀分布的。例如，可以认为访问包含文件系统元数据的柱面比包含文件的柱面更加频繁。假设我们知道 50\% 的请求都是针对小部分的固定柱面。}
+\begin{enumerate}[nosep,leftmargin=4.5em,label=\alph*.]\item 在本章所述的算法中，有没有特别适合这种情况的？解释你的答案。
+\item 根据磁盘的这个“热点”，设计一个磁盘调度算法，以便提供更好的性能。\end{enumerate}
+\OSExercise{11.20}{考虑一个 RAID 级别 5 结构，它包含 5 个磁盘，4 个磁盘的 4 个块组合的奇偶校验存储在第 5 个磁盘里。执行以下操作，需要访问多少个块？}
+\begin{enumerate}[nosep,leftmargin=4.5em,label=\alph*.]\item 写 1 个数据块。
+\item 写 7 个连续的数据块。\end{enumerate}
+\OSExercise{11.21}{针对以下操作，比较 RAID 级别 5 和 RAID 级别 1 的吞吐量。}
+\begin{enumerate}[nosep,leftmargin=4.5em,label=\alph*.]\item 单个块的读操作。
+\item 多个连续块的读操作。\end{enumerate}
+\OSExercise{11.22}{比较 RAID 级别 5 和 RAID 级别 1 的写操作的性能。}
+\OSExercise{11.23}{假设有一个由 RAID 级别 1 磁盘和 RAID 级别 5 磁盘的混合架构。假设系统可以灵活决定存储某个特定文件采用哪个磁盘组织。为了优化性能，哪种文件应存在 RAID 级别 1 磁盘，哪种文件应存在 RAID 级别 5 磁盘？}
+\OSExercise{11.24}{磁盘驱动器的可靠性通常采用平均故障间隔时间（Mean Time Between Failures，MTBF）来描述。虽然这个数量称为“时间”，但是实际上 MTBF 采用每次故障的驱动器小时数来度量。}
+\begin{enumerate}[nosep,leftmargin=4.5em,label=\alph*.]\item 假设一个系统包含 1000 个磁盘驱动器，每个磁盘驱动器的 MTBF 为 750 000 小时。关于这个磁盘场多久会出现一次故障的描述，以下哪个最好：千年一次、百年一次、十年一次、一年一次、一月一次、一星期一次、一天一次、一小时一次、一分钟一次、一秒一次？
+\item 死亡率统计显示：平均而言，美国居民在 $20\sim21$ 岁之间死亡的概率是 $1/1000$。推断 20 岁的 MTBF 小时数。将这个小时数转成年数。通过这个 MTBF 可知 20 岁的平均寿命是多少？
+\item 制造商保证某模型磁盘驱动器的 MTBF 是 1 000 000 小时。你能从此推断出这些驱动器的保修期为几年？\end{enumerate}
+\OSExercise{11.25}{讨论扇区备份（sector sparing）和扇区移动（sector slipping）的相对优势和劣势。}
+\OSExercise{11.26}{操作系统可能需要知道块如何存储在磁盘上的准确信息，讨论一下为什么。据此，操作系统如何提高文件系统的性能？}
+\OSSection{11.14}{编程题}
+\OSExercise{11.27}{编写一个程序，实现以下磁盘调度算法：}
+\begin{enumerate}[nosep,leftmargin=4.5em,label=\alph*.]\item FCFS
+\item SCAN
+\item C-SCAN\end{enumerate}
+\noindent\hspace*{3em}所编程序处理具有 5000 个柱面的磁盘，柱面号为 $0\sim4999$。该程序生成一个长度为 1000 的随机请求的序列，并根据以上算法来处理它们。这个程序的输入为磁头的初始位置（作为命令行的参数），而输出为每个算法的磁头移动的总的数量。

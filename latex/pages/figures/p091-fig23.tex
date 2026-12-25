@@ -1,0 +1,31 @@
+% 原书教学代码清单，逐字排版，不执行。
+\begin{Verbatim}[commandchars=|!@,frame=single,framesep=3pt,fontsize=\footnotesize,baselinestretch=.82]
+/* This function is called each time /proc/hello is read */
+ssize_t proc_read(struct file *file, char _user *usr_buf,
+  size_t count, loff_t *pos)
+{
+  int rv = 0;
+  char buffer[BUFFER_SIZE];
+  static int completed = 0;
+
+if (completed) {
+    completed = 0;
+    return 0;
+  }
+
+  completed = 1;
+
+  rv = sprintf(buffer, "Hello World\n");
+
+  /* copies kernel space buffer to user space usr_buf */
+  |textbf!copy_to_user@(usr_buf, buffer, rv);
+
+  return rv;
+}
+module_init(proc_init);
+module_exit(proc_exit);
+
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("Hello Module");
+MODULE_AUTHOR("SGG");
+\end{Verbatim}

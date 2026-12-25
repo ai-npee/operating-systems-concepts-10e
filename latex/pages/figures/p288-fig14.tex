@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=4.2mm,y=4.4mm,font=\scriptsize]
+\foreach\xx/\yy/\id/\tone in {0/0/1/8,3.80/-3.4/2/35,0/-6.9/3/0}{
+\begin{scope}[shift={(\xx,\yy)}]
+\foreach\i/\tx in {0/{libc 1},1/{libc 2},2/{libc 3},3/{libc 4},4/{$\cdots$}}{\filldraw[fill=gray!\tone](0,-\i*.95) rectangle++(1.82,-.95);\node at(.91,-\i*.95-.475){\tx};}\node[below]at(.91,-4.75){进程$P_{\id}$};
+\foreach\i/\num in {0/3,1/4,2/6,3/1,4/{$\cdots$}}{\filldraw[fill=gray!\tone](2.50,-.77-.55*\i)rectangle++(.66,-.55);\node at(2.83,-1.045-.55*\i){\num};}\node[below]at(2.83,-3.52){$P_{\id}$页表};\end{scope}}
+\foreach\i in{0,...,9}{\draw(7.9,-.22-1.04*\i)rectangle++(1.83,-1.04);\node[left]at(7.9,-.74-1.04*\i){\i};}
+\foreach\i/\n in {1/4,3/1,4/2,6/3}{\node at(8.815,-.74-1.04*\i){libc \n};}\node[below]at(8.815,-10.62){物理内存};
+\end{tikzpicture}

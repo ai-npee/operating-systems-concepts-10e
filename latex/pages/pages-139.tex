@@ -1,0 +1,55 @@
+\OSPage{139}
+\begingroup\emergencystretch=5em\relax
+\begin{OSCode}[xleftmargin=3.25em,frame=single,fontsize=\fontsize{8bp}{9.6bp}\selectfont]
+#include <pthread.h>
+#include <stdio.h>
+
+int value = 0;
+void *runner(void *param); /* the thread */
+
+int main(int argc, char *argv[])
+{
+pid_t pid;
+pthread_t tid;
+pthread_attr_t attr;
+
+    pid = fork();
+
+    if (pid == 0) { /* child process */
+        pthread_attr_init(&attr);
+        pthread_create(&tid, &attr, runner, NULL);
+        pthread_join(tid, NULL);
+        printf("CHILD: value = %d", value); /* LINE C */
+    }
+    else if (pid > 0) { /* parent process */
+        wait(NULL);
+        printf("PARENT: value = %d", value); /* LINE P */
+    }
+}
+
+void *runner(void *param) {
+    value = 5;
+    pthread_exit(0);
+}
+\end{OSCode}
+\OSFigCaption{4.23}{习题4.19的 C 程序}\medskip
+\begin{enumerate}[label=\alph*.,start=2,leftmargin=4.7em,nosep]
+\item 分配给程序的内核线程数量等于处理核数量。
+\item 分配给程序的内核线程数量大于处理核数量，但小于用户级线程数量。
+\end{enumerate}
+\OSExercise{4.21}{Pthreads 提供 API 以便管理线程撤销。\texttt{pthread\_setcancelstate()} 函数用于设置撤销状态。它的原型如下：}
+\begin{OSCode}[xleftmargin=5.25em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+pthread_setcancelstate(int state, int *oldstate)
+\end{OSCode}
+{\leftskip=3.25em\noindent 这个状态有两个可能值：\texttt{PTHREAD\_CANCEL\_ENABLE}（线程撤销禁用）和 \texttt{PTHREAD\_CANCEL\_DISABLE}（线程撤销启用）。\par\noindent
+采用图4.24所示的代码段，提供两个操作的实例来禁用和启用线程撤销。\par}
+\begin{OSCode}[xleftmargin=3.25em,frame=single,fontsize=\fontsize{8bp}{9.6bp}\selectfont]
+int oldstate;
+pthread_setcancelstate(PTHREAD_CANCEL_DISABLE,&oldstate);
+/* What operations would be performed here? */
+pthread_setcancelstate(PTHREAD_CANCEL_ENABLE,&oldstate);
+\end{OSCode}
+\OSFigCaption{4.24}{习题4.21的 C 程序}
+\OSSection{4.13}{编程题}
+\OSExercise{4.22}{编写一个多线程程序，计算数字列表的各种统计值。该程序将在命令行上传递一系列数字，然后创建三个单独的工作线程。第一个线程将确定数字的平均值，第二个将确}
+\par\endgroup

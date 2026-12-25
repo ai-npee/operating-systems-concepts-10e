@@ -1,0 +1,29 @@
+\OSPage{174}
+\begingroup\emergencystretch=5em\relax
+\begin{OSBullets}
+\item 先到先服务（FCFS）调度是最简单的调度算法，但它会导致短进程等待很长的进程。
+\item 最短作业优先（SJF）调度已被证明是最优的，提供最短的平均等待时间。然而，实现 SJF 调度很困难，因为很难预测下一个 CPU 突发的长度。
+\item 循环（RR）调度将 CPU 分配给每个进程的时间配额。如果进程在时间配额到期之前没有放弃 CPU，则该进程被抢占，并安排另一个进程运行一个时间配额。
+\item 优先级调度为每个进程分配一个优先级，CPU 分配给优先级最高的进程。具有相同优先级的进程可以按 FCFS 顺序调度或使用 RR 调度。
+\item 多级队列调度将进程划分为多个按优先级排列的独立队列，调度器执行最高优先级队列中的进程。每个队列可以使用不同的调度算法。
+\item 多级反馈队列类似于多级队列，只是一个进程可以在不同队列之间迁移。
+\item 多核处理器将一个或多个 CPU 放置在同一个物理芯片上，每个 CPU 可能有多个硬件线程。从操作系统的角度来看，每个硬件线程看起来就是一个逻辑 CPU。
+\item 多核系统上的负载平衡均衡 CPU 核之间的负载，尽管在核之间迁移线程以达到平衡负载可能会使缓存内容无效，因此可能会增加内存访问时间。
+\item 软实时调度赋予实时任务的优先级高于非实时任务。硬实时调度为实时任务提供实时保证。
+\item 单调速率实时调度使用具有抢占的静态优先级策略来调度周期性的任务。
+\item 最早截止期限优先（EDF）调度根据截止期限分配优先级。截止期限越早，优先级越高；截止期限越晚，优先级越低。
+\item 比例份额调度在所有应用程序之间分配 $T$ 份额。如果一个应用程序被分配了 $N$ 份时间，确保有 $N/T$ 的总处理器时间。
+\item Linux 使用完全公平调度器（CFS），它为每个任务分配一定比例的 CPU 处理时间。该比例基于与每个任务关联的虚拟运行时（\texttt{vruntime}）值。
+\item Windows 调度使用抢占式、32级优先级方案来确定线程调度的顺序。
+\item Solaris 标识了六个映射到全局优先级的唯一调度类。CPU 密集型线程通常被分配较低的优先级（和更长的时间配额），而 I/O 密集型线程通常被分配更高的优先级（具有更短的时间配额）。
+\item 建模和仿真可用于评估 CPU 调度算法。
+\end{OSBullets}
+\OSSection{5.10}{推荐读物}
+UNIX FreeBSD 5.2 的调度策略，可参见［McKusick et al.（2015）］。Linux CFS 调度程序，可参见 \texttt{https://\allowbreak{}www.ibm.com/\allowbreak{}developerworks/\allowbreak{}library/\allowbreak{}l-completely-\allowbreak{}fair-\allowbreak{}scheduler/}。\allowbreak{}［Mauro and McDougall（2007）］讨论了 Solaris 调度。［Russinovich et al.（2017）］讨论了 Windows 内部的调度。［Butenhof（1997）］和［Lewis and Berg（1998）］描述了 Pthreads 系统的调度。多核调度的分析，可参见［McNairy and Bhatia（2005）］、［Kongetira et al.（2005）］和［Siddha et al.（2007）］。
+\OSSection{5.11}{参考文献}
+{\small\setlength{\parindent}{0pt}
+［Butenhof（1997）］D. Butenhof, \textit{Programming with POSIX Threads}, Addison-Wesley (1997).\par
+［Kongetira et al.（2005）］P. Kongetira, K. Aingaran, and K. Olukotun, “Niagara: A 32-Way Multithreaded SPARC Processor”, \textit{IEEE Micro Magazine}, Volume 25, Number 2 (2005), pages 21–29.\par
+［Lewis and Berg（1998）］B. Lewis and D. Berg, \textit{Multithreaded Programming with Pthreads}, Sun Microsystems Press (1998).\par
+［Mauro and McDougall（2007）］J. Mauro and R. McDougall, \textit{Solaris Internals: Core Kernel Architecture}, Prentice Hall (2007).\par}
+\par\endgroup

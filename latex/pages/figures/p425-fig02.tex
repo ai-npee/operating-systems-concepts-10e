@@ -1,0 +1,10 @@
+{\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=8mm,y=8mm,font=\scriptsize]\draw(0,.05) arc[start angle=180,end angle=360,x radius=2cm,y radius=.35cm]--(5,8.8);\draw(0,.05)--(0,8.8);\draw(2.5,8.8)ellipse[x radius=2cm,y radius=.35cm];
+\foreach \b in {0,...,31}{\pgfmathtruncatemacro{\x}{mod(\b,4)}\pgfmathtruncatemacro{\y}{7-int(\b/4)}\node[anchor=east]at(.71+1.18*\x,\y+.42){\b};\node[draw,minimum size=2.8mm,inner sep=0pt](B\b)at(.94+1.18*\x,\y+.49){};}
+\foreach \b in {9,16,1,10,25}{\fill[gray!50] (B\b.south west)rectangle(B\b.north east);\draw(B\b.south west)rectangle(B\b.north east);}
+\draw[fill=gray!35,draw=black] (B19)circle[radius=3.6mm];\draw[fill=white](B19.south west)rectangle(B19.north east);
+\foreach \n in {9,16,1,10,25}{\draw[-{Stealth}](B19)--(B\n);}
+\node at(9.15,8.87){目录};\node[draw]at(9.15,8){\begin{tabular}{cc}文件&索引块\\jeep&19\end{tabular}};
+\draw[-{Stealth}](9.69,7.5)--++(0,-.5)--(5.65,7)|-(5.06,3.49);
+\draw(B19.north)--(8.15,6.2) (B19.south)--(8.15,.86);\filldraw[fill=gray!45](9.3,3.52)circle[radius=2.35cm];\filldraw[fill=white](7.4,1.57)rectangle(11.2,5.49);
+\node at(7.08,3.52){19};\foreach \i/\t in {0/9,1/16,2/1,3/10,4/25,5/$-1$,6/$-1$,7/$-1$}{\node at(9.3,5.21-\i*.47){\t};}
+\end{tikzpicture}}\par}

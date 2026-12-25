@@ -1,0 +1,16 @@
+\OSPage{295}
+\noindent Linux 如何确定终止哪个进程？每个进程都有所谓的 OOM 分数，分数越高，进程被 OOM 杀手程序终止的可能性就越大。OOM 分数是根据进程使用的内存百分比计算的，百分比越高，OOM 分数越高。（OOM 分数可以在 \texttt{/proc} 文件系统中查看，其中 \texttt{pid} 为2500的进程的分数可以被显示为 \texttt{/proc/2500/oom\_score}。）
+
+一般来说，收割者函数不仅可以改变它们回收内存的积极程度，而且最小和最大阈值的值可以改变。这些值可以设置为默认值，但是有些系统可能允许系统管理员根据系统的物理内存量来配置它们。
+
+\noindent\colorbox{gray!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\small\bfseries
+\centering 主要和次要页面错误\par\raggedright
+\quad 如10.2.1节所述，当页面在进程的地址空间中没有有效映射时，就会发生页面错误。操作系统通常区分两种类型的页面错误：主要（major）和次要（minor）错误。（Windows 将主要和次要故障分别称为硬故障和软故障。）当一个页面被引用并且该页面不在内存中时，就会发生主要页面错误。处理主要页面错误需要从后备存储中将所需页面读入空闲帧并更新页表。请求调页通常产生初始较高的主要页面错误率。\par
+\quad 当进程没有到页面的逻辑映射，但该页面在内存中时，会发生次要页面错误。由于以下两个原因之一，可能会发生轻微故障。首先，进程可能会引用内存中的共享库，但该进程在页表中没有到它的映射。在这种情况下，只需更新页表以引用内存中的现有页。当页面从进程中回收并放置在空闲帧列表中时，也会发生次要错误，但该页面尚未清零并分配给另一个进程。当这种故障发生时，该帧从空闲帧列表中删除并重新分配给进程。正如我们所料，解决次要页面错误通常比解决主要页面错误花费的时间少得多。\par
+\quad 你可以使用命令 \texttt{ps -eo min\_flt, maj\_flt, cmd} 观察 Linux 系统中主要和次要页面错误的数量。它输出次要和主要页面错误的数量，以及启动进程的命令。该 \texttt{ps} 命令的示例输出如下所示：\par
+\quad{\ttfamily\begin{tabular}{@{}lll@{}}MINFL&MAJFL&CMD\\186509&32&/usr/lib/systemd/systemd-logind\\76822&9&/usr/sbin/sshd -D\\1937&0&vim 10.tex\\699&14&/sbin/auditd -n\end{tabular}}\par
+在这里，有趣的是对于大多数命令，主要页面错误的数量通常很少，而次要错误的数量要高得多。这表明 Linux 进程可能充分利用了共享库，因为一旦一个库被加载到内存中，后续的页面错误只是次要错误。\end{minipage}}\par
+\OSSubsection{10.5.4}{非均匀内存访问}
+目前为止讨论过的虚拟内存中，我们假设所有内存都相同，或至少可以被平等访问。在\par
+\noindent\begin{minipage}[t]{.665\linewidth}\vspace{0pt}
+\noindent 具有多个 CPU（1.3.2节）的\textbf{非均匀内存访问}（Nonuniform Memory Access，NUMA）系统上，情况并非如此。对于这些系统，给定的 CPU 可以比其他 CPU 更快地访问内存的某些部分。这些性能差异是由 CPU 和内存在系统中互连造成的。这些系统由多个 CPU 组成，每个 CPU 都有自己的本地内存（见图10.19）。CPU 使用共享系统互联进行组织，正如你所料，一个 CPU 可以比另一个 CPU 的本地内存更快地访问其本地内存。毫无例外地，NUMA 系统要慢于内存和 CPU 位于同一主板的系统。但是，如1.3.2节所述，NUMA 系统可以容纳更多 CPU，从而实现更高水平的吞吐量和并行性。\end{minipage}\hfill\begin{minipage}[t]{.32\linewidth}\vspace{0pt}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p319-fig19.tex}}\OSFigCaption{10.19}{NUMA 多处理架构}\end{minipage}\par

@@ -1,0 +1,13 @@
+\resizebox{.84\linewidth}{!}{\begin{tikzpicture}[x=.77cm,y=.69cm,font=\small,>=stealth]
+\foreach \k/\yy/\hh/\ww/\tt in {0/6.35/.28/1.04/寄存器,1/5.71/.32/1.43/缓存,2/4.92/.43/1.77/主存,3/3.96/.5/2.25/非易失性存储器,4/2.87/.59/2.72/硬盘驱动器,5/1.70/.65/3.35/光盘,6/.47/.7/4.10/磁带}{
+ \draw[fill=white](-\ww,\yy)rectangle(\ww,\yy+\hh);
+ \draw[fill=black!8](-\ww,\yy+\hh)--++(.2,.18)--++(2*\ww,0)--++(-.2,-.18)--cycle;
+ \draw[fill=black!18](\ww,\yy)--++(.2,.18)--++(0,\hh)--++(-.2,-.18)--cycle;
+ \node at (0,\yy+.5*\hh){\tt};}
+\foreach \yy/\yt in {6.21/6.35,5.53/5.71,4.64/4.92,3.64/3.96,2.53/2.87,1.35/1.7}{\draw[->,semithick](-.38,\yy)--(-.38,\yt);\draw[<-,semithick](.38,\yy)--(.38,\yt);}
+\draw[dashed](-4.7,4.80)--(6.48,4.80);
+\node[align=center] at (-3.98,5.26){易失性\\存储};\node[align=center] at (-3.98,4.39){非易失性\\存储};
+\draw (1.15,6.88)--(5.3,6.88)--(5.3,4.89)--(1.15,4.89) (1.15,4.70)--(5.3,4.70)--(5.3,2.72)--(1.15,2.72) (1.15,2.58)--(5.3,2.58)--(5.3,.36)--(1.15,.36);
+\foreach \yy/\tt in {5.90/主存储,3.77/二级存储,1.45/三级存储}{\draw(5.3,\yy)--++(.10,0);\node[align=center,text width=.7cm] at (5.98,\yy){\tt};}
+\foreach \xx/\tt/\up/\down in {-4.92/存储容量/较小/较大,6.69/访问时间/较快/较慢}{\draw[<->,semithick](\xx,.36)--(\xx,6.86);\node[above] at (\xx,6.92){\tt};\node[rotate=90] at (\xx-.14,6.00){\up};\node[rotate=90] at (\xx-.14,1.37){\down};}
+\end{tikzpicture}}

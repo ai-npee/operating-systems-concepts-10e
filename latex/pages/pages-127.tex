@@ -1,0 +1,54 @@
+\OSPage{127}
+\begingroup\emergencystretch=5em\relax
+\noindent 图4.17图示了这种模型。
+
+\noindent\begin{minipage}[t]{.423\linewidth}\setlength{\parindent}{2em}
+我们现在通过设计一个分治算法来说明 Java 的 fork-join 策略，该算法将整数数组中的所有元素相加。Java API 的1.7版本引入了一个新的线程池（即 \texttt{ForkJoinPool}），可以分配继承抽象基的 \texttt{ForkJoinTask} 类的任务（现在假设它是 \texttt{SumTask} 类）。下面创建一个 \texttt{ForkJoinPool} 对象并通过它的 \texttt{invoke()} 方法提交初始任务：
+\begin{OSCode}[fontsize=\fontsize{7.4bp}{9.8bp}\selectfont]
+ForkJoinPool pool = new ForkJoinPool();
+// array contains the integers to
+be summed
+int[] array = new int[SIZE];
+\end{OSCode}
+\end{minipage}\hfill\begin{minipage}[t]{.56\linewidth}\vspace{0pt}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p151-fig01.tex}}
+\OSFigCaption{4.17}{Java 中的 fork-join}\end{minipage}
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+SumTask task = new SumTask(0, SIZE - 1, array);
+int sum = pool.invoke(task);
+\end{OSCode}
+\noindent 完成后，对 \texttt{invoke()} 的初始调用返回数组的总和。
+
+\texttt{SumTask} 类（如图4.18所示），实现了一个分治算法，该算法使用 fork-join 对数组的内容求和。使用 \texttt{fork()} 方法创建新任务，并且 \texttt{compute()} 方法指定每个任务执行的计算。调用 \texttt{compute()} 方法直到它可以直接计算分配给它的子集的总和。对 \texttt{join()} 的调用会一直阻塞，直到任务完成，然后 \texttt{join()} 返回 \texttt{compute()} 的计算结果。
+\begin{OSCode}[frame=single,fontsize=\fontsize{8bp}{9.1bp}\selectfont,commandchars=~@?]
+import java.util.concurrent.*;
+
+public class SumTask extends RecursiveTask<Integer>
+{
+    static final int THRESHOLD = 1000;
+
+    private int begin;
+    private int end;
+    private int[] array;
+
+    public SumTask(int begin, int end, int[] array) {
+        this.begin = begin;
+        this.end = end;
+        this.array = array;
+    }
+
+    protected Integer ~textbf@compute?() {
+        if (end - begin < THRESHOLD) {
+            int sum = 0;
+            for (int i = begin; i <= end; i++)
+                sum += array[i];
+
+            return sum;
+        }
+        else {
+            int mid = (begin + end) /2;
+
+            SumTask leftTask = new SumTask(begin, mid, array);
+            SumTask rightTask = new SumTask(mid + 1, end, array);
+\end{OSCode}
+\OSFigCaption{4.18}{使用 Java API 的 fork-join 计算}
+\par\endgroup

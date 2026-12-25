@@ -1,0 +1,30 @@
+\OSPage{600}
+\OSSubsection{21.7.3}{进程管理}
+对于 Windows，\textbf{进程}（process）是应用程序的加载实例，而\textbf{线程}（thread）是可由操作系统调度的可执行的代码单元。因此，每个进程包含一个或多个线程。当一个进程的某个线程调用 \texttt{CreateProcess()} API 时，就创建了另一个进程。这个程序加载进程所用的任何动态链接库，并创建这个进程的初始线程。其他额外线程可以通过函数 \texttt{CreateThread()} 来创建。每个线程创建自己的堆栈，堆栈的默认大小为 1MB，除非通过 \texttt{CreateThread()} 的参数来另外指定大小。
+\par\OSMark{4}{os.sss.21.7.3.1}{21.7.3.1　调度规则}\textbf{21.7.3.1　调度规则}\par
+Win32 环境的优先级基于 NT 本地内核（native kernel）的调度模型，但不是所有优先级值都可以选择。Win32 API 使用六个优先级：
+\begin{enumerate}[leftmargin=3em,topsep=0pt,itemsep=0pt,parsep=0pt]
+\item \texttt{IDLE\_PRIORITY\_CLASS}（NT 优先级 4）
+\item \texttt{BELOW\_NORMAL\_PRIORITY\_CLASS}（NT 优先级 6）
+\item \texttt{NORMAL\_PRIORITY\_CLASS}（NT 优先级 8）
+\item \texttt{ABOVE\_NORMAL\_PRIORITY\_CLASS}（NT 优先级 10）
+\item \texttt{HIGH\_PRIORITY\_CLASS}（NT 优先级 13）
+\item \texttt{REALTIME\_PRIORITY\_CLASS}（NT 优先级 24）
+\end{enumerate}
+进程通常属于 \texttt{NORMAL\_PRIORITY\_CLASS}，除非其父进程属于 \texttt{IDLE\_PRIORITY\_\allowbreak CLASS}，或者在调用 \texttt{CreateProcess()} 时指定了另一个类。进程的优先级类是进程中所有执行线程的默认设置。它的更改采用函数 \texttt{SetPriorityClass()}，或者将参数传递到命令 \texttt{start}。只有具有提高调度优先级特权的用户，可以将进程移动到 \texttt{REALTIME\_PRIORITY\_\allowbreak CLASS}（实时优先级类）。默认情况下，管理员和高级用户具有这种特权。
+
+当用户在交互式进程和工作之间切换时，系统需要调度适当的线程以提供良好的响应能力，这使得执行时间变得更短。然而，一旦用户选择了一个特定的进程，预计这个特定进程的吞吐量也会很大。为此，Windows 设置了用于 \texttt{NORMAL\_PRIORITY\_CLASS} 的特殊调度规则。Windows 区分两类进程：与屏幕上的活动窗口相关联的进程和其他（后台）进程。当进程进入前台时，Windows 将其线程的调度时间片增加至原来的 3 倍，前台进程中 CPU 密集线程的运行时长也是类似的后台线程的 3 倍。因为服务器系统总是以比客户端系统大得多的时间片（6 倍时间片）运行，所以服务器系统未启用此行为。然而，对于这两种类型的系统，可以通过适当的系统对话框或注册表项来调整参数。
+\par\OSMark{4}{os.sss.21.7.3.2}{21.7.3.2　线程优先级}\textbf{21.7.3.2　线程优先级}\par
+线程的初始优先级是按其类型确定的。通过函数 \texttt{SetThreadPriority()} 可以改变优先级。这个函数带有一个参数以指定优先级，这是相对于其类型的基础优先级的：
+\begin{OSBullets}
+\item \texttt{THREAD\_PRIORITY\_LOWEST: base-2}
+\item \texttt{THREAD\_PRIORITY\_BELOW\_NORMAL: base-1}
+\item \texttt{THREAD\_PRIORITY\_NORMAL: base+0}
+\item \texttt{THREAD\_PRIORITY\_ABOVE\_NORMAL: base+1}
+\item \texttt{THREAD\_PRIORITY\_HIGHEST: base+2}
+\end{OSBullets}
+另外两个设定也用于调整优先级。回想一下 21.3.4.3 节，内核具有两个优先级类别：16～31 是实时级，1～15 是可变优先级。\texttt{THREAD\_PRIORITY\_IDLE} 设定实时线程的优先级为 16，而可变优先级线程的优先级为 1。\texttt{THREAD\_PRIORITY\_TIME\_CRITICAL} 设定实时线程的优先级为 31，而可变优先级线程的优先级为 15。
+
+内核根据线程属于 I/O 密集型或 CPU 密集型来动态调整可变类型线程的优先级。Win32 API 提供了一种方法来禁用这种调整，即采用函数 \texttt{SetProcess\allowbreak PriorityBoost()} 和 \allowbreak\texttt{SetThread\allowbreak PriorityBoost()}。
+\par\OSMark{4}{os.sss.21.7.3.3}{21.7.3.3　线程挂起和恢复}\textbf{21.7.3.3　线程挂起和恢复}\par
+线程可以按挂起状态（suspended state）来创建，也可以稍后通过函数 \texttt{SuspendThread()}

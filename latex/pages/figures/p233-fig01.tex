@@ -1,0 +1,18 @@
+\begin{OSCode}[frame=single,framesep=2bp,fontsize=\fontsize{6.9bp}{8.3bp}\selectfont]
+while (true) {
+  wait(mutex);
+  read_count++;
+  if (read_count == 1)
+    wait(rw_mutex);
+  signal(mutex);
+    ...
+  /* reading is performed */
+    ...
+  wait(mutex);
+  read_count--;
+  if (read_count == 0)
+    signal(rw_mutex);
+  signal(mutex);
+}
+\end{OSCode}
+\OSFigCaption{7.4}{读者进程的结构}

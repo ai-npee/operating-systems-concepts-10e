@@ -1,0 +1,37 @@
+\OSPage{34}
+\OSExercise{1.16}{直接内存访问用于高速 I/O 设备，以避免 CPU 日益增加的运行负荷。}
+\begin{enumerate}[label=\alph*.,leftmargin=4.6em,topsep=0pt,itemsep=0pt,parsep=0pt]
+\item CPU 与设备如何协作传递？
+\item CPU 如何得知内存操作何时结束？
+\item 当 DMA 控制器传递数据时，允许 CPU 执行用户程序。这两者会不会冲突？如果会，讨论会产生何种冲突。
+\end{enumerate}
+\OSExercise{1.17}{有些计算机系统不支持硬件运行的特权模式。能否为这些计算机系统构建一种安全操作系统？请给出行或不行的理由。}
+\OSExercise{1.18}{许多 SMP 系统有不同层次的缓存，有的缓存是为单个处理核专用的，而有的缓存是为所有处理核共用的。为什么这么设计缓存？}
+\OSExercise{1.19}{将以下存储系统速度从最慢到最快排名：}
+\begin{enumerate}[label=\alph*.,leftmargin=4.6em,topsep=0pt,itemsep=0pt,parsep=0pt]
+\item 硬盘驱动器。
+\item 寄存器。
+\item 光盘。
+\item 主存。
+\item 非易失性存储器。
+\item 磁带。
+\item 缓存。
+\end{enumerate}
+\OSExercise{1.20}{考虑一个类似于图1.8所示的 SMP 系统。举例说明，为什么内存数据有可能不同于本地缓存数据。}
+\OSExercise{1.21}{举例说明在下列环境下，如何维护高速缓存的数据一致性：}
+\begin{enumerate}[label=\alph*.,leftmargin=4.6em,topsep=0pt,itemsep=0pt,parsep=0pt]
+\item 单处理器系统。
+\item 多处理器系统。
+\item 分布式系统。
+\end{enumerate}
+\OSExercise{1.22}{请描述一种加强内存保护的机制，防止一个程序修改与其他程序相关的内存。}
+\OSExercise{1.23}{什么类型的网络（LAN 或 WAN）最适合以下情况？}
+\begin{enumerate}[label=\alph*.,leftmargin=4.6em,topsep=0pt,itemsep=0pt,parsep=0pt]
+\item 大学校园的学生会。
+\item 一个大学的同省（或州）的多个校园。
+\item 邻里之间。
+\end{enumerate}
+\OSExercise{1.24}{与传统 PC 的操作系统相比，移动设备操作系统的设计有何难点？}
+\OSExercise{1.25}{与客户机-服务器系统相比，对等系统有何优点？}
+\OSExercise{1.26}{哪些分布应用适合采用对等系统？}
+\OSExercise{1.27}{请给出开源操作系统的优缺点，也请列出各自的支持者或反对者。}

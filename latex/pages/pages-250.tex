@@ -1,0 +1,40 @@
+\OSPage{250}
+\begin{OSCode}[xleftmargin=2em,fontsize=\footnotesize,baselinestretch=.92]
+#define NUMBER_OF_CUSTOMERS 5
+#define NUMBER_OF_RESOURCES 4
+
+/* the available amount of each resource */
+int available[NUMBER_OF_RESOURCES];
+
+/* the maximum demand of each customer */
+int maximum[NUMBER_OF_CUSTOMERS][NUMBER_OF_RESOURCES];
+
+/* the amount currently allocated to each customer */
+int allocation[NUMBER_OF_CUSTOMERS][NUMBER_OF_RESOURCES];
+
+/* the remaining need of each customer */
+int need[NUMBER_OF_CUSTOMERS][NUMBER_OF_RESOURCES];
+\end{OSCode}
+\noindent 如果满足8.6.3.1节所述的安全算法，银行家将会批准请求。如果请求没有使系统处于安全状态，银行家将拒绝它。请求和释放资源的函数原型如下：
+\begin{OSCode}[xleftmargin=7em,fontsize=\footnotesize]
+int request_resources(int customer_num,int request[]);
+void release_resources(int customer_num,int release[]);
+\end{OSCode}
+\noindent 请求函数 \texttt{resources()} 应该在成功时返回0，如果不成功则返回$-1$。
+
+\noindent{\heiti\bfseries 测试你的实现}\par
+设计一个程序，允许用户交互输入资源请求、释放资源，或输出与银行家算法一起使用的不同数据结构（Available、Maximum、Allocation 和 Need）的值。
+
+在调用你的程序时，通过命令行可以传递每个资源的数量。例如，如果有3种资源类型，第一种类型有10个实例，第二种类型有5个实例，第三种类型有7个实例，你可这样执行程序：
+{\centering\small\ttfamily ./a.out 10 5 7 8\par}
+\noindent 数组 Available 会利用这些值来初始化。你的程序最初读取一个文件，它包含每个客户的最大请求数。例如，如果有五个客户和四个资源，则输入文件将如下所示：
+{\centering\small\ttfamily 6,4,7,3\\4,2,3,2\\2,5,3,3\\6,3,3,2\\5,6,7,5\par}
+\noindent 其中输入文件中的每一行代表每个客户对每种资源类型的最大请求。你的程序会将最大数组初始化为这些值。
+
+然后你的程序会让用户输入命令来响应资源请求、资源释放，或不同数据结构的当前值。使用命令 \texttt{'RQ'} 请求资源，使用 \texttt{'RL'} 释放资源，使用 \texttt{'*'} 输出不同数据结构的值。例如，如果客户0要请求资源 $(3,\,1,\,2,\,1)$，将输入以下命令：
+{\centering\small\ttfamily RQ 0 3 1 2 1\par}
+\noindent 然后，你的程序将使用8.6.3.1节中概述的安全算法输出是满足还是拒绝请求。
+
+类似地，如果客户4要释放资源 $(1,\,2,\,3,\,1)$，用户将输入以下命令：
+{\centering\small\ttfamily RL 4 1 2 3 1\par}
+\noindent 最后，如果输入命令 \texttt{'*'}，你的程序将输出 Available、Maximum、Allocation 和 Need 数组的值。

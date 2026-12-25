@@ -1,0 +1,8 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,box/.style={draw,line width=.55pt,inner sep=.9mm,align=center,font=\small},link/.style={{Stealth[length=1.65mm]}-{Stealth[length=1.65mm]},line width=.45pt}]
+\node[box,minimum width=2cm,minimum height=8mm,fill=black!12] (u) at (0,4.5) {用户};
+\node[box,minimum width=6.5cm,minimum height=8mm] (a) at (0,3) {应用程序\\（编译器、网络浏览器、开发工具包等）};
+\node[box,minimum width=6.5cm,minimum height=8mm,fill=black!18] (o) at (0,1.5) {操作系统};
+\node[box,minimum width=6.5cm,minimum height=8mm] (h) at (0,0) {计算机硬件\\（CPU、内存、I/O 设备等）};
+\draw[link](u.south)--(a.north);
+\foreach \xx in {-2.55,0,2.55}{\draw[link]([xshift=\xx cm]a.south)--([xshift=\xx cm]o.north);\draw[link]([xshift=\xx cm]o.south)--([xshift=\xx cm]h.north);}
+\end{tikzpicture}}

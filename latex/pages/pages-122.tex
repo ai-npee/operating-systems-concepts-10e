@@ -1,0 +1,49 @@
+\OSPage{122}
+\begingroup\emergencystretch=5em\relax
+Java 线程创建包括创建一个 \texttt{Thread} 对象，并将一个实现 \texttt{Runnable} 的类的实例传递给它，然后调用 \texttt{Thread} 对象的 \texttt{start()} 方法。如下所示：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont,commandchars=~!?]
+Thread worker = new Thread(new Task());
+worker.~textbf!start?();
+\end{OSCode}
+\noindent 为新的 \texttt{Thread} 对象调用 \texttt{start()} 方法要做两件事：
+\begin{enumerate}[leftmargin=3.2em,nosep]
+\item 在 JVM 中，为新线程分配内存并初始化。
+\item 调用 \texttt{run()} 方法，以便能在 JVM 中运行（再次提醒，我们从不直接调用 \texttt{run()} 方法，而是调用 \texttt{start()} 方法，然后它会调用 \texttt{run()} 方法）。
+\end{enumerate}
+回想一下 Pthreads 和 Windows 库中的父线程（分别）使用 \texttt{pthread\_join()} 和 \texttt{WaitForSingleObject()}，以在继续之前等待求和线程完成。Java 的 \texttt{join()} 方法提供了类似的功能。（注意，\texttt{join()} 可以抛出一个 \texttt{InterruptedException}，这里我们选择忽略。）
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont,commandchars=~!?]
+try {
+    worker.~textbf!join?();
+}
+catch(InterruptedException ie){}
+\end{OSCode}
+\noindent 如果父进程必须等待多个线程完成，\texttt{join()} 方法可以包含在类似于图4.12中 Pthreads 所示的 \texttt{for} 循环中。
+
+\medskip\noindent\begin{minipage}{\linewidth}\begin{lrbox}{0}\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\centering\textbf{JAVA 的 Lambda 表达式}\par\raggedright\setlength{\parindent}{2em}
+从 Java 的1.8版本开始，该语言引入了 Lambda 表达式，以允许更简洁的语法来创建线程。与其定义实现 \texttt{Runnable} 的单独类，不如使用 Lambda 表达式：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont,commandchars=~!?]
+Runnable task = () -> {
+    System.out.println("I am a thread.");
+};
+Thread worker = new Thread(task);
+worker.~textbf!start?();
+\end{OSCode}
+\noindent Lambda 表达式——以及称为\textbf{闭包}（closure）的类似函数——是函数式编程语言的一个突出特点，并且已用于多种非函数式语言，包括 Python、C++ 和 C\#。正如后文示例所示，Lambda 表达式通常为开发并行应用程序提供简单的语法。
+\end{minipage}\end{lrbox}\colorbox{gray!12}{\usebox{0}}\end{minipage}\par\medskip
+{\heiti\bfseries Java 执行器框架}\par
+Java 从一开始就支持使用我们迄今为止描述的所有方法创建线程。然而，从1.5版本及其 API 开始，Java 引入了几个新的并发特性，为开发人员提供了对线程创建和通信的更多控制。这些工具位于 \texttt{java.util.concurrent} 包中。
+
+不同于显式创建线程对象，而是围绕 \texttt{Executor} 接口来组织线程创建：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+public interface Executor
+{
+    void execute(Runnable command);
+}
+\end{OSCode}
+\noindent 实现这个接口的类必须定义 \texttt{execute()} 方法，该方法传递一个 \texttt{Runnable} 对象。对于 Java 开发人员，这意味着使用 \texttt{Executor} 而不是创建单独的 \texttt{Thread} 对象，并调用 \texttt{start()} 方法。\texttt{Executor} 的使用方式如下：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont,commandchars=~!?]
+Executor service = new Executor;
+service.~textbf!execute?(new Task());
+\end{OSCode}
+\par\endgroup

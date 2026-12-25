@@ -1,0 +1,37 @@
+\OSPage{190}
+\begingroup\emergencystretch=5em\relax
+\noindent 直接使用。因此，操作系统设计人员构建高层软件工具，以解决临界区问题。最简单的工具就是\textbf{互斥锁}（mutex lock）。我们采用互斥锁保护临界区，从而防止竞争条件。也就是说，一个进程在进入临界区时应得到锁，在退出临界区时释放锁。我们用函数 \texttt{acquire()} 获取锁，而用函数 \texttt{release()} 释放锁，见图6.10。\par
+\noindent\begin{minipage}[t]{.60\linewidth}\parindent=2em\indent 每个互斥锁有一个布尔变量 \texttt{available}，它的值表示锁是否可用。如果锁是可用的，那么调用 \texttt{acquire()} 会成功，并且锁不再可用。当一个进程试图获取不可用的锁时，就会阻塞，直到锁被释放。
+
+按如下代码定义 \texttt{acquire()}：
+\begin{OSCode}
+acquire() {
+    while (!available)
+        ; /*busy wait */
+    available = false;
+}
+\end{OSCode}
+\end{minipage}\hfill\begin{minipage}[t]{.37\linewidth}\vspace{0pt}\input{pages/figures/p214-fig01}\end{minipage}\par
+\noindent 按如下定义 \texttt{release()}：
+\begin{OSCode}
+release() {
+    available = true;
+}
+\end{OSCode}
+对 \texttt{acquire()} 或 \texttt{release()} 的调用必须原子地执行。因此，可以使用6.4节所述的 CAS 操作实现互斥锁，我们将此技术细节留作练习。
+
+这里所给出的实现的主要缺点是需要\textbf{忙等待}（busy waiting）。当有一个进程在临界区中，任何其他进程在进入临界区时必须连续循环地调用 \texttt{acquire()}。这种连续循环显然是真实多道程序设计系统中的一个问题（当一个 CPU 核被多个进程所共享时）。繁忙的等待也会浪费 CPU 周期，其他进程本可有效使用这些 CPU 周期。（6.6节研究了一种避免繁忙等待的策略：通过暂时将等待进程置于睡眠状态，然后在锁可用时将其唤醒。）
+
+我们一直在描述的互斥锁类型也称为\textbf{自旋锁}（spinlock），因为进程在等待锁可用时“自旋”。（在演示指令 \texttt{compare\_and\_swap()} 代码示例中，我们看到了同样的问题。）不过，自旋锁确实有一个优点，当进程必须等待锁时，没有上下文切换（上下文切换可能需要相当长的时间）。在多核系统的有些情况下，自旋锁实际上是首选的锁。如果要短时间持有锁，一个线程可以在一个处理核上“自旋”，而另一个线程在另一个核上执行其临界区。在现代多核计算系统上，自旋锁被广泛应用于许多操作系统中。
+
+本章将会研究如何使用互斥锁解决经典同步问题，还会讨论多个操作系统以及 Pthreads 如何使用这些锁。
+
+\medskip\noindent\colorbox{gray!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\bfseries
+\centerline{锁的争用}
+锁要么是争用的，要么是非争用的。如果线程在尝试获取锁时阻塞，则认为锁是争用的。如果在线程尝试获取锁时有可用锁，锁被认为是无竞争的。竞争锁可以碰到高争用（相对大量的线程试图获取锁）或低争用（尝试获取锁的线程数量相对较少）。一般高度竞争的锁往往会降低并发应用程序的整体性能。
+\end{minipage}}\par
+\medskip\noindent\colorbox{gray!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\bfseries
+\centerline{“短时”是什么意思？}
+自旋锁通常被认为是当锁定时间很短时，多处理器系统的锁定机制的首选。但是，究竟什么构成了短暂的持续时间？鉴于等待锁需要两次上下文切换（即将线程移动到等待状态的第一次上下文切换，和在锁定变为可用时恢复等待线程的第二次上下文切换），一般规则是如果锁的持有时间少于两次上下文切换则使用自旋锁。
+\end{minipage}}
+\par\endgroup

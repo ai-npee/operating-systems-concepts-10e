@@ -1,0 +1,6 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=.8cm,y=.82cm,>=Stealth,font=\small,line width=.55pt]
+\draw(0,0) rectangle(3.8,8.4);
+\foreach \y/\h/\t in {.94/.52/程序文本,1.46/.48/初始化数据,1.94/.48/未初始化数据,2.42/.50/运行时数据,3.52/.52/内存映射区域,4.13/.51/内存映射区域,4.74/.48/内存映射区域,6.60/.90/堆栈,7.50/.90/内核虚拟内存}{\draw[fill=black!13](0,\y) rectangle ++(3.8,\h);\node at(1.9,\y+.5*\h){\t};}
+\draw[->](1.9,6.58)--(1.9,6.05);\draw[->](1.9,5.23)--(1.9,5.76);\draw[->](1.9,2.92)--(1.9,3.39);
+\draw[->](4.05,7.50)--(4.05,8.40);\node[anchor=west,align=left]at(4.14,7.96){用户模式代码\\不可见的内存};\node[anchor=west]at(4.0,3.16){brk 指针};\node[anchor=west]at(4.0,.25){禁区};
+\end{tikzpicture}}

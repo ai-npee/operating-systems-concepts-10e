@@ -1,0 +1,31 @@
+% Approved project information page; original textbook content is unchanged.
+\clearpage
+\newgeometry{left=23mm,right=23mm,top=68mm,bottom=24mm,noheadfoot}
+\thispagestyle{empty}
+\begingroup
+\pdfbookmark[0]{开源信息与交流}{os.front.opensource}
+\ifdefined\thispdfpagelabel\thispdfpagelabel{开源信息与交流}\fi
+\definecolor{InfoText}{HTML}{243039}
+\definecolor{InfoLabel}{HTML}{515C66}
+\definecolor{InfoLink}{HTML}{1B5777}
+\centering\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+{\color{InfoText}\sffamily\fontsize{21bp}{26bp}\selectfont 开源信息与交流\par}
+\vspace{10mm}
+\newsavebox{\DSInfoRepoBlock}
+\begin{lrbox}{\DSInfoRepoBlock}
+\begin{minipage}[t]{.99\linewidth}
+  \centering
+  {\color{InfoLabel}\sffamily\fontsize{13bp}{17bp}\selectfont GitHub 源码\par}
+  \vspace{1.1mm}
+  {\color{InfoLink}\fontsize{10.5bp}{14bp}\selectfont\nolinkurl{https://github.com/ai-npee/operating-systems-concepts-10e}\par}
+\end{minipage}
+\end{lrbox}
+\href{https://github.com/ai-npee/operating-systems-concepts-10e}{\XeTeXLinkBox{\usebox{\DSInfoRepoBlock}}}\par
+\vspace{10mm}
+\href{https://qm.qq.com/q/saxNRxmHaC}{\XeTeXLinkBox{\input{front/info-qq-vector}}}\par
+\vspace{2.6mm}
+{\color{InfoText}\fontsize{12bp}{16bp}\selectfont QQ群号：496182293\par}
+\vspace{1.4mm}
+{\color{InfoLink}\fontsize{10.5bp}{14bp}\selectfont\href{https://qm.qq.com/q/saxNRxmHaC}{\nolinkurl{https://qm.qq.com/q/saxNRxmHaC}}\par}
+\endgroup
+\restoregeometry

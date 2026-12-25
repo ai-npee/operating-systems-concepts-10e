@@ -1,0 +1,35 @@
+\OSPage{64}
+\begingroup\leftskip=3.25em
+\noindent 确保包括所有必要的错误检查以及源文件是否存在。
+
+在正确设计并测试这个程序后，可采用系统调用跟踪工具来运行它（如果所用的系统提供这样的支持）。Linux 系统提供了 \texttt{strace} 工具，而 macOS 系统采用了 \texttt{dtruss} 命令（\texttt{dtruss} 命令实际上是 \texttt{dtrace} 的前端，需要管理员权限，因此必须使用 sudo 运行）。这些工具可以按如下方式使用（假设可执行文件的名称为 \texttt{FileCopy}）：
+
+\noindent Linux：\par\noindent\hspace*{2em}\texttt{strace ./FileCopy}\par\medskip
+\noindent macOS：\par\noindent\hspace*{2em}\texttt{sudo dtruss ./FileCopy}\par
+\noindent 由于 Windows 系统没有提供这类工具，只能通过调试器来跟踪程序。\par\endgroup
+\OSSection{2.17}{编程项目}
+\noindent\textbf{Linux 内核模块}\par\medskip
+在这个项目中，你会学习如何创建内核模块以及将其加载到 Linux 内核。然后，你将修改内核模块，以便在 \texttt{/proc} 文件系统中创建一个条目。该项目可以采用与本书配套的虚拟机。尽管你可以使用一个编辑器来编写这些 C 程序，但你必将使用终端应用程序来编译程序，你还需要在命令行上输入命令以管理内核模块。
+
+正如我们将会看到的，开发内核模块的优势在于：它是一个相对简单且与内核交互的方法，从而允许编写程序以直接调用内核函数。重要的是要记住：你确实是编写内核代码来与内核直接交互。这通常意味着代码中的任何错误都可能导致系统崩溃！不过，由于会使用虚拟机，任何故障顶多导致需要重新启动系统。
+
+\textbf{I．内核模块概述}
+
+这个项目的第一部分包括以下一系列步骤，用于创建模块并将其插入 Linux 内核。
+
+你可以列出当前加载的所有内核模块，通过输入命令
+
+{\small\ttfamily\hspace*{2em}lsmod\par}
+\noindent 这个命令会采用三列来列出当前内核模块的名称、大小以及正在使用的模块。
+
+图2.21所示的程序（名为 \texttt{simple.c}，为本书配套源代码）是一个非常基础的内核模块，用于输出加载和卸载时的适当消息。
+
+函数 \texttt{simple\_init()} 为\textbf{模块入口点}（module entry point），它是当模块加载到内核时被调用的函数。类似地，函数 \texttt{simple\_exit()} 为模块退出点（module exit point），它是当模块从内核中移除时被调用的函数。
+
+模块入口点的函数应返回一个整数值，0代表成功，而任何其他值代表失败。模块退出点的函数应返回 \texttt{void}。无论是模块入口点函数还是模块退出点函数，都不能传递任何参数。下面的两个宏用于向内核注册模块的入口点和退出点：
+
+{\small\ttfamily\hspace*{2em}module\_init(simple\_init)\par\hspace*{2em}module\_exit(simple\_exit)\par}
+
+注意图2.21中模块的入口点和退出点函数如何调用函数 \texttt{printk()}。\texttt{printk()} 是等价于 \texttt{printf()} 的内核函数，然而它的输出被发送到一个内核日志缓冲区，其内容可以通过 \texttt{dmesg} 命令来读取。\texttt{printk()} 与 \texttt{printf()} 的一个区别是：\texttt{printk()} 允许指定一个优先级，其具体值由文件\texttt{<linux/printk.h>}来定义。在这里，优先级为 \texttt{KERN\_INFO}，表示这是一个信息性（informational）消息。
+
+最后几行，如 \texttt{MODULE\_LICENSE()}、\texttt{MODULE\_DESCRIPTION()} 和 \texttt{MODULE\_AUTHOR}

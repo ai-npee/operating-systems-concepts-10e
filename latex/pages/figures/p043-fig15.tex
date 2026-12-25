@@ -1,0 +1,6 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,box/.style={draw,line width=.6pt,minimum width=1.65cm,minimum height=.9cm,font=\small,align=center}]
+\foreach \i/\txt in {0/磁盘,1/主存储器,2/缓存,3/{硬件\\寄存器}} \node[box] (n\i) at (2.7*\i,0) {\txt};
+\foreach \i/\j in {0/1,1/2,2/3} {
+\draw[-{Stealth[length=3mm,width=5mm]},line width=3mm,black!60] (n\i.east)--(n\j.west);
+\node[font=\scriptsize] at ([xshift=3mm]n\i.east) {A};}
+\end{tikzpicture}}

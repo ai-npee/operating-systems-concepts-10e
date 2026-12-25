@@ -1,0 +1,34 @@
+\resizebox{.94\linewidth}{!}{\begin{tikzpicture}[x=9mm,y=9mm,every node/.style={font=\scriptsize,inner sep=1pt,align=center},call/.style={-{Stealth[length=2.2mm]},thick,gray!75!black}]
+\draw[fill=gray!20](0,3.45)rectangle(7.7,4.32);\node at(3.95,3.9){应用程序};
+\draw[fill=gray!30](1.6,2.98)rectangle(7.7,3.45);\node at(4.6,3.22){系统库};
+\draw[fill=gray!50](0,2.46)rectangle(7.7,2.98);\node at(3.85,2.72){系统调用接口};
+\foreach \i/\t/\u in{0/块设备接口/Ethernet,1/卷管理器/IP,2/文件系统/{TCP/UDP},3/VFS/套接字}{
+\draw(0,.46+.5*\i)rectangle(3.44,.96+.5*\i);\node at(1.72,.71+.5*\i){\t};
+\draw[fill=gray!30](3.44,.46+.5*\i)rectangle(5.65,.96+.5*\i);\node at(4.55,.71+.5*\i){\u};}
+\draw[fill=gray!55](5.65,1.46)rectangle(7.7,2.46);\node at(6.67,1.96){调度器};
+\draw[fill=gray!55](5.65,.46)rectangle(7.7,1.46);\node at(6.67,.96){虚拟内存};
+\draw[fill=gray!55](0,-.04)rectangle(7.7,.46);\node at(3.85,.21){设备驱动器};
+\node at(-1.88,6.06){filetop\\filelife fileslower\\vfscount vfsstat};\draw[call](-.79,5.70)--(1.09,2.38);
+\node at(-2.18,4.67){cachestat cachetop\\dcstat dcsnoop\\mountsnoop};\draw[call](-1.05,4.60)--(.73,2.30);
+\node at(.60,6.1){opensnoop\\statsnoop\\syncsnoop};\draw[call](.76,5.43)--(1.46,2.5);
+\node at(2.68,6.08){c* java* node*\\php* python*\\ruby*};\draw[call](2.67,5.41)--(2.67,3.6);
+\node at(4.63,5.15){ucalls uflow\\ugc uobjnew\\ustat uthreads};\draw[call](4.99,4.54)--(4.99,3.7);
+\node at(6.1,6.27){mysqld\_qslower\\bashreadline};\draw[call](6.07,5.77)--(6.07,3.66);
+\node at(8.12,6.1){gethostlatency\\memleak\\sslsniff};\draw[call](7.8,5.4)--(6.64,3.12);
+\node at(9.98,6.10){其他：\\capable};\node at(9.32,5.21){syscount\\killsnoop};\draw[call](8.71,4.99)--(7.05,2.64);
+\node at(10.17,4.33){execsnoop\\pidpersec};\draw[call](9.4,4.38)--(7.25,2.49);
+\node[anchor=west] at(8.72,3.10){cpudist\\runqlat runqlen\\deadlock\_detector\\cpuunclaimed};\draw[call](9.05,2.66)--(7.45,2.05);
+\node at(10.28,1.56){offcputime\\wakeuptime\\offwaketime};\draw[call](9.43,1.58)--(7.45,1.8);
+\node at(9.62,.63){softirqs};\draw[call](9.13,.63)--(7.48,1.58);
+\node at(9.81,-.18){oomkill memleak\\slabratetop};\draw[call](8.75,.07)--(7.45,.9);
+\node[align=left,anchor=west] at(-3.35,2.08){trace\\argdist\\funccount\\funcslower\\funclatency\\stackcount\\profile};
+\draw(-3.68,4.34)--(-3.97,4.01)--(-3.79,4.01)--(-3.79,.24)--(-3.96,.24)--(-3.68,-.09)--(-3.39,.24)--(-3.57,.24)--(-3.57,4.01)--(-3.39,4.01)--cycle;
+\node at(-1.98,.07){mdflush};\draw[call](-1.37,.09)--(.04,1.22);
+\node[align=left] at(-2.62,-1.27){btrfsdist\\btrfsslower\\ext4dist ext4slower\\xfsdist xfsslower\\zfsdist zfsslower};\draw[call](-1.42,-1.04)--(.61,1.84);
+\node at(1.26,-.5){hardirqs ttysnoop};\draw[call](2.35,-.46)--(2.44,.24);
+\node at(.63,-2.45){biotop biosnoop\\biolatency bitesize};\draw[call](.12,-2.02)--(.83,.47);
+\node at(5.43,-1.68){tcptop tcplife tcptracer\\tcpconnect tcpaccept\\tcpconnlat tcpretrans};\draw[call](5.42,-.89)--(5.42,1.79);
+\draw[fill=gray!30](9.30,-1.20)rectangle(10.9,-.68);\node at(10.1,-.94){DRAM};\draw[fill=gray!22](9.50,-2.44)rectangle(10.68,-1.53);\node at(10.1,-1.98){CPU};\draw(10.1,-1.20)--(10.1,-1.53);
+\node at(8.14,-1.69){llcstat};\draw[call](8.68,-1.69)--(9.94,-1.69);\node at(8.13,-2.20){profile};\draw[call](8.68,-2.20)--(9.49,-2.20);
+\node[anchor=east] at(11.12,-2.9){https://github.com/iovisor/bcc\#tools 2017};
+\end{tikzpicture}}

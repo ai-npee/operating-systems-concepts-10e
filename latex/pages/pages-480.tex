@@ -1,0 +1,22 @@
+\OSPage{480}
+{\small\noindent\hspace*{2em}\textit{on Computer Systems}, Volume 20, Number 1 (2002), pages 49--83.\par
+\noindent [Iliffe and Jodeit（1962）]\quad J. K. Iliffe and J. G. Jodeit, “A Dynamic Storage Allocation System”, \textit{Computer Journal}, Volume 5, Number 3 (1962), pages 200--209.\par
+\noindent [Kaashoek et al.（1997）]\quad M. F. Kaashoek, D. R. Engler, G. R. Ganger, H. M. Briceno, R. Hunt, D. Mazieres, T. Pinckney, R. Grimm, J. Jannotti, and K. Mackenzie, “Application Performance and Flexibility on Exokernel Systems”, \textit{Proceedings of the ACM Symposium on Operating Systems Principles} (1997), pages 52--65.\par
+\noindent [Lampson（1969）]\quad B. W. Lampson, “Dynamic Protection Structures”, \textit{Proceedings of the AFIPS Fall Joint Computer Conference} (1969), pages 27--38.\par
+\noindent [Lampson（1971）]\quad B. W. Lampson, “Protection”, \textit{Proceedings of the Fifth Annual Princeton Conference on Information Systems Science} (1971), pages 437--443.\par
+\noindent [Levin et al.（1975）]\quad R. Levin, E. S. Cohen, W. M. Corwin, F. J. Pollack, and W. A. Wulf, “Policy/Mechanism Separation in Hydra”, \textit{Proceedings of the ACM Symposium on Operating Systems Principles} (1975), pages 132--140.\par
+\noindent [Popek（1974）]\quad G. J. Popek, “Protection Structures”, \textit{Computer}, Volume 7, Number 6 (1974), pages 22--33.\par
+\noindent [Saltzer and Schroeder（1975）]\quad J. H. Saltzer and M. D. Schroeder, “The Protection of Information in Computer Systems”, \textit{Proceedings of the IEEE} (1975), pages 1278--1308.\par}
+\OSSection{17.16}{习题}
+\OSExercise{17.1}{访问控制矩阵可用于确定进程是否可以从域 A 切换到域 B 并享有域 B 的访问权限。这种做法是否等同于将域 B 的访问权限包含在域 A 的访问权限中？}
+\OSExercise{17.2}{考虑一种计算机游戏时间策略：学生只能在晚上10点和早上6点之间玩，教职员工只能在下午5点和上午8点之间玩，而计算机中心的工作人员可以在任何时候玩。提出一个有效实施该策略的方案。}
+\OSExercise{17.3}{计算机系统需要哪些硬件功能才能进行有效的能力操作？这些功能可以用于内存保护吗？}
+\OSExercise{17.4}{讨论采用与对象关联的访问列表来实现访问矩阵的优缺点。}
+\OSExercise{17.5}{讨论采用与域相关的能力来实现访问矩阵的优缺点。}
+\OSExercise{17.6}{解释为什么基于能力的系统在执行保护策略方面比环保护方案具有更大的灵活性。}
+\OSExercise{17.7}{什么是需要知道原则？为什么保护系统一定要遵守这一原则？}
+\OSExercise{17.8}{讨论以下哪些系统允许模块设计人员执行需要知道原则。\\ a. 环保护方案\\ b. JVM 的堆栈检查方案}
+\OSExercise{17.9}{描述如果允许 Java 程序直接更改堆栈帧的注释，Java 保护模型会受到什么损害。}
+\OSExercise{17.10}{访问矩阵工具和基于角色的访问控制工具有何相似之处？有何不同？}
+\OSExercise{17.11}{最小特权原则如何帮助创建保护系统？}
+\OSExercise{17.12}{实施最小特权原则的系统为何仍然存在导致安全违规的保护失败？}

@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=10mm,y=10mm,>=stealth,font=\small,th/.style={circle,draw,fill=gray!50,inner sep=1pt,minimum size=6mm},re/.style={draw,rectangle,minimum width=10mm,minimum height=7mm}]
+\node[th] (t1) at (-2,0){$T_1$};\node[th] (t2) at (2,0){$T_2$};
+\node[re,label=above:$R_1$] (r1) at (0,1.25){};
+\node[re,label=below:$R_2$] (r2) at (0,-1.25){};
+\draw[->] (r1.west)--(t1);\draw[->] (t2)--(r1.east);
+\draw[dashed,->] (t1)--(r2.west);\draw[->] (r2.east)--(t2);
+\end{tikzpicture}

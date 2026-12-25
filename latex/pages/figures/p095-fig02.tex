@@ -1,0 +1,9 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},state/.style={ellipse,draw,fill=gray!20,minimum width=1.7cm,minimum height=.75cm},arr/.style={-{Stealth[length=2.7mm]},semithick}]
+\node[state](new) at(0,2.8){新建};\node[state](ready) at(2.04,1.66){就绪};\node[state](run) at(4.85,1.66){运行};\node[state](end) at(7.05,2.8){终止};\node[state](wait) at(3.40,0){等待};
+\draw[arr](new.east) to[out=-10,in=120]node[above right]{允许}(ready.north);
+\draw[arr](run.north) to[out=144,in=45]node[above]{中断}(ready.north);
+\draw[arr](ready.south) to[out=-17,in=197]node[below]{调度器调度}(run.south);
+\draw[arr](run.north) to[out=65,in=180]node[above]{退出}(end.west);
+\draw[arr](run.south) to[out=-100,in=28]node[right]{I/O或事件等待}(wait.north east);
+\draw[arr](wait.north west) to[out=135,in=-85]node[left]{I/O或事件完成}(ready.south);
+\end{tikzpicture}}

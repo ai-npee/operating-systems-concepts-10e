@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=7mm,y=7mm,>=Stealth,font=\scriptsize]
+\node[anchor=east]at(1.05,3.25){逻辑地址};\draw(1.2,3)--(6.2,3)--(6.2,3.5)--(1.2,3.5)--cycle(2.7,3)--(2.7,3.5);\node at(1.94,3.25){选择器};\node at(4.43,3.25){偏移};
+\node at(2,2.1){描述符表};\fill[gray!60](.7,.62)rectangle(3.2,1.94);\fill[white](.7,1.05)rectangle(3.2,1.50);\draw(.7,.62)rectangle(3.2,1.94)(.7,1.05)--(3.2,1.05)(.7,1.50)--(3.2,1.50);\node at(1.95,1.28){段描述符};\node[draw,circle,inner sep=1pt](sum)at(3.9,1.28){$+$};
+\draw[->](1.65,3)--(1.65,2.65)--(.38,2.65)|-(.7,1.28);\draw[->](2.22,3)--(2.22,2.36);\draw[->](3.2,1.28)--(sum);\draw[->](4.55,3)|-(sum);\draw[->](sum)--(3.9,.45);\draw(2.14,.44)--(5.65,.44);\node[below]at(3.9,.44){32位线性地址};
+\end{tikzpicture}

@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=6mm,y=5.5mm,>=Stealth,font=\scriptsize]
+\draw[->](0,0)--(6.43,0)node[midway,below]{时间};\draw[->](0,0)--(0,4.9)node[midway,left,rotate=90,anchor=south]{空闲内存};
+\node[below left]at(0,0){$O$};\draw[dashed](0,3.55)--(5.67,3.55)node[right]{最大阈值};\draw[dashed](0,1.55)--(5.67,1.55)node[right]{最小阈值};
+\draw(0,4.13)--(1.35,1.21)node[below]{$a$}--(2.37,3.55)node[above]{$b$}--(3.88,1.21)node[below]{$c$}--(4.61,3.55)node[above]{$d$}--(5.25,2.44);\draw[dashed](5.25,2.44)--(5.58,1.88);
+\node at(3.85,5.27){内核暂停回收页面};\draw[->](3.15,5.00)--(2.50,3.91);\draw[->](4.20,5.00)--(4.54,3.92);\node at(2.71,-.77){内核恢复回收页面};\draw[->](2.01,-.53)--(1.46,.92);\draw[->](3.17,-.53)--(3.74,.91);
+\end{tikzpicture}

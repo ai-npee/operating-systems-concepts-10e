@@ -1,0 +1,14 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=.89cm,y=.83cm,inner sep=1pt,font=\scriptsize,>=stealth]
+\draw(0,0)rectangle(2.25,4.7);\filldraw[fill=black!11](0,.72)rectangle(2.25,1.45);
+\node at(1.125,.36){硬件};\node at(1.125,1.08){\bfseries 内核};\node at(1.125,3.18){进程};\draw[->,double,double distance=2pt,line width=.45pt](1.125,2.18)--(1.125,1.38);
+\draw(4.75,0)rectangle(8.8,4.7);\filldraw[fill=black!11](4.75,.43)rectangle(8.8,1.08);\draw(4.75,1.45)--(8.8,1.45);
+\foreach \i in {0,1,2}{\pgfmathsetmacro{\xx}{4.75+1.35*\i}
+ \draw[fill=black!11](\xx,1.45)rectangle++(1.35,.70);
+ \draw(\xx,1.08)--(\xx,4.7);
+ \node at(\xx+.675,1.81){\bfseries 内核};\node at(\xx+.675,1.26){虚拟机\the\numexpr\i+1\relax};
+ \node at(\xx+.675,4.00-.47*\i){进程};
+ \draw[->,double,double distance=2pt,line width=.45pt](\xx+.675,2.88)--(\xx+.675,2.03);}
+\node at(6.775,.74){\bfseries 虚拟机管理器};\node at(6.775,.22){硬件};
+\node at(3.45,1.86){编程接口};\draw[->](2.85,1.76)--(2.31,1.47);\draw[->](4.07,1.97)--(4.65,2.18);
+\node at(1.125,-.34){a）非虚拟机};\node at(6.775,-.34){b）虚拟机};
+\end{tikzpicture}}

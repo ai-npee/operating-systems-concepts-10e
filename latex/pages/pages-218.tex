@@ -1,0 +1,36 @@
+\OSPage{218}
+\begingroup\emergencystretch=5em\relax
+\OSSubsection{7.4.2}{重入锁}
+API 中可用的最简单的加锁机制可能是 \texttt{ReentrantLock}（重入锁）。在许多方面，\texttt{ReentrantLock} 的作用类似于 7.4.1 节所述的同步语句：重入锁由单个线程拥有，用于提供互斥访问共享资源。但是，\texttt{ReentrantLock} 提供数个附加功能，例如设置一个公平参数，它有利于将锁授予等待时间最长的线程。（回想一下，JVM 的规范并没有指出，对象锁的等待集中的线程按任何特定方式进行排序。）
+\par 线程通过调用 \texttt{lock()} 方法，来获取 \texttt{ReentrantLock}。如果锁可用，或者如果调用 \texttt{lock()} 的线程已经拥有它（这就是为什么它被称为可重入的），则 \texttt{lock()} 分配调用线程锁的所有权，并返回控制权。如果锁不可用，调用线程会阻塞，直到它的所有者调用 \texttt{unlock()} 时为其分配锁。\texttt{ReentrantLock} 实现了 \texttt{Lock} 接口，其用法如下：
+\begin{OSCode}[commandchars=~@?]
+    Lock key = new ReentrantLock();
+    key.~textbf@lock?();
+    try {
+      /* critical section */
+    }
+    finally {
+      key.~textbf@unlock?();
+    }
+\end{OSCode}
+上述代码段使用了 \texttt{try...finally} 结构。如果锁是通过 \texttt{lock()} 方法获取的，则以类似方式释放锁很重要。通过将 \texttt{unlock()} 包含在 \texttt{finally} 子句中，确保在临界区完成或在 \texttt{try} 块中发生异常时释放锁。请注意，我们并没有在 \texttt{try} 子句中调用 \texttt{lock()}，因为 \texttt{lock()} 不会抛出任何已检查的异常。想一想，如果将 \texttt{lock()} 放在 \texttt{try} 子句中，并且在调用 \texttt{lock()} 时发生未经检查的异常（例如 \texttt{OutofMemoryError}）会发生什么？\texttt{finally} 子句触发对 \texttt{unlock()} 的调用，然后抛出未经检查的 \texttt{IllegalMonitorStateException}，因为从未获得锁。这个 \texttt{IllegalMonitorStateException} 替换了调用 \texttt{lock()} 时发生的未经检查的异常，从而掩盖了程序最初失败的原因。
+\par 虽然 \texttt{ReentrantLock} 提供互斥，但是如果多个线程只读取而不写入共享数据，那么这种策略可能过于保守（7.1.2 节介绍了这个场景）。为了解决这个需求，Java API 还提供了 \texttt{ReentrantReadWriteLock}，这种锁允许多个并发读者但只允许一个作者。
+\OSSubsection{7.4.3}{信号量}
+Java API 还提供了一个计数信号量，如 6.6 节所述。信号量的构造函数为
+\begin{OSCode}
+    Semaphore(int value);
+\end{OSCode}
+其中 \texttt{value} 指定信号量的初始值（允许负值）。如果获取线程被中断，\texttt{acquire()} 方法会抛出一个 \texttt{InterruptedException}。以下示例说明采用信号量来进行互斥：
+\begin{OSCode}[commandchars=~@?]
+    Semaphore sem = new Semaphore(1);
+    try {
+      sem.~textbf@acquire?();
+      /* critical section */
+    }
+    catch (InterruptedException ie) { }
+    finally {
+      sem.~textbf@release?();
+    }
+\end{OSCode}
+请注意，我们在 \texttt{finally} 子句中调用 \texttt{release()}，以确保信号量被释放。
+\par\endgroup

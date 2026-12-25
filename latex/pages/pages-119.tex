@@ -1,0 +1,47 @@
+\OSPage{119}
+\begingroup\emergencystretch=5em\relax
+\noindent 与子线程会并发执行并且互相独立。由于线程是独立的，所以线程之间通常很少有数据共享。如图4.2所示的多线程服务器使用的策略就是异步线程，也常用于设计响应式用户界面。
+
+同步线程发生在父线程创建一个或多个子线程，必须等待所有子线程终止才能继续执行时。这里，由父线程创建的线程并发执行工作，但是父线程在这个工作完成之前无法继续。一旦每个线程完成了其工作，就会终止，并与父线程连接。只有在所有子线程都连接之后，父线程才恢复执行。通常，同步线程涉及线程之间的大量数据的共享。例如，父线程可以组合由子线程计算的结果。下面的所有例子都使用同步线程。
+\OSSubsection{4.4.1}{Pthreads}
+\textbf{Pthreads} 是 POSIX 标准（IEEE 1003.1c），定义了一个用于线程创建和同步的 API。这是线程行为的规范（specification），而不是实现（implementation）。操作系统设计人员可以根据意愿采取任何形式的实现。许多操作系统都实现了这个线程规范，大多数为 UNIX 类型的系统，包括 Linux 和 macOS。虽然 Windows 本身并不支持 Pthreads，但是有些第三方为 Windows 提供了 Pthreads 的实现。
+
+如图4.11所示的 C 程序演示了基本的 Pthreads API，它构造一个多线程程序，用于通过一个独立线程来计算非负整数的累加和。对于 Pthreads 程序，独立线程是通过特定函数执行的。在图4.11中，这个特定函数是 \texttt{runner()} 函数。当程序开始时，单个控制线程从 \texttt{main()} 函数开始。在初始化之后，\texttt{main()} 函数创建了第二个线程，它从 \texttt{runner()} 函数开始控制。两个线程共享全局数据 \texttt{sum}。
+\begin{OSCode}[frame=single,fontsize=\fontsize{8bp}{9.5bp}\selectfont,commandchars=\\\{\}]
+#include <pthread.h>
+#include <stdio.h>
+
+#include <stdlib.h>
+
+int sum; /* this data is shared by the thread(s) */
+void *runner(void *param); /* threads call this function */
+
+int main(int argc, char *argv[])
+\{
+    pthread_t tid; /* the thread identifier */
+    pthread_attr_t attr; /* set of thread attributes */
+
+    /* set the default attributes of the thread */
+    \textbf{pthread_attr_init}(&attr);
+    /* create the thread */
+    \textbf{pthread_create}(&tid, &attr, runner, argv[1]);
+    /* wait for the thread to exit */
+    \textbf{pthread_join}(tid, NULL);
+
+    printf("sum = %d\textbackslash{}n", sum);
+\}
+
+/* The thread will execute in this function */
+void *runner(void *param)
+\{
+    int i, upper = atoi(param);
+    sum = 0;
+
+    for (i = 1; i <= upper; i++)
+        sum += i;
+
+    \textbf{pthread_exit}(0);
+\}
+\end{OSCode}
+\OSFigCaption{4.11}{使用 Pthreads API 的多线程 C 程序}
+\par\endgroup

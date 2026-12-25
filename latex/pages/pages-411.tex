@@ -1,0 +1,11 @@
+\OSPage{411}\begin{center}\begin{minipage}{.82\linewidth}\centering\input{pages/figures/p435-fig01}\OSFigCaption{14.12}{WAFL}\end{minipage}\end{center}
+\par\noindent\begin{minipage}[t]{.606\linewidth}\setlength{\parindent}{2em}
+可以同时存在许多快照，所以可以每小时或每天创建快照。具有这些快照访问权限的用户，对文件的访问就如同创建时一样。快照功能对于备份、测试、版本控制等也是有用的。WAFL 的快照功能非常高效，因为在修改块之前甚至没有要求采用数据块的写时复制副本。其他文件系统也提供快照功能，但是通常效率更低。WAFL 快照如图14.13所示。
+
+较新版本的 WAFL 实际上允许读写快照，称为\textbf{克隆}（clone）。通过采用与快照同样的技术，克隆也是高效的。在这种情况下，只读快照捕获文件系统的状态，而克隆指向只读快照。对克隆的任何写入都存储在新的块中，并且更新克隆指针以指向新的块。原来的快照未被修改，仍然会给出文件系统在克隆更新之前的视图。克隆也可以提升以便替代原来的文件系统，这涉及抛出所有的旧指针和任何相关的旧指针块。克隆可用于测试和升级，因为原来的版本没有改动，并且在测试完成和升级失败后可以删除克隆。
+
+WAFL 文件系统实现的另一特点是\textbf{复制}（replication），一组数据的重复和同步通过网络传输到另一个系统。首先，WAFL 文件系统的快照被复制到另一系统。当在源系统上执行另一快照时，只要通过发送新快照包含的所有块就可以相对容易地更新远程系统。这些块是在两个快照之间改变的那些块。远程系统将这些块添加到文件系统并更新指针，这样新的系统是在第二次快照时的源系统的复制。重复这个过程可将远程系统维护成第一个\end{minipage}\hfill\begin{minipage}[t]{.379\linewidth}\vspace{0pt}\input{pages/figures/p435-fig02}\OSFigCaption{14.13}{WAFL 快照}\end{minipage}
+\par\noindent 系统的几乎完整复制。这种复制用于灾难恢复。如果第一个系统被销毁，则远程系统仍有大部分数据可用。
+
+最后，我们应该注意到，ZFS 文件系统支持类似高效的快照、克隆和复制。
+\par\smallskip\noindent\colorbox{black!8}{\parbox{\dimexpr\linewidth-2\fboxsep}{\centering\bfseries APPLE 文件系统\par\raggedright\hspace*{2em}2017年，Apple 公司发布了一个新的文件系统，取代已有30年历史的 HFS+ 文件系统。HFS+ 已被扩展以添加许多新功能，但像往常一样，这个过程增加了复杂性以及代码量，并使添加更多功能变得更加困难。从零开始的设计使得程序员可以从当前的技术和方法出发，并提供所需的确切功能集。}}

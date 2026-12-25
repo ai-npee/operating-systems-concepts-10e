@@ -1,0 +1,5 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=8mm,y=8mm,every node/.style={font=\small,align=center}]
+\foreach\x in{0,3.72,8.21}{\draw[fill=gray!12](\x,0)rectangle(\x+3,2.1);\node at(\x+1.5,1.07){task\_struct结构\\进程信息\\$\vdots$};}
+\foreach\a/\b in{2.88/3.79,6.58/7.36,7.54/8.35}{\draw[-Stealth](\a,2.19)to[out=71,in=121](\b,2.19);\draw[-Stealth](\b,-.08)to[out=-114,in=-58](\a,-.08);}
+\node at(7.44,1.04){\ldots};\draw[-Stealth](5.22,-.78)--(5.22,-.08);\node at(5.22,-1.28){current\\（当前正在执行的进程）};
+\end{tikzpicture}}

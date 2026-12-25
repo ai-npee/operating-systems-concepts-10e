@@ -1,0 +1,6 @@
+\resizebox{.86\linewidth}{!}{\begin{tikzpicture}[x=.8cm,y=.75cm,align=center,font=\scriptsize,>=stealth]
+\foreach \l/\r/\label in {0/2.85/VMM源,7.38/10.23/VMM目标}{\filldraw[fill=black!25](\l,0) rectangle(\r,3.05);\node[rotate=90] at (\l+.23,1.52){\label};}
+\foreach \x/\y/\txt in {1.42/2.55/{0--运行源\\客户机},8.82/2.55/{2--创建目标\\客户机},1.42/.49/{7--终止源客户机},8.82/.49/{6--运行目标\\客户机}}{\node[draw,fill=white,inner sep=1pt,minimum width=1.45cm,minimum height=.44cm] at (\x,\y){\txt};}
+\foreach \y/\txt in {2.63/{1--建立},1.93/{3--发送R/O页面},1.50/{4--发送R/W页面},1.06/{5--发送脏页（重复）}}{\draw[->](2.85,\y)--(7.38,\y) node[midway,fill=white,inner sep=2.7pt]{\txt};}
+\draw[->](7.38,.49)--(2.85,.49) node[midway,fill=white]{目标客户机运行};
+\end{tikzpicture}}

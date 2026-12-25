@@ -1,0 +1,21 @@
+\begin{OSCode}[frame=single,framesep=3bp,fontsize=\fontsize{8bp}{9bp}\selectfont]
+#define MAX PROCESSES 255
+int number_of_processes = 0;
+/* the implementation of fork() calls this function */
+int allocate process() {
+int new_pid;
+  if (number_of_processes == MAX_PROCESSES)
+    return -1;
+  else {
+    /* allocate necessary process resources */
+    ++number_of_processes;
+    return new_pid;
+  }
+}
+/* the implementation of exit() calls this function */
+void release_process() {
+  /* release process resources */
+  --number_of_processes;
+}
+\end{OSCode}
+\OSFigCaption{6.20}{习题 6.22 中的分配和释放进程}

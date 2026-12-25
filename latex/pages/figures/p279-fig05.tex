@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=5.5mm,y=5.5mm,>=Stealth,font=\scriptsize]
+\node[draw,fill=gray!24,minimum width=5.8mm,minimum height=5.6mm](cpu)at(0,0){CPU};
+\draw[fill=gray!30] (2.37,-1.08) rectangle (4.03,2.02);
+\node[align=center]at(3.2,1.56){重定位\\寄存器};\node[draw,fill=white,inner sep=.5pt] at(3.2,.94){14000};
+\node[circle,draw,fill=white,inner sep=1pt](sum)at(3.2,0){$\Sigma$};\node[below]at(3.2,-1.08){MMU};
+\node[draw,minimum width=10.3mm,minimum height=24mm](mem)at(6.60,.18){内存};
+\draw[->](cpu.east)--node[pos=.40,above]{逻辑地址}node[pos=.40,below]{346}(sum.west);
+\draw[->](sum.east)--node[pos=.57,above]{物理地址}node[pos=.57,below]{14346}(mem.west|-sum);
+\end{tikzpicture}

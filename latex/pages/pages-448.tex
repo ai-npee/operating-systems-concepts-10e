@@ -1,0 +1,27 @@
+\OSPage{448}
+生成一个随机的46字节的预主密钥（premaster secret）$\mathrm{pms}$，并且将 $\mathrm{cpms}=E_{k_e}(\mathrm{pms})$ 发送到服务器。服务器恢复 $\mathrm{pms}=D_{k_d}(\mathrm{cpms})$。现在客户端和服务器都有 $n_c$、$n_s$ 和 $\mathrm{pms}$，可以算出共享的48字节的主控密钥（master secret）$\mathrm{ms}=H(n_c,n_s,\mathrm{pms})$。只有服务器和客户端可以计算 $\mathrm{ms}$，因为只有它们知道 $\mathrm{pms}$。此外，$\mathrm{ms}$ 对 $n_c$ 和 $n_s$ 的依赖可确保 $\mathrm{ms}$ 是新鲜的，也就是说，这个通信密钥并未在以前的通信中使用过。此时，客户端和服务器通过 $\mathrm{ms}$ 计算下列密钥：
+\begin{OSBullets}
+\item 对称加密密钥 $k_{cs}^{\mathrm{crypt}}$，用于加密客户端到服务器的消息。
+\item 对称加密密钥 $k_{sc}^{\mathrm{crypt}}$，用于加密服务器到客户端的消息。
+\item MAC 生成密钥 $k_{cs}^{\mathrm{mac}}$，用于生成客户端到服务器的消息的认证。
+\item MAC 生成密钥 $k_{sc}^{\mathrm{mac}}$，用于生成服务器到客户端的消息的认证。
+\end{OSBullets}
+为了向服务器发送消息 $m$，客户端发送
+\[c=E_{k_{cs}^{\mathrm{crypt}}}(\langle m,S_{k_{cs}^{\mathrm{mac}}}(m)\rangle)\]
+收到 $c$ 后，服务器恢复
+\[\langle m,a\rangle=D_{k_{cs}^{\mathrm{crypt}}}(c)\]
+当 $V_{k_{cs}^{\mathrm{mac}}}(m,a)=\mathrm{true}$ 时，接收 $m$。同样，为了向客户端发送消息 $m$，服务器发送
+\[c=E_{k_{sc}^{\mathrm{crypt}}}(\langle m,S_{k_{sc}^{\mathrm{mac}}}(m)\rangle)\]
+而客户端恢复
+\[\langle m,a\rangle=D_{k_{sc}^{\mathrm{crypt}}}(c)\]
+当 $V_{k_{sc}^{\mathrm{mac}}}(m,a)=\mathrm{true}$ 时，接收 $m$。
+
+这个协议允许服务器限制其消息接收者为生成 $\mathrm{pms}$ 的客户端，并且限制所接收到的消息的发送者为同样的客户端。同样，客户端可以限制其消息的接收者和所接收到的消息的发送者为知道 $k_d$ 的一方。这是证书 $\mathrm{cert}_s$ 的用途之一。特别地，域 attrs 包含客户端用于确定与其通信的服务器身份的信息，如域名。对于服务器也要知道客户端信息的应用领域，TSL 提供了一个选项，以便客户端将证书发送到服务器。
+
+除了用于 Internet 以外，SSL 还可用于各种各样的任务。例如，我们之前提到 IPSec 被广泛用作虚拟专用网络的基础。IPSec VPN 现在有了一个竞争对手——TLS VPN。IPSec 适合加密点到点的流量，如两个办公地点之间的流量。TLS VPN 更灵活，但是并不高效，因此可以用于远程工作人员与企业办公室之间。
+\OSSection{16.5}{用户认证}
+我们之前对认证的讨论涉及消息和会话。但是针对用户怎么办？如果系统无法认证用户，则认证用户消息毫无意义。因此，操作系统的一个主要安全问题是\textbf{用户认证}（user authentication）。保护系统取决于识别当前执行的程序和进程的能力，这又取决于识别每个系统用户的能力。用户通常会对自己进行标识。我们如何确定用户的身份是否真实？通常，用户认证基于以下三种方式中的一种或多种：用户的所有物（密钥或者卡等）、用户的知识（用户标识符和密码等）或用户的属性（指纹、视网膜模式或者签名等）。
+\OSSubsection{16.5.1}{密码}
+认证用户身份时最常用的方法是使用\textbf{密码}（password）。当用户使用用户 ID 或者账户名称标识自己时，就会被要求输入密码。如果用户提供的密码匹配系统存储的密码，那么系统认为访问该账户的是账户主人。
+
+如果缺乏更完整的保护方案，密码通常用于保护计算机系统的对象。可以将密码看作密

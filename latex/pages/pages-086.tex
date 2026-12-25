@@ -1,0 +1,23 @@
+\OSPage{86}
+\noindent\hspace*{3em}等待，发送者从不阻塞。
+
+\noindent 零容量情况称为无缓冲的消息系统，其他情况称为自动缓冲的消息系统。
+\OSSection{3.7}{IPC 系统示例}
+本节探讨四种不同的 IPC 系统。首先讨论共享内存的 POSIX API，接着讨论 Mach 操作系统的消息传递，然后讨论 Windows IPC，有趣的是，它采用共享内存机制以提供有些类型消息的传递。最后以管道结束，这是 UNIX 系统的最早 IPC 机制之一。
+\OSSubsection{3.7.1}{POSIX 共享内存}
+POSIX 系统具有多种 IPC 机制，包括共享内存和消息传递。这里讨论共享内存的 POSIX API。
+
+POSIX 共享内存的实现是内存映射文件，它将共享内存区域与文件相关联。首先，进程必须通过系统调用 \texttt{shm\_open()} 创建共享内存对象，如下所示：
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+fd=shm_open(name,O_CREAT | O_RDWR,0666);
+\end{Verbatim}
+\noindent 第一个参数指定共享内存对象的名称。当进程必须访问共享内存时，需要通过这个名称。随后参数指定当它不存在时，需要创建共享内存（\texttt{O\_CREAT}），对象需要打开以便读写（\texttt{O\_RDWR}）。最后一个参数设定共享内存对象的目录权限。\texttt{shm\_open()} 的成功调用返回用于共享内存对象的一个文件描述符。
+
+一旦创建了对象，函数 \texttt{ftruncate()} 可用于配置对象的大小（以字节为单位）。下面的调用将对象大小设置成4096字节。
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+ftruncate(fd,4096);
+\end{Verbatim}
+\noindent 最后，函数 \texttt{mmap()} 创建内存映射文件，以便包含共享内存对象。它还返回一个指向内存映射文件的指针，以便用于访问共享内存对象。
+
+图3.16和图3.17所示的程序采用生产者--消费者模型来实现共享内存。生产者创建一个共享内存对象，向共享内存中写入数据，消费者从共享内存中读出数据。
+\input{pages/figures/p110-fig16.tex}\OSFigCaption{3.16}{采用 POSIX 共享内存 API 的生产者进程}

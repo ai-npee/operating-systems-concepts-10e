@@ -1,0 +1,15 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=8mm,y=8mm,every node/.style={font=\small,align=center,inner sep=2pt},q/.style={draw,fill=gray!20,minimum height=.61cm},resource/.style={ellipse,draw,fill=gray!45,minimum height=.8cm},arr/.style={-Stealth,semithick}]
+\node[q,minimum width=2cm](ready)at(2.08,5.62){就绪队列};\node[resource](cpu)at(8.4,5.62){CPU};
+\draw[arr](-.13,5.84)--(ready.west|-0,5.84);\draw[arr](ready.east)--(cpu.west);\draw[arr](cpu.east|-0,5.8)--(9.8,5.8);
+% branch labels
+\node[q,minimum width=2.0cm](ioReq)at(7.65,4.23){输入/输出请求};\node[q,minimum width=2.0cm](slice)at(7.65,2.94){时间片过期};
+\node[q,minimum width=2.0cm](create)at(7.65,1.57){创建子进程};\node[q,minimum width=2.0cm](intr)at(7.65,.18){等待中断};
+\node[q,minimum width=2.0cm](iw)at(4.55,4.23){I/O 等待队列};\node[resource](io)at(1.43,4.23){I/O};
+\node[q](cw)at(4.78,1.57){子进程终止\\等待队列};\node[resource](term)at(1.6,1.57){终止};
+\node[q](sw)at(4.78,.18){中断等待\\队列};\node[resource](signal)at(1.6,.18){发生中断};
+\draw(cpu.east)--(9.52,5.62)--(9.52,.18);\foreach\t in{ioReq,slice,create,intr}{\draw[arr](9.52,0|-\t.east)--(\t.east);}
+\draw[arr](ioReq.west)--(iw.east);\draw[arr](iw.west)--(io.east);\draw[arr](create.west)--(cw.east);\draw(cw.west)--(term.east);
+\draw[arr](intr.west)--(sw.east);\draw(sw.west)--(signal.east);\draw(slice.west)--(0,2.94);
+\foreach\t in{io,term,signal}{\draw(\t.west)--(0,0|-\t.west);}
+\draw[arr](0,.18)--(0,5.46)--(ready.west|-0,5.46);
+\end{tikzpicture}}

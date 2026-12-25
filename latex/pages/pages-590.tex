@@ -1,0 +1,20 @@
+\OSPage{590}
+\noindent 些注册表损坏的情况。此外，注册中心内部使用双阶段提交事务算法，这可以防止在更新时损坏单个键或值。虽然这些机制保证了注册表的一小部分或单个键和值的完整性，但它们无法取代系统恢复工具——这些工具可以恢复软件安装引起的注册表配置损坏。
+\par\OSMark{4}{os.sss.21.3.5.11}{21.3.5.11　引导}\textbf{21.3.5.11　引导}\par
+当硬件上电，固件从 ROM 开始执行时，Windows PC 开始引导。老式机器使用 BIOS 固件，而更现代的系统使用 UEFI（Unified Extensible Firmware Interface，统一可扩展固件接口），UEFI 更快、更通用，并且能更充分地利用现代处理器的功能。此外，UEFI 包括一项称为\textbf{安全引导}的功能，该功能通过对所有固件和引导时组件的数字签名验证来提供完整性检查。这项数字签名检查可确保在引导时仅有 Microsoft 的引导组件和供应商的固件，从而防止加载任何早期的第三方代码。
+
+固件运行\textbf{开机自检}（Power-On Self-Test，POST）诊断，识别连到系统的设备，并将它们初始化为干净的开机状态，然后构建供 ACPI 使用的描述。接下来，固件找到系统引导设备，加载 Windows 引导管理器程序（UEFI 系统上的 \texttt{bootmgfw.efi}）并开始执行。
+
+对于一直处于冬眠状态的机器，接下来会加载 \texttt{winresume.efi} 程序。它从外存中恢复正在运行的系统，并且从系统冬眠前到达的点继续执行。对于已关闭的机器，\texttt{bootmgfw.efi} 执行系统的进一步初始化，然后加载 \texttt{winload.efi}。该程序加载 \texttt{hal.dll}、内核（\texttt{ntoskrnl.exe}）及其依赖项、引导所需的任何驱动程序以及系统配置单元。然后，\texttt{winload} 将执行转移到内核。
+
+在启用了虚拟安全模式（并且管理程序已打开）的 Windows 10 系统上，该过程略有不同。这里，\texttt{winload.efi} 将改为加载 \texttt{hvloader.exe} 或 \texttt{hvloader.dll}，以首先初始化管理程序。对于 Intel 系统，这是 \texttt{hvix64.exe}，而 AMD 系统使用 \texttt{hvax64.exe}。然后，管理程序设置 VTL 1（安全世界）和 VTL 0（正常世界）并返回 \texttt{winload.efi}，从而加载安全内核（\texttt{securekernel.exe}）及其依赖项。然后调用安全内核的入口点，初始化 VTL 1，接着返回 VTL 0 处的加载器，以便继续执行上述步骤。
+
+当内核初始化自己时，会创建数个进程。\textbf{空闲进程}（idle process）充当所有空闲线程的容器，因此可以轻松计算系统范围的 CPU 空闲时间。\textbf{系统进程}（system process）包含所有内部内核工作线程，以及由驱动程序创建的用于轮询、内务管理和其他后台工作的其他系统线程。内存压缩进程是 Windows 10 的新功能，该进程有一个由压缩存储管理器使用的压缩备用页面组成的工作集，存储管理器使用它来减轻系统压力并优化分页。最后，如果启用了 VSM，则\textbf{安全系统进程}（secure system process）表示已加载安全内核的事实。
+
+第一个用户态进程也是由内核创建的，称为\textbf{会话管理器子系统}（Session Manager Sub System，SMSS），类似于 UNIX 中的 \texttt{init}（初始化）进程。SMSS 执行系统的进一步初始化，包括建立分页文件和创建初始用户会话。每个会话代表一个登录用户，除了会话 0 以外。这些会话用于运行系统范围的后台进程，例如 \texttt{lsass} 和 \texttt{services}。每个会话都有自己的 SMSS 进程实例，在创建会话之后退出。对于这些会话，这种临时 SMSS 加载 Win32 环境子系统（\texttt{csrss.exe}）及其驱动程序（\texttt{win32k.sys}）。然后，在除 0 之外的每个会话中，SMSS 运行 \texttt{winlogon} 进程，该进程启动 \texttt{logonui}。此进程捕获用户凭据，以便 \texttt{lsass} 登录用户，然后启动 \texttt{userinit} 和 \texttt{explorer} 进程，以实现 Windows shell（开始菜单、桌面、托盘图标、通知中心等）。以下简单介绍引导中的一些事项：
+\begin{OSBullets}
+\item SMSS 完成系统初始化，然后为会话 0 启动一个 SMSS，为会话 1（登录会话）启动一个 SMSS。
+\item \texttt{wininit} 在会话 0 中运行，以初始化用户模式并启动 \texttt{lsass} 和 \texttt{services}。
+\item 安全子系统 \texttt{lsass} 实现诸如用户身份验证之类的功能。如果用户凭据是由 VSM 通过 Credential Guard 保护的，则 \texttt{lsaiso} 和 \texttt{bioiso} 也由 \texttt{lsass} 作为 VTL 1 Trustlets 来启动。
+\item \texttt{services} 包含服务控制管理器（SCM），它监督系统的所有后台活动，包括用户模式
+\end{OSBullets}

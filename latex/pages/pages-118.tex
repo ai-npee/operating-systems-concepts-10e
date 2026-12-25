@@ -1,0 +1,26 @@
+\OSPage{118}
+\begingroup\emergencystretch=5em\relax
+\noindent 用户线程，并且相应内核线程能在多处理器系统上并发执行。而且，当一个线程执行阻塞系统调用时，内核可以调度另一个线程来执行。
+
+多对多模型的一种变体是依然多路复用多个用户级线程到同样数量或更少数量的内核线程，但也允许绑定某个用户线程到一个内核线程。这个变体有时被称为\textbf{两级模型}（tow-level model）（见图4.10）。
+
+\noindent\begin{minipage}{.48\linewidth}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p142-fig01.tex}}
+\OSFigCaption{4.9}{多对多模型}\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p142-fig02.tex}}
+\OSFigCaption{4.10}{两级模型}\end{minipage}\par\medskip
+尽管多对多模型似乎是所讨论模型中最灵活的，但实际上很难实现。此外，随着大多数系统具有越来越多的处理核，限制内核线程的数量变得不那么重要了。因此，大多数操作系统现在都使用一对一模型。不过正如4.5节所述，一些现代并发库让开发人员识别任务，然后使用多对多模型映射到线程。
+\OSSection{4.4}{线程库}
+\textbf{线程库}（thread library）为程序员提供创建和管理线程的 API。实现线程库主要有两种方法。第一种方法是在用户空间中提供一个没有内核支持的库。这种库的所有代码和数据结构都位于用户空间中。这意味着，调用库内的一个函数只进行了用户空间内的一个本地函数的调用，而不是系统调用。
+
+第二种方法是实现由操作系统直接支持的内核级库。对于这种情况，库内的代码和数据结构位于内核空间中。在 API 中调用库中的函数通常会导致对内核的系统调用。
+
+目前使用的三种主要线程库是：POSIX Pthreads、Windows 和 Java。Pthreads 作为 POSIX 标准的扩展，可以提供用户级或内核级的库。Windows 线程库是用于 Windows 操作系统的内核级线程库。Java 线程 API 允许线程在 Java 程序中直接创建和管理。然而，由于大多数 JVM 实例运行在宿主操作系统之上，Java 线程 API 通常采用宿主系统的线程库来实现。这意味着在 Windows 系统上，Java 线程通常采用 Windows API 来实现，而在 UNIX、Linux 和 macOS 系统中采用 Pthreads 来实现。
+
+对于 POSIX 和 Windows 线程，全局声明（即在函数之外声明）的任何数据，可为同一进程的所有线程共享。因为 Java 没有对应的全局数据的概念，所以线程对共享数据的访问必须加以明确安排。
+
+在本节的其余部分中，我们将通过这三种线程库介绍简单的线程创建。为了举例说明，我们设计了一个多线程程序来执行非负整数的求和，这里采用了著名的求和函数：
+{\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}\[\mathrm{sum}=\sum_{i=1}^{N} i\]}
+\noindent 例如，如果 $N$ 为5，这个函数表示对从0到5的整数进行求和，结果为15。这三个程序根据从命令上输入的总和的上界来运行。因此，如果用户输入8，那么输出的将是从0到8的整数值的总和。
+
+在继续线程创建的例子之前，我们先介绍多线程创建的两个常用策略：\textbf{异步线程}和\textbf{同步线程}。对于异步线程，一旦父线程创建了一个子线程后，父线程就恢复自身的执行，这样父线程
+\par\endgroup

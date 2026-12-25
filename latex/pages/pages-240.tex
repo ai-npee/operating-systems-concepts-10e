@@ -1,0 +1,39 @@
+\OSPage{240}
+\noindent 的死锁避免算法适用这种系统，但是它的效率不如资源分配图方案。这一算法通常称为\textbf{银行家算法}（banker's algorithm）。之所以如此命名是因为这一算法可用于银行系统，以确保银行不会以无法再满足所有客户需要的方式来分配现金。
+
+当一个新的线程进入系统时，它应声明可能需要的每种类型资源实例的最大数量，这一数量不能超过系统资源的总和。当用户申请一组资源时，系统应确定这些资源的分配是否仍会使系统处于安全状态。如果会，就可分配资源；否则，线程应等待，直到某个其他线程释放足够多的资源为止。
+
+为了实现银行家算法，需要有多个数据结构。这些数据结构对资源分配系统的状态进行了记录。我们需要以下数据结构，这里 $n$ 为系统线程的数量，$m$ 为资源类型的种类：
+\begin{OSBullets}
+\item \textsf{Available}。长度为 $m$ 的向量，表示每种资源的可用实例数量。如果 $\mathrm{Available}[j]=k$，那么资源类型 $R_j$ 有 $k$ 个可用实例。
+\item \textsf{Max}。$n\times m$ 矩阵，定义每个线程的最大需求。如果 $\mathrm{Max}[i][j]=k$，那么线程 $T_i$ 最多可申请资源类型 $R_j$ 的 $k$ 个实例。
+\item \textsf{Allocation}。$n\times m$ 矩阵，定义每个线程现在分配的每种资源类型的实例数量。如果\\$\mathrm{Allocation}[i][j]=k$，那么线程 $T_i$ 现在已分配了资源类型 $R_j$ 的 $k$ 个实例。
+\item \textsf{Need}。$n\times m$ 矩阵，表示每个线程还需要的剩余资源。如果 $\mathrm{Need}[i][j]=k$，那么线程 $T_i$ 还可能申请 $k$ 个资源类型 $R_j$ 的实例。注意 $\mathrm{Need}[i][j]=\mathrm{Max}[i][j]-\mathrm{Allocation}[i][j]$。
+\end{OSBullets}
+\noindent 这些数据结构的值随时间而变化。
+
+为了简化银行家算法的描述，我们采用一些符号。设 $X$ 和 $Y$ 为长度为 $n$ 的向量。我们说：$X\le Y$ 当且仅当对所有 $i=1,\,2,\,\cdots,\,n$，$X[i]\le Y[i]$。例如，如果 $X=(1,\,7,\,3,\,2)$ 而 $Y=(0,\,3,\,2,\,1)$，那么 $Y\le X$。此外，如果 $Y\le X$ 且 $Y\ne X$，那么 $Y<X$。
+
+可以将矩阵 Allocation 和 Need 的每行作为向量，并分别用 $\mathrm{Allocation}_i$ 和 $\mathrm{Need}_i$ 来表示。向量 $\mathrm{Allocation}_i$ 表示分配给线程 $T_i$ 的资源，向量 $\mathrm{Need}_i$ 表示线程为完成任务可能仍然需要申请的额外资源。
+
+{\heiti\bfseries 8.6.3.1\quad 安全算法}\par
+现在我们介绍能够判断系统是否处于安全状态的算法。该算法描述如下：
+\begin{enumerate}[label=\arabic*.,leftmargin=3.25em,nosep]
+\item 令 Work 和 Finish 分别为长度 $m$ 和 $n$ 的向量。对于 $i=0,\,1,\,\cdots,\,n-1$，初始化 $\mathrm{Work}=\mathrm{Available}$ 和 $\mathrm{Finish}[i]=\mathrm{false}$。
+\item 查找这样的 $i$ 使其满足\\
+a. $\mathrm{Finish}[i]\mathrel{==}\mathrm{false}$\\
+b. $\mathrm{Need}_i\le\mathrm{Work}$\\
+如果没有这样的 $i$ 存在，那么就转到第4步。
+\item $\mathrm{Work}=\mathrm{Work}+\mathrm{Allocation}_i$\\
+$\mathrm{Finish}[i]=\mathrm{true}$\\返回到第2步。
+\item 如果对所有 $i$，$\mathrm{Finish}[i]\mathrel{==}\mathrm{true}$，那么系统处于安全状态。
+\end{enumerate}
+这个算法可能需要 $m\times n^2$ 数量级的操作，以确定系统状态是否安全。
+
+{\heiti\bfseries 8.6.3.2\quad 资源请求算法}\par
+现在，我们描述判断是否安全允许请求的算法。设 $\mathrm{Request}_i$ 为线程 $T_i$ 的请求向量。如果 $\mathrm{Request}[i][j]\mathrel{==}k$，那么线程 $T_i$ 需要资源类型 $R_j$ 的实例数量为 $k$。当线程 $T_i$ 作出这一资源请求时，就采取如下动作：
+\begin{enumerate}[label=\arabic*.,leftmargin=3.25em,nosep]
+\item 如果 $\mathrm{Request}_i\le\mathrm{Need}_i$，转到第2步。否则，生成出错条件，因为线程 $T_i$ 已超过了其最大需求。
+\item 如果 $\mathrm{Request}_i\le\mathrm{Available}$，转到第3步。否则，$T_i$ 应等待，因为没有资源可用。
+\item 假定系统可以分配给线程 $T_i$ 请求的资源，并按如下方式修改状态：
+\end{enumerate}

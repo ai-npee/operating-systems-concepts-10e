@@ -1,0 +1,58 @@
+\OSPage{200}
+\begingroup\emergencystretch=5em\relax
+\OSSection{6.12}{参考文献}
+{\small\parindent=0pt
+［Bahra（2013）］S. A. Bahra, “Nonblocking Algorithms and Scalable Multicore Programming”, \textit{ACM queue}, Volume 11, Number5 (2013).\par
+［Brinch-Hansen（1973）］P. Brinch-Hansen, \textit{Operating System Principles}, PrenticeHall (1973).\par
+［Dijkstra（1965）］E. W. Dijkstra, “Cooperating Sequential Processes”, Technical report, Technological University, Eindhoven, the Netherlands (1965).\par
+［HerlihyandShavit（2012）］M. Herlihy and N. Shavit, \textit{The Art of Multiprocessor Programming}, Revised First Edition, Morgan Kaufmann Publishers Inc. (2012).\par
+［Hoare（1974）］C. A. R. Hoare, “Monitors: An Operating System Structuring Concept”, \textit{Communications of the ACM}, Volume 17, Number 10 (1974), pages 549–557.\par
+［Mckenney（2010）］P. E. McKenney, “Memory Barriers: a Hardware View for Software Hackers” (2010).\par}
+\OSSection{6.13}{练习}
+\OSExercise{6.1}{6.2节提到频繁禁用中断会影响系统时钟。解释为什么会发生这种情况以及如何最大限度地减少这种影响。}
+\OSExercise{6.2}{忙等待（busy waiting）这个词是什么意思？操作系统还有哪些其他类型的等待？可以完全避免忙等待吗？请解释你的答案。}
+\OSExercise{6.3}{解释一下为什么自旋锁不适用于单处理器系统却经常用于多处理器系统。}
+\OSExercise{6.4}{证明：如果信号量操作 \texttt{wait()} 和 \texttt{signal()} 不是原子执行，那么可能违反互斥。}
+\OSExercise{6.5}{说明如何使用二进制信号量实现 $n$ 个进程之间的互斥。}
+\OSExercise{6.6}{竞争条件在许多计算机系统中都是可能的。考虑一个银行系统，该系统通过两个函数维护账户余额：\texttt{deposit(amount)} 和 \texttt{withdraw(amount)}。这两个函数传递了要从银行账户余额中存入或提取的金额。假设夫妻共用一个银行账户。并发地，丈夫调用 \texttt{withdraw()} 函数，妻子调用 \texttt{deposit()}。描述竞争条件是如何可能发生的，以及可以采取什么措施来防止竞争条件的发生。}
+\noindent\begin{minipage}[t]{.61\linewidth}
+\OSSection{6.14}{习题}
+\OSExercise{6.7}{图6.15的伪代码说明了基于数组的堆栈的基本操作 \texttt{push()} 和 \texttt{pop()}。假设该算法可用于并发环境，请回答以下问题：}
+\begin{enumerate}[label=\alph*.,nosep,leftmargin=3.5em]\item 什么数据具有竞争条件？\item 如何解决竞争条件？\end{enumerate}
+\OSExercise{6.8}{竞争条件在许多计算机系统中都是可能的。考虑一个在线拍卖系统，其中必须保持每个项目的当前最高出价。希望对项目出价的人调用函数 \texttt{bid(amount)}，该函数将被出价的金额与当前的最高出价进行比较。如果金额超过当前最高出价，则最高出价将设置为新金额。如下图所示：}
+\begin{OSCode}[fontsize=\fontsize{7.7bp}{9.1bp}\selectfont]
+void bid(double amount){
+    if(amount>highestBid)
+        highestBid=amount;
+}
+\end{OSCode}
+\noindent\hspace*{2em}描述在这种情况下竞争条件可能如何出现，以及
+\end{minipage}\hfill\begin{minipage}[t]{.37\linewidth}\vspace{0pt}
+\begin{OSCode}[frame=single,framesep=3bp,fontsize=\fontsize{7.3bp}{8.2bp}\selectfont]
+push(item) {
+    if (top < SIZE) {
+        stack[top] = item;
+        top++;
+    }
+    else
+        ERROR
+}
+
+pop() {
+    if (! is empty()) {
+        top--;
+        return stack[top];
+    }
+    else
+        ERROR
+}
+
+is_empty() {
+    if (top == 0)
+        return true;
+    else
+        return false;
+}
+\end{OSCode}
+\OSFigCaption{6.15}{习题6.7中基于数组的堆栈}\end{minipage}
+\par\endgroup

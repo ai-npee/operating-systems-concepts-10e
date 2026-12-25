@@ -1,0 +1,28 @@
+\begin{OSCode}[frame=single,framesep=3bp,fontsize=\fontsize{8.3bp}{9.4bp}\selectfont,commandchars=~@?]
+/* threadNumber is the thread that wishes to do some work */
+public void doWork(int threadNumber)
+{
+  lock.lock();
+  try {
+    /**
+     * If it's not my turn, then wait
+     * until I'm signaled.
+     */
+    if (threadNumber != turn)
+      condVars[threadNumber].~textbf@await?();
+    /**
+     * Do some work for awhile ...
+     */
+    /**
+     * Now signal to the next thread.
+     */
+    turn = (turn + 1) % 5;
+    condVars[turn].~textbf@signal?();
+  }
+  catch (InterruptedException ie) { }
+  finally {
+    lock.unlock();
+  }
+}
+\end{OSCode}
+\OSFigCaption{7.13}{采用 Java 条件变量的示例}

@@ -1,0 +1,11 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
+obj/.style={ellipse,draw,fill=black!20,minimum width=1.35cm,minimum height=.95cm,align=center},
+act/.style={draw,rounded corners=2.8mm,minimum width=1.55cm,minimum height=.49cm,font=\small\bfseries}]
+\foreach \name/\y/\s in {s/7.65/源程序,o/5.08/目标文件,e/2.54/{可执行\\文件},p/.10/{内存中\\的程序}}{\node[obj](\name)at(2.05,\y){\s};}
+\foreach \name/\y/\s in {c/6.36/编译器,l/3.83/链接器,r/1.33/加载器}{\node[act](\name)at(2.05,\y){\s};}
+\foreach \a/\b in {s/c,c/o,o/l,l/e,e/r,r/p}\draw[->](\a)--(\b);
+\node[obj](oth)at(.05,4.62){其他\\目标文件};\draw[dashed,->](oth)--(l);
+\node[obj](lib)at(.05,.91){动态\\链接库};\draw[dashed,->](lib)--(p);
+\foreach \y/\s in {7.65/{main.c},6.36/{gcc -c main.c},5.08/{main.o},3.83/{gcc -o main main.o -lm},2.54/{main},1.33/{./main}}{\node[font=\scriptsize\ttfamily]at(5.05,\y){\s};}
+\foreach \y in {6.06,3.51}{\draw[->](5.05,\y)--(5.05,\y-.43);\node[anchor=west,font=\scriptsize]at(5.2,\y-.23){生成};}
+\end{tikzpicture}}

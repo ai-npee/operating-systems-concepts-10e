@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\node[draw,align=center,text width=2.6cm] (f) at (2.5,2.05){ForkJoinTask $\langle$V$\rangle$\\\textit{$\langle$abstract$\rangle$}};
+\foreach \n/\x/\h/\m in {l/0/{RecursiveTask $\langle$V$\rangle$}/{V compute( )},r/5/{RecursiveAction}/{void compute( )}}{
+\draw (\x-1.38,-.62) rectangle (\x+1.38,.83);\draw(\x-1.38,-.08)--(\x+1.38,-.08);
+\node[align=center] at (\x,.37){\h\\\textit{$\langle$abstract$\rangle$}};\node at (\x,-.35){\m};
+\draw (\x,.83)--(\x,1.10)--(2.5,1.10);}
+\draw[->] (2.5,1.10)--(f.south);
+\end{tikzpicture}

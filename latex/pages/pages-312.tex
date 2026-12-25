@@ -1,0 +1,26 @@
+\OSPage{312}
+\OSExercise{10.11}{你设计了一种自认为可能是最佳的新的页面替换算法。在一些扭曲的测试用例中，会出现 Belady 异常。新算法是否最优？解释你的答案。}
+\OSExercise{10.12}{分段类似于分页，但使用可变大小的“页面”。定义两种段替换算法，一种基于 FIFO 页面替换方案，另一种基于 LRU 页面替换方案。请记住，由于段的大小不同，选择用于替换的段可能太小而无法为所需的段留下足够的连续位置。考虑段不能重定位的系统的策略和可以重定位的系统的策略。}
+\OSExercise{10.13}{考虑一个请求调页的计算机系统，其中多道程序的程度目前固定为4。最近对该系统进行了测量，以确定 CPU 和分页磁盘的利用率。下面显示了三个替代结果。对于每种情况，发生了什么？是否可以增加多道程序的程度以提高 CPU 利用率？分页有帮助吗？}
+\begin{enumerate}[nosep,leftmargin=4.5em,label=\alph*.]\item CPU 利用率13\%，磁盘利用率97\%。
+\item CPU 利用率87\%，磁盘利用率3\%。
+\item CPU 利用率13\%，磁盘利用率3\%。\end{enumerate}
+\OSExercise{10.14}{我们有一个使用基址和限制地址寄存器的机器的操作系统，但是已经修改了机器以提供页表。可以设置页表来模拟基址和限制地址寄存器吗？怎么才可能，或者为什么不可能？}
+\OSSection{10.15}{习题}
+\OSExercise{10.15}{假设程序刚刚引用了虚拟内存的一个地址。描述可能发生以下每个情况的情景。（如果不可能发生，请解释为什么。）}
+\begin{itemize}[nosep,leftmargin=4em]\item TLB 未命中，没有缺页错误。
+\item TLB 未命中，有缺页错误。
+\item TLB 命中，没有缺页错误。
+\item TLB 命中，有缺页错误。\end{itemize}
+\OSExercise{10.16}{简化的线程状态为就绪（ready）、运行（running）或阻塞（blocked），分别表示线程已准备好并等待调度、正在处理器上运行或被阻塞（例如，等待 I/O）。}
+\noindent\begin{minipage}[t]{.54\linewidth}\vspace{0pt}\leftskip=3em\noindent 假设线程处于运行状态，请回答以下问题，并解释你的答案：
+\begin{enumerate}[nosep,leftmargin=2em,label=\alph*.]\item 如果线程引起缺页错误，它是否会改变状态？如果是，会改变为什么状态？
+\item 如果在页表解析时没有命中 TLB，线程是否会改变状态？如果是，会改变为什么状态？\end{enumerate}
+\end{minipage}\hfill\begin{minipage}[t]{.45\linewidth}\vspace{0pt}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p336-fig00.tex}}\end{minipage}\par
+\noindent\begin{minipage}[t]{.74\linewidth}\vspace{0pt}\begin{enumerate}[nosep,leftmargin=4.5em,label=\alph*.,start=3]\item 如果地址引用被页表解析时，线程是否会改变状态？如果是，会改变为什么状态？\end{enumerate}
+\OSExercise{10.17}{考虑采用纯请求调页的系统。}
+\begin{enumerate}[nosep,leftmargin=4.5em,label=\alph*.]\item 当进程首次开始执行时，如何描述其缺页错误率？
+\item 一旦进程的工作集被加载到内存中，如何描述其缺页错误率？
+\item 假设进程改变了局部性，而且新的工作集太大而不能存储在可用的空闲内存中。提供一些选项，以供系统设计者处理这种情况。\end{enumerate}
+\OSExercise{10.18}{以下是具有12位虚拟和物理地址以及256字节页面的系统页表。空闲页帧按9、F、D的顺序分配。页帧的破折号表}
+\end{minipage}\hfill\begin{minipage}[t]{.24\linewidth}\vspace{0pt}\centering\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cc}页面&页帧\\\hline 0&0x4\\1&0xB\\2&0xA\\3&--\\4&--\\5&0x2\\6&--\\7&0x0\\8&0xC\\9&0x1\end{tabular*}\end{minipage}

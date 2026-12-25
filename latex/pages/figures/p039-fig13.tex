@@ -1,0 +1,10 @@
+\resizebox{.78\linewidth}{!}{\begin{tikzpicture}[font=\small,x=1cm,y=.9cm,>=stealth,box/.style={draw,fill=white,minimum height=.55cm,minimum width=2.62cm}]
+\draw(0,2.05)rectangle(9.65,3.75);\draw[fill=black!22](0,-.22)rectangle(9.65,1.74);\draw[semithick](-.16,1.9)--(9.87,1.9);
+\node[anchor=west] at(.2,3.31){用户进程};\node[anchor=west] at(.20,1.32){内核};
+\node[box](a)at(1.54,2.73){用户进程执行};\node[box](b)at(4.83,2.73){调用系统调用};\node[box](c)at(8.1,2.73){从系统调用返回};
+\node[box](d)at(6.45,.24){执行系统调用};
+\draw[->,thick](a.east)--(b.west);
+\draw[->,thick](b.south)--node[below=4pt,fill=black!22,align=center,inner sep=1pt]{陷阱\\模式位=0}(d.north west);
+\draw[->,thick](d.north east)--node[fill=black!22,align=center,inner sep=1pt]{返回\\模式位=1}(c.south);
+\node[anchor=west,align=center]at(9.8,2.93){用户模式\\（模式位=1）};\node[anchor=west,align=center]at(9.8,.65){内核模式\\（模式位=0）};
+\end{tikzpicture}}

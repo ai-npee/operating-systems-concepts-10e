@@ -1,0 +1,27 @@
+\OSPage{428}{\fontsize{9.7bp}{12.6bp}\selectfont\begin{OSBullets}
+\item 包含文件系统的卷可以挂载到计算机的文件系统空间中。
+\item 根据操作系统的不同，文件系统空间或是一体的（挂载的文件系统集成到目录结构中）或是不同的（每个挂载的文件系统都有自己的名称）。
+\item 必须至少有一个文件系统可引导，系统才能启动，也就是说，必须包含一个操作系统。引导加载程序首先运行。它是一个简单的程序，能够在文件系统中找到内核，然后加载并执行内核。系统可以包含多个可引导分区，管理员可选择在引导时运行哪个分区。
+\item 大多数系统是多用户的，因此必须提供文件共享与保护方法。通常，文件和目录包含元数据，例如所有者、用户和组访问权限。
+\item 大容量存储分区用于原始块 I/O 或文件系统。每个文件系统都驻留在一个卷中，该卷可以由一个分区或多个分区组成，这些分区通过卷管理器协同工作。
+\item 为了简化多种文件系统的实现，操作系统可以使用分层方法，通过虚拟文件系统接口无缝访问可能不同的文件系统。
+\item 远程文件系统可以使用诸如 \texttt{ftp} 或万维网中的 Web 服务器和客户端程序来实现，或者通过客户端-服务器模型提供更多功能。挂载请求和用户 ID 必须经过身份验证，以防止未经批准的访问。
+\item 客户端-服务器设备本身并不共享信息，但是可以使用分布式信息系统（例如 DNS）支持这种共享，并提供统一的用户名称空间、密码管理和系统识别。例如，Microsoft CIFS 使用活动目录，采用 Kerberos 网络身份验证协议的一个版本，为联网的计算机提供全套命名和身份验证服务。
+\item 一旦文件共享成为可能，就必须选择并实施一致性语义模型来协调对同一文件的多个并发访问。语义模型包括 UNIX、会话和不可变共享文件语义。
+\item NFS 是远程文件系统的一个例子，它为客户端提供对目录、文件甚至整个文件系统的无缝访问。功能齐全的远程文件系统包括具有远程操作和路径名转换的通信协议。
+\end{OSBullets}
+\OSSection{15.10}{推荐读物}
+有关 BSD UNIX 系统的内部结构可参见［McKusick et al.（2015）］。有关 Linux 文件系统的详细信息可以在［Love（2010）］中找到。
+
+［Callaghan（2000）］讨论了网络文件系统。NFS v4 标准可参见 \nolinkurl{http://www.ietf.org/rfc/rfc3530.txt}。［Ousterhout（1991）］讨论了分布式状态在网络文件系统中的作用。有关 NFS 和 UNIX 文件系统的讨论，可参见［Mauro and McDougall（2007）］。
+
+有关 Kerberos 网络身份认证协议的探讨，可参见 \nolinkurl{https://web.mit.edu/kerberos/}。
+\OSSection{15.11}{参考文献}
+{\fontsize{9bp}{12bp}\selectfont\raggedright
+\noindent [Callaghan (2000)]\quad B. Callaghan, \textit{NFS Illustrated}, Addison--Wesley (2000).\par
+\noindent [Love (2010)]\quad R. Love, \textit{Linux Kernel Development}, Third Edition, Developer's Library (2010).\par
+\noindent [Mauro and McDougall (2007)]\quad J. Mauro and R. McDougall, \textit{Solaris Internals: Core Kernel Architecture}, Prentice Hall (2007).\par
+\noindent [McKusick et al. (2015)]\quad M. K. McKusick, G. V. Neville--Neil, and R. N. M. Watson, \textit{The Design and Implementation of the FreeBSD UNIX Operating System--Second Edition}, Pearson (2015).\par
+\noindent [Ousterhout (1991)]\quad J. Ousterhout. “The Role of Distributed State”. \textit{In CMU Computer Science: a 25th Anniversary Commemorative}, R. F. Rashid, Ed., Addison--Wesley (1991).\par}
+\OSSection{15.12}{练习}
+\OSExercise{15.1}{解释 VFS 层如何使得操作系统可轻松支持多种类型的文件系统。}\par}

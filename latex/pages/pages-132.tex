@@ -1,0 +1,45 @@
+\OSPage{132}
+\begingroup\emergencystretch=5em\relax
+\begin{enumerate}[leftmargin=3.3em,start=4,nosep]
+\item 规定一个特定线程以接收进程的所有信号。
+\end{enumerate}
+信号传递的方法取决于产生信号的类型。例如，同步信号需要传递到产生这一信号的线程，而不是进程的其他线程。不过，对于异步信号，情况就不是那么明显了。有的异步信号——例如终止进程的信号（\texttt{<control><C>}）——应该传递到所有线程。
+
+传递信号的标准 UNIX 函数为
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+kill(pid_t pid, int signal)
+\end{OSCode}
+\noindent 这个函数指定将一个特定信号（\texttt{signal}）传递到一个进程（\texttt{pid}）。UNIX 的大多数多线程版本允许线程指定接收哪些信号和拒绝哪些信号。因此，在有些情况下，一个异步信号只能传递给那些不拒绝它的线程。不过，因为信号需要处理一次，所以信号通常传递给第一个不拒绝它的线程。POSIX Pthreads 提供了以下函数，允许将信号传递到指定线程（\texttt{tid}）：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+pthread_kill(pthread_t tid, int signal)
+\end{OSCode}
+虽然 Windows 并不显式地提供信号支持，但是它们允许通过\textbf{异步过程调用}（Asynchronous Procedure Call，APC）来模拟。APC 功能允许用户线程指定一个函数，当用户线程收到特定事件通知时，该函数能被调用。正如其名称所示，APC 与 UNIX 的异步信号大致相当。不过，UNIX 需要面对如何处理多线程环境下的信号这一问题，而 APC 较为简单，因为 APC 传给特定线程而非进程。
+\OSSubsection{4.6.3}{线程撤销}
+线程撤销（thread cancellation）是在线程完成之前终止线程。例如，如果多个线程同时搜索数据库，并且一个线程已得到了结果，那么其他线程可能被撤销。另一种可能发生的情况是：用户按下网页浏览器上的按钮，停止进一步加载网页。通常，加载网页可能需要多个线程，每个图像都是在一个单独线程中被加载的。当用户按下浏览器的停止按钮时，所有加载网页的线程都被撤销。
+
+需要撤销的线程通常被称为\textbf{目标线程}（target thread）。目标线程的撤销可以有两种情况：
+\begin{enumerate}[leftmargin=3.3em,nosep]
+\item \textbf{异步撤销}（asynchronous cancellation）。一个线程立即终止目标线程。
+\item \textbf{延迟撤销}（deferred cancellation）。目标线程不断检查它是否应终止，这允许目标线程有机会有序终止自已。
+\end{enumerate}
+在某些情况下（如资源已分配给已撤销的线程，或者需要撤销的线程正在更新与其他线程一起共享的数据等），撤销会有困难。对于异步撤销，这尤其麻烦。通常，操作系统收回撤销线程的系统资源，但是并不收回所有资源。因此，异步撤销线程可能不会释放必要的系统资源。
+
+相反，对于延迟撤销，一个线程指示要撤销一个目标线程，但是只有在目标线程检查到一个标志以确定它是否应该撤销时，撤销才会发生。线程可以在能够安全撤销的点执行这个检查。
+
+对于 Pthreads，通过函数 \texttt{pthread\_cancel()} 可以发起线程撤销。目标线程的标识符作为参数传给这个函数。下面的代码演示了线程的创建与撤销。
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{9.8bp}\selectfont,commandchars=~@?]
+pthread_t tid;
+
+/*create the thread */
+pthread_create(&tid, 0, worker, NULL);
+
+  ...
+
+/*cancel the thread */
+~textbf@pthread_cancel?(tid);
+
+/*wait for the thread to terminate */
+pthread_join(tid,NULL);
+\end{OSCode}
+然而，调用 \texttt{pthread\_cancel()} 只指示一个撤销目标线程的请求，实际撤销取决于如何
+\par\endgroup

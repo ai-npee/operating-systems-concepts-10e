@@ -1,0 +1,15 @@
+\OSPage{94}
+\input{pages/figures/p118-fig24.tex}\OSFigCaption{3.24}{续图3.23（续）}
+\medskip
+\input{pages/figures/p118-fig25.tex}\OSFigCaption{3.25}{采用 Windows 匿名管道的子进程}
+\medskip
+
+\OSMark{4}{os.sss.3.7.4.2}{3.7.4.2　命名管道}\textbf{3.7.4.2　命名管道}
+
+普通管道提供了一个简单机制，允许一对进程通信。然而，只有当进程相互通信时，普通管道才存在。对于 UNIX 和 Windows 系统，一旦进程已经完成通信并且终止了，那么普通管道就不存在了。
+
+命名管道提供了一个更强大的通信工具。通信可以是双向的，并且父子关系不是必需的。当建立了一个命名管道后，多个进程都可用它通信。事实上，在一个典型的场景中，一个命名管道可有多个写入者。此外，当通信进程完成后，命名管道继续存在。虽然 UNIX 和 Windows 系统都支持命名管道，但是实现细节却大不相同。下面我们来探讨这些系统的命名管道。
+
+对于 UNIX，命名管道为 FIFO。一旦创建，它们表现为文件系统的典型文件。通过系统调用 \texttt{mkfifo()}，可以创建 FIFO；通过系统调用 \texttt{open()}、\texttt{read()}、\texttt{write()} 和 \texttt{close()}，可以操作 FIFO。FIFO 会一直存在，直到它被显式地从文件系统中删除。虽然 FIFO 允许双向通信，但它只允许半双工传输。如果数据要在两个方向上传输，那么通常使用两个 FIFO。此外，通信进程应位于同一台机器上。如果需要不同系统之间的通信，那么应使用套接字（见3.8.1节）。
+
+与 UNIX 系统相比，Windows 系统的命名管道通信机制更加强大。允许全双工通信，并且通信进程可以位于同一机器或不同机器上。此外，UNIX 的 FIFO 只支持字节流的数据，而 Windows 系统支持字节流或消息流的数据。通过函数 \texttt{CreateNamedPipe()} 可以创建命名管道，客户可以通过函数 \texttt{ConnectNamedPipe()} 连接到命名管道。通过函数 \texttt{ReadFile()} 和 \texttt{WriteFile()} 可以进行命名管道的通信。

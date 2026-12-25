@@ -1,0 +1,10 @@
+\begin{tikzpicture}[font=\small,th/.style={line width=.85pt}]
+\draw[fill=gray!12] (0,0) rectangle (6,4);
+\draw (0,2)--(6,2);
+\node[above]at(3,3.58){\textbf{用户线程}};
+\node[below]at(3,.4){\textbf{内核线程}};
+\node[right]at(6,3){用户空间};\node[right]at(6,1){内核空间};
+\def\wave#1#2{\draw[th] (#1,#2) sin ++(-.105,-.12) cos ++(.105,-.12) sin ++(.105,-.12) cos ++(-.105,-.12) sin ++(-.105,-.12) cos ++(.105,-.12) sin ++(.105,-.12) cos ++(-.105,-.12);}
+\foreach \x in {1,2.3,3.6,4.9}{\wave{\x}{3.48}}
+\foreach \x in {1.5,3,4.5}{\wave{\x}{1.66}}
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=8mm,y=7mm,font=\scriptsize]
+\node[draw,fill=gray!45,minimum width=48mm,minimum height=5.7mm](root)at(3,4.5){256KB};\node[above]at(3,4.95){物理连续的页面};
+\foreach\x/\id/\t in{1.48/al/L,4.62/ar/R}{\node[draw,align=center,minimum width=23mm,minimum height=7.1mm](\id)at(\x,3){128 KB\\$A_\t$};}
+\foreach\x/\id/\t in{.72/bl/L,2.31/br/R}{\node[draw,fill=gray!45,align=center,minimum width=11.5mm,minimum height=8mm](\id)at(\x,1.45){64 KB\\$B_\t$};}
+\foreach\x/\id/\t in{.36/cl/L,1.14/cr/R}{\node[draw,align=center,inner sep=.6pt](\id)at(\x,.02){32 KB\\$C_\t$};}
+\foreach\a/\b/\c in{root/al/ar,al/bl/br,bl/cl/cr}{\draw([xshift=-1.6mm]\a.south)--++(0,-.31)-|(\b.north);\draw([xshift=1.6mm]\a.south)--++(0,-.31)-|(\c.north);}
+\end{tikzpicture}

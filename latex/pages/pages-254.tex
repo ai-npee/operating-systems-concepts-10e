@@ -1,0 +1,29 @@
+\OSPage{254}
+\noindent 置在进程的上下文中（如2.5节所述），以便有资格在可用的 CPU 上执行。当进程执行时，它访问内存的指令和数据。最终，该进程终止，其内存被回收以供其他进程使用。
+
+大多数系统允许用户进程放在物理内存中的任意位置。因此，虽然计算机的地址空间从00000开始，但用户进程的开始地址不必也是00000。以后你会看到如何将进程存放在物理内存中。
+
+\noindent\begin{minipage}[t]{.595\linewidth}\vspace{0pt}
+在大多数情况下，用户程序在执行前需要经过几个步骤，其中有的是可选的（见图9.3）。在这些步骤中，地址可能会有不同表示形式。源程序中的地址通常是用符号表示（如变量 \texttt{count}）。编译器通常将这些符号地址\textbf{绑定}（bind）到可重定位的地址（如“从本模块开始的第14字节”）。链接程序或加载程序（见2.5节）再将这些可重定位的地址绑定到绝对地址（如74014）。每次绑定都是从一个地址空间到另一个地址空间的映射。
+
+通常，将指令和数据绑定到存储器地址可在整个过程中的任何一步进行：
+\begin{OSBullets}
+\item \textbf{编译时}（compile time）。如果在编译时就已知道进程将在内存中的驻留地址，那么就可以生成\textbf{绝对代码}（absolute code）。例如，如果事先就知道用户进程驻留在内存地址 $R$ 处，那么生成的编译代码就可以从该位置开始并向后延伸。如果将来开始地址发生变化，那么就有必要重新编译代码。
+\item \textbf{加载时}（load time）。如果在编译时并不知道进程将驻留在何处，那么编译器就应生成\textbf{可重定位代码}（relocatable code）。对于这种情况，最
+\end{OSBullets}
+\end{minipage}\hfill\begin{minipage}[t]{.39\linewidth}\vspace{0pt}\centering
+\resizebox{\linewidth}{!}{\input{pages/figures/p278-fig03.tex}}
+\OSFigCaption{9.3}{用户程序的多步处理}
+\end{minipage}\par
+\begin{itemize}[leftmargin=3em,nosep]
+\item[] 后绑定会延迟到加载时才进行。如果开始地址发生变化，那么只需重新加载用户代码来合并更改的值。
+\item \textbf{执行时}（runtime time）。如果进程在执行时可以从一个内存段移到另一个内存段，那么绑定应延迟到执行时才进行。正如9.1.3节所述，采用这种方案需要特定硬件才行。大多数的通用计算机操作系统采用这种方法。
+\end{itemize}
+本章主要讨论如何在计算机系统中有效实现这些绑定，以及适当的硬件支持。
+
+\OSSubsection{9.1.3}{逻辑地址空间与物理地址空间}
+CPU 生成的地址通常称为\textbf{逻辑地址}（logical address），而内存单元看到的地址——即加载到\textbf{内存地址寄存器}（memory-address register）的地址——通常称为\textbf{物理地址}（physical address）。
+
+编译时和加载时的地址绑定方法生成相同的逻辑地址和物理地址。然而，执行时的地址绑定方案生成不同的逻辑地址和物理地址。在这种情况下，我们通常称逻辑地址为\textbf{虚拟地址}（virtual address）。本书对逻辑地址和虚拟地址不加以区分。由程序所生成的所有逻辑地址的集合称为\textbf{逻辑地址空间}（logical address space），这些逻辑地址对应的所有物理地址的集合称为\textbf{物理地址空间}（physical address space）。因此，对于执行时地址绑定方案，逻辑地址空间与物理地址空间是不同的。
+
+从虚拟地址到物理地址的运行时映射是由\textbf{内存管理单元}（Memory Management Unit，MMU）的硬件设备来完成的，如图9.4所示。正如我们在9.2节和9.3节将要讨论的，有许多可选方法来完成这种映射。在此，我们用一个简单的 MMU 方案来实现这种映射，这是%

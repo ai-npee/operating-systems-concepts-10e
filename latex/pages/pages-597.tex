@@ -1,0 +1,29 @@
+\OSPage{597}
+\noindent COM 对象提供了一个明确定义的接口来操纵对象的数据。例如，COM 是 Microsoft \textbf{对象链接和嵌入}（Object Linking and Embedding，OLE）的基础，可用于将电子表格插入 Microsoft Word 文档。许多 Windows 服务提供 COM 接口。此外，称为 \textbf{DCOM}（Distributed Component Object Model）的分布式扩展可以用于通过网络利用 RPC，以便提供一种透明方式来开发分布式应用程序。
+\OSSubsection{21.6.3}{重定向器与服务器}
+Windows 应用程序可以使用 Windows I/O API，就像本地一样访问远程计算机的文件，只要远程计算机运行 CIFS 服务器（如由 Windows 提供的）。\textbf{重定向器}（redirector）是客户端对象，用于将 I/O 请求转发到远程系统，然后再由服务器处理请求。由于性能和安全方面的考虑，重定向器与服务器运行于内核模式。
+
+更详细地说，远程文件的访问如下：
+\begin{enumerate}[leftmargin=3em,topsep=0pt,itemsep=0pt,parsep=0pt]
+\item 应用程序调用 I/O 管理器以请求打开一个文件，该文件名采用标准 UNC 格式。
+\item I/O 管理器如 21.3.3.5 节所述，构建 I/O 请求包。
+\item I/O 管理器确定这个访问是针对远程文件的，并调用一个称为\textbf{多重通用命名约定提供者}（Multiple Universal naming convention Provider，MUP）的驱动程序。
+\item MUP 异步将 I/O 请求包发送到所有注册重定向器。
+\item 能够满足请求的重定向器响应 MUP。为了避免将来用同样的问题来询问所有重定向器，MUP 采用缓存来记住哪个重定向器可以处理这个文件。
+\item 重定向器将网络请求发送到远程系统。
+\item 远程系统网络驱动程序接收请求，并将其传到服务器驱动程序。
+\item 服务器驱动程序将这个请求转交到适当的本地文件系统驱动程序。
+\item 调用适当的设备驱动程序来访问数据。
+\item 结果返回服务器驱动程序，以将数据发回请求重定向器。然后，重定向器通过 I/O 管理器将数据返回调用应用程序。
+\end{enumerate}
+对于使用 Win32 网络 API 而非 UNC 服务的应用程序也有类似步骤，不过，所用模块是\textit{多提供者路由}（multi-provider router）而非 MUP。
+
+为了提高可移植性，重定向器与服务器采用 TDI API 进行网络传输。请求本身的表示采用更为高层的协议，默认为 21.6.2 节所述的 SMB 协议。重定向器列表由注册表的系统配置单元维护。
+\par\OSMark{4}{os.sss.21.6.3.1}{21.6.3.1　分布式文件系统}\textbf{21.6.3.1　分布式文件系统}\par
+UNC 并不总是方便使用，因为多个文件服务器可以用于提供同样的内容，而 UNC 明确包括服务器名称。Windows 支持\textbf{分布式文件系统}（Distributed File System，DFS）协议，允许网络管理员采用单一分布式的名称空间来提供多个服务器的文件。
+\par\OSMark{4}{os.sss.21.6.3.2}{21.6.3.2　目录重定向与客户端缓存}\textbf{21.6.3.2　目录重定向与客户端缓存}\par
+为了改善频繁切换计算机的用户体验，Windows 允许管理员为用户建立\textbf{漫游配置文件}（roaming profile），以便在服务器上保存用户的偏好和其他设置。此时，\textbf{目录重定向}（folder redirection）可用于将用户文档和其他文件自动存储到服务器上。
+
+这种方式效果很好，直到其中一台计算机不再连到网络，比如用户携带笔记本电脑上了飞机。为了让用户离线访问重定向文件，Windows 采用\textbf{客户端缓存}（Client-Side Caching，CSC）。当计算机在线时，CSC 也用于在本地机器上保存服务器文件的副本，以提供更好的性能。当文件改变时，它们被送回服务器。如果计算机断开连接，则文件仍然可用，而服务器的更新会推迟到下次联机时进行。
+\OSSubsection{21.6.4}{域}
+许多网络环境都有自然的用户组，如学校计算机实验室的学生，或某个企业部门的雇员。

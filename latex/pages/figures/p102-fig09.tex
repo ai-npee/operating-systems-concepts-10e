@@ -1,0 +1,7 @@
+\resizebox{.88\linewidth}{!}{\begin{tikzpicture}[x=8.4mm,y=8mm,every node/.style={font=\small,inner sep=2pt},act/.style={ellipse,draw,fill=gray!35,minimum height=.63cm},arr/.style={-Stealth,semithick}]
+\node(a)at(.45,1){父进程};\node[act](f)at(3.20,1){\texttt{pid=fork()}};\node[act](e)at(6.82,.18){\texttt{exec()}};
+\node[act](x)at(9.64,.18){\texttt{exit()}};\node[act](w)at(9.64,1.82){\texttt{wait()}};\node(p)at(13.10,1.82){父进程继续};
+\draw[arr](a)--(f);\draw[arr](f.north east)to[out=25,in=180]node[above]{父进程（\texttt{pid>0}）}(w.west);
+\draw[arr](f.south east)to[out=-30,in=180]node[pos=.16,below=5.5pt,font=\footnotesize]{子进程（\texttt{pid>0}）}(e.west);
+\draw[arr](e)--(x);\draw[arr](x)--(w);\draw[arr](w)--(p);
+\end{tikzpicture}}

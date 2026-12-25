@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,semithick,font=\small]
+\node[draw,fill=gray!35,minimum width=1cm,minimum height=.62cm] (a) at (3.5,1.02){任务};
+\node[draw,fill=gray!35,minimum width=1cm,minimum height=.62cm] (b) at (3.5,-1.02){任务};
+\draw[->] (0,0)--node[above]{主线程}(1.6,0);
+\draw[dashed,->] (1.6,0)--node[above,sloped]{fork}(a.west);
+\draw[dashed,->] (1.6,0)--node[below,sloped]{fork}(b.west);
+\draw[dashed,->] (a.east)--node[above,sloped]{join}(5.3,.08);
+\draw[dashed,->] (b.east)--node[below,sloped]{join}(5.3,-.08);
+\draw[->] (5.3,0)--node[above]{主线程}(6.9,0);
+\end{tikzpicture}

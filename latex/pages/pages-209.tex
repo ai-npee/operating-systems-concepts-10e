@@ -1,0 +1,19 @@
+\OSPage{209}
+\begingroup\emergencystretch=5em\relax\fontsize{9.65bp}{12.25bp}\selectfont
+读写锁在以下情况下最为有用：
+\begin{OSBullets}\item 在应用程序中，容易识别哪些进程只读共享数据和哪些进程只写共享数据。\end{OSBullets}
+\noindent\begin{minipage}[t]{.55\linewidth}
+\begin{OSBullets}\item 读者进程数比作者进程数多的应用程序。这是因为读写锁的建立开销通常大于信号量或互斥锁的开销，但是这一开销可以通过允许多个读者的并发程度的增加来加以弥补。\end{OSBullets}
+\OSSubsection{7.1.3}{哲学家就餐问题}
+\hspace*{2em}假设有 5 位哲学家，他们的生活方式是交替地进行思考和就餐。这些哲学家共用一张圆桌，每位都有一把椅子。在桌子中央有一碗米饭，在桌子上放着 5 根筷子（见图 7.5）。当一位哲学家思考时，他与其他哲学家不交流。时而，他会感到饥饿，并试图拿起与他相近的两根筷子（筷子在他和他的邻居之间）。一位哲学家一次只能拿起一根筷子。显然，他不能从其他哲学家手里拿走筷子。当一个饥饿的哲学家同时拥有两根筷子时，他就能开始就餐。在吃完后，他会放下两根筷子，并开始思考。
+\end{minipage}\hfill\begin{minipage}[t]{.43\linewidth}\input{pages/figures/p233-fig01}\end{minipage}\par
+\textbf{哲学家就餐问题}（dining-philosophers problem）是一个经典的同步问题，它是大量并发控制问题的一个典型案例。这个代表型的案例满足在多个进程之间分配多个资源，而且不会出现死锁和饥饿。
+\par\OSMark{4}{os.sss.7.1.3.1}{7.1.3.1　采用信号量的解决方案}\textbf{7.1.3.1\quad 采用信号量的解决方案}
+\par 一种简单的解决方法是每根筷子都用一个信号量来表示。一位哲学家通过执行 \texttt{wait()} 操作试图获取相应的筷子，他会通过执行 \texttt{signal()} 操作释放相应的筷子。因此，共享数据为
+\begin{center}\ttfamily semaphore chopstick[5];\end{center}
+其中，\texttt{chopstick} 的所有元素都初始化为 1。哲学家 $i$ 的结构如图 7.6 所示。
+\par\noindent\begin{minipage}[t]{.49\linewidth}\input{pages/figures/p233-fig02}\end{minipage}\hfill\begin{minipage}[t]{.49\linewidth}\input{pages/figures/p233-fig03}\end{minipage}\par
+虽然这一解决方案保证两位相邻的哲学家不能同时就餐，但是可能导致死锁，因此还是应被否定的。假若 5 位哲学家同时饥饿并拿起左边的筷子，所有筷子的信号量现在均为 0。当每个哲学家试图拿右边的筷子时，他的请求会被永远推迟。
+\par 死锁问题有多种可能的补救措施：
+\begin{OSBullets}\item 允许最多 4 位哲学家同时坐在桌子旁。\item 只有一位哲学家的两根筷子都可用时，他才能拿起它们（他必须在临界区内拿起两根筷子）。\end{OSBullets}
+\par\endgroup

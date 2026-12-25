@@ -1,0 +1,16 @@
+\OSPage{6}
+\noindent 索引，来跳转到\textbf{中断处理程序}。中断处理程序保存在操作过程中将要改变的任何状态，确定中断原因，执行必要处理，执行状态恢复，并且执行返回中断指令，以便 CPU 回到中断前的执行状态。我们说，设备控制器通过中断请求线发送信号而引起（raise）中断，CPU 捕获（catch）中断，并且分派（dispatch）到中断处理程序，中断处理程序通过处理设备来清除（clear）中断。图1.4总结了中断驱动的 I/O 循环。
+
+前面描述的基本中断机制使 CPU 可以响应异步事件，例如设备控制器处于就绪状态以便处理。然而，对于现代操作系统，需要更为复杂的中断处理功能。
+\par\noindent\hspace*{2em}1. 在关键处理时，需要能够延迟中断处理。
+\par\noindent\hspace*{2em}2. 需要一种有效方式，以便分派中断到合适的中断处理程序。
+\par\noindent\hspace*{2em}3. 需要多级中断，以便操作系统能够区分高优先级或低优先级的中断，能够根据紧迫程度进行响应。
+
+对于现代计算机硬件，这三个功能可由 CPU 与\textbf{中断控制器硬件}（interrupt-controller hardware）来提供。
+
+大多数 CPU 有两条中断请求线。一条是\textbf{非屏蔽中断}（nonmaskable interrupt），保留用于诸如不可恢复的内存错误等事件。另一条中断线是\textbf{可屏蔽中断}（maskable interrupt），在执行不得中断的关键指令序列之前，它可以由 CPU 关闭。设备控制器使用可屏蔽中断来请求服务。
+
+回想一下：向量中断机制的目的是减少单个中断处理程序搜索所有可能中断源以确定哪个中断需要服务的需求。但实际上，计算机设备（以及相应的中断处理程序）常常多于中断向量内的地址。解决这个问题的常见方法是采用\textbf{中断链}（interrupt chaining）技术，其中中断向量内的每个元素指向中断处理程序列表的表头。当有一个中断发生时，相应链表上的所有中断处理程序都将一一调用，直到发现可以处理请求的那个为止。这种结构是一个巨大的中断向量表的开销和分派到单个中断处理程序的低效之间的折中。
+
+图1.5说明了 Intel 处理器的中断向量设计。事件0～31为非屏蔽中断，用于表示各种错误条件的信号。事件32～255为可屏蔽中断，用于设备产生的中断等目的。
+\begin{center}\begin{minipage}[b]{.62\linewidth}\centering\input{pages/figures/p030-fig04.tex}\OSFigCaption{1.4}{中断驱动的 I/O 循环}\end{minipage}\hfill\begin{minipage}[b]{.36\linewidth}\centering\input{pages/figures/p030-fig05.tex}\OSFigCaption{1.5}{Intel 处理器事件向量表}\end{minipage}\end{center}

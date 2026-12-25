@@ -1,0 +1,7 @@
+\OSPage{437}\textit{［原书此处通过内存布局和示例说明如何利用越界写入；具体步骤、内存图和载荷代码未收录。］}
+
+\OSFigCaption{16.3}{缓冲区溢出的可能结果（操作示意省略）}
+
+{\raggedright 请注意，细心的程序员可以通过 \texttt{strncpy(\hspace{0pt})} 而非 \texttt{strcpy()}，利用 \texttt{strncpy(\hspace{0pt}buffer, \hspace{0pt}argv[1],\hspace{0pt} sizeof(\hspace{0pt}buffer)-\hspace{0pt}1)}，代替 \texttt{strcpy(b\hspace{0pt}uffer, a\hspace{0pt}rgv[1])}，按 \texttt{argv[1]} 的大小来执行边界检查。不幸的是，好的边界检查是例外而不是常态。\texttt{strcpy()} 属于已知的、易受攻击的一类函数，这类函数包括 \texttt{sprintf(\hspace{0pt})}、\texttt{gets()} 和其他与缓冲区大小无关的函数。但是，即使是对大小敏感的变量，在与有限长度整数的算术运算结合时也可能导致整数溢出，因此可能存在漏洞。\par}
+
+到此，维护缓冲区的简单疏忽所固有的危险应该显而易见。Brian Kernigham 和 Dennis Ritchie（在他们的 \textit{The C Programming Language} 一书中）将可能的结果称为“未定义的行为”。\textit{［原书随后列出的攻击资料和注入示例省略。］}

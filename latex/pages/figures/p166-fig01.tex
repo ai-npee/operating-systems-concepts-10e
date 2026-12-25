@@ -1,0 +1,7 @@
+\begin{tikzpicture}[>=Stealth,x=1cm,y=1cm,font=\small,cell/.style={draw,fill=gray!15,inner sep=4pt}]
+\node[cell](a)at(0,2.6){7, 12, 19, 3, 18, 4, 2, 6, 15, 8};\node[above]at(a.north){初始列表};
+\node[cell](b)at(-2.15,1.05){7, 12, 19, 3, 18};\node[cell](c)at(2.15,1.05){4, 2, 6, 15, 8};
+\draw[->](a.south west)--node[left]{排序线程$_0$}(b.north);\draw[->](a.south east)--node[right]{排序线程$_1$}(c.north);
+\node(d)at(0,.06){合并线程};\draw[->](b.south)--(d.west);\draw[->](c.south)--(d.east);
+\node[cell,fill=gray!50](e) at(0,-.43){2, 3, 4, 6, 7, 8, 12, 15, 18, 19};\node[below]at(e.south){排序列表};
+\end{tikzpicture}

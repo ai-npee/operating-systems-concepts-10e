@@ -1,0 +1,40 @@
+\OSPage{135}
+\begingroup\emergencystretch=5em\relax
+\noindent 理器，内核可能分配一个新的虚拟处理器，或抢占一个用户线程并在其虚拟处理器上运行回调处理程序。在非阻塞线程有资格运行后，应用程序在可用虚拟处理器上运行符合条件的线程。
+\OSSection{4.7}{操作系统示例}
+至此，我们讨论了有关线程的一些概念和问题。在结束本章时，我们探讨 Windows 和 Linux 系统是如何实现线程的。
+\OSSubsection{4.7.1}{Windows 线程}
+每个 Windows 应用程序按单独进程来运行，每个进程可以包括一个或多个线程。4.4.2节讨论创建线程的 Windows API。此外，Windows 使用4.3.2节所述的一对一映射，即每个用户级线程映射到一个相关的内核线程。
+
+线程一般包括如下组件：
+\begin{OSBullets}
+\item 用于唯一标识线程的线程 ID。
+\item 用于表示处理器状态的寄存器组。
+\item 程序计数器。
+\item 以供线程在用户模式下运行的用户堆栈和以供线程在内核模式下运行的内核堆栈。
+\item 用于各种运行时库和动态链接库（DLL）的私有存储区域。
+\end{OSBullets}
+\noindent 寄存器组、堆栈和私有存储区域，通常称为\textbf{线程上下文}（context）。
+
+线程的主要数据结构包括：
+\begin{OSBullets}
+\item ETHREAD——执行线程块。
+\item KTHREAD——内核线程块。
+\item TEB——线程环境块。
+\end{OSBullets}
+ETHREAD 主要包括：线程所属进程的指针、线程控制开始的程序地址及对应 KTHREAD 的指针等。
+
+KTHREAD 包括线程的调度和同步信息。另外，KTHREAD 也包括内核堆栈（以供线程在内核模式下运行）和 TEB 的指针。
+
+ETHREAD 和 KTHREAD 完全位于内核空间，这意味着只有内核可以访问它们。TEB 是用\par
+\noindent\begin{minipage}[t]{.49\linewidth}\setlength{\parindent}{2em}
+\noindent 户空间数据结构，以供线程在用户模式下运行时访问。TEB 除了包括许多其他域外，还包括线程标识符、用户模式堆栈以及用于线程本地存储的数组等。Windows 线程的结构如图4.21所示。
+\OSSubsection{4.7.2}{Linux 线程}
+正如第3章所述，Linux 通过系统调用 \texttt{fork()} 提供进程复制的传统功能。另外，Linux 还通过系统调用 \texttt{clone()} 提供创建线程的功能。然而，Linux 并不区分进程和线程。事实上，Linux 在讨论程序的控制流时，通常采用任务（task）一词，而非进程（process）或线程（thread）。
+
+在调用 \texttt{clone()} 时，需要传递一组标志，以便确定父任务与子任务如何共享。部分标志如图4.22所示。例如，如果将 \texttt{CLONE}
+\end{minipage}\hfill\begin{minipage}[t]{.49\linewidth}\centering\vspace{0pt}
+\resizebox{\linewidth}{!}{\input{pages/figures/p159-fig01.tex}}
+\OSFigCaption{4.21}{Windows 线程的数据结构}
+\end{minipage}
+\par\endgroup

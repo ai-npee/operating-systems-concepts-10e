@@ -1,0 +1,40 @@
+\OSPage{131}
+\begingroup\emergencystretch=5em\relax
+\noindent 行的商业和开源版本。有关如何使用 TBB 开发并行应用程序的更多详细信息，请阅读参考书目。
+\OSSection{4.6}{多线程问题}
+本节我们将讨论设计多线程程序的一些问题。
+\OSSubsection{4.6.1}{系统调用 \texorpdfstring{\texttt{fork()}}{fork()} 和 \texorpdfstring{\texttt{exec()}}{exec()}}
+在第3章，我们讨论了如何采用系统调用 \texttt{fork()} 来创建一个单独的、重复的进程。对于多线程程序，系统调用 \texttt{fork()} 和 \texttt{exec()} 的语义有所改变。
+
+如果程序内的某个线程调用 \texttt{fork()}，那么新进程是复制所有线程，还是新进程只有单个线程？有的 UNIX 系统有两种形式的 \texttt{fork()}，一种复制所有线程，另一种仅仅复制调用了系统调用 \texttt{fork()} 的线程。
+
+系统调用 \texttt{exec()} 的工作方式与第3章所述方式通常相同。也就是说，如果一个线程调用 \texttt{exec()} 系统调用，\texttt{exec()} 参数指定的程序将会取代整个进程，包括所有线程。
+
+这两种形式的 \texttt{fork()} 使用取决于应用程序。如果分叉之后立即调用 \texttt{exec()}，那么没有必要复制所有线程，因为 \texttt{exec()} 参数指定的程序将会替换整个进程。在这种情况下，仅仅复制调用线程比较合适。不过，如果新的进程在分叉后并不调用 \texttt{exec()}，新进程应该复制所有线程。
+\OSSubsection{4.6.2}{信号处理}
+UNIX \textbf{信号}（signal）用于通知进程某个特定事件已经发生。接收信号可以是同步的或是异步的，这取决于事件信号的来源和原因。所有信号，无论是同步的还是异步的，遵循相同模式：
+\begin{enumerate}[leftmargin=3.3em,nosep]
+\item 信号是由特定事件的发生而产生的。
+\item 信号被传递给某个进程。
+\item 信号一旦收到就应处理。
+\end{enumerate}
+同步信号的例子包括非法访问内存或被0所除。如果某个运行程序执行这类动作，那么就会产生信号。同步信号发送到由于执行操作导致这个信号的同一进程（这就是为什么被认为是同步的）。
+
+当一个信号是由运行程序以外的事件产生的，该进程就异步接收这一信号。这种信号的例子包括使用特殊键（例如 \texttt{<control><C>}）来终止进程，或者定时器到期等。通常，异步信号发送到另一进程。
+
+信号处理程序可以分为两种：
+\begin{enumerate}[leftmargin=3.3em,nosep]
+\item 默认的信号处理程序。
+\item 用户定义的信号处理程序。
+\end{enumerate}
+每个信号都有一个\textbf{默认信号处理程序}（default signal handler）。在处理信号时，它由内核来运行。这种默认动作可以通过\textbf{用户定义信号处理程序}（user-defined signal handler）来改写。信号可按不同方式处理。有的信号可以忽略，而其他的（如非法内存访问）可能要通过终止程序来处理。
+
+单线程程序的信号处理比较简单，信号总是传给进程的。不过，对于多线程程序，信号传递比较复杂，因为一个进程可能具有多个线程。那么信号应被传递到哪里呢？
+
+通常我们有如下选择：
+\begin{enumerate}[leftmargin=3.3em,nosep]
+\item 传递信号到信号所适用的线程。
+\item 传递信号到进程内的每个线程。
+\item 传递信号到进程内的某些线程。
+\end{enumerate}
+\par\endgroup

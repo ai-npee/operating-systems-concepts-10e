@@ -1,0 +1,24 @@
+\OSPage{313}
+\begingroup\leftskip=3em\noindent 示该页不在内存中。\par
+\noindent 将以下虚拟地址转换为其等效的十六进制物理地址。所有数字均以十六进制给出。在页面错误的情况下，必须使用空闲帧之一来更新页表并将逻辑地址解析为其相应的物理地址。\par\endgroup
+\begin{itemize}[nosep,leftmargin=4em]\item 0x2A1
+\item 0x4E6
+\item 0x94A
+\item 0x316\end{itemize}
+\OSExercise{10.19}{什么是写时复制功能？在什么情况下它的使用是有效的？实现这种功能需要什么硬件支持？}
+\OSExercise{10.20}{某台计算机为用户提供了 $2^{32}$ 字节的虚拟内存空间。它有 $2^{22}$ 字节的物理内存。虚拟内存通过请求调页来实现，每个页面为4096字节。假设用户进程生成了虚拟地址11123456。请解释如何建立对应的物理位置。请区分软件和硬件的操作。}
+\OSExercise{10.21}{假设我们有一个请求调页存储器。页表保存在寄存器中。如果有可用空帧或者置换的页面未被修改，则缺页错误的处理需要8ms，如果置换的页面已被修改，则需要20ms。内存访问时间为100ns。}
+\noindent\hspace*{3em}假设需要置换的页面在70\%的时间内会被修改。对于有效访问时间不超过200ns，最大可接受的缺页错误率是多少？
+\OSExercise{10.22}{假设某个系统的页表具有16位的虚拟和物理地址，每个页面为4096字节。当页面被引用时，其引用位会被设置为1。有一个线程会周期性地将引用位的所有值清零。页帧的破折号表示页面不在内存中。页面置换算法是局部 LRU，所有数值是按十进制提供的。}
+\noindent\begin{minipage}[t]{.62\linewidth}\vspace{0pt}
+\leftskip=3em\noindent a. 将以下虚拟地址（十六进制）转换为对应的物理地址。你可以提供十六进制或十进制的答案。你还要在页表中为适当的条目设置引用位。
+\begin{itemize}[nosep,leftmargin=1.1em]\item \texttt{0x621C}\item \texttt{0xF0A3}\item \texttt{0xBC1A}\item \texttt{0x5BAA}\item \texttt{0x0BA1}\end{itemize}
+\noindent b. 使用上述地址作为指导，提供导致缺页错误的逻辑地址（十六进制）的示例。\par\noindent c. LRU 页面置换算法在解决缺页错误时会从哪一组页面帧中选择？\par
+\leftskip=0pt\OSExercise{10.23}{当页面错误发生时，请求调页的进程必须阻塞，同时等待页面从磁盘进入物理内存。假设存在一个具有五个用户级线程的进程，并且用户线程到内核线程的映射是多对一的。如果一个用户线程在访问堆栈时发生了页面错误，属于同一进程的}\end{minipage}\hfill\begin{minipage}[t]{.36\linewidth}\vspace{0pt}\centering\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc}页面&页帧&引用位\\\hline 0&9&0\\1&--&0\\2&10&0\\3&15&0\\4&6&0\\5&13&0\\6&8&0\\7&12&0\\8&7&0\\9&--&0\\10&5&0\\11&4&0\\12&1&0\\13&0&0\\14&--&0\\15&2&0\end{tabular*}\end{minipage}\par
+\begingroup\leftskip=3em\noindent 其他用户线程是否也会受到页面错误的影响，也就是说它们是否还必须等待错误页面被带入内存？请加以解释。\par\endgroup
+\OSExercise{10.24}{对以下页面引用串，采用 FIFO、LRU 和最佳（OPT）替换算法：}
+\begin{itemize}[nosep,leftmargin=4em]\item \texttt{2, 6, 9, 2, 4, 2, 1, 7, 3, 0, 5, 2, 1, 2, 9, 5, 7, 3, 8, 5}
+\item \texttt{0, 6, 3, 0, 2, 6, 3, 5, 2, 4, 1, 3, 0, 6, 1, 4, 2, 3, 5, 7}
+\item \texttt{3, 1, 4, 2, 5, 4, 1, 3, 5, 2, 0, 1, 1, 0, 2, 3, 4, 5, 0, 1}
+\item \texttt{4, 2, 1, 7, 9, 8, 3, 5, 2, 6, 8, 1, 0, 7, 2, 4, 1, 3, 5, 8}
+\item \texttt{0, 1, 2, 3, 4, 4, 3, 2, 1, 0, 0, 1, 2, 3, 4, 4, 3, 2, 1, 0}\end{itemize}

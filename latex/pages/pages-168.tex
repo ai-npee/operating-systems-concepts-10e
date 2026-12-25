@@ -1,0 +1,34 @@
+\OSPage{168}
+\begingroup\emergencystretch=5em\relax
+\noindent ABOVE\_NORMAL\_PRIORITY\_CLASS 类，且相对优先级为 NORMAL，那么该线程的优先级数值为10。
+\begin{center}\small\setlength{\tabcolsep}{0pt}\begin{tabular*}{\linewidth}{|@{\extracolsep{\fill}}ccccccc@{}|}\hline
+&实时&高&高于正常&正常&低于正常&空闲优先级\\\hline
+时间紧迫&31&15&15&15&15&15\\
+最高&26&15&12&10&8&6\\
+高于正常&25&14&11&9&7&5\\
+正常&24&13&10&8&6&4\\
+低于正常&23&12&9&7&5&3\\
+最低&22&11&8&6&4&2\\
+空闲&16&1&1&1&1&1\\\hline\end{tabular*}
+\OSFigCaption{5.28}{Windows 线程优先级}\end{center}
+另外，每个线程在所属类型中有一个优先级基值。默认地，优先级基值为一个类型的优先级相对值 NORMAL。每个优先级类型的优先级基值为：
+\begin{OSBullets}
+\item REALTIME\_PRIORITY\_CLASS — 24
+\item HIGH\_PRIORITY\_CLASS — 13
+\item ABOVE\_NORMAL\_PRIORITY\_CLASS — 10
+\item NORMAL\_PRIORITY\_CLASS — 8
+\item BELOW\_NORMAL\_PRIORITY\_CLASS — 6
+\item IDLE\_PRIORITY\_CLASS — 4
+\end{OSBullets}
+\noindent 线程的优先级初值通常为线程所属进程的优先级基值，但是通过 Windows API 的函数 \texttt{SetThreadPriority()} 也可修改线程的优先级基值。
+
+当一个线程的时间配额用完时，该线程被中断。如果线程属于可变的优先级类型，那么它的优先级就被降低。不过，该优先级不能低于优先级基值。降低优先级可以限制计算密集型线程的 CPU 消耗。当一个可变优先级的线程从等待中释放时，调度程序会提升其优先级。提升数量取决于线程等待什么。例如，等待键盘 I/O 的线程将得到一个较大提升，而等待磁盘操作的线程将得到一个中等提升。
+
+采用这种策略，正在使用鼠标和窗口的线程往往得到很好的响应时间。这也使得 I/O 密集型线程保持 I/O 设备忙碌，同时允许计算密集型线程使用后台空闲的 CPU 周期。此外，用户正在交互使用的窗口会得到优先级提升，以便改善响应时间。多种操作系统（包括 UNIX）都采用这种策略。
+
+当用户运行一个交互程序时，系统需要提供特别好的表现。由于这个原因，对于 NORMAL\_PRIORITY\_CLASS 类的进程，Windows 有一个特殊调度规则。Windows 将这类进程分成两种：一种是\textbf{前台进程}（foreground process），即屏幕上已选的进程；另一种是\textbf{后台进程}（background process），即屏幕上未选的进程。当一个进程移到前台，Windows 增加它的时间额——通常是原来的三倍。这种增加使前台进程以三倍的时间来运行（在被抢占前）。
+
+Windows 7 引入了\textbf{用户模式调度}（User-Mode Scheduling，UMS），允许应用程序在内核外创建和管理线程。因此，一个应用程序在不涉及内核调度程序的情况下可以创建和调度多个线程。对于创建大量线程的应用程序，用户模式的线程调度比内核模式更加有效，因为不需要内核的干预。
+
+早期版本的 Windows 提供了一个称为\textbf{纤程}（fiber）的类似功能，允许多个用户模式线程（纤程）被映射到单个内核线程。然而，实际上使用纤程有一定限制。一个纤程不能调用 Windows API，因为所有纤程共享线程环境块（Thread Environment Block，TEB）。这会产生一个问题：当 Windows API 函数将状态信息放到一个纤程 TEB 上，另一个纤程会改写这个信息。UMS 对这个问题的解决方法是，为每个用户模式线程提供自己的上下文。
+\par\endgroup

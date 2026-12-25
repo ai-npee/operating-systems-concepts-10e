@@ -1,0 +1,15 @@
+\OSPage{166}
+\begingroup\emergencystretch=5em\relax
+\noindent 任务就会抢占 CPU 密集型任务。
+
+Linux 也可以根据5.6.6节所述的 POSIX 标准实现实时调度。采用 SCHED\_FIFO 或 SCHED\_RR 实时策略来调度的任何任务与普通（非实时的）任务相比，具有更高的优先级。Linux 采用两个单独的优先级范围，一个用于实时任务，另一个用于正常任务。实时任务分配的静态优先级为0～99，而正常（即非实时）任务分配的优先级为100～139。这两个值域合并成为一个全局的优先级方案，其中较低数值表明较高的优先级。正常任务根据友好值分配一个优先级，这里$-20$的友好值映射到优先级100，而$+19$的友好值映射到优先级139。图5.26显示了这个方案。
+\begin{center}\input{pages/figures/p190-fig01.tex}\OSFigCaption{5.26}{Linux 系统的优先级调度}\end{center}
+CFS 调度器还支持负载均衡，它使用一种复杂的技术来均衡处理核之间的负载，同时也支持 NUMA 并最大限度地减少线程迁移。CFS 将每个线程的负载定义为线程优先级及其平均 CPU 利用率的组合。因此，具有高优先级但主要受 I/O 限制且需要很少 CPU 利用率的线程通常具有低负载，类似于具有高 CPU 利用率的低优先级线程的负载。使用这个指标，队列的负载是队列中所有线程负载的总和，平衡只是确保所有队列具有大致相同的负载。
+
+然而，正如5.5.4节中强调的那样，要么必须使缓存内容无效，要么在 NUMA 系统上会导致更长的内存访问时间，迁移线程可能会导致内存访问损失。为了解决这个问题，Linux 确定了一个调度域的分层系统。\textbf{调度域}是一组可以相互平衡的 CPU 核。这个想法如图5.27所示。每个调度域中的核心根据它们共享系统资源的方式进行分组。例如，虽然图5.27中显示的每个核都可能有自己的1级（L1）缓存，但成对的内核共享一个2级（L2）缓存，因此被组织成单独的域0和域1。同样，这两个域可以共享一个3级（L3）缓存，因此被组织成一个处理器级域（也称为 \textbf{NUMA 节点}）。更进一步，在 NUMA 系统上，更大的系统级域将组合单独的处理器级 NUMA 节点。
+
+\noindent\begin{minipage}[t]{.565\linewidth}\parindent=2em\indent CFS 背后的一般策略是从层次结构的最低级别开始平衡域内的负载。以图5.27为例，最初一个线程只会在同一域上的核之间迁移（即在域$_0$或域$_1$内）。下一级别的负载平衡将发生在域$_0$和域$_1$之间。如果线程将被移离其本地内存更远，CFS 不愿意在单独的 NUMA 节点之间迁移线程，而且这种迁移只会在严重的负载不平衡情况下发生。作为一般规则，如果整个系统很忙，CFS 不会在每个 CPU 核的本地域之外进行负载平衡，以避免 NUMA 系统的内存延迟损失。\end{minipage}\hfill\begin{minipage}[t]{.42\linewidth}\vspace{0pt}\centering\input{pages/figures/p190-fig02.tex}\OSFigCaption{5.27}{采用 Linux CFS 调度程序的 NUMA 敏感负载平衡}\end{minipage}\par
+\smallskip\noindent\colorbox{gray!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\centering\bfseries CFS 性能\par\raggedright\parindent=2em\indent Linux 的 CFS 的调度程序采用高效算法，以便选择运行下个任务。每个可运行的任务放置在红黑树（而不是标准的队列数据结构）上——这是一种平衡的、二分搜索树，它的键是基于 \texttt{vruntime} 值的。这种树如下图所示。
+
+当一个任务变成可运行的时，它被添加到树上。当一个任务变成不可运行的时（例如，当阻塞等待 I/O 时），它被从树上删除。一般来说，得到较少处理时间的任务（\texttt{vruntime}\end{minipage}}
+\par\endgroup

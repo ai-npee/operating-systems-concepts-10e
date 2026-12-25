@@ -1,0 +1,28 @@
+\OSPage{318}
+\noindent 期间的页面置换。稍后，我们将描述这个项目的修改，以使用较少的物理内存，到时将需要页面置换策略。\par\noindent\textbf{测试文件}
+
+我们提供文件 \texttt{addresses.txt}，它包含整数值，以表示0～65 535（虚拟地址空间的大小）的逻辑地址。你的程序将打开该文件，读取每个逻辑地址，然后翻译为对应的物理地址，并且在物理地址处输出带符号字节的值。\par\noindent\textbf{如何开始}
+
+首先，编写一个简单的程序，从以下整数中提取页码和偏移量：
+\par\hspace*{2em}{\small 1,256,32 768,32 769,128,65 534,33 153}
+
+\noindent\begin{minipage}[t]{.50\linewidth}\vspace{0pt}\noindent 也许最简单的方法是采用位掩码和位移动的运算符。一旦可以从整数正确获得页码和偏移，就可以开始。
+
+我们建议你最初绕过 TLB 并仅使用页表。\end{minipage}\hfill\begin{minipage}[t]{.48\linewidth}\vspace{0pt}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p341-fig00.tex}}\end{minipage}\par
+\noindent 一旦页表正常工作，你就可以集成 TLB。记住，在没有 TLB 的情况下，地址转换可以工作，有了 TLB 只会更快。当准备好实现 TLB 时，请记住它只有16个条目，因此在更新完 TLB 后，你将需要采用置换策略。你可以采用 FIFO 或 LRU 策略来更新 TLB。\par\noindent\textbf{如何运行程序}
+
+你的程序应按如下运行：
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+./a.out addresses.txt
+\end{Verbatim}
+\noindent 你的程序将读入文件 \texttt{addresses.txt}，其中包含1000个逻辑地址，范围为0～65 535。你的程序将每个逻辑地址转换为物理地址，并确定存储在正确物理地址的带符号字节的内容。（回想一下在 C 语言中，\texttt{char} 数据类型占用了一个字节的存储空间，因此我们建议使用 \texttt{char} 值。）你的程序输出以下值：
+\begin{enumerate}[nosep,leftmargin=3em,label=\arabic*.]\item 要翻译的逻辑地址（从 \texttt{addresses.txt} 中读取的整数值）。\item 相应的物理地址（你的程序转换逻辑地址而得到的）。\item 存储在转换的物理地址上的带符号字节值。\end{enumerate}
+我们还提供 \texttt{correct.txt} 文件，它包含 \texttt{addresses.txt} 文件的正确输出值。你应该使用此文件来确定你的程序是否正确地将逻辑地址转换为物理地址。\par
+\hspace*{2em}\textbf{统计}
+
+完成后，你的程序应报告以下统计信息：
+\begin{enumerate}[nosep,leftmargin=3em,label=\arabic*.]\item 缺页错误率——导致缺页错误的地址引用的百分比。\item TLB 命中率——在 TLB 中解析的地址引用的百分比。\end{enumerate}
+\noindent 由于 \texttt{addresses.txt} 中的逻辑地址是随机生成的，并且没有反映任何内存访问的局部性，因此不能期望具有高 TLB 命中率。\par
+\hspace*{2em}\textbf{页面置换}
+
+到目前为止，该项目假设物理内存与虚拟地址空间大小相同。在实际中，物理内存通常比虚拟地址空间小得多。建议的修改是使用较小的物理地址空间。我们建议采用128个页帧而不是256个。这种更改需要修改程序以便跟踪空闲页帧，并且采用 FIFO 或 LRU（见10.4节）来实现页面置换策略。

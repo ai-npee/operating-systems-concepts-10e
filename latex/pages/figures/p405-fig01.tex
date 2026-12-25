@@ -1,0 +1,5 @@
+{\centering\begin{tikzpicture}[x=8.8mm,y=8mm,font=\scriptsize]
+\node[align=center,anchor=east]at(3.35,2.55){主文件\\目录};\foreach \i in {1,...,4}{\filldraw[fill=gray!30](2.4+\i,2.25)rectangle(3.4+\i,2.88);\node at(2.9+\i,2.56){user \i};}
+\node[align=center,anchor=east]at(-.08,1.02){用户文件\\目录};
+\foreach \x/\t in {0/cat,1/bo,2/a,3/test,4.2/a,5.2/data,6.4/a,7.4/test,8.6/x,9.6/data,10.6/a}{\draw(\x,.65)rectangle(\x+1,1.28);\node at(\x+.5,.96){\t};\draw[-{Stealth}](\x+.5,.65)--(\x+.5,.01);\draw(\x+.5,-.28)circle[radius=2.05mm];}
+\foreach \a/\b in {3.9/2,4.9/5.2,5.9/7.4,6.9/10.1}{\draw[-{Stealth}](\a,2.25)--(\b,1.31);}\end{tikzpicture}\par}

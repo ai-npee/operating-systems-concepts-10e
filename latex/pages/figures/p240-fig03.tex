@@ -1,0 +1,31 @@
+\begin{OSCode}[frame=single,framesep=2bp,fontsize=\fontsize{6.9bp}{8.3bp}\selectfont,commandchars=~@?]
+/* Producers call this method */
+public ~textbf@synchronized? void insert(E item) {
+  while (count == BUFFER_SIZE) {
+    try {
+      ~textbf@wait?();
+    }
+    catch (InterruptedException ie) { }
+  }
+  buffer[in] = item;
+  in = (in + 1) % BUFFER_SIZE;
+  count++;
+  ~textbf@notify?();
+}
+/* Consumers call this method */
+public ~textbf@synchronized? E remove() {
+  E item;
+  while (count == 0) {
+    try {
+      ~textbf@wait?();
+    }
+    catch (InterruptedException ie) { }
+  }
+  item = buffer[out];
+  out = (out + 1) % BUFFER_SIZE;
+  count--;
+  ~textbf@notify?();
+  return item;
+}
+\end{OSCode}
+\OSFigCaption{7.11}{\texttt{insert()} 方法和 \texttt{remove()} 方法使用 \texttt{wait()} 和 \texttt{notify()}}

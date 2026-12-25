@@ -1,0 +1,15 @@
+\centering\resizebox{!}{35mm}{\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,>=stealth]
+\begin{scope}\clip(0,0) ellipse (1.42cm and 2.03cm);
+\fill[black!39](-1.5,1.0) rectangle(1.5,2.1);
+\fill[black!37](-1.5,-2.1) rectangle(1.5,-1.4);
+\end{scope}\draw(0,0)ellipse(1.42cm and 2.03cm);
+\node at(0,1.68){共享数据};\node at(0,-1.70){初始化代码};
+\foreach \x in {-1,-.45,.65}{\draw[fill=black!12](\x,-.53)rectangle++(.36,1.05);}
+\node at(.37,0){$\cdots$};
+\draw(-1,-.71)to[out=-90,in=180](-.92,-.8)--(.94,-.8)to[out=0,in=-90](1,-.71);
+\node at(0,-1.00){操作};
+\draw (1.03,1.40)--(3.48,2.56);
+\foreach \x/\y in {1.47/1.61,1.93/1.83,2.40/2.05,2.87/2.27}{\draw[fill=black!25,rotate around={25:(\x,\y)}] (\x-.16,\y-.15)rectangle++(.32,.30);}
+\node at(1.67,2.35){进入队列};
+\foreach \y/\id/\n in {1.32/$x$/3,1.09/$y$/2}{\node at(-.86,\y){\id};\draw[->](-.73,\y)--(.17,\y);\foreach \i in {1,...,\n}{\draw[fill=white](-.69+.27*\i,\y-.065) rectangle++(.12,.12);}}
+\node[anchor=east,align=right] at(-1.30,1.15){与 $x$，$y$ 条件\\关联的队列};\end{tikzpicture}}\par\OSFigCaption{6.13}{采用条件变量的管程}

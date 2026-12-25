@@ -1,0 +1,36 @@
+\OSPage{189}
+\begingroup\emergencystretch=5em\relax
+\noindent 派第一个等待进程（\texttt{waiting[j]==true}）作为下次进入临界区的进程。因此，任何等待进入临界区的进程只需等待 $n-1$ 次。
+
+有关原子指令 \texttt{test\_and\_set()} 和 \texttt{compare\_and\_swap()} 的实现细节，可参见有关计算机体系结构方面的书籍。
+
+\medskip\noindent\colorbox{gray!15}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\bfseries
+\centerline{使 \texttt{compare\_and\_swap()} 为原子指令}
+在 Intel x86 架构上，汇编语言语句 \texttt{cmpxchg} 用于实现 \texttt{compare\_and\_swap()} 指令。为了强制执行原子执行，锁定前缀用于在更新目标操作数时锁定总线。该指令的一般形式如下：
+\centerline{\texttt{lock cmpxchg<destination operand>,<source operand>}}
+\end{minipage}}\par
+\OSSubsection{6.4.3}{原子变量}
+通常，指令 \texttt{compare\_and\_swap()} 不直接用于提供互斥，而是用作构建解决临界区问题的其他工具的基本构建块。一个这样的工具是\textbf{原子变量}，可提供对基本数据类型（如整数和布尔值）的原子操作。从6.1节我们知道，递增或递减整数值可能会产生竞争条件。原子变量可以用于确保在更新单个变量时可能存在数据竞争情况下的互斥，就像计数器递增时一样。
+
+大多数支持原子变量的系统都提供了特殊的原子数据类型，以及用于访问和操作原子变量的函数。这些函数通常使用 \texttt{compare\_and\_swap()} 来实现。例如，以下递增原子整数序列：
+\begin{OSCode}
+increment(&sequence);
+\end{OSCode}
+\noindent 其中 \texttt{increment()} 函数是使用 CAS 指令实现的：
+\begin{OSCode}
+void increment(atomic_int *v)
+{
+    int temp;
+
+    do {
+        temp = *v;
+    }
+    while (temp != compare and swap(v,temp,temp+1));
+}
+\end{OSCode}
+需要注意的是，尽管原子变量提供原子更新，但它们并不能完全解决所有情况下的竞争条件。例如，在6.1节所述的有界缓冲区问题中，我们可以使用原子整数进行计数。这将确保计数的更新是原子的。但是，生产者和消费者进程也有 \texttt{while} 循环，其条件取决于 \texttt{count} 的值。考虑这样一种情况，其中缓冲区当前是空的，而且两个消费者循环等待 \texttt{count>0}。如果生产者在缓冲区中输入了一项，两个消费者都可以退出 \texttt{while} 循环（因为 \texttt{count} 不再等于0）并继续消费，即使 \texttt{count} 的值仅设置为1。
+
+尽管原子变量的使用通常仅限于共享数据的单个更新（例如计数器和序列生成器），它们还是常用于操作系统以及并发应用程序。接下来将会探索更强大的工具来解决更普遍情况下的竞争条件。
+\OSSection{6.5}{互斥锁}
+临界区问题的基于硬件的解决方案（如6.4节所述的）不但复杂，而且还不能为程序员
+\par\endgroup

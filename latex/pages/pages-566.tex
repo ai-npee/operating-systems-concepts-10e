@@ -1,0 +1,12 @@
+\OSPage{566}
+Windows 像 Mach 操作系统一样采用客户端-服务器模型，通过开放软件基金会定义的远程过程调用（Remote Procedure Call，RPC）支持分布式处理。这些 RPC 利用称为高级本地过程调用（Advanced Local Procedure Call，ALPC）的执行组件，可在本地机器的不同进程之间实现高度可扩展的通信。SMB 协议之上的 TCP/IP 数据包和命名管道的组合，用于跨网络进程之间的通信。在 RPC 之上，Windows 实现了分布式公共对象模型（Distributed Common Object Model，DCOM）基础设施，以及 Windows 管理规范（Windows Management Instrumentation，WMI）和 Windows 远程管理（Windows Remote Management，WinRM）机制，这些都可用于通过新的服务和管理功能快速扩展系统。
+\OSSubsection{21.2.6}{可移植性}
+如果一个操作系统可以从一种 CPU 架构移到另一种，而且只需较少修改，则该操作系统是\textbf{可移植的}（portable）。Windows 被设计成可移植的。像 UNIX 操作系统一样，Windows 主要采用 C 和 C++ 编写。特定于架构的源代码相对较少，而且汇编代码也很少。将 Windows 移植到新的架构主要影响 Windows 内核，因为 Windows 的用户模式代码几乎独立于架构。为了移植 Windows，内核架构的特定代码必须移植；由于主要数据结构的变化（如页表格式），内核的其他部分有时需要进行条件编译。然后，必须为新的 CPU 指令集重新编译整个 Windows 系统。
+
+操作系统不仅对 CPU 架构敏感，而且对 CPU 支持芯片和硬件启动程序也很敏感。CPU 和支持芯片称为\textbf{芯片组}（chipset）。这些芯片组及相关引导代码确定如何传递中断，描述每个系统的物理特性，并提供 CPU 架构的更低层的接口，如错误恢复和电源管理。将 Windows 移植到每种支持芯片以及每种 CPU 结构上是很麻烦的。相反，Windows 将大多数芯片组相关代码放到动态链接库（DLL）中，称为\textbf{硬件抽象层}（Hardware-Abstraction Layer，HAL），HAL 与内核一起加载。
+
+Windows 内核依赖于 HAL 接口而不是底层芯片组的详细信息。这样，只要加载不同版本的 HAL，就可以将特定 CPU 内核与驱动程序二进制文件的组合用于不同的芯片组。最初，为了支持运行 Windows 的多种架构，以及市场上的不同计算机公司和设计方案，存在超过 450 种不同的 HAL。随着时间的推移，以及高级配置和电源接口（Advanced Configuration and Power Interface，ACPI）等标准的出现，市场上可用的组件越来越相似。同时，计算机制造商的合并也引起了新的变化。现在，Windows 10 的 AMD64 移植只有单个 HAL。然而，有趣的是，移动设备市场还没有出现这样的发展状况。现在，Windows 支持有限数量的 ARM 芯片组，并且必须为每个芯片组提供适当的 HAL 代码。为了避免回到多 HAL 模型的情况，Windows 8 引入了 HAL 扩展的概念，它们是由 HAL 根据检测到的 SoC（片上系统）组件而动态加载的 DLL，如中断控制器、定时器管理器和 DMA 控制器。
+
+多年来，Windows 已经被移植到多个不同的 CPU 架构：Intel IA-32 兼容的 32 位 CPU、AMD64 兼容和 IA64 64 位 CPU、DEC Alpha、DEC Alpha AXP64、MIPS 和 PowerPC CPU。这些 CPU 架构在消费级台式机市场上大多都失败了。当 Windows 7 发布时，客户端仅支持 IA-32 和 AMD64 架构，服务器仅支持 AMD64。Windows 8 添加了 32 位 ARM，Windows 10 现在也支持 ARM64。
+\OSSubsection{21.2.7}{国际支持}
+Windows 是为国际市场而设计的。它通过国际语言支持（National-Language-Support，NLS）API 来支持不同的语言环境。NLS API 提供专用程序，按照不同国家的风俗习惯来格式化日期、时间和货币。字符串比较专门考虑了不同的字符集。UNICODE 是 Windows 的本机字符代码，特别是在 UTL-16LE 编码格式中（这不同于 Linux 和 Web 的标准 UTF-8）。Windows 先将 ANSI 字符转换为 UNICODE 字符（8 位到 16 位的转换），然后再进行处理，以支持 ANSI 字符。

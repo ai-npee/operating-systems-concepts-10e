@@ -1,0 +1,55 @@
+\OSPage{599}
+\begin{OSCode}[frame=single,fontsize=\footnotesize]
+SECURITY_ATTRIBUTES sa;
+sa.nlength=sizeof(sa);
+sa.lpSecurityDescriptor=NULL;
+sa.bInheritHandle=TRUE;
+HANDLE hSemaphore=CreateSemaphore(&sa,1,1,NULL);
+WCHAR wszCommandline[MAX_PATH];
+StringCchPrintf(wszCommandLine,_countof(wszCommandLine),
+    L"another_process.exe %d",hSemaphore);
+CreateProcess(L"another_process.exe",wszCommandline,
+    NULL,NULL,TRUE,...);
+\end{OSCode}
+\OSFigCaption{21.7}{通过继承句柄使子进程能够共享对象的代码}
+\vspace{1.5ex}
+{\raggedright\hspace{2em}命名对象的优点是不相关进程很容易共享这些对象。第一个进程调用一个函数\allowbreak\ \texttt{CreateXXX()} 并提供名称作为参数。第二个进程通过同样名称来调用\allowbreak\ \texttt{OpenXXX()}（或 \texttt{CreateXXX()}），从而取得一个句柄以共享对象，如图 21.8 所示。
+\par}
+\begin{OSCode}[frame=single,fontsize=\footnotesize]
+//Process A
+...
+HANDLE hSemaphore=CreateSemaphore(NULL,1,1,L"MySEM1");
+...
+
+//Process B
+...
+HANDLE hSemaphore=OpenSemaphore(SEMAPHORE_ALL_ACCESS,
+  FALSE,L"MySEM1");
+...
+\end{OSCode}
+\OSFigCaption{21.8}{通过名称查找共享对象的代码}
+\vspace{1.5ex}
+共享对象的第三种方式是通过函数 \texttt{DuplicateHandle()}。这种方法需要通过一些其他的进程间通信方法来传递重复句柄。给定一个进程句柄和该进程内一个句柄的值，另一个进程可以获得同一对象的句柄，从而共享该对象。这种方法的示例如图 21.9 所示。
+\begin{OSCode}[frame=single,fontsize=\footnotesize]
+//Process A wants to give Process B access to a semaphore
+
+//Process A
+
+DWORD dwProcessBId; //must; from some IPC mechanism
+HANDLE hSemaphore=CreateSemaphore(NULL,1,1,NULL);
+HANDLE hProcess=OpenProcess(PROCESS_DUP_HANDLE,FALSE,
+  dwProcessBId);
+HANDLE hSemaphoreCopy;
+DuplicateHandle(GetCurrentProcess(),hSemaphore,
+  hProcess,&hSemaphoreCopy,
+  0,FALSE,DUPLICATE_SAME_ACCESS);
+//send the value of the semaphore to Process B
+//using a message or shared memory object
+...
+
+//Process B
+HANDLE hSemaphore= //value of semaphore from message
+//use hSemaphore to access the semaphore
+...
+\end{OSCode}
+\OSFigCaption{21.9}{通过传递句柄共享对象的代码}

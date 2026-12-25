@@ -1,0 +1,35 @@
+\OSPage{220}
+\begingroup\emergencystretch=5em\relax
+我们还必须创建一个 \texttt{ReentrantLock} 和五个条件变量（代表线程正在等待的条件）向下一个轮到的线程发出信号。如下代码所示：
+\begin{OSCode}
+    Lock lock = new ReentrantLock();
+    Condition[] condVars = new Condition[5];
+    for (int i = 0; i < 5; i++)
+      condVars[i] = lock.newCondition();
+\end{OSCode}
+当一个线程进入 \texttt{doWork()} 时，如果 \texttt{threadNumber} 不等于 \texttt{turn}，它在其关联的条件变量上调用方法 \texttt{await()}，而且只有在另一个线程发出信号时才恢复。当线程完成工作后，它会向与轮到其后线程相关联的条件变量发出信号。
+\par 需要注意的是：\texttt{doWork()} 不需要声明为同步的，因为 \texttt{ReentrantLock} 提供了互斥。当线程对条件变量调用 \texttt{await()} 时，释放关联的 \texttt{ReentrantLock}，允许另一个线程获取互斥锁。类似地，当调用 \texttt{signal()} 时，只通知条件变量，我们可以通过调用 \texttt{unlock()} 来释放锁。
+\OSSection{7.5}{其他方法}
+随着多核系统的出现，开发利用多核的多线程应用程序的压力也越来越大。然而，多线程应用程序会增加竞争条件和活性危害（如死锁）的风险。传统上，我们可以使用诸如互斥锁、信号量和管程等技术来解决这些问题，但是随着核数量的增加，设计多线程应用程序并且避免竞争条件和死锁变得越来越困难。本节探讨通过编程语言和硬件提供的各种功能，来支持设计线程安全的并发应用程序。
+\OSSubsection{7.5.1}{事务内存}
+在计算机科学中，通常可以采用源自某个研究领域的想法解决其他领域的问题。例如，\textbf{事务内存}（transactional memory）的概念源自数据库理论，但它提供了一种进程同步的策略。\textbf{内存事务}（memory transaction）是一个内存读写操作的序列，它是原子的。如果事务中的所有操作都完成了，内存事务就被提交。否则，应中止操作并回滚。通过添加功能到编程语言能发现事务内存的优势。
+\par 考虑一个例子。假设有一个函数 \texttt{update()}，用于修改共享数据。传统上，这个函数采用互斥锁（或信号量）来编写，例如：
+\begin{OSCode}
+    void update ()
+    {
+      acquire();
+      /* modify shared data */
+      release();
+    }
+\end{OSCode}
+但是，采用诸如互斥锁和信号量之类的同步机制涉及许多潜在的问题，包括死锁。此外，随着线程数量的增加，传统加锁的可伸缩性欠佳，因为线程对锁所有权的竞争会非常激烈。
+\par 作为传统加锁方法的替代，我们可以利用事务内存的优点为编程语言添加新的功能。在下面例子中，假设添加构造 \texttt{atomic \{S\}}，以确保 S 中的操作作为事务执行。这样，函数 \texttt{update()} 可以重写为：
+\begin{OSCode}
+    void update()
+    {
+      atomic {
+        /* modify shared data */
+      }
+    }
+\end{OSCode}
+\par\endgroup

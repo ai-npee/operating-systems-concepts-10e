@@ -1,0 +1,8 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=9mm,y=8mm,>=stealth,font=\scriptsize,b/.style={draw,align=center,minimum height=5mm,minimum width=12mm}]
+\draw[fill=black!32](-2.6,.8) rectangle(6.35,1.26);\node at(0,1.02){客户端};\node at(5,1.02){服务器};
+\node[b,minimum width=2.7cm](s)at(0,.32){系统调用接口};\node[b,minimum width=2.2cm](v)at(0,-.6){VFS接口};\node[b,minimum width=2.2cm](vs)at(5,-.6){VFS接口};
+\node[b](a)at(-1.9,-1.85){其他类型\\文件系统};\node[b](b)at(0,-1.85){UNIX\\文件系统};\node[b](c)at(1.6,-1.85){NFS\\客户端};\node[b](d)at(3.45,-1.85){NFS\\服务器};\node[b](e)at(5,-1.85){UNIX\\文件系统};
+\node[b](x)at(1.6,-3){RPC/XDR};\node[b](y)at(3.45,-3){RPC/XDR};\node[b,minimum width=3.1cm](net)at(2.55,-4.18){网络};
+\draw[->](s)--(v);\foreach \k in {a,b,c}\draw[->](v.south)--(0,-1.03)-|(\k.north);\draw[->](c)--(x);\draw[->](x.south)--(x.south|-net.north);\draw[->](y.south|-net.north)--(y.south);\draw[->](y)--(d);\draw[->](d.north)|-(vs.west);\draw[->](vs)--(e);
+\foreach \xx/\k in {0/b,5/e}{\draw[fill=black!30](\xx-.43,-3.15)--(\xx-.43,-4.27)arc[start angle=180,end angle=360,x radius=3.87mm,y radius=1mm]--(\xx+.43,-3.15);\draw[fill=black!20](\xx,-3.15)ellipse(.43 and .12);\node at(\xx,-3.82){磁盘};\draw[->](\k.south)--(\xx,-2.98);}
+\end{tikzpicture}}

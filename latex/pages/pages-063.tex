@@ -1,0 +1,30 @@
+\OSPage{63}
+{\small\noindent\hspace*{2.5em}Seventh Edition, Microsoft Press (2017).\par
+\noindent\hangindent=2.5em\hangafter=1 [Ward（2015）]　B. Ward, \textit{How LINUX Works-What Every Superuser Should Know}, Second Edition, No Starch Press (2015).\par}
+\OSSection{2.14}{练习}
+\OSExercise{2.1}{系统调用的目的是什么？}
+\OSExercise{2.2}{命令解释器的目的是什么？为什么它通常与内核分开？}
+\OSExercise{2.3}{命令解释器或 shell 必须执行什么系统调用，以便启动新的进程？}
+\OSExercise{2.4}{系统程序的目的是什么？}
+\OSExercise{2.5}{系统设计的分层方法的主要优点是什么？分层方法的缺点是什么？}
+\OSExercise{2.6}{列出操作系统提供的五个服务，并解释每个服务如何方便用户。在哪种情况下，用户级程序提供这些服务是不可能的？解释你的答案。}
+\OSExercise{2.7}{为什么有些系统存储操作系统在固件中，而有的存储在硬盘上？}
+\OSExercise{2.8}{如何设计系统以便选择引导操作系统？引导程序需要做什么？}
+\OSSection{2.15}{习题}
+\OSExercise{2.9}{操作系统提供的服务和功能可以分为两大类。简要描述这两大类，并讨论它们如何不同。}
+\OSExercise{2.10}{描述传递参数到操作系统的三种通用方法。}
+\OSExercise{2.11}{描述如何获得一个程序执行不同代码部分的时间统计简表。讨论获得这种统计简表的重要性。}
+\OSExercise{2.12}{对于操作文件和设备，采用同样系统调用接口有什么优点和缺点？}
+\OSExercise{2.13}{采用操作系统提供的系统调用接口，用户是否能够开发一个新的命令解释器？}
+\OSExercise{2.14}{描述为什么 Android 使用提前（Ahead-Of-Time，AOT）编译而不是即时（Just-In-Time，JIT）编译。}
+\OSExercise{2.15}{进程间通信的两个模型是什么？这两种方案有何优缺点？}
+\OSExercise{2.16}{比较应用编程接口（Application Programming Interface，API）和应用程序二进制接口（Application Binary Interface，ABI）。}
+\OSExercise{2.17}{为什么机制和策略的分离是可取的？}
+\OSExercise{2.18}{如果操作系统的两个组件相互依赖，那么采用分层法有时很难。确定一个场景，有两个系统组件的功能是紧密耦合的，但如何对它们分层却并不清楚。}
+\OSExercise{2.19}{采用微内核法设计系统的主要优点是什么？用户程序和系统服务在微内核架构内如何交互？采用微内核设计的缺点是什么？}
+\OSExercise{2.20}{采用可加载内核模块的优点有什么？}
+\OSExercise{2.21}{iOS 和 Android 有什么相似？它们有什么不同？}
+\OSExercise{2.22}{解释为什么 Android 系统运行的 Java 程序不使用标准的 Java API 和虚拟机。}
+\OSExercise{2.23}{试验性的操作系统 Synthesis 在内核里集成了一个汇编器。为了优化系统调用性能，通过在内核空间内汇编程序，内核可缩短系统调用在其经过的路径。这与分层法相反，这种方法包括了在内核中经过的路径，以使操作系统构建更加简单。讨论 Synthesis 方法对内核设计和系统性能优化有什么好处与坏处。}
+\OSSection{2.16}{编程题}
+\OSExercise{2.24}{2.3节描述了一个程序，可将一个文件内容复制到另一个目标文件。这个程序首先提示用户输入源文件和目标文件的名称。利用 POSIX 或 Windows 的 API，编写这个程序。}

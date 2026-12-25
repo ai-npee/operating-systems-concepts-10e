@@ -1,0 +1,16 @@
+% 原图PC主板照片按可编辑概念图近似重建，不声称原照片细节一致。
+\resizebox{.78\linewidth}{!}{\begin{tikzpicture}[font=\scriptsize,>=stealth]
+\draw[fill=black!72,rounded corners=.5pt] (0,0)--(10,0)--(8.20,3.4)--(1.1,3.4)--cycle;
+\draw[fill=black!34] (0,-.20)--(10,-.20)--(10,0)--(0,0)--cycle;
+\foreach \y in {2.46,2.65,2.84,3.03}{\draw[fill=black!12] (1.2,\y)--(5,\y)--(5.12,\y+.10)--(1.3,\y+.1)--cycle; \draw (1.45,\y+.025)--(4.85,\y+.025);}
+\foreach \x in {6.0,6.48,7.00,7.47}{\draw[fill=black!12] (\x,.62)--(\x+.27,.62)--(\x-.46,2.82)--(\x-.68,2.82)--cycle;}
+\draw[fill=black!27] (2.10,1.22)--(4.34,1.22)--(4.4,2.34)--(2.4,2.34)--cycle;
+\draw[fill=black!45] (2.38,1.43)--(4.1,1.43)--(4.14,2.17)--(2.58,2.17)--cycle;
+\draw[black!12] (2.45,1.49)--(4.03,1.49)--(4.07,2.11)--(2.63,2.11)--cycle;
+\foreach \x in {.3,1.15,2.0,2.75,3.50,4.25,5.1,5.7}{\draw[fill=black!40] (\x,.12)rectangle++(.48,.5); \draw[fill=black!70] (\x+.07,.19) rectangle++(.34,.14); \draw[fill=black!70] (\x+.07,.40)rectangle++(.34,.14);}
+\foreach \x/\y in {1.25/1.6,1.45/1.02,4.68/1.1,5.03/1.5,6.0/3.0,1.4/2.1,5.5/.92,4.8/2.5,4.4/.82,7.75/1.3,8.30/.7,7.94/2.0,8.5/.65,3.8/.86,1.58/.66}{\draw[fill=black!7] (\x,\y) ellipse(.10 and .14);}
+\foreach \x in {4.48,4.75,5.02,5.29,5.56}{\draw[fill=black!42] (\x,1.70) rectangle ++(.18,.52);}
+\node[draw,fill=white] (ram)at(1.10,4.53){内存插槽};\node[draw,fill=white] (cpu) at(4.00,4.63){处理器插槽};\node[draw,fill=white] (pci)at(9.02,3.87){PCI总线插槽};
+\node[draw,fill=white](io)at(4.0,-.90){各种 I/O 和电源连接器};
+\draw[thin](ram.south)--(2.0,2.88) (cpu.south)--(3.52,2.13) (pci.south)--(7.2,2.3) (io.north)--(3.05,.30);
+\end{tikzpicture}}

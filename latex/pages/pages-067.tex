@@ -1,0 +1,21 @@
+\OSPage{67}
+在进行下面练习之前，请考虑如何在 \texttt{simple\_init()} 和 \texttt{simple\_exit()} 中使用 \texttt{jiffies} 的不同值来确定自内核模块加载到删除以来经过的秒数。
+
+\textbf{III．\texttt{/proc} 文件系统}
+
+\texttt{/proc} 文件系统是一个“伪”文件系统，只存在于内核内存中，主要用于查询内核和进程的各种统计信息。
+
+本练习涉及设计内核模块，这些模块在 \texttt{/proc} 文件系统中创建额外的条目，包括内核统计信息和与特定进程相关的信息。整个程序如图2.22和图2.23所示。
+
+\input{pages/figures/p091-fig23.tex}\OSFigCaption{2.23}{\texttt{/proc} 文件系统内核模型（二）}
+\smallskip
+我们首先描述如何在 \texttt{/proc} 文件系统中创建新条目。下面的程序示例（名为 \texttt{hello.c}，可在本书的源代码中获得）创建一个名为 \texttt{/proc/hello} 的 \texttt{/proc} 条目。如果用户输入命令
+
+{\small\ttfamily\noindent\hspace*{2em}cat /proc/hello\par}
+\noindent 则会返回 \texttt{Hello World} 消息。
+
+在模块入口点 \texttt{proc\_init()} 中，我们使用 \texttt{proc\_create()} 函数创建新的 \texttt{/proc/hello} 条目。这个函数被传递给 \texttt{proc\_ops}，其中包含一个对结构 \texttt{file\_operations} 的引用。此结构初始化 \texttt{.owner} 和 \texttt{.read} 成员。\texttt{.read} 的值是函数 \texttt{proc\_read()} 的名称，每当读取 \texttt{/proc/hello} 时都会调用该函数。
+
+\begin{sloppypar}分析 \texttt{proc\_read()} 函数，可以看到字符串 \texttt{"Hello World\textbackslash n"} 被写入变量缓冲区，其中缓冲区存在于内核内存中。由于 \texttt{/proc/hello} 可以从用户空间访问，必须使用内核函数 \texttt{copy\_to\_user()} 将缓冲区的内容复制到用户空间。该函数将内核内存缓冲区的内容复制到存在于用户空间中的变量 \texttt{usr\_buf}。\end{sloppypar}
+
+每次读取 \texttt{/proc/hello} 文件时，\texttt{proc\_read()} 函数都会被重复调用，直到它返回0，因此必须有逻辑来确保该函数在收集到数据后返回0（在这种情况下，字符串 \texttt{"Hello}

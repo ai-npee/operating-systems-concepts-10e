@@ -1,0 +1,12 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[>=Stealth,font=\small,box/.style={draw,fill=black!12,inner sep=3pt,align=center}]
+\node[box,minimum width=1.05cm,minimum height=3.85cm] (c) at (0,0) {};
+\node[above] at(c.north){客户端};
+\node[box,minimum width=1.05cm,minimum height=3.85cm] (s) at (5,0) {};
+\node[above] at(s.north){服务器};
+\node[box] (n) at (2.5,1.5){连接端口};\node[box] (a) at (2.5,.54){客户端通信端口};
+\node[box] (b) at (2.5,-.43){服务器通信端口};
+\node[box] (m) at (2.5,-1.51){共享部分对象\\（大于256字节）};
+\draw[->](c.east|-n)--node[above=1pt,pos=.42,font=\scriptsize]{连接请求}(n);\draw[->](n)--node[above]{句柄}(s.west|-n);
+\draw[->](a)--node[above]{句柄}(c.east|-a);\draw[->](b)--node[above]{句柄}(s.west|-b);
+\draw[->]([xshift=2mm]a.south)--([xshift=2mm]b.north);\draw[<-]([xshift=-2mm]a.south)--([xshift=-2mm]b.north);
+\draw[<->](c.east|-m)--(m);\draw[<->](m)--(s.west|-m);\end{tikzpicture}}

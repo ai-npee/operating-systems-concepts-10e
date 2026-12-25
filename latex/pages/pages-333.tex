@@ -1,0 +1,23 @@
+\OSPage{333}
+\OSSection{11.7}{存储连接}
+计算机访问辅助存储有三种方式：主机连接存储（host-attached storage）、网络连接存储（network-attached storage），以及云存储（cloud storage）。
+\OSSubsection{11.7.1}{主机连接存储}
+\textbf{主机连接存储}（host-attached storage）是通过本地 I/O 端口来访问的存储。这些端口使用多种技术，最常见的是如前所述的 SATA。一个典型的系统有一个或多个 SATA 端口。
+
+为了允许系统访问更多存储，可以通过 USB FireWire 或 Thunderbolt 端口和电缆，连接单个存储设备、机箱中的设备或机箱中的多个驱动器。
+
+高端工作站和服务器一般需要更多的存储或需要共享存储，所以使用更复杂的 I/O 架构，例如光纤通道（Fibre Channel，FC）。FC 是一个高速的串行架构，可通过光纤或四芯铜缆运行。由于较大的地址空间和通信的交换性质，多个主机和存储设备可以连接到架构，使得 I/O 通信具有极大的灵活性。
+
+有多种存储设备适合用作主机连接存储，包括硬盘驱动器、NVM 设备、CD、DVD、蓝光和磁带驱动器，以及存储区域网络（SAN，参见11.7.4节）。对主机连接存储设备进行数据传输的 I/O 命令是指特定存储单元（例如总线 ID 和目标逻辑单元）的逻辑数据块的读和写。
+\OSSubsection{11.7.2}{网络连接存储}
+\textbf{网络连接存储}（Network-Attached Storage，NAS），如图11.12所示。通过网络提供存储\par
+\noindent\begin{minipage}[t]{.55\linewidth}\vspace{0pt}\noindent 访问的 NAS 设备可以是专用存储系统，也可以是通过网络向其他主机提供存储的通用计算机系统。客户端通过远程过程调用接口访问网络连接存储，例如适用于 UNIX 和 Linux 系统的 NFS 或适用于 Windows 机器的 CIFS。远程过程调用（RPC）通过 IP 网络上的 TCP 或 UDP 传输，通常是将所有数据流量传输到客户端的同一个局域网（LAN）。网络连接存储单元通常作为存储阵列实现，并带有实现 RPC 接口的软件。\end{minipage}\hfill\begin{minipage}[t]{.43\linewidth}\vspace{0pt}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p357-fig12.tex}}\OSFigCaption{11.12}{网络连接存储}\end{minipage}\par
+CIFS 和 NFS 提供各种锁定功能，允许采用这些协议在 NAS 的主机之间共享文件。例如，登录到多个 NAS 客户端的用户可以同时从所有这些客户端访问其主目录。
+
+网络连接存储提供了一种简便的方法，可以使所有 LAN 上的计算机像与本地主机连接存储一样便捷的方式来命名和访问，以便共享存储池。然而，与主机本地的连接存储相比，这种方法似乎效率更低，并且性能更差。
+
+iSCSI 是最新的网络附加存储协议。本质上，它使用 IP 网络协议来承载 SCSI 协议。因此，网络（而非 SCSI 电缆）可以用于主机与其存储之间的互连。因此，即使存储与主机相距遥远，主机也可以将其存储视为直接连接。NFS 和 CIFS 提供文件系统并通过网络发送部分文件，而 iSCSI 通过网络发送逻辑块，并让客户端直接使用这些块或使用它们创建文件系统。
+\OSSubsection{11.7.3}{云存储}
+我们已经在1.10.5节讨论过云计算。云供应商提供的一种产品是\textbf{云存储}（cloud storage）。与网络连接存储类似，云存储提供对网络存储的访问。与 NAS 不同，存储可通过 Internet 或其他 WAN 来访问远程数据中心，该数据中心提供收费（甚至免费）存储。
+
+NAS 与云存储的另一个区别在于如何访问存储并将其呈现给用户。如果使用 CIFS 或 NFS%

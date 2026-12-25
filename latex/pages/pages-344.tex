@@ -1,0 +1,32 @@
+\OSPage{344}
+\noindent\hspace*{4.5em}的磁盘，如果平均访问之后是流式传输，则有效传输速率是多少？假设传输大小为 512B、8KB、1MB 和 16MB。
+\begin{enumerate}[nosep,leftmargin=4.5em,label=\alph*.,start=2]
+\item 设备利用率是有效传输速率与流传输速率的比例。针对 a 部分中给出的四种传输大小，分别计算磁盘驱动器的利用率。
+\item 假设 25\%（或更高）的利用率被认为是可以接受的。采用给定的性能数据，计算提供可接受磁盘利用率的最小传输大小。
+\item 补全以下句子：磁盘是用于传输大于\rule{3em}{.4pt}字节的随机访问设备，是用于较小传输的顺序访问设备。
+\item 计算为缓存、内存和磁带提供可接受利用率的最小传输大小。
+\item 什么时候磁带是随机存取设备？什么时候磁带是顺序访问设备？
+\end{enumerate}
+\OSExercise{11.8}{RAID 级别 1 的组织相比 RAID 级别 0 的组织（具有非冗余数据条带化），能否实现更好的读取请求性能？如果能，请问是如何实现的？}
+\OSExercise{11.9}{请给出使用 HDD 作为二级存储的三个理由。}
+\OSExercise{11.10}{请给出使用 NVM 作为二级存储的三个理由。}
+\OSSection{11.13}{习题}
+\OSExercise{11.11}{除了 FCFS 之外，没有一个磁盘调度规则是真正公平的（可能会出现饥饿）。}
+\begin{enumerate}[nosep,leftmargin=4.5em,label=\alph*.]\item 解释为什么这个断言为真。
+\item 描述一个方法，用于修改像 SCAN 这样的算法来确保公平。
+\item 解释为什么分时系统的公平是一个重要目标。
+\item 给出三个或更多例子，说明当操作系统处理 I/O 请求时的“不公平”很重要。\end{enumerate}
+\OSExercise{11.12}{解释为什么 NVM 经常使用 FCFS 磁盘调度算法。}
+\OSExercise{11.13}{假设一个磁盘驱动器有 5000 个柱面，为 $0\sim4999$。该驱动器目前正在处理请求柱面 2150，上一个请求是柱面 1805。按 FIFO 顺序的等待请求队列是：}
+\centerline{\small\ttfamily 2069,1212,2296,2800,544,1618,356,1523,4965,3681}
+\noindent\hspace*{3em}从当前磁头位置开始，针对以下每个磁盘调度算法，磁臂移动以满足所有等待请求的总的移动距离是多少？
+\begin{enumerate}[nosep,leftmargin=4.5em,label=\alph*.]\item FCFS
+\item SCAN
+\item C-SCAN\end{enumerate}
+\OSExercise{11.14}{初等物理学指出，当一个物体具有恒定加速度 $a$，距离 $d$ 与时间 $t$ 的关系由 $d=\dfrac{1}{2}\, at^2$ 给出。假设在寻道时，像习题11.13一样，在寻道的上半程，磁盘按恒定加速度移动磁臂，而在寻道的下半程，磁盘按恒定减速度移动磁臂。假设磁盘完成一个临近柱面的寻道要 1ms，而一次寻道 5000 个柱面要 18ms。}
+\begin{enumerate}[nosep,leftmargin=4.5em,label=\alph*.]\item 寻道距离是磁头移过的柱面数量。解释为什么寻道时间和寻道距离的平方根成正比。
+\item 给出寻道时间为寻道距离的函数公式。这个公式的形式应为 $t=x+y\sqrt{L}$，其中 $t$ 是以毫秒为单位的时间，$L$ 是以柱面数表示的寻道距离。
+\item 针对习题11.14中的各种调度算法，计算总的寻道时间。确定哪种调度是最快的（具有最小的总寻道时间）。
+\item \textbf{加速百分比}（percentage speedup）是节省下的时间除以原来时间。最快调度算法相对 FCFS 的加速百分比是多少？\end{enumerate}
+\OSExercise{11.15}{假设习题11.14中的磁盘按 7200RPM 转动。}
+\begin{enumerate}[nosep,leftmargin=4.5em,label=\alph*.]\item 这个磁盘驱动器的平均旋转延迟是多少？\end{enumerate}

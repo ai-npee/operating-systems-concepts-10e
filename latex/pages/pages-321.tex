@@ -1,0 +1,14 @@
+\OSPage{321}
+\noindent 到所需柱面所需的时间，称为\textbf{寻道时间}（seek time），所需扇区旋转到磁头所需的时间，称为\textbf{旋转延迟}（rotational latency）。典型磁盘每秒可以传输数十到数百兆字节的数据，并且具有几毫秒的寻道时间和旋转延迟。它们通过在驱动控制器中添加 DRAM 缓冲区来提高性能。
+
+\noindent\begin{minipage}[b]{.49\linewidth}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p345-fig01.tex}}\OSFigCaption{11.1}{HDD 磁头移动的机制}\end{minipage}\hfill\begin{minipage}[b]{.49\linewidth}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p345-fig02.tex}}\OSFigCaption{11.2}{卸下外壳的3.5英寸 HDD}\end{minipage}\par\medskip
+磁盘磁头在空气或其他气体（如氦气）的极薄垫（以微米为单位）上飞行，所以磁头有与磁盘表面接触的危险。虽然盘片涂有薄薄的保护层，但是磁头有时可能会损坏磁盘表面，这个事故称为\textbf{磁头划碰}（head crash）。磁头划碰通常无法修复，必须替换整个磁盘，而且磁盘上的数据将会丢失，除非它们被备份到其他存储或 RAID 保护。（关于 RAID 的相关内容，参见11.8节。）
+
+HDD 为密封单元，有些装有 HDD 的机箱允许在不关闭系统或存储机箱的情况下将其移除。当系统在给定时间需要连接更多存储，或者当需要用好的驱动器替换坏的驱动器时，这很有帮助。其他类型的存储介质也是可移动的，包括 CD、DVD 和蓝光光盘。
+
+\par\smallskip\noindent\colorbox{black!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\centering\bfseries 磁盘传输速率\par\raggedright\hspace*{2em}与计算的许多方面一样，已发布的磁盘性能数据与实际性能数据不同。例如，声称的传输速率总是高于有效传输速率。传输速率可以是磁盘头从磁介质读取位的速率，但这与将块传送到操作系统的速率不同。\end{minipage}}\par\smallskip
+\OSSubsection{11.1.2}{非易失性存储设备}
+非易失性存储器（Nonvolatile Memory，NVM）设备的重要性与日俱增。简单地说，NVM 设备是电气的而不是机械的。最常见的是，这种设备由控制器和用于存储数据的闪存 NAND 半导体芯片组成。还有其他 NVM 技术，例如带有后备电池的 DRAM（因此它不会丢失其内容），以及其他半导体技术，例如3D XPoint，但它们并不常见，因此本书不加讨论。\par
+\noindent\hspace*{2em}\textbf{11.1.2.1\quad 非易失性存储设备概述}
+
+基于闪存的 NVM 经常用于类似磁盘驱动器的容器中，此时，它被称为\textbf{固态磁盘}（Solid-State Disk，SSD），见图11.3。在其他情况下，它采用 \textbf{USB 驱动器}（USB drive，也称为拇指驱动器或闪存驱动器）或 DRAM 棒（DRAM stick）的形式。它还可以安装在主板表面，以作为智能手机等设备的主要存储。无论何种形式，其作用和处理方式都相同。针对 NVM 设备的讨论主要关注 SSD 技术。

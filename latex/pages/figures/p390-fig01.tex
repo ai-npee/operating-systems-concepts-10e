@@ -1,0 +1,14 @@
+\begin{center}\resizebox{.9\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\scriptsize},a/.style={-{Stealth[length=1.5mm]},line width=.50pt},cell/.style={draw,fill=white,align=center,minimum height=.32cm,inner sep=1pt}]
+\draw(0,0)rectangle(5.15,5.66);\draw(6.20,0)rectangle(10.35,5.66);\foreach \x/\xr in {0/5.06,6.23/10.26}{
+\draw(\x+.03,1.68)rectangle(\xr,4.62);\draw[dashed](\x+.03,1.51)--(\xr,1.51);\node[cell] at(\x+2.68,4.46){内核};}
+\node[cell,fill=black!28,minimum width=2.1cm](key) at(1.15,5.29){键入的键盘字符};\node[cell,fill=black!28,minimum width=2.46cm](net) at(3.69,5.29){网络适配器};
+\foreach \x/\ww in {.1/2.13,6.26/2.05}{\foreach \y/\txt/\fill in {4.87/中断产生/0,4.48/状态保存/0,4.06/中断收到/0,3.46/中断处理程序/25}{\node[cell,minimum width=\ww cm,fill=black!\fill] at(\x+1.07,\y){\txt};}}
+\node[cell,fill=black!28,minimum width=2.04cm](rnet) at(7.31,5.29){网络适配器};\draw[a](net)--node[align=center,fill=white,inner sep=1pt]{通过\\网络\\发送\\数据包}(rnet);
+\node[cell,fill=black!25,minimum width=4.64cm] at(2.57,2.85){设备驱动};\node[cell,fill=black!25,minimum width=2.06cm] at(7.32,2.85){设备驱动};
+\node[cell,minimum width=4.64cm] at(2.57,1.93){上下文切换};\node[cell,minimum width=3.86cm] at(8.30,1.93){上下文切换};
+\foreach \x in {1.14,7.34}{\draw(\x,3.28)--(\x,3.05) (\x,2.63)--(\x,2.12);\draw[a](\x,1.72)--(\x,1.41);}
+\draw[a](3.12,3.05)--(3.12,5.08);\draw(3.12,1.53)--(3.12,1.75) (3.12,2.11)--(3.12,2.64);\draw(4.28,5.09)--(4.28,3.05) (4.28,2.63)--(4.28,2.12);\draw[a](4.28,1.73)--(4.28,1.41);
+\draw[fill=black!17](.11,.55)rectangle(4.91,1.37);\node at(1.06,1.14){接收字符};\node at(3.07,1.14){发送字符};\node[align=center] at(4.25,.99){从系统调\\用返回};\node[cell] at(2.99,.75){用户进程};
+\draw[fill=black!17](6.27,.63)rectangle(8.35,1.36);\node[cell] at(7.33,.9){网络守护程序};\draw[fill=black!17](8.38,.48)rectangle(10.23,1.36);\node at(9.3,1.17){接收数据包};\node[cell] at(9.3,.73){用户进程};\draw[a](7.84,1.37)--(8.40,1.72);\draw[a](9.0,1.72)--(9.35,1.38);
+\node at(2.58,.20){发送系统};\node at(8.25,.20){接收系统};
+\end{tikzpicture}}\OSFigCaption{12.16}{计算机间通信}\end{center}

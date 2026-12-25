@@ -1,0 +1,20 @@
+\resizebox{.96\linewidth}{!}{\begin{tikzpicture}[x=9mm,y=8.5mm,every node/.style={font=\small,inner sep=1pt},arr/.style={-{Stealth[length=2.5mm]},thick,gray!80!black},code/.style={font=\ttfamily\small,anchor=west}]
+\draw(0,0)rectangle(3.17,6.2);\foreach \y in{.77,1.55,2.32,5.42}{\draw(0,\y)--(3.17,\y);}\foreach \y in{3.11,4.63}{\draw[thick,dashed](0,\y)--(3.17,\y);}
+\foreach \y/\t in{.38/文本,1.17/初始化数据,1.94/未初始化数据,2.70/堆,5.03/栈,5.83/{\texttt{argc, argv}}}{\node at(1.58,\y){\t};}
+\draw[arr](1.58,4.65)--(1.58,4.02);\draw[arr](1.58,3.06)--(1.58,3.70);\node[anchor=east] at(-.15,5.84){高端内存};\node[anchor=east] at(-.15,.43){低端内存};
+\node[code] at(5.40,6.22){\#include <stdio.h>};\node[code] at(5.40,5.92){\#include <stdlib.h>};
+\node[code] at(5.40,5.04){int x;};\node[code] at(5.40,4.73){int y = 15;};
+\node[code] at(5.40,3.85){int main(int argc, char *argv[])};
+\node[code] at(5.40,3.51){\{};\node[code] at(6.10,3.14){int *values;};\node[code] at(6.10,2.80){int i;};
+\node[code] at(6.10,1.84){values = (int *)malloc(sizeof(int)*5);};
+\node[code] at(6.10,1.39){for(i = 0; i < 5; i++)};
+\node[code] at(6.90,1.04){values[i] = i;};\node[code] at(6.10,.51){return 0;};\node[code] at(5.40,.16){\}};
+\draw(6.72,3.98)--(6.72,4.16)--(11.70,4.16)--(11.70,3.98);
+\draw[arr](8.80,4.16) ..controls(8.70,5.38) and (4.80,5.72).. (3.19,5.85);
+\draw[arr](5.37,5.04) ..controls(4.16,4.87)and(5.71,2.05).. (3.19,1.92);
+\draw[arr](5.37,4.73) ..controls(4.55,4.62)and(5.74,1.19).. (3.19,1.12);
+\draw(6.0,3.17)--(5.82,3.17)--(5.82,2.8)--(6.0,2.8);
+\draw[arr](5.82,2.98) ..controls(2.78,2.98)and(5.81,5.0).. (3.19,5.05);
+\draw(7.77,2.03)--(7.77,2.28)--(13.42,2.28)--(13.42,2.03);
+\draw[arr](10.60,2.28) ..controls(10.60,2.69)and(6.98,2.6).. (3.19,2.64);
+\end{tikzpicture}}

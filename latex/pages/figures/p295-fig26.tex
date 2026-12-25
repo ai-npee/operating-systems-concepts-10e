@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=1cm,y=8mm,font=\scriptsize]
+\draw(0,0)--(12,0);\foreach\x in{0,1.85,3.88,6.06,8,10,12}\draw(\x,0)--++(0,.16);
+\foreach\x/\t in{.92/未使用,2.88/0级索引,4.95/1级索引,7.02/2级索引,9/3级索引,11/偏移量}\node[above]at(\x,0){\t};
+\foreach\x/\t in{.15/63,1.85/{48\,47},3.88/{39\,38},6.06/{30\,29},8/{21\,20},10/{12\,11},11.93/0}{\node[below]at(\x,0){\t};}
+\end{tikzpicture}

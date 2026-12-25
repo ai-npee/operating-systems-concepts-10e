@@ -1,0 +1,42 @@
+\OSPage{105}
+\begin{Verbatim}[fontsize=\small,xleftmargin=4em]
+//current.tv_sec represents seconds
+//current.tv_usec represents microseconds
+\end{Verbatim}
+\begin{sloppypar}对于子进程和父进程之间的 IPC，可以为共享内存指针的内容分配表示开始时间的 \texttt{struct timeval}。使用管道时，可以将指向 \texttt{struct timeval} 的指针写入，并从管道中读取。\end{sloppypar}
+\OSExercise{3.20}{操作系统的 \textbf{pid 管理器}（pid manager）负责管理进程标识符。当创建一个进程时，pid 管理器会给它分配一个唯一 pid。当进程执行完时，它的 pid 会还给 pid 管理器，以便再分配给别的进程。有关进程标识符的更多讨论，参见3.3.1节。这里最重要的是认识到进程标识符应是唯一的，没有两个活动进程可以有相同的 pid。}
+通过以下常量，可以界定 pid 的可能取值范围：
+\begin{Verbatim}[fontsize=\small,xleftmargin=4em]
+#define MIN_PID 300
+#define MAX_PID 5000
+\end{Verbatim}
+你可以选择任何数据结构来表示可用的进程标识符。一个策略是采用 Linux 所选的位图：当位置 $i$ 的值为0时，表示值为 $i$ 的 pid 可用；当位置 $i$ 的值为1时，表示值为 $i$ 的 pid 已在使用。
+
+实现以下 API，它们用于获取和释放 pid：
+\begin{OSBullets}
+\item \texttt{int allocate\_map (void)} ——创建并初始化一个用于表示 pid 的数据结构。如果不成功，则返回$-1$；如果成功，则返回1。
+\item \texttt{int allocate\_pid (void)} ——分配并返回一个 pid。如果无法分配一个 pid（所有 pid 都在使用），则返回$-1$。
+\item \texttt{void release\_pid (int pid)} ——释放一个 pid。
+\end{OSBullets}
+这个编程习题将在后面的第4章和第6章中加以修改。
+\OSExercise{3.21}{Collatz 猜想涉及当我们取 $n$ 为正整数，并采用以下算法：}
+\[
+ n=\begin{cases}n/2&\text{若 }n\text{ 是偶数}\\3\times n+1&\text{若 }n\text{ 是奇数}\end{cases}
+\]
+结果会是什么？猜想指出，当该算法被不断应用，所有的正整数最终将为1。例如，如果 $n=35$，那么序列为
+\[
+35,106,53,160,80,40,20,10,5,16,8,4,2,1
+\]
+采用系统调用 \texttt{fork()}，编写一个 C 程序以便在子进程中生成这个序列。从命令行提供启动数。例如，如果8作为一个参数通过命令行来传递，则子进程将输出8、4、2、1。因为父进程和子进程都有各自的数据副本，所以要让子进程输出序列。父进程调用 \texttt{wait()}，以便在退出之前确保子进程已完成。执行必要的错误检查以便确保一个正整数由命令行来传递。
+\OSExercise{3.22}{在习题3.21中，子进程应输出由 Collatz 猜想算法所生成的序列号，因为父进程和子进程有各自的数据副本。设计该程序的另一种方法是在父进程和子进程之间建立一个共享内存对象。这种技术允许子进程将序列内容写入共享内存对象。当子进程完成时，父进程就可输出序列。由于内存是共享的，子进程所做的任何修改都会反映到父进程。}
+这个程序可采用如3.7.1节所述的 POSIX 共享内存。父进程包括如下步骤：
+
+1）建立共享内存对象（\texttt{shm\_open()}、\texttt{ftruncate()} 和 \texttt{mmap()}）。
+
+2）创建子进程并等待它的终止。
+
+3）输出共享内存的内容。
+
+4）删除共享内存对象。
+
+协作进程的一个重要领域涉及同步问题。在这个练习中，父进程和子进程应协调好，以便子进程完成执行前，父进程不输出序列。这两个进程的同步使用系统调用

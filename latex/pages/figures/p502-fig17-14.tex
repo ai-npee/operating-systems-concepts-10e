@@ -1,0 +1,8 @@
+\resizebox{.97\linewidth}{!}{\begin{tabular}{@{}l|l|l|l|}
+\cline{2-4}
+保护域：&不受信任的 applet&URL 加载器&联网\\\cline{2-4}
+套接字权限：&没有&*.lucent.com:80, connect&任何\\\cline{2-4}
+类型：&\begin{tabular}[t]{l}gui: \\ \quad $\cdots$ \\ \quad get(url); \\ \quad open(addr); \\ \quad $\cdots$\end{tabular}
+&\begin{tabular}[t]{l}get(URL u):\\ \quad $\cdots$\\ \quad doPrivileged \{\\ \qquad open('proxy.lucent.com:80');\\ \quad \}\\ \quad $\langle$request u from proxy$\rangle$\\ \quad $\cdots$\end{tabular}
+&\begin{tabular}[t]{l}open(Addr a):\\ \quad $\cdots$\\ \quad checkPermission\\ \quad (a, connect);\\ \quad connect(a);\\ \quad $\cdots$\end{tabular}\\\cline{2-4}
+\end{tabular}}

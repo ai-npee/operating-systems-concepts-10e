@@ -1,0 +1,10 @@
+\begin{center}\resizebox{.84\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},a/.style={-{Stealth[length=1.6mm]},line width=.65pt}]
+\foreach \x in {0,4.2}{\begin{scope}[xshift=\x cm]
+\draw[fill=black!30](0,3)rectangle(3.15,3.76);\node at(1.58,3.58){请求进程};\draw(0,2.21)rectangle(3.15,2.94);\node at(1.64,2.60){设备驱动程序};\draw(.79,1.44)rectangle(3.15,2.18);\node at(1.93,1.82){中断处理程序};\draw(0,.69)rectangle(3.15,1.40);\node at(1.62,1.22){硬件数据传输};
+\node at(.4,.48){时间};\draw[a](.79,.48)--(2.97,.48);\end{scope}}
+\node[anchor=east] at(-.7,3.18){用户};\node[anchor=east] at(-.7,2.76){内核};\draw[dashed](-1.30,2.98)--(7.80,2.98);
+\draw[dashed](.27,3.28)--(.92,3.28) (2.14,3.28)--(3.00,3.28);\node at(1.55,3.28){等待};
+\draw[a](.27,3.28)--(.27,.97);\draw[a](.27,.97)--(3.00,.97);\draw[a](3.00,.97)--(3.00,3.28);
+\draw[a](4.36,3.28)--(4.36,.97);\draw[a](4.36,.97)--(4.58,.97);\draw[a](4.58,.97)--(4.58,3.28);\draw[a](4.63,.97)--(7.19,.97);\draw[a](7.19,.97)--(7.19,3.28);
+\node at(1.56,.12){a）同步};\node at(5.75,.12){b）异步};
+\end{tikzpicture}}\OSFigCaption{12.9}{两种 I/O 方法}\end{center}

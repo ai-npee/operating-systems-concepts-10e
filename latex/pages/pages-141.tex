@@ -1,0 +1,42 @@
+\OSPage{141}
+\begingroup\emergencystretch=5em\relax
+{\leftskip=3.25em\noindent 可采用4.4节所述的技术。\par}
+\OSExercise{4.28}{修改第3章的编程题3.20，要求设计一个 pid 管理器。这个修改包括编写一个多线程程序来测试该问题的解决方案。你将创建多个线程（例如100个），每个线程都会请求一个 pid，随机休眠一段时间，然后释放 pid。（随机休眠一段时间近似于将 pid 分配给新进程的典型 pid 用法，进程执行然后终止，进程终止时释放 pid。）在 UNIX 和 Linux 系统上，睡眠是通过 \texttt{sleep()} 函数完成的，它传递一个整数值，表示睡眠的秒数。这个问题将在第7章进行修改。}
+\OSExercise{4.29}{第3章的编程题3.25采用 Java 线程 API 来设计一个回声服务器，但是这个服务器是单线程的，即服务器在当前客户端退出之前，不能对当前并发的 echo 客户端进行响应。修改编程题3.25的答案，以使 echo 服务器通过单独线程来服务每个客户端。}
+\OSSection{4.14}{编程项目}
+\noindent{\heiti\bfseries 项目1：数独解决方案验证器}\par\medskip
+数独谜题（Sudoku puzzle）采用 $9\times9$ 网格，其中每行、每列以及每 $3\times3$ 个子网格（有9个）都要包括所有数字1～9。图4.26显示了数独谜题的一个有效的例子。这个项目包括设计一个多线程应用程序，以判定数独谜题的解决是否有效。
+
+\noindent\begin{minipage}[t]{.608\linewidth}\setlength{\parindent}{2em}
+这个多线程应用程序有多种不同的设计方案。这里建议一种方案，创建满足以下条件的线程：
+\begin{OSBullets}
+\item 一个线程，用于检查每列包含数字1到9。
+\item 一个线程，用于检查每行包含数字1～9。
+\item 9个线程，用于检查每 $3\times3$ 个子网格包含数字1～9。
+\end{OSBullets}
+这总共创建了11个单独的线程来验证数独谜题。当然你也可以为这个项目创建更多线程。例如，不是创建一个线程来检查9列，而是创建9个线程以便分别检查每列。
+
+{\heiti\bfseries Ⅰ．将参数传给每个线程}\par
+父线程创建工作线程，并将所要检查数独谜题的位置传给每个工作线程。这一步需要传递多个参数到每个
+\end{minipage}\hfill\begin{minipage}[t]{.38\linewidth}\centering\vspace{0pt}
+\resizebox{\linewidth}{!}{\input{pages/figures/p165-fig01.tex}}
+\OSFigCaption{4.26}{$9\times9$ 数独游戏的解决方案}
+\end{minipage}\par\noindent
+线程。最简单的方法是采用 \texttt{struct} 创建一个数据结构。例如，为了验证线程，可用包括行和列的数据结构来传递参数：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+/*structure for passing data to threads */
+typedef struct
+{
+    int row;
+    int column;
+} parameters;
+\end{OSCode}
+Pthreads 和 Windows 程序都将使用如下所示的策略创建工作线程：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+parameters *data = (parameters *) malloc(sizeof(parameters));
+data->row = 1;
+data->column = 1;
+/*Now create the thread passing it data as a parameter */
+\end{OSCode}
+\noindent 指针 \texttt{data} 会被传到线程创建函数 \texttt{pthread\_create()}（Pthreads）或 \texttt{CreateThread()}（Windows），然后线程创建函数再将 \texttt{data} 作为参数，传递到作为单独线程来运行的函数。
+\par\endgroup

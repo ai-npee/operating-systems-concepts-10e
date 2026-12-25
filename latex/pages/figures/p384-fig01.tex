@@ -1,0 +1,10 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\scriptsize},arr/.style={-{Stealth[length=2mm]},line width=.55pt}]
+\draw[fill=black!33](0,2.06)rectangle(3.48,3.62);\draw[fill=black!14](0,-.8)rectangle(3.48,1.99);
+\draw[dashed](-1.8,2.02)--(4.75,2.02);\node at(-1.2,2.40){用户};\node at(-1.2,1.78){内核};
+\node at(1.8,2.92){系统调用$n$};\node at(1.8,3.37){$\vdots$};\node at(1.8,2.54){$\vdots$};
+\draw(.67,.74)rectangle(3.06,1.27);\node at(1.85,1){系统调用调度到$n$};
+\draw(.67,-.42)rectangle(3.06,.12);\node at(1.85,-.16){读};
+\draw[arr](.94,2.90)--(.28,2.90)--(.28,1.01)--(.64,1.01);
+\draw[arr](1.87,.74)--(1.87,.15);\draw[arr](3.08,-.14)--(3.26,-.14)--(3.26,2.88)--(2.72,2.88);
+\node at(-1.15,2.91){①陷入到内核};\node[anchor=west] at(3.46,-.13){②执行I/O};\node[anchor=west] at(3.34,2.35){③返回调用线程};
+\end{tikzpicture}}

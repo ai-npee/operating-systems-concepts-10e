@@ -1,0 +1,24 @@
+\OSPage{160}
+\begingroup\emergencystretch=5em\relax
+\noindent 时间称为\textbf{事件延迟}（event latency），见图5.17。
+
+通常，不同事件具有不同的延迟要求。例如，用于防抱死制动系统的时延要求可能为3～5ms。也就是说，从轮子第一次发现它在滑动开始，防抱死刹车控制系统可以有3～5ms 的响应延迟。任何需要更长时间的响应可能导致汽车失控。相比之下，飞机控制雷达的嵌入式系统可以允许数秒的时间延迟。
+
+有两种类型的延迟会影响实时系统的性能：
+\begin{enumerate}[nosep,leftmargin=3.5em]\item 中断延迟（interrupt latency）\item 调度延迟（dispatch latency）\end{enumerate}
+\textbf{中断延迟}（interrupt latency）是从 CPU 收到中断到中断处理程序开始的时间。当一个中断发生时，操作系统应先完成正在执行的指令，再确定发生中断的类型。然后，它应保存当前进程的状态，再采用特定的中断服务程序（Interrupt Service Routine，ISR）来处理中断。执行这些任务需要的总时间为中断延迟（见图5.18）。
+
+\noindent\begin{minipage}[b]{.46\linewidth}\centering\input{pages/figures/p184-fig01.tex}\OSFigCaption{5.17}{事件延迟}\end{minipage}\hfill\begin{minipage}[b]{.48\linewidth}\centering\input{pages/figures/p184-fig02.tex}\OSFigCaption{5.18}{中断延迟}\end{minipage}\par
+显然，对实时操作系统来说，至关重要的是尽量减少中断延迟，以确保实时任务得到立即处理。事实上，对于硬实时系统，中断延迟不只是简单地最小化，而是要有界限的，以便满足这些系统的严格要求。
+
+导致中断延迟的一个重要因素是，在更新内核数据结构时，中断的时间量可能会被禁用。实时操作系统要求中断禁用的时间应非常短。
+
+\noindent\begin{minipage}[t]{.50\linewidth}\parindent=2em\indent 调度程序从停止一个进程到启动另一个进程所需的时间量称为\textbf{分派延迟}（dispatch latency）。提供实时任务立即访问 CPU 要求，实时操作系统最大限度地减少这种延迟。保持分派延迟尽可能低的最有效技术是提供抢占式内核。对于硬实时系统，分派延迟通常为几微秒。
+
+图5.19说明了分派延迟的组成部分。分派延迟的\textbf{冲突阶段}（conflict phase）有两个部分：
+\begin{enumerate}[nosep,leftmargin=3em]\item 抢占在内核中运行的任何进程。\item 释放高优先级进程所需的、低优先级进程占有的资源。\end{enumerate}
+\end{minipage}\hfill\begin{minipage}[t]{.485\linewidth}\vspace{0pt}\centering\input{pages/figures/p184-fig03.tex}\OSFigCaption{5.19}{分派延迟}\end{minipage}\par
+\noindent 在冲突阶段之后，调度阶段将高优先级进程调度到可用的 CPU 上。
+\OSSubsection{5.6.2}{基于优先级的调度}
+实时操作系统最重要的功能是在实时进程需要 CPU 时立即响应。因此，用于实时操作系统
+\par\endgroup

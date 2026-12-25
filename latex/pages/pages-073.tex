@@ -1,0 +1,26 @@
+\OSPage{73}
+\OSSubsection{3.1.4}{线程}
+迄今为止所讨论的进程模型暗示每个进程是执行单个\textbf{线程}（thread）的程序。例如，如果一个进程运行一个字处理器程序，那么只能执行单个指令线程。这种单一控制线程使得进程一次只能执行一个任务。因此，用户不能同时输入字符和拼写检查。许多现代操作系统扩展了进程的概念，以便能够支持一次执行多个线程。这种特征对多核系统尤其有益，因为可以并行运行多个线程。例如，多线程文字处理程序可以分配一个线程来管理用户输入，而另一个线程运行拼写检查器。在支持线程的系统中，PCB 被扩展到包括每个线程的信息。系统还会需要一些其他改变，以便支持线程。我们在第4章详细探讨线程。
+
+\medskip\noindent\colorbox{black!8}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+{\centering\textbf{Linux 的进程表示}\par}
+Linux 操作系统的进程控制块采用 C 语言结构 \texttt{task\_struct} 来表示，它位于内核源代码目录内的头文件\texttt{<linux/sched.h>}。这个结构包含用于表示进程的所有必要信息，包括进程状态、调度和内存管理信息、打开文件列表、指向父进程的指针、指向子进程和指向兄弟进程列表的指针等（\textbf{父进程}（parent process）是创建它的进程，\textbf{子进程}（child process）是它本身创建的进程，\textbf{兄弟进程}（sibling process）是具有同一父进程的进程）。这些成员包括：
+
+{\small\ttfamily\begin{tabular}{ll}
+long state;&/*state of the process */\\
+struct sched\_entity se;&/*scheduling information */\\
+struct task\_struct *parent;&/*this process's parent */\\
+struct list\_head children;&/*this process's children */\\
+struct files\_struct *files;&/*list of open files */\\
+struct mm\_struct *mm;&/*address space */
+\end{tabular}\par}
+\noindent 例如，进程状态是由这个结构的成员 \texttt{long state} 来表示的。在 Linux 内核中，所有活动进程的表示都采用 \texttt{task\_struct} 的双向链表。内核采用一个指针（即 \texttt{current}），用于指向当前系统正在执行的进程，如下图所示：
+
+\noindent\begin{minipage}[t]{.424\linewidth}\vspace{0pt}\sloppy 下面举例说明内核如何修改某个特定进程的 \texttt{task\_struct} 的成员，假设系统需要将当前运行进程状态改成 \texttt{new\_state} 值。如果 \texttt{current} 为指向当前运行进程的指针，那么可以这样改变状态：
+\end{minipage}\hfill\begin{minipage}[t]{.561\linewidth}\vspace{0pt}\centering\input{pages/figures/p097-task-list.tex}\end{minipage}\par
+\hspace*{2em}\texttt{current->state=new\_state;}\par
+\end{minipage}}\par
+\OSSection{3.2}{进程调度}
+多道程序设计的目标是无论何时都有进程运行，从而最大化 CPU 利用率。分时系统的目的是在进程之间快速切换 CPU 核，以便用户在程序运行时能与其交互。为了满足这些目标，\textbf{进程调度器}（process scheduler）选择一个可用进程（可能从多个可用进程集合中）到 CPU 核上执行，每个 CPU 核一次只能运行一个进程。对于具有单个 CPU 核的系统，一次运行的进程永远不会超过一个，而多核系统可以一次运行多个进程。如果进程数量多于 CPU 核数量，则多余的进程将不得不等到 CPU 核空闲并且可以重新调度。当前内存中的进程数量称为\textbf{多道程序的程度}（degree of multiprogramming）。
+
+平衡多道程序和时间共享的目标还需要考虑进程的一般行为。通常，大多数进程可以被描述为 I/O 密集型或 CPU 密集型。\textbf{I/O 密集型进程}是指花费在 I/O 上的时间多于花费在计算上的时间。相反，\textbf{CPU 密集型进程}很少生成 I/O 请求，而是使用更多的时间进行计算。

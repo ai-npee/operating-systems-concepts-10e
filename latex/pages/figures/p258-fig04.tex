@@ -1,0 +1,16 @@
+\begingroup
+\begin{tikzpicture}[x=7mm,y=7mm,>=stealth,font=\scriptsize,th/.style={circle,draw,fill=gray!45,minimum size=5mm,inner sep=.4pt},re/.style={draw,rectangle,minimum size=7mm}]
+\node[th] (t1) at (0,0){$T_1$};\node[th] (t2) at (2,0){$T_2$};\node[th] (t3) at (4,0){$T_3$};
+\node[re,label=above:$R_1$] (r1) at (1,1.9){};
+\node[re,label=above:$R_3$] (r3) at (3,1.9){};
+\node[re,label=below:$R_2$] (r2) at (1,-1.9){};
+\node[re,label=below:$R_4$,minimum height=10mm] (r4) at (3,-2.2){};
+\foreach \r in {r1,r3}{\fill (\r.center) circle(1.2pt);}
+\fill (r2.center) ++(0,.13) coordinate(d21) circle(1.1pt);
+\fill (r2.center) ++(0,-.13) coordinate(d22) circle(1.1pt);
+\foreach \dy in {-.4,0,.4}{\fill (r4.center) ++(0,\dy) circle(1.1pt);}
+\draw[->] (t1)--(r1.south west);\draw[->] (r1.center)--(t2);
+\draw[->] (t2)--(r3.south west);\draw[->] (r3.center)--(t3);
+\draw[->] (d22)--(t1);\draw[->] (d21)--(t2);
+\end{tikzpicture}
+\endgroup

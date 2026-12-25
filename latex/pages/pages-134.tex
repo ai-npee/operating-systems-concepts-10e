@@ -1,0 +1,27 @@
+\OSPage{134}
+\begingroup\emergencystretch=5em\relax
+\noindent\textbf{储}（Thread-Local Storage，TLS）。例如，在事务处理系统中，可以通过单独线程来处理事务。此外，每个事务都可能被分配一个唯一的标识符。为了关联每一个线程与它唯一的处理标识符，可以使用线程本地存储。
+
+TLS 容易与局部变量混淆。然而，局部变量只在单个函数调用时才可见，而 TLS 数据在多个函数调用时都可见。此外，当开发人员无法控制线程创建进程时，例如，当使用隐式技术（如线程池）时，则需要另一种方法。
+
+在某些方面，TLS 类似于静态数据，不同之处在于 TLS 数据对于每个线程都是唯一的。事实上，TLS 通常被声明为 \texttt{static}。大多数线程库和编译器都提供对 TLS 的支持。例如，Java 为 \texttt{ThreadLocal<T>} 对象提供了一个带有 \texttt{set()} 和 \texttt{get()} 方法的 \texttt{ThreadLocal<T>} 类。Pthreads 包括 \texttt{pthread\_key\_t} 类型，它提供了一个特定于每个线程的键，然后我们可以使用此键访问 TLS 数据。Microsoft 的 C\# 语言只需要添加存储属性 \texttt{[ThreadStatic]} 即可声明线程本地数据。\texttt{gcc} 编译器提供存储类关键字 \texttt{\_thread} 用于声明 TLS 数据。例如，如果我们希望为每个线程分配一个唯一标识符，可将其声明如下：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont]
+static _thread int threadID;
+\end{OSCode}
+\OSSubsection{4.6.5}{调度程序激活}
+多线程编程需要考虑的最后一个问题涉及内核与线程库间的通信，4.3.3节讨论的多对多和双层模型可能需要这种通信。这种协调允许动态调整内核线程的数量，以便确保性能最优。
+
+\noindent\begin{minipage}[t]{.70\linewidth}\setlength{\parindent}{2em}
+许多系统在实现多对多或双层模型时，在用户和内核线程之间增加一个中间数据结构。这种数据结构通常称为\textbf{轻量级进程}（LightWeight Process，LWP），如图4.20所示。对于用户级线程库，LWP 表现为虚拟处理器，以便应用程序调度并运行用户线程。每个 LWP 与一个内核线程相连，而只有内核线程才能通过操作系统调度以便运行于物理处理器。如果内核线程阻塞（如在等待一个 I/O 操作结束时），LWP 也会阻塞。沿着这个链向上，连接到 LWP 的用户级线程也会阻塞。
+
+为了运行高效，应用程序可能需要一定数量的 LWP。假设一个应用程序为 CPU 密集型的，并且运行在单个处理器上。在这种情况下，同一时间只有一个线程可以运行，所以一个 LWP 就够了。不过，一个 I/O 密集型的应用程序可能需要多个 LWP 来
+\end{minipage}\hfill\begin{minipage}[t]{.28\linewidth}\centering\vspace{.7em}
+\resizebox{\linewidth}{!}{\input{pages/figures/p158-fig01.tex}}
+\OSFigCaption{4.20}{轻量级进程（LWP）}
+\end{minipage}\par\noindent
+执行。通常，每个并发的、阻塞的系统调用需要一个 LWP。例如，假设有5个不同的文件读请求可能同时发生，就需要5个 LWP，因为每个都需要等待内核 I/O 的完成。如果进程只有4个 LWP，那么第5个请求必须等待一个 LWP 从内核返回。
+
+用户线程库与内核之间的一种通信方案称为\textbf{调度器激活}（scheduler activation）。它的工作原理如下：内核提供一组虚拟处理器（LWP）给应用程序，而应用程序可以调度用户线程到任何一个可用虚拟处理器。此外，内核应将有关特定事件通知应用程序。这个步骤称为\textbf{回调}（upcall）。它由线程库通过\textbf{回调处理程序}（upcall handler）来处理，而回调处理程序必须运行在虚拟处理器上。
+
+当一个应用程序的线程要阻塞时，一个触发回调的事件会发生。在这种情况下，内核向应用程序发出一个回调，通知它有一个线程将会阻塞并且标识特定线程。然后，内核分配一个新的虚拟处理器给应用程序。应用程序在这个新的虚拟处理器上运行回调处理程序，以保存阻塞线程的状态，并释放阻塞线程运行的虚拟处理器。接着，回调处理程序调度另一个适合在新的虚拟处理器上运行的线程，当阻塞线程等待的事件发生时，内核向线程库发出另一个回调，通知先前阻塞的线程现在有资格运行了。该事件的回调处理程序也需要一个虚拟处
+\par\endgroup

@@ -1,0 +1,27 @@
+\OSPage{32}
+\begin{OSBullets}
+\item 主存通常是一种易失性存储设备，在断电时会丢失其内容。
+\item 非易失性存储器是主存的扩展，能够永久保存大量数据。
+\item 最常见的非易失性存储设备是硬盘，可以提供程序和数据的存储。
+\item 根据速度和价格，可将计算机系统的不同存储系统按层次来组织。层次越高越贵，但也越快。随着层次结构的由上向下的移动，每个字节的价格通常降低，但是访问时间通常增加。
+\item 现代计算机体系架构是多处理器系统，其中每个 CPU 包含多个计算核。
+\item 为了更好利用 CPU，现代操作系统采用多道程序设计，允许多个作业同时在内存中，从而确保 CPU 始终有一个作业要执行。
+\item 多任务是多道程序的扩展，其中 CPU 调度算法在进程之间快速切换，为用户提供快速响应时间。
+\item 为了防止用户程序干扰系统的正常运行，系统硬件有两种模式：用户模式和内核模式。
+\item 特权指令多种多样，它们只能在内核模式下执行。特权指令用于切换到内核模式、I/O 控制、定时器管理和中断管理等。
+\item 进程是操作系统的基本工作单元。进程管理包括创建和删除进程，并提供机制以便进程通信和同步。
+\item 操作系统通过跟踪内存的哪些部分正在被使用以及被谁使用，来管理内存。它还负责动态分配和释放内存空间。
+\item 存储空间由操作系统管理，这包括提供文件系统来表示文件和目录以及管理大容量存储设备上的空间。
+\item 操作系统提供保护操作系统和用户的机制。保护措施控制进程或用户对计算机系统的可用资源的访问。
+\item 虚拟化涉及将计算机硬件抽象为多个不同的执行环境。
+\item 操作系统使用的数据结构包括列表、堆栈、队列、树和映射。
+\item 计算环境有多种，包括传统计算、移动计算、客户端-服务器系统、对等系统、云计算和实时嵌入式系统。
+\item 免费和开源操作系统以源代码格式提供。免费软件被授权允许免费使用、重新分发和修改。GNU/Linux、FreeBSD 和 Solaris 是流行的开源系统的例子。
+\end{OSBullets}
+\OSSection{1.13}{推荐读物}
+许多教科书讨论了操作系统，包括［Stallings（2017）］和［Tanenbaum（2014）］。［Hennessy and Patterson（2012）］提供了 I/O 系统和总线以及一般系统架构的讨论。［Kurose and Ross（2017）］提供了计算机网络的一般概述。
+
+\begin{sloppypar}［Russinovich et al.（2017）］概述了 Microsoft Windows，并讨论了有关系统内部结构和组件的大量技术细节。［McDougall and Mauro（2007）］介绍了 Solaris 操作系统的内部结构。［Levin（2013）］中讨论了 macOS 和 iOS 内部结构。［Levin（2015）］介绍了 Android 的内部结构。［Love（2010）］提供了 Linux 操作系统的概述，以及 Linux 内核所用的数据结构的详细信息。关于自由软件基金会的理念，请参见 \url{http://www.gnu.org/philosophy/free-software-for-freedom.html}。\end{sloppypar}
+\OSSection{1.14}{参考文献}
+{\small\parindent=0pt\hangindent=2em［Hennessy and Patterson（2012）］ J. Hennessy and D. Patterson, \textit{Computer Architecture: A Quantitative Approach}, Fifth Edition, Morgan Kaufmann (2012).\par
+\hangindent=2em［Kurose and Ross（2017）］ J. Kurose and K. Ross, \textit{Computer Networking---A Top-Down Approach}, Seventh\par}

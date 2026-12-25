@@ -1,0 +1,7 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[every node/.style={font=\small,inner sep=1pt},x=10mm,y=8.5mm]
+\draw[fill=gray!15](0,0)rectangle(2.4,5.5);\fill[gray!50](.01,2.49)rectangle(2.39,4.45);
+\foreach \y in{.8,1.63,2.49,4.45}{\draw(0,\y)--(2.4,\y);}
+\foreach \y/\t in{.4/文本,1.21/数据,2.06/堆,4.97/栈}{\node at(1.2,\y){\t};}
+\draw[-Stealth,thick](1.2,4.55)--(1.2,3.89);\draw[-Stealth,thick](1.2,2.37)--(1.2,3.02);
+\node[anchor=east] at(-.07,5.43){max};\node[anchor=east] at(-.07,.05){0};
+\end{tikzpicture}}

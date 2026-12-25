@@ -1,0 +1,8 @@
+{\centering\resizebox{.85\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=7.6mm,font=\small,arr/.style={-{Stealth},semithick}]
+\foreach \v/\h/\c in {0/2.75/{b）文件读取},4.05/2.35/{a）文件打开}}{\draw(0,\v)--(2.2,\v)--(2.2,\v+\h)--(0,\v+\h);\draw(2.43,\v) rectangle(6.9,\v+\h);\draw(9.9,\v)--(7.33,\v)--(7.33,\v+\h)--(9.9,\v+\h);\node at(1.05,\v-.28){用户空间};\node at(4.66,\v-.28){内核内存};\node at(8.65,\v-.28){二级存储};\node at(4.65,\v-.67){\c};}
+\node at(1.02,4.85){打开（文件名称）};\draw(4.35,4.67)rectangle(5.23,6.27);\filldraw[fill=gray!50](4.35,5.52)rectangle(5.23,5.76);\node at(4.76,4.42){目录结构};
+\draw[arr](2.04,4.8)--(3.59,4.8)|-(4.28,5.63);\foreach \x/\y in {7.7/5.93,8.34/5.93,7.7/5.42,8.34/5.42}{\draw(\x,\y)rectangle(\x+.45,\y+.34);}\filldraw[fill=gray!45](7.7,5.93)rectangle(8.15,6.27);\node at(8.18,5.13){目录结构};\filldraw[fill=gray!45](7.7,4.55)rectangle(8.15,4.92);\node at(8.25,4.26){文件控制块};\draw[arr](7.7,6.1)--(5.68,6.1)|-(5.27,5.78);\draw[arr](5.23,5.52)--(5.69,5.52)|-(7.62,4.74);
+\node at(1.23,.97){读取（索引）};\foreach \x/\y/\t in {3.1/1.66/{单个进程的\\打开文件表},5.48/1.1/{整个系统的\\打开文件表}}{\draw(\x,.84)rectangle(\x+.87,2.4);\filldraw[fill=gray!55](\x,\y)rectangle(\x+.87,\y+.23);\node[align=center]at(\x+.44,.48){\t};}
+\node at(2.74,2.54){索引};\draw[arr](2.69,2.4)--(3.08,1.92);\draw[arr](2.03,.97)--(2.77,.97)|-(3.07,1.77);\draw[arr](3.97,1.77)--(4.99,1.77)|-(5.44,1.22);
+\foreach \x/\y in {7.7/2.15,8.3/2.15,8.75/2.15,7.7/1.63,8.75/1.63}{\draw(\x,\y)rectangle(\x+.45,\y+.34);}\node at(8.04,1.36){数据块};\filldraw[fill=gray!55](7.7,.88)rectangle(8.15,1.22);\node at(8.22,.59){文件控制块};\draw[arr](6.35,1.24)--(7.64,1.99);\draw[arr](7.7,1.06)--(6.39,1.14);
+\end{tikzpicture}}\par}

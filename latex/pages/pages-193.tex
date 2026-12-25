@@ -1,0 +1,34 @@
+\OSPage{193}
+\begingroup\emergencystretch=5em\relax
+\noindent 进程可能会以任意不同方式一起交织执行。每个处理器中断的禁止会很困难，也会严重影响性能。因此，SMP 系统应当提供其他加锁技术（如 \texttt{compare\_and\_swap()} 或自旋锁）来确保 \texttt{wait()} 与 \texttt{signal()} 原子执行。
+
+重要的是我们必须承认，对于这里定义的操作 \texttt{wait()} 和 \texttt{signal()}，并没有完全取消忙等待。只是将忙等待从进入区移到临界区。此外，我们将忙等待限制在操作 \texttt{wait()} 和 \texttt{signal()} 的临界区内，这些区比较短（采用合理编码，不会超过10条指令）。因此，临界区几乎不被占用，忙等待很少发生，而且所需时间很短。对于应用程序，存在一种完全不同的情况，即临界区可能很长（数分钟或数小时）或几乎总是被占用。在这种情况下，忙等待极为低效。
+\OSSection{6.7}{管程}
+虽然信号量提供了一种方便且有效的进程同步机制，但是错误使用可能导致难以检测的时序错误，因为这些错误只有在特定执行顺序时才会出现，而这些顺序并不总是出现。
+
+在6.1节的生产者-消费者问题的解决方案中，我们在使用 \texttt{count} 时就出现了这种错误的一个例子。在那个例子中，时序问题很少发生，而且那时 \texttt{count} 的值看起来似乎合理（只差1）。然而，这样的解决方案显然是不能接受的。正因如此，才引入了互斥锁和信号量。
+
+遗憾的是，即使采用了互斥锁或信号量，这种时序错误仍会出现。为了说明，我们回顾一下临界区问题的信号量解决方案。所有进程共享二进制信号量变量 \texttt{mutex}，其初值为1。每个进程在进入临界区之前执行 \texttt{wait(mutex)}，之后执行 \texttt{signal(mutex)}。如果不遵守这一顺序，那么两个进程可能同时在临界区内。下面分析一下可能导致的各种问题。注意，即使只有一个进程不正确，也会出现这些问题。这可能是无意的编程错误，或程序员的故意行为。
+\begin{OSBullets}
+\item 假设一个程序交换了信号量 \texttt{mutex} 的操作 \texttt{wait()} 和 \texttt{signal()} 的顺序，从而导致如下执行：
+\begin{OSCode}
+signal(mutex);
+    ...
+    critical section
+    ...
+wait(mutex);
+\end{OSCode}
+在这种情况下，多个进程可能执行在临界区内，因而违反互斥要求。只有当多个进程同时执行在临界区内时，这种错误才会发现。请注意，这种情况并不总是可以重现的。
+\item 假设一个进程用 \texttt{wait(mutex)} 替代了 \texttt{signal(mutex)}。即它执行
+\begin{OSCode}
+wait(mutex);
+    ...
+    critical section
+    ...
+wait(mutex);
+\end{OSCode}
+在这种情况下，该进程将在第二次调用 \texttt{wait()} 时永久阻塞，因为信号量现在不可用。
+\item 假设一个进程省略了 \texttt{wait(mutex)} 或 \texttt{signal(mutex)}，或同时省略两者。在这种情况下，要么违反互斥，要么进程将永久阻塞。
+\end{OSBullets}
+\noindent 这些示例说明：当程序员错误使用信号量或互斥锁来解决临界区问题时，容易导致各种错误。处理此类错误的一种策略是将简单同步工具合并为高级语言结构。本节描述一种基本的高级同步构造，即\textbf{管程}（monitor）。
+\par\endgroup

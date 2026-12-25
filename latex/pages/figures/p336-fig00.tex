@@ -1,0 +1,4 @@
+\begin{tikzpicture}[x=8mm,y=8mm,>=stealth,font=\small,every node/.style={ellipse,draw,fill=black!24,minimum width=1.4cm,minimum height=6mm}]
+\node(R)at(2,1.6){就绪};\node(B)at(0,0){阻塞};\node(E)at(4,0){运行};
+\draw[->](B.north)|-(R.west);\draw[->](R.east)-|(E.north);\draw[->](E.west)--(B.east);\draw[->](E.north west)-|(R.south);
+\end{tikzpicture}

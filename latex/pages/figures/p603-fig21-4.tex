@@ -1,0 +1,6 @@
+\resizebox{.78\linewidth}{!}{\begin{tikzpicture}[x=3.2mm,y=11mm,font=\small]
+\fill[black!20](0,0)rectangle(11,1.3);\draw(0,0)rectangle(32,1.3);
+\foreach \i in {1,...,31}{\draw(\i,0)--(\i,1.3);}
+\node[anchor=south west,inner sep=0pt] at (0,1.4){31};\node[anchor=south east,inner sep=0pt] at (32,1.4){0};
+\foreach \x/\s/\w in {1/PTR/2,6.5/PDE 索引/5,15.5/PTE 索引/5,26/页面偏移/6}{\node[draw,fill=white,minimum width={\w*3.2mm},minimum height=4mm,inner sep=0pt] at (\x,.65){\s};}
+\end{tikzpicture}}

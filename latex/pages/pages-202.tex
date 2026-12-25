@@ -1,0 +1,64 @@
+\OSPage{202}
+\begingroup\emergencystretch=5em\relax
+\OSExercise{6.11}{使用 \texttt{compare\_and\_swap()} 实现自旋锁的一种方法如下：}
+\begin{OSCode}
+void lock_spinlock(int *lock){
+    while(compare_and_swap(lock,0,1)!=0)
+        ;/*spin */
+}
+\end{OSCode}
+\noindent\hspace*{2.4em}建议的替代方法是使用俗语“比较（compare）和比较交换（compare-and-swap）”，它在调用操作 \texttt{compare\_and\_swap()} 之前检查锁的状态。（这种方法背后的基本原理是仅当锁当前可用时，才调用 \texttt{compare\_and\_swap()}。）该策略如下图所示：
+\begin{OSCode}
+void lock_spinlock(int *lock) {
+{
+    while (true) {
+        if (*lock == 0) {
+            /*lock appears to be available */
+
+            if (!compare_and_swap(lock, 0, 1))
+                break;
+        }
+    }
+}
+\end{OSCode}
+\noindent\hspace*{2.4em}这个“比较和比较交换”的习惯用法是否适用于实现自旋锁？如果是，请说明。如果不是，请说明锁的完整性如何受到损害。
+\OSExercise{6.12}{有些信号量实现提供了一个函数 \texttt{getValue()}，以返回信号量的当前值。例如，可以在调用 \texttt{wait()} 之前调用此函数，以便进程仅在信号量的值大于0时，才调用 \texttt{wait()}，从而防止在等待信号量时阻塞。例如：}
+\begin{OSCode}
+if (getValue(&sem)>0)
+    wait(&sem);
+\end{OSCode}
+\noindent\hspace*{2.4em}许多开发人员反对这样的功能并且不鼓励人们使用它。描述在这种情况下使用函数 \texttt{getValue()} 时可能出现的潜在问题。
+\OSExercise{6.13}{第一个著名的正确解决两个进程临界区问题的软件方法是由 Dekker 设计的。两个进程 $P_0$ 和 $P_1$ 共享以下变量：}
+\begin{center}\texttt{boolean flag[2];/*initially false */}\\\texttt{int turn;}\end{center}
+\noindent\begin{minipage}[t]{.555\linewidth}\noindent\hspace*{2.4em}进程 $P_i$（\texttt{i==0} 或1）的结构见图6.18，另一个进程 $P_j$（\texttt{j==0} 或1）。请证明这个算法满足临界区问题的所有三个要求。
+\OSExercise{6.14}{首个将等待次数降低到 $n-1$ 范围内的正确解决 $n$ 个进程临界区问题的软件解决方法，是由 Eisenberg 和 McGuire 设计的。这些进程共享以下变量：}
+\begin{OSCode}[fontsize=\fontsize{7.7bp}{9bp}\selectfont]
+enum pstate {idle,want_in,in_cs};
+pstate flag[n];
+int turn;
+\end{OSCode}
+\noindent\hspace*{2.4em}\texttt{flag} 的所有成员初值为 \texttt{idle}，\texttt{turn} 的初值无关紧要（在0和 \texttt{n-1} 之间）。进程 $P_i$ 的结构见图6.19。请证明：这个算法满足临界区问题的所有三个要求。
+\end{minipage}\hfill\begin{minipage}[t]{.425\linewidth}\vspace{0pt}
+\begin{OSCode}[frame=single,framesep=3bp,fontsize=\fontsize{7.2bp}{8.25bp}\selectfont]
+while (true) {
+    flag[i] = true;
+
+    while (flag[j]) {
+        if (turn == j) {
+            flag[i] = false;
+            while (turn == j)
+                ; /* do nothing */
+            flag[i] = true;
+        }
+    }
+
+        /* critical section */
+
+    turn = j;
+    flag[i] = false;
+
+        /* remainder section */
+}
+\end{OSCode}
+\OSFigCaption{6.18}{采用 Dekker 算法的进程 $P_i$ 的结构}\end{minipage}
+\par\endgroup

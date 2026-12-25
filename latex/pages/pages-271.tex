@@ -1,0 +1,18 @@
+\OSPage{271}
+\noindent x86-64。
+
+支持64位的地址空间意味着可寻址的内存达到惊人的 $2^{64}$ 字节，即16艾字节。然而，即使64位系统有能力访问这么多的内存，但是实际上，目前设计的地址表示远远少于64位。目前提供的 x86-64 架构采用四层分页，支持48位的虚拟地址，其页面大小可为4KB、2MB或1GB。这种线性地址的表示如图9.25所示。由于这种寻址方案可以采用 PAE，因此虚拟地址的大小为48位，可支持52位的物理地址（4096TB）。
+{\centering\resizebox{.82\linewidth}{!}{\input{pages/figures/p295-fig25.tex}}\OSFigCaption{9.25}{x86-64 线性地址}\par}\medskip
+\noindent\colorbox{gray!12}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\centering\bfseries 64位计算\par\raggedright\quad 历史告诉我们，即使内存、CPU 速度以及类似的计算机能力好像已经可以满足可预见未来的需求，但技术的发展最终是会用尽可用的能力的，并且我们很快（比我们自认为的要早）就会发现还会需要更多的内存或更强的处理能力。试想一下有哪些未来的技术可能使64位地址的空间显得太小？\end{minipage}}\par
+
+\OSSection{9.7}{示例：ARMv8 架构}
+虽然 Intel 芯片已经占据了个人计算机市场超过30年，移动设备（如智能手机和平板电脑）的芯片更多是采用32位的 ARM 处理器。有趣的是，Intel 不仅设计而且制造芯片，而 ARM 只设计它们，然后将设计许可授权给芯片制造商。Apple 获得了 iPhone 和 iPad 等移动设备的授权，多种基于 Android 的智能手机也采用 ARM 处理器。除了移动设备，ARM 还提供实时嵌入式系统的架构设计。由于运行在 ARM 架构上的设备数量众多，已经生产了超过1000亿个 ARM 处理器，如果我们以生产的芯片数量来衡量，那么它是使用最广泛的架构。本节讨论64位的 ARMv8 架构。
+
+ARMv8 具有三种不同的\textbf{转换粒度}：4KB、16KB和64KB。每种转换粒度提供不同的页面大小和更大的连续内存部分（称为\textbf{区域}（region））。不同转换粒度的页面和区域大小，如下所示：
+
+\noindent\begin{minipage}[t]{.61\linewidth}\vspace{0pt}
+对于4KB和16KB粒度，最多可以使用四层分页；对于64KB粒度，最多可以使用三层分页。图9.26说明了4KB转换粒度的 ARMv8 地址结构最多具有四层分页。（请注意，虽然 ARMv8 是64位架构，但目前仅使
+\end{minipage}\hfill\begin{minipage}[t]{.38\linewidth}\vspace{0pt}\centering\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc@{}}转换粒度&页面大小&区域大小\\\hline 4 KB&4 KB&2 MB,1 GB\\16 KB&16 KB&32 MB\\64 KB&64 KB&512 MB\end{tabular*}\end{minipage}\par
+\noindent 用48位。）图9.27说明了4KB转换粒度的四层分层分页结构。（TTBR寄存器是转换表基址寄存器，指向当前线程的0级表。）
+{\centering\resizebox{.82\linewidth}{!}{\input{pages/figures/p295-fig26.tex}}\OSFigCaption{9.26}{ARM 4KB转换粒度}\par}\medskip
+如果使用所有四个级别，则偏移量（图9.26中的0～11位）指的是4KB页内的偏移量。但是请注意，1级和2级的表条目可能会引用到另一个表或1GB区域（1级表）或2MB区域（2级表）。例如，如果1级表引用1GB区域而不是2级表，低位的30位（图9.26中的0～29%

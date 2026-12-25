@@ -1,0 +1,35 @@
+\OSPage{83}
+\noindent 者和消费者共享的内存区域
+\begin{Verbatim}[fontsize=\footnotesize,xleftmargin=2em,commandchars=\\\|\!]
+#define BUFFER SIZE 10
+
+typedef struct {
+    \ensuremath|\vdots!
+} item;
+
+item buffer[BUFFER SIZE];
+int in = 0;
+int out = 0;
+\end{Verbatim}
+\noindent\begin{minipage}[t]{.385\linewidth}\vspace{0pt}\sloppy 共享 \texttt{buffer} 的实现采用一个循环数组和两个逻辑指针：\texttt{in} 和 \texttt{out}。变量 \texttt{in} 指向缓冲区的下一个空位，变量 \texttt{out} 指向缓冲区的第一个满位。当 \texttt{in == out} 时，缓冲区为空；当 \texttt{((in + 1)\% BUFFER SIZE) == out} 时，缓冲区为满。
+
+生产者进程和消费者进程的代码分别如图3.12和图3.13所示。生产者进程有一个局部变量 \texttt{next\_produced}，以便存储生成的新项。消费者进程有一个局部变量 \texttt{next\_consumed}，以便存储所要使用的新项。
+
+这种方法允许缓冲区的最大值为 \texttt{BUFFER\_SIZE-1}，允许最大值为 \texttt{BUFFER\_SIZE} 的问题作为练习留给读者。3.7.1节将会讨论 POSIX API 的共享内存。
+
+刚才的例子并没有处理生产者和消费者同时访问共享内存的问
+\end{minipage}\hfill\begin{minipage}[t]{.594\linewidth}\vspace{0pt}\input{pages/figures/p107-fig12.tex}\OSFigCaption{3.12}{采用共享内存的生产者进程}\medskip
+\input{pages/figures/p107-fig13.tex}\OSFigCaption{3.13}{采用共享内存的消费者进程}\end{minipage}\par
+\noindent 题。我们将在第6和7章讨论共享内存环境下协作进程如何有效实现同步。
+\OSSection{3.6}{消息传递系统的 IPC}
+在3.5节中，我们介绍了协作进程如何可以通过共享内存进行通信。这种方案要求这些进程共享一个内存区域，并且应用程序开发人员需要明确编写代码，以访问和操作共享内存。实现同样效果的另一种方式是采用操作系统机制，以便协作进程通过消息传递功能进行通信。
+
+消息传递提供一种机制，以便允许进程不必通过共享地址空间来实现通信和同步。对分布式环境（通信进程可能位于通过网络连接的不同计算机）特别有用。例如，可以设计一个互联网的聊天程序，以便聊天参与者通过交换消息相互通信。
+
+消息传递工具提供至少两种操作：
+
+{\small\ttfamily\noindent\hspace*{2em}send(message)\par}
+\noindent 和
+
+{\small\ttfamily\noindent\hspace*{2em}receive(message)\par}
+\noindent 进程发送的消息可以是定长的或变长的。如果只能发送定长消息，那么系统实现就很简单。不过，这一限制使得编程任务更加困难。相反，变长消息要求更复杂的系统实现，但是编程

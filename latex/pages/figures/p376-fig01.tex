@@ -1,0 +1,13 @@
+\begin{center}\resizebox{.80\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\scriptsize},b/.style={draw,align=center,minimum height=.52cm},note/.style={anchor=north west,align=left,inner sep=0pt}]
+\node[note] at(0,5.95){1.设备驱动程序被告知将\\驱动器2的数据传输到地\\址“x”处的缓冲区};
+\node[note] at(0,4.85){2.设备驱动程序告诉驱动\\控制器将“c”字节传输\\到地址“x”处的缓冲区};
+\node[note] at(0,3.56){5.当c=0时，DMA中断\\CPU，表示传输完成};
+\node[b,minimum width=2.35cm](cpu) at(4.65,5.58){CPU};\node[b,minimum width=1.3cm](cache) at(6.3,4.72){缓存};\draw(cpu.south)--(4.65,3.72) (4.65,4.72)--(cache);
+\draw[fill=black!15](2.65,3.55)rectangle(6.9,3.93);\draw(2.65,3.74)ellipse(.046 and .19);\node at(4.95,3.74){CPU内存总线/控制器};
+\draw(7.0,3.3)rectangle(9.18,4.14);\node at(7.48,3.55){内存};\draw(8,3.58)rectangle(9.06,4.04);\draw[fill=black!35](8,3.92) rectangle(8.5,4.04);\node at(7.88,4){x};\node at(8.8,3.68){缓冲};
+\draw[fill=black!15](.55,2.45)rectangle(9.05,2.85);\draw(.55,2.65)ellipse(.045 and .2);\node at(4.95,2.65){PCIe总线};
+\draw(3.2,3.74)--(3.2,2.65) (1.65,2.65)--(1.65,2.01);
+\node[b,minimum width=2.25cm](sas) at(1.65,1.82){SAS驱动控制器};\foreach \x/\lab in {.7/1,2.61/2}{\draw(\x,1.56)--(\x,1.04);\draw[fill=black!12](\x,.6)ellipse(.69 and .59);\node at(\x,.65){驱动器\lab};}\draw[fill=black!48](2.38,.21)rectangle(2.86,.33);
+\node[note] at(3.27,2.21){3.驱动控制器发起DMA传输};
+\node[note] at(3.27,1.73){4.DMA控制器将字节传输到缓冲区“x”，\\增加内存地址并减少“c”，直到c=0};
+\end{tikzpicture}}\OSFigCaption{12.6}{DMA 传输步骤}\end{center}

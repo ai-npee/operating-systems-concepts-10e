@@ -1,0 +1,8 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=.86cm,font=\footnotesize]
+\draw[fill=gray!40] (0,1.52) rectangle (5.45,5.26);\node at (2.72,5.02){处理器};
+\foreach \x/\y/\n in {.26/3.37/0,3.07/3.37/1,.26/1.72/2,3.07/1.72/3}{
+\draw[fill=gray!14] (\x,\y) rectangle (\x+1.92,\y+1.43);\node at (\x+.96,\y+1.21){$\mathrm{core}_{\n}$};
+\foreach \off in {.12,.6}{\draw[fill=white] (\x+.15,\y+\off) rectangle (\x+1.77,\y+\off+.38);\node at (\x+.96,\y+\off+.19){硬件线程};}}
+\draw[fill=gray!40] (0,-.4) rectangle (5.45,1.36);\node at (2.72,1.16){操作系统视图};
+\foreach \i in {0,...,7}{\pgfmathsetmacro{\xx}{.22+mod(\i,4)*1.31}\pgfmathsetmacro{\yy}{.42-.63*int(\i/4)}\draw[fill=gray!15] (\xx,\yy) rectangle (\xx+1.02,\yy+.46);\node at (\xx+.51,\yy+.23){$\mathrm{CPU}_{\i}$};}
+\end{tikzpicture}}

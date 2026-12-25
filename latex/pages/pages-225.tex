@@ -1,0 +1,30 @@
+\OSPage{225}
+\begingroup\emergencystretch=5em\relax
+\noindent 执行。使用队列将工作提交到池中，可用线程从队列中删除工作。如果没有可用线程，则工作将保持排队状态，直到有可用线程。如果没有工作，线程会等待通知，直到任务可用。
+\par 本项目涉及创建和管理线程池，可以使用 Pthreads 和 POSIX 同步或 Java 来完成。下面我们提供与每种特定技术相关的详细信息。
+\par\textbf{Ⅰ. POSIX}
+\par 本项目的 POSIX 版本将涉及使用 Pthreads API 创建多个线程，以及使用 POSIX 互斥锁和信号量进行同步。
+\par\noindent\textbf{客户端}
+\par 线程池的用户将使用以下 API：
+\begin{OSBullets}
+\item \texttt{void pool\_init()}——初始化线程池。
+\item \texttt{int pool\_submit (void (*somefunction) (void *p), void *p)} ——其中 \texttt{somefunction} 是指向由池中的线程执行的函数的指针，\texttt{p} 是传递给该函数的参数。
+\item \texttt{void pool\_shutdown (void)} ——一旦完成所有任务后，关闭线程池。
+\end{OSBullets}
+在可下载源代码中有一个示例程序 \texttt{client.c}，说明了如何使用这些函数来使用线程池。
+\par\noindent\textbf{线程池的实现}
+\par 在可下载源代码中，我们提供了源文件 \texttt{threadpool.c} 作为线程池的部分实现。你需要实现客户端用户所调用的函数，以及支持线程池内部结构的几个附加函数。实现将涉及以下活动：
+\begin{enumerate}[nosep,leftmargin=3em]
+\item 函数 \texttt{pool\_init()} 在启动时创建线程，并初始化互斥锁和信号量。
+\item 函数 \texttt{pool\_submit()} 已经部分实现，而且当前将要执行的函数以及它的数据放到一个 \texttt{task} 结构体中。结构体 \texttt{task} 表示将由池中的线程完成的工作。\texttt{pool\_submit()} 通过调用 \texttt{enqueue()} 函数将这些任务添加到队列中，工作线程调用 \texttt{dequeue()} 从队列中检索工作。队列可以静态（使用数组）或动态（使用链表）地实现。\par\hspace*{2em}函数 \texttt{pool\_init()} 有一个 \texttt{int} 返回值，用于指示任务是否成功提交到池中（0 表示成功，1 表示失败）。如果队列是使用数组实现的，当尝试提交工作并且队列已满时，\texttt{pool\_init()} 将返回 1。如果队列实现为链表，除非发生内存分配错误，\texttt{pool\_init()} 应始终返回 0。
+\item 函数 \texttt{worker()} 由池中的每个线程执行，每个线程都会在这里等待可用的工作。一旦工作可用，线程将从队列中删除它，并调用 \texttt{execute()} 来运行指定的函数。\par\hspace*{2em}当工作提交到线程池时，信号量可用于通知等待线程。可以使用命名信号量或无名信号量。有关使用 POSIX 信号量的更多详细信息，请参阅 7.3.2 节。
+\item 互斥锁是必要的，以避免在访问或修改队列时出现竞争条件。（7.3.1 节提供了有关 Pthreads 互斥锁的详细信息。）
+\item 函数 \texttt{pool\_shutdown()} 会取消每个工作线程，然后通过调用 \texttt{pthread\_join()} 等待每个线程终止。有关 POSIX 线程取消的详细信息，请参阅 4.6.3 节。（信号量操作 \texttt{sem\_wait()} 是一个取消点，来允许取消等待信号量的线程。）
+\end{enumerate}
+有关此项目的更多详细信息，请参阅可下载源代码。特别是，README 文件描述了源文件和头文件，以及用于构建项目的 \texttt{Makefile}。
+\par\textbf{Ⅱ. Java}
+\par 本项目的 Java 版本可以使用 Java 同步工具完成，如 7.4 节所述。同步可能取决于使用 \texttt{synchronized/wait()/notify()} 的管程（见 7.4.1 节）或重入锁和信号量（见 7.4.2 节和 7.4.3 节）。Java 线程在 4.4.3 节中描述。
+\par\noindent\textbf{线程池的实现}
+\par 你的线程池将实现以下 API：
+\begin{OSBullets}\item \texttt{ThreadPool()}——创建一个默认大小的线程池。\item \texttt{ThreadPool (int size)} ——创建 size 大小的线程池。\end{OSBullets}
+\par\endgroup

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=5.7mm,y=5.25mm,font=\scriptsize]
+\foreach\offset/\part in {0/a,8.45/b}{\begin{scope}[xshift=\offset*5.7mm]
+\node at(0,.64){空闲帧列表};
+\if a\part\foreach\idx/\val in {0/14,1/13,2/18,3/20,4/15}{\node at(0,-.32*\idx){\val};}\else\node at(0,0){15};\fi
+\filldraw[fill=gray!20](-1.08,-2.02)--(-1.08,-4.25)arc[start angle=180,end angle=360,x radius=1.08,y radius=.25]--(1.08,-2.02);
+\draw[fill=white](0,-2.02)ellipse(1.08 and .25);\filldraw[fill=gray!35](-.65,-2.45)rectangle(.65,-3.76);
+\foreach\i in {0,1,2,3}{\node at(0,-2.62-.32*\i){页\i};}\node at(0,-4.04){新进程};
+\foreach\i in {0,...,8}{\pgfmathtruncatemacro\n{13+\i}\draw(3.05,.34-\i*.76)rectangle++(1.17,-.76);\node[left] at(3.05,-.04-\i*.76){\n};}
+\foreach\i in {0,1,2,5,7}{\filldraw[fill=gray!35](3.05,.34-\i*.76)rectangle++(1.17,-.76);}
+\draw(3.05,.34)--++(0,.29) (4.22,.34)--++(0,.29);
+\if b\part
+\foreach\i/\v in {0/1,1/0,5/2,7/3}{\node at(3.635,-.04-\i*.76){页\v};}
+\foreach\i/\v in {0/14,1/13,2/18,3/20}{\draw(-.18,-4.82-.35*\i)rectangle++(.53,-.35);\node at(.085,-4.995-.35*\i){\v};\node[left] at(-.18,-4.995-.35*\i){\i};}\node at(0,-6.52){新进程页表};\fi
+\node at(1.7,-7.25){\part)};
+\end{scope}}
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+\resizebox{.56\linewidth}{!}{\begin{tikzpicture}[font=\small,box/.style={draw,minimum width=1.85cm,minimum height=.55cm}]
+\foreach \i/\x in {1/0,2/3.25,3/6.5}{\node[box](c\i) at(\x,0){计算机};}
+\draw(c1.east)--node[above]{互联}(c2.west) (c2.east)--node[above]{互联}(c3.west); 
+\draw(c1.south)--(0,-1.75)--(6.5,-1.75)--(c3.south) (c2.south)--(3.25,-1.36);
+\draw[fill=black!16](2.23,-1.56) arc[start angle=180,end angle=360,x radius=1.02,y radius=.26]--(4.27,-2.54) arc[start angle=0,end angle=-180,x radius=1.02,y radius=.26]--cycle;
+\draw[fill=white](3.25,-1.52) ellipse[x radius=1.02,y radius=.26];\draw(2.23,-1.66) arc[start angle=180,end angle=360,x radius=1.02,y radius=.26];
+\node[draw,fill=white,inner sep=2pt]at(3.25,-2.23){存储域网};\end{tikzpicture}}

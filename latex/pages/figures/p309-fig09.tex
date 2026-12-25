@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=8mm,y=7.1mm,font=\scriptsize,>=Stealth]
+\foreach\yy/\id/\labels/\rows in{4.65/1/{A,B,C,D}/{6/v,{}/i,3/v,2/v},1.4/2/{E,F,G,H}/{7/v,4/v,{}/i,5/v}}{
+\foreach\t[count=\j from 0]in\labels{\ifnum\id=1\ifnum\j=1\fill[gray!55](0,\yy-.43*\j)rectangle++(1,-.43);\fi\fi\draw(0,\yy-.43*\j)rectangle++(1,-.43);\node at(.5,\yy-.43*\j-.215){\t};\node[left]at(0,\yy-.43*\j-.215){\j};}
+\foreach\f/\v[count=\j from 0]in\rows{\draw(2.98,\yy-.43*\j)rectangle++(.80,-.43);\draw(3.27,\yy-.43*\j)--++(0,-.43);\node at(3.12,\yy-.43*\j-.215){\f};\node at(3.52,\yy-.43*\j-.215){\v};}
+\node[align=center,below]at(.50,\yy-1.72){进程\id 的\\逻辑内存};\node[align=center,below]at(3.38,\yy-1.72){进程\id 的\\页表};\node at(2.69,\yy+.39){帧};\node at(3.91,\yy+.66){有效-无效位};\draw[->](2.9,\yy+.34)--(3.13,\yy);\draw[->](3.76,\yy+.39)--(3.58,\yy);}
+\node at(-.8,4.20){PC};\draw[->](-.6,4.20)--(0,4.20);\draw[->](1,4.01)--(2.9,4.01);
+\foreach\i/\t in{0/内核,1/$\downarrow$,2/D,3/C,4/F,5/H,6/A,7/E}{\draw(5.80,3.38-.43*\i)rectangle++(1,-.43);\node[left]at(5.80,3.165-.43*\i){\i};\node at(6.3,3.165-.43*\i){\t};}\node[below]at(6.3,-.06){物理内存};
+\draw(7.9,4.33)--(7.9,-.44)arc[start angle=180,end angle=360,x radius=1.15,y radius=.34]--(10.2,4.33);\filldraw[fill=gray!40](9.05,4.33)ellipse(1.15 and .38);\node[draw,fill=gray!50,minimum width=5mm,minimum height=4mm](B)at(8.48,2.53){B};\node[draw,minimum width=5mm,minimum height=4mm]at(9.38,.35){G};\node[below]at(9.05,-.82){后备存储};\draw[->](3.78,4.06)--(5.70,4.06)--(B.west);\node(q)at(7.14,1.82){?};\draw[->](B.west)--(q);
+\end{tikzpicture}

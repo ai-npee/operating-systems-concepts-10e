@@ -1,0 +1,14 @@
+\OSPage{101}
+\input{pages/figures/p125-fig30.tex}\OSFigCaption{3.30}{练习3.1程序}
+\OSExercise{3.2}{包括初始父进程，图3.31所示的程序创建了多少进程？}
+\noindent\begin{minipage}[t]{.48\linewidth}\vspace{0pt}
+\OSExercise{3.3}{Apple 移动操作系统 iOS 的初始版本没有提供并发处理的方法。讨论并发处理给操作系统增加的三个主要复杂性。}
+\OSExercise{3.4}{有些计算机系统提供多个寄存器集。描述当上下文切换发生时，如果新上下文已经加载到其中一个寄存器集中，会发生什么。如果新上下文在内存中而不是在寄存器集中，并且所有寄存器集都在使用中，会发生什么？}
+\OSExercise{3.5}{当一个进程使用 \texttt{fork()} 操作创建一个新进程时，父进程和子进程共享以下哪些状态？}
+\hspace*{2em}a. 堆栈\par \hspace*{2em}b. 堆\par \hspace*{2em}c. 共享内存段
+\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\vspace{0pt}\input{pages/figures/p125-fig31.tex}\OSFigCaption{3.31}{练习3.2程序}\end{minipage}\par
+\OSExercise{3.6}{考虑与 RPC 机制相关的“正好一次”语义。即使发送回客户端的 ACK 消息由于网络问题而丢失，实现此语义的算法是否正确执行？描述消息的序列，并讨论是否仍然保留“正好一次”。}
+\OSExercise{3.7}{假设分布式系统容易受到服务器故障的影响。需要什么机制来保证执行 RPC 的“正好一次”语义？}
+\OSSection{3.13}{习题}
+\OSExercise{3.8}{描述内核在两个进程之间进行上下文切换所采取的操作。}
+\OSExercise{3.9}{构建一个类似于图3.7的进程树。采用命令 \texttt{ps -ael} 可以获取 UNIX 或 Linux 系统的进程信}

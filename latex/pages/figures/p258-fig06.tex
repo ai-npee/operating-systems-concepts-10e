@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=7mm,y=7mm,>=stealth,font=\scriptsize,th/.style={circle,draw,fill=gray!45,minimum size=5mm,inner sep=.4pt},re/.style={draw,rectangle,minimum width=6mm,minimum height=7mm}]
+\node[th] (t1) at (0,0){$T_1$};\node[th] (t2) at (4,2.1){$T_2$};\node[th] (t3) at (4,.7){$T_3$};\node[th] (t4) at (4,-2.6){$T_4$};
+\node[re,label=above:$R_1$] (r1) at (1.8,1.7){};
+\node[re,label=above:$R_2$] (r2) at (1.8,-1.7){};
+\fill (r1.center) ++(0,.15) coordinate(d11) circle(1.1pt);\fill (r1.center) ++(0,-.15) coordinate(d12) circle(1.1pt);
+\fill (r2.center) ++(0,.15) coordinate(d21) circle(1.1pt);\fill (r2.center) ++(0,-.15) coordinate(d22) circle(1.1pt);
+\draw[->] (t1)--(r1.south west);\draw[->] (d11)--(t2);\draw[->] (d12)--(t3);
+\draw[->] (t3)--(r2.north east);\draw[->] (d21)--(t1);\draw[->] (d22)--(t4);
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+\begin{center}\resizebox{.94\linewidth}{!}{\begin{tikzpicture}[x=.64cm,y=.26cm,every node/.style={font=\scriptsize},line width=.4pt]
+\foreach \v in {0,2,...,16}{\draw(0,\v)--(.23,\v+.5)--(17.85,\v+.5);\node[anchor=east] at(-.04,\v){\v};}\draw(0,0)--(0,16);\node at(-.15,17.55){GB/s};
+\foreach \i/\label/\v in {1/Keyboard/0.001,2/USB 1.0/0.002,3/Bluetooth 5/0.006,4/USB 2.0/0.060,5/1Gb Ethernet/0.125,6/{SAS15,000 RPM Disk}/0.204,7/USB 3.0/0.625,8/SATA 3.0/0.750,9/Thunderbolt/1.250,10/10Gb Ethernet/1.250,11/USB 3.1/1.250,12/16Gb FibreChannel/2.000,13/InfiniBand QDR 4$\times$/5.000,14/40Gb Ethernet/5.000,15/PCI Express Gen 3$\times$8/8.000,16/InfiniBand HDR 4$\times$/12.000,17/100Gb Ethernet/12.500,18/PCIe Express Gen 3$\times$16/16.000}{
+\pgfmathsetmacro{\cx}{.965*\i-.47}
+\draw[fill=black!19](\cx-.19,0)rectangle(\cx+.19,\v);
+\draw[fill=black!36](\cx+.19,0)--(\cx+.32,.35)--(\cx+.32,\v+.35)--(\cx+.19,\v)--cycle;
+\draw[fill=black!12](\cx-.19,\v)--(\cx-.06,\v+.35)--(\cx+.32,\v+.35)--(\cx+.19,\v)--cycle;
+\node[anchor=south,font=\scriptsize] at(\cx+.05,\v+.40){\v};\node[rotate=46,anchor=east,inner sep=1pt] at(\cx,-.25){\label};}
+\node at(7.2,-8.9){设备/接口};
+\end{tikzpicture}}\OSFigCaption{12.11}{常见 PC 和数据中心的 I/O 设备与接口速度}\end{center}

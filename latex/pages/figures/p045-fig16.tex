@@ -1,0 +1,17 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth,thick]
+\draw[fill=black!30] (0,0) rectangle (1.9,.8) node[midway]{硬件};
+\draw[fill=black!9] (0,.8) rectangle (1.9,1.6) node[midway]{内核};
+\draw (0,1.6) rectangle (1.9,5.8) node[midway]{进程};
+\draw[-{Stealth[length=2.7mm]},line width=1.5mm,black!60](.95,2.35)--(.95,1.37);
+\draw[fill=black!30] (4,0) rectangle (8.65,.5) node[midway]{硬件};
+\draw[fill=black!9] (4,.5) rectangle (8.65,1.2) node[midway]{虚拟机管理器};
+\foreach \i in {0,1,2}{
+\pgfmathsetmacro{\xl}{4+\i*1.55}\pgfmathsetmacro{\xr}{\xl+1.55}\pgfmathsetmacro{\xc}{\xl+.775}
+\draw (\xl,1.2) rectangle (\xr,1.60) node[midway]{VM\the\numexpr\i+1\relax};
+\draw[fill=black!9] (\xl,1.60) rectangle (\xr,2.40) node[midway]{内核};
+\draw (\xl,2.4) rectangle (\xr,5.8);
+\node at (\xc,{5.35-.8*\i}){进程};
+\draw[-{Stealth[length=2.7mm]},line width=1.5mm,black!60](\xc,3.17)--(\xc,2.17);}
+\node[align=center] at (3,2.06){编程\\接口};\draw[->](2.57,1.95)--(2.03,1.68);\draw[->](3.45,2.17)--(3.90,2.40);
+\node at (.95,-.46){a）};\node at (6.32,-.46){b）};
+\end{tikzpicture}}

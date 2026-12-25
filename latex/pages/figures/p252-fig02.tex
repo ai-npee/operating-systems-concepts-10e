@@ -1,0 +1,27 @@
+\begin{OSCode}[frame=single,framesep=2bp,fontsize=\fontsize{6.9bp}{8.3bp}\selectfont]
+#include <stdlib.h> /* required for rand() */
+#include "buffer.h"
+void *producer(void *param) {
+  buffer_item item;
+  while (true) {
+    /* sleep for a random period of time */
+    sleep(...);
+    /* generate a random number */
+    item = rand();
+    if (insert_item(item))
+      fprintf("report error condition");
+    else
+      printf("producer_produced %d \n",item);
+}
+void *consumer(void *param) {
+  buffer_item item;
+  while (true) {
+    /* sleep for a random period of time */
+    sleep(...);
+    if (remove_item(&item))
+      fprintf("report error condition");
+    else
+      printf("consumer_consumed %d \n",item);
+}
+\end{OSCode}
+\OSFigCaption{7.16}{生产者和消费者线程的框架}

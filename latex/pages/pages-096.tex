@@ -1,0 +1,13 @@
+\OSPage{96}
+\noindent 编程感兴趣的读者，可以参考本章结尾的推荐读物。
+
+\begin{sloppypar}Java 提供三种不同类型的套接字。\textbf{面向连接}（connection-oriented）的 TCP 套接字是用 \texttt{Socket} 类实现的。\textbf{无连接}（connectionless）的 UDP 套接字使用 \texttt{DatagramSocket} 类。最后，\texttt{MulticastSocket} 类为 \texttt{DatagramSocket} 类的子类，多播套接字允许数据发送到多个接收者。\end{sloppypar}
+
+下面的例子（即日期服务器）采用面向连接的 TCP 套接字。这个操作允许客户机向服务器请求当前的日期和时间。服务器监听端口6013，当然，端口号可以是任何大于1024的数字。在接收到连接时，服务器将日期和时间返回给客户机。
+
+日期服务器程序如图3.27所示。服务器创建一个 \texttt{ServerSocket}，监听端口号6013，然后调用 \texttt{accept()} 方法，开始监听端口。服务器阻塞在方法 \texttt{accept()} 上，等待客户请求连接。当接收到连接请求时，\texttt{accept()} 返回一个套接字，以供服务器与客户进程进行通信。
+\input{pages/figures/p120-fig27.tex}\OSFigCaption{3.27}{日期服务器}
+
+服务器与套接字通信的有关细节如下。服务器首先建立 \texttt{PrintWriter} 对象以便与客户进行通信。\texttt{PrintWriter} 对象允许服务器通过输出方法 \texttt{print()} 和 \texttt{println()} 写入套接字。服务器通过方法 \texttt{println()} 发送日期到客户机。一旦服务器将日期写入套接字，就关闭与客户相连的套接字，并且重新监听更多其他请求。
+
+为与服务器通信，客户创建一个套接字，并且连到服务器监听的端口。图3.28所示的 Java 程序为客户机的实现。客户创建一个 \texttt{Socket}，并与 IP 地址为127.0.0.1的服务器端口6013建立连接。连接建立后，客户就通过普通的 I/O 流语句从套接字进行读取。在收到服务器的日期后，客户就关闭端口并退出。IP 地址127.0.0.1为特殊 IP 地址，称为\textbf{回送}（loopback）。当计算机采用地址127.0.0.1时，它引用自己。这一机制允许同一主机的客户机和服务器可以通过 TCP/IP 协议进行通信。IP 地址127.0.0.1可以换成运行日期服务器的另一

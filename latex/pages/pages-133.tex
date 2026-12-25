@@ -1,0 +1,44 @@
+\OSPage{133}
+\begingroup\emergencystretch=5em\relax
+\noindent 设置目标线程以便处理请求。当目标线程最终被撤销时，撤销线程中对 \texttt{pthread\_join()} 的调用返回。Pthreads 支持三种撤销模式。每个模式定义为一个状态和一个类型，如下表所示。线程可以通过 API 设置撤销状态和类型。
+
+\medskip\noindent\begin{tabularx}{\linewidth}{*{2}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X}
+\hline 模型&状态&类型\\\hline 关闭&禁用&—\\延迟&启用&延迟\\异步&启用&异步\\\hline
+\end{tabularx}\par\medskip
+如表所示，Pthreads 允许线程禁用或启用撤销。显然，如果线程撤销已被禁用，那么它就不能撤销。然而，撤销请求仍然处于等待，所以该线程可以稍后启用撤销并且响应这个请求。
+
+默认的撤销类型为延迟撤销。不过，仅当线程到达\textbf{撤销点}（cancellation point）时才会发生。POSIX 和标准 C 库的大多数阻塞系统调用都定义为撤销点，这些可在 Linux 系统上调用命令 \texttt{man pthreads} 时列出。例如，\texttt{read()} 系统调用是一个撤销点，允许撤销在等待 \texttt{read()} 输入时被阻塞的线程。
+
+建立撤销点的一种技术是调用 \texttt{pthread\_testcancel()} 函数。如果发现撤销请求处于待处理状态，对 \texttt{pthread\_testcancel()} 的调用不会返回，并且线程将终止；否则，对函数的调用将返回，线程将继续运行。此外，如果撤销线程，Pthreads 允许调用称为清理处理程序的函数。此函数允许线程可以允许已获取的任何资源在线程终止之前释放。
+
+下面代码说明了一个线程如何通过延迟撤销响应撤销请求：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont,commandchars=~@?]
+while (1) {
+    /*do some work for awhile */
+
+      ...
+
+    /*check if there is a cancellation request */
+    ~textbf@pthread testcancel?();
+}
+\end{OSCode}
+由于前面描述的问题，Pthreads 文档并不推荐异步撤销。因此，这里不再加以讨论。有趣的是，在 Linux 系统中，使用 Pthreads API 的线程撤销是通过信号来处理的（4.6.2节）。
+
+Java 的线程撤销使用类似于 Pthreads 的延迟撤销策略。为了撤销 Java 线程，可以调用 \texttt{interrupt()} 方法，该方法将目标线程的中断状态设置为真：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont,commandchars=~@?]
+Thread worker;
+
+  ...
+
+/*set the interruption status of the thread */
+worker.~textbf@interrupt?()
+\end{OSCode}
+线程可以通过调用 \texttt{isInterrupted()} 方法检查中断状态，该方法返回线程中断状态的布尔值：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{10bp}\selectfont,commandchars=~@?]
+while (!Thread.currentThread().~textbf@isInterrupted?()) {
+    ...
+}
+\end{OSCode}
+\OSSubsection{4.6.4}{线程本地存储}
+同一进程的线程共享进程的数据。事实上，这种数据共享也是多线程编程的优点之一。然而，在某些情况下，每个线程可能需要它自己的某些数据，我们称这种数据为\textbf{线程本地存}
+\par\endgroup

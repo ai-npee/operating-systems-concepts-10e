@@ -1,0 +1,20 @@
+\OSPage{601}
+\noindent 转到挂起状态。在挂起线程可以由内核调度器来调度之前，必须通过函数 \texttt{ResumeThread()} 移出挂起状态。这两个函数设定一个计数器：如果一个线程挂起两次，则在它可以运行之前必须恢复两次。
+\par\OSMark{4}{os.sss.21.7.3.4}{21.7.3.4　线程同步}\textbf{21.7.3.4　线程同步}\par
+为了同步线程对共享对象的并发访问，内核提供同步对象，如信号量和互斥。这些都是调度器对象，如 21.3.4.3 节所述。线程还可以与操作内核对象（如线程、进程和文件）的内核服务同步，因为这些也是调度对象。通过内核调度对象的同步可以使用函数 \texttt{WaitForSingleObject()} 或 \texttt{WaitForMultipleObjects()} 来实现，这些函数等待一个或多个调度器对象得到信号。
+
+对于希望独占执行代码的同一进程中的线程，还有另一种同步方法。Win32 \textbf{临界区对象}（critical section object）是用户模式的互斥对象，通常可以在不进入内核的情况下获取或释放。对于多处理器，Win32 临界区在等待另一个线程持有的临界区被释放时会尝试旋转。如果旋转需要的时间太长，则获取线程会分配一个内核互斥（kernel mutex）并放弃 CPU。临界区特别有效，因为只有争用时内核互斥才被分配，并且只有尝试旋转后才被使用。大多数程序互斥不会真正争用，因此对成本的节省非常可观。
+
+在使用临界区之前，某个进程线程必须调用 \texttt{InitializeCriticalSection()}。每个线程在想要获取互斥锁时调用 \texttt{EnterCriticalSection()}，然后再调用 \texttt{LeaveCriticalSection()} 来释放互斥锁。还有一个函数 \texttt{TryEnterCriticalSection()}，它尝试获取互斥锁而并不阻塞。
+
+对于需要用户模式读者-作者锁而不是互斥锁的程序，Win32 支持\textbf{轻型读者-作者锁}（Slim Reader-Writer Lock，SRWL）。SRW 锁具有类似于临界区的 API，如 \texttt{Initialize\allowbreak SRWLock}、\texttt{Acquire\allowbreak SRWLockXXX} 和 \texttt{Release\allowbreak SRWLockXXX}，其中 \texttt{XXX} 是 \texttt{Exclusive}（独占）或是 \texttt{Shared}（共享），具体取决于线程对于保护对象是需要写入访问权限或只是读取访问权限。Win32 API 还支持\textbf{条件变量}（condition variable），可以与临界区或 SRW 锁一起使用。
+\par\OSMark{4}{os.sss.21.7.3.5}{21.7.3.5　线程池}\textbf{21.7.3.5　线程池}\par
+对于应用程序和服务，重复创建或删除用于执行少量工作的线程可能代价昂贵。Win32 线程池为用户模式程序提供三种服务：可以提交工作请求的队列（通过 \texttt{SubmitThreadpoolWork()} 函数），可用于将回调绑定到可等待句柄的 API（\texttt{RegisterWaitForSingleObject()}），与计时器（\texttt{CreateThreadpoolTimer()} 和 \texttt{WaitForThreadpoolTimerCallbacks()}）一起使用并将回调绑定到 I/O 完成队列（\texttt{BindIoCompletionCallback()}）的 API。
+
+使用线程池的目的是提高性能与减少内存占用。线程相对昂贵，无论有多少线程，每个处理器一次只能执行一个线程。线程池通过稍微延迟工作请求（为许多请求重用每个线程）并提供足够的线程来有效利用机器的 CPU，从而试图降低可运行线程的数量。等待、I/O 和定时器回调 API 允许线程池进一步减少进程的线程数。与进程采用单独的线程来处理每个可等待句柄、定时器或完成端口相比，这种方法使用的线程更少。
+\par\OSMark{4}{os.sss.21.7.3.6}{21.7.3.6　纤程}\textbf{21.7.3.6　纤程}\par
+\textbf{纤程}（fiber）是用户模式代码，它根据用户定义的调度算法进行调度。纤程完全是用户模式功能，内核并不知道它们的存在。纤程机制使用 Windows 线程，就像它们是 CPU 一样执行纤程。纤程是合作调度的，这意味着纤程永远不会被抢占，但是必须明确让步于它们赖以运行的线程。当纤程让步线程时，另一个纤程可以通过运行时系统（编程语言运行时代码）调度到这个纤程。
+
+系统通过调用 \texttt{ConvertThreadToFiber()} 或 \texttt{CreateFiber()} 来创建纤程。这两个函数的主要区别是 \texttt{CreateFiber()} 并不开始执行创建的纤程。为了开始执行，应用程序必须调用 \texttt{SwitchToFiber()}。应用程序可以调用 \texttt{DeleteFiber()} 来终止纤程。
+
+由于潜在的不兼容性，不建议将纤程用于使用 Win32 API 而不是标准 C 库函数的线程。Win32 用户模式线程具有\textbf{线程环境块}（Thread-Environment Block，TEB），TEB 包含用于 Win32 API 的许多线程字段。纤程必须共享它们赖以运行的线程的 TEB。当 Win32 接口将状态信息放置到纤程的 TEB 上，然后这个信息被不同的纤程覆盖时，可能导致问题。Win32 API 包括纤程，

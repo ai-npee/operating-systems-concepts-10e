@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=stealth,font=\small,thread/.style={ellipse,draw,fill=gray!45,minimum width=25mm,minimum height=9mm},res/.style={rectangle,draw,fill=gray!12,minimum width=28mm,minimum height=6mm}]
+\node[res] (r1) at (0,1.7) {\texttt{first\_mutex}};
+\node[res] (r2) at (4.2,1.7) {\texttt{second\_mutex}};
+\fill (r1.south) ++(0,.045) coordinate(r1dot) circle(.7pt);
+\fill (r2.south) ++(0,.045) coordinate(r2dot) circle(.7pt);
+\node[thread] (t1) at (0,0){\texttt{thread\_one}};
+\node[thread] (t2) at (4.2,0){\texttt{thread\_two}};
+\draw[->] (r1dot)--(t1.north);\draw[->] (r2dot)--(t2.north);
+\draw[->] (t1.north east)--(r2.south west);
+\draw[->] (t2.south west) .. controls (-2,-1.7) and (-2,1.1) ..(r1.west);
+\end{tikzpicture}

@@ -1,0 +1,5 @@
+{\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw(0,0)rectangle(1,3.1);\draw(5,0)rectangle(6,3.1);
+\filldraw[fill=gray!45](0,1.85)rectangle(1,2.85);\filldraw[fill=gray!45](2.5,1.02)rectangle(3.5,2.02);\filldraw[fill=gray!45](5,.22)rectangle(6,1.22);
+\draw[dashed](1,2.85)--(2.5,2.02) (1,1.85)--(2.5,1.02) (3.5,2.02)--(5,1.22) (3.5,1.02)--(5,.22);
+\node at(.5,3.35){进程$_1$};\node at(5.5,3.35){进程$_2$};\node at(3,2.32){内存映射文件};\foreach \x/\y in {.5/2.35,3/1.52,5.5/.72}{\node at(\x,\y){共享内存};}\end{tikzpicture}}\par}

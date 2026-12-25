@@ -1,0 +1,35 @@
+\OSPage{311}
+\OSExercise{10.4}{操作系统支持分页虚拟内存。中央处理器的时钟周期为1 $\mu$s。访问当前页面以外的页面需要额外的1 $\mu$s。页面有1000字，分页设备是一个磁鼓，每分钟转3000转，每秒传送100万个字。从系统中获得了以下统计测量值：}
+\begin{itemize}[nosep,leftmargin=4em]\item 执行的所有指令中有1\%访问了当前页面以外的页面。\item 在访问另一个页面的指令中，80\%访问了内存中已经存在的页面。\item 当需要一个新页面时，被替换的页面有50\%的时间被修改。\end{itemize}
+\noindent\hspace*{3em}计算这个系统的有效指令时间，假设系统只运行一个进程并且处理器在鼓传输期间空闲。
+\OSExercise{10.5}{考虑具有12位虚拟和物理地址以及256字节页面的系统页表。}
+\noindent\begin{minipage}[t]{.72\linewidth}\vspace{0pt}
+\leftskip=3em\noindent 空闲页帧列表为 $D$、$E$、$F$（$D$ 在列表的头部，$E$ 在第二个，$F$ 在最后）。页帧的破折号表示该页不在内存中。\par
+\noindent 将以下虚拟地址转换为其等效的十六进制物理地址。所有数字均以十六进制给出。
+\begin{itemize}[nosep,leftmargin=1.3em]\item 9EF\item 111\item 700\item 0FF\end{itemize}
+\leftskip=0pt\OSExercise{10.6}{讨论支持请求调页所需的硬件功能。}
+\OSExercise{10.7}{考虑二维数组 \texttt{A}：}
+\end{minipage}\hfill\begin{minipage}[t]{.25\linewidth}\vspace{0pt}\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cc}页面&页帧\\\hline 0&--\\1&2\\2&C\\3&A\\4&--\\5&4\\6&3\\7&--\\8&B\\9&0\end{tabular*}\end{minipage}\par
+\begin{Verbatim}[fontsize=\small,xleftmargin=5em]
+int A[][] = new int[100][100];
+\end{Verbatim}
+\begingroup\leftskip=3em\noindent 其中 \texttt{A [0] [0]} 位于页面大小为200的分页内存系统中的位置200处。一个操作矩阵的小程序位于第0页（位置0到199）。因此，每条指令都将来自第0页。\par
+\noindent 对于三个页帧，以下数组初始化循环产生了多少缺页？使用 LRU 替换，并假设页帧1包含进程，而其他两个初始为空。\par\endgroup
+\begin{Verbatim}[fontsize=\small,xleftmargin=3em]
+a. for(int j = 0; j < 100; j++)
+       for(int i = 0; i < 100; i++)
+           A[i][j] = 0;
+b. for(int i = 0; i < 100; i++)
+       for(int j = 0; j < 100; j++)
+           A[i][j] = 0;
+\end{Verbatim}
+\OSExercise{10.8}{考虑以下页面引用串：}
+\noindent\hspace*{5em}\texttt{1,2,3,4,2,1,5,6,2,1,2,3,7,6,3,2,1,2,3,6}
+\par\begingroup\leftskip=3em\noindent 假设1、2、3、4、5、6和7帧，以下替换算法会发生多少缺页？请记住，所有页帧最初都是空的，因此你的每个页面的首次引用将会有一个缺页。\par\endgroup
+\begin{itemize}[nosep,leftmargin=4em]\item LRU 替换\item FIFO 替换\item 最佳替换\end{itemize}
+\OSExercise{10.9}{考虑以下页面引用串：}
+\noindent\hspace*{5em}\texttt{7,2,3,1,2,5,3,4,6,7,7,1,0,5,4,6,2,3,0,1}
+\par\noindent\hspace*{3em}假设采用三帧的请求调页，以下替换算法会发生多少缺页错误？
+\begin{itemize}[nosep,leftmargin=4em]\item LRU 替换\item FIFO 替换\item 最佳替换\end{itemize}
+\OSExercise{10.10}{假设使用需要引用位的分页算法（例如第二次机会替换或工作集模型），但硬件不提供。简述如何模拟参考位（即使硬件不提供），或解释为什么不可能这样做。如果可能，请计算成本是多少。}

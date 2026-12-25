@@ -1,0 +1,25 @@
+\OSPage{413}\noindent al.（2003）］。关于 FUSE 的信息，可参见 \nolinkurl{http://fuse.sourceforge.net}。
+
+关于用于增强性能和一致性的日志结构文件组织的讨论，可参见［Rosenblum and Ousterhout（1991）］、［Seltzer et al.（1993）］和［Seltzer et al.（1995）］。关于用于网络文件系统的日志结构设计的提议，可参见［Hartman and Ousterhout（1995）］和［Thekkath et al.（1997）］。
+
+用于空间映射的 ZFS 源代码，可参见 \nolinkurl{http://open-zfs.org/wiki/Documentation}。
+
+ZFS 文档参见 \nolinkurl{http://github.com/openzfs/}。
+
+关于 NTFS 文件系统的解释，可参见［Solomon（1998）］。关于 Linux Ext4 文件系统的描述，可参见［Mauerer（2008）］。关于 WAFL 文件系统的讨论，可参见［Hitz et al.（1995）］。
+\OSSection{14.11}{参考文献}
+{\fontsize{8.7bp}{11.7bp}\selectfont\raggedright
+\noindent [Ghemawat et al. (2003)]\quad S. Ghemawat, H. Gobioff, and S.-T. Leung, “The Google File System”, \textit{Proceedings of the ACM Symposium on Operating Systems Principles} (2003).\par
+\noindent [Hartman and Ousterhout (1995)]\quad J. H. Hartman and J. K. Ousterhout, “The Zebra Striped Network File System”, \textit{ACM Transactions on Computer Systems}, Volume 13, Number 3 (1995), pages 274--310.\par
+\noindent [Hitz et al. (1995)]\quad D. Hitz, J. Lau, and M. Malcolm, “File System Design for an NFS File Server Appliance”, Technical report, NetApp (1995).\par
+\noindent [Love (2010)]\quad R. Love, \textit{Linux Kernel Development}, Third Edition, Developer's Library (2010).\par
+\noindent [Mauerer (2008)]\quad W. Mauerer, \textit{Professional Linux Kernel Architecture}, John Wiley and Sons (2008).\par
+\noindent [McKusick et al. (2015)]\quad M. K. McKusick, G. V. Neville--Neil, and R. N. M. Watson, \textit{The Design and Implementation of the FreeBSD UNIX Operating System--Second Edition}, Pearson (2015).\par
+\noindent [Rosenblum and Ousterhout (1991)]\quad M. Rosenblum and J. K. Ousterhout, “The Design and Implementation of a Log-Structured File System”, \textit{Proceedings of the ACM Symposium on Operating Systems Principles} (1991), pages 1--15.\par
+\noindent [Seltzer et al. (1993)]\quad M. I. Seltzer, K. Bostic, M. K. McKusick, and C. Staelin, “An Implementation of a Log-Structured File System for UNIX”, \textit{USENIX Winter} (1993), pages 307--326.\par
+\noindent [Seltzer et al. (1995)]\quad M. I. Seltzer, K. A. Smith, H. Balakrishnan, J. Chang, S. McMains, and V. N. Padmanabhan, “File System Logging Versus Clustering: A Performance Comparison”, \textit{USENIX Winter} (1995), pages 249--264.\par
+\noindent [Solomon (1998)]\quad D. A. Solomon, \textit{Inside Windows NT}, Second Edition, Microsoft Press (1998).\par
+\noindent [Thekkath et al. (1997)]\quad C. A. Thekkath, T. Mann, and E. K. Lee, “Frangipani: A Scalable Distributed File System”, \textit{Symposium on Operating Systems Principles} (1997), pages 224--237.\par}
+\OSSection{14.12}{练习}
+\OSExercise{14.1}{考虑由100个块组成的文件。假设文件控制块（和索引块，在索引分配的情况下）已经在内存中。计算连续、链接和索引（单级）分配策略需要多少磁盘 I/O 操作。对于每块，以下条件成立。在连续分配的情况下，假设开始时没有增长空间，但最后有增长空间。还假设要添加的块信息存储在内存中。\\a. 在开头添加块。\\b. 在中间添加块。\\c. 在末端添加块。\\d. 在开头移除块。\\e. 在中间移除块。\\f. 从末端移除块。}
+\OSExercise{14.2}{为什么文件分配的位图必须保存在大容量存储中，而不是在主内存中？}

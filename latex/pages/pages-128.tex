@@ -1,0 +1,44 @@
+\OSPage{128}
+\begingroup\emergencystretch=5em\relax
+\begin{OSCode}[frame=single,fontsize=\fontsize{8bp}{9.7bp}\selectfont,commandchars=~@?]
+            leftTask.~textbf@fork?();
+            rightTask.~textbf@fork?();
+
+            return rightTask.~textbf@join?() + leftTask.~textbf@join?();
+        }
+    }
+}
+\end{OSCode}
+\OSFigCaption{4.18}{使用 Java API 的 fork-join 计算（续）}\medskip
+注意图4.18中的 \texttt{SumTask} 扩展了 \texttt{RecursiveTask}。Java 的 fork-join 策略是围绕抽象基的 ForkJoinTask 类组织的，\texttt{RecursiveTask} 类和 \texttt{RecursiveAction} 类扩展了这个类。这两个类的根本区别在于 \texttt{RecursiveTask} 返回结果（通过 \texttt{compute()} 指定的返回值），而 \texttt{RecursiveAction} 不返回结果。这三个类之间的关系如图4.19中的 UML 类示意图所示。
+
+\noindent\begin{minipage}[t]{.49\linewidth}\setlength{\parindent}{2em}
+需要考虑的一个关键问题是：确定问题何时“足够小”可以直接解决，并且不再需要创建额外的任务。在 \texttt{SumTask} 中，当被求和的元素数量小于 THRESHOLD 值时会发生这种情况，在图4.18中我们将其随意设置为1000。在实际中，确定何时可以直接解决问题需要仔细的计时试验，因为该值可能会因实施而异。
+\end{minipage}\hfill\begin{minipage}[t]{.49\linewidth}\centering\vspace{.45em}
+\resizebox{\linewidth}{!}{\input{pages/figures/p152-fig01.tex}}
+\OSFigCaption{4.19}{Java 的 fork-join 的 UML 类示意图}
+\end{minipage}
+
+Java 的 fork-join 模型中有趣的是任务管理，其中，库构建工作线程池并平衡可用工作线程之间的任务负载。在某些情况下，有数千个任务，但只有少数线程执行工作（例如，每个 CPU 有一个单独的线程）。此外，\texttt{ForkJoinPool} 的每个线程都维护了一个它已经复刻的任务队列，如果一个线程的队列为空，它可以使用工作窃取算法从另一个线程的队列中窃取一个任务，从而在所有线程之间平衡任务的负载。
+\OSSubsection{4.5.3}{OpenMP}
+OpenMP 包含一组编译指令和 API，用于编写 C、C++、FORTRAN 等语言的程序，支持共享内存环境下的并行编程。OpenMP 识别\textbf{并行区域}（parallel region），即可并行运行的代码块。应用程序开发人员在并行区域内插入编译指令，这些指令指示 OpenMP 运行时库来并行执行这些区域。下面的 C 程序演示了一个编译器指令，位于包含 printf() 语句的并行区域之上：
+\begin{OSCode}[xleftmargin=2em,fontsize=\fontsize{8bp}{9.7bp}\selectfont]
+#include <omp.h>
+#include <stdio.h>
+
+int main(int argc, char *argv[])
+{
+    /*sequential code */
+
+    #pragma omp parallel
+    {
+        printf("I am a parallel region.");
+    }
+
+    /*sequential code */
+
+    return 0;
+}
+\end{OSCode}
+\noindent 当 OpenMP 遇到指令
+\par\endgroup

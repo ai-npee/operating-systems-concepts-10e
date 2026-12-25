@@ -1,0 +1,60 @@
+\OSPage{111}
+\noindent 这里我们探讨使用内核的循环双向链表，所讨论的许多内容都在 Linux 的源代码（这里为文件 \texttt{<linux/list.h>}）中，另外，在执行以下步骤时，建议大家查看一下这个文件。
+
+首先，应定义一个 \texttt{struct}，它包含要插入到链表中的各种元素。以下用 C 语言编写的 \texttt{struct} 将颜色定义为红色、蓝色和绿色的混合：
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+struct color {
+    int red;
+    int blue;
+    int green;
+    struct list_head list;
+};
+\end{Verbatim}
+\noindent 注意成员 \texttt{struct list\_head list}。结构 \texttt{list\_head} 的定义位于头文件 \texttt{<linux/types.h>} 中，其用意是将链表嵌入所形成的链表的节点中。结构 \texttt{list\_head} 很简单，它仅拥有两个成员（\texttt{next} 和 \texttt{prev}），用于指向列表的下一个和前一个节点。通过在结构中嵌入链表，Linux 可以采用一系列宏（macro）函数来管理这个数据结构。
+
+\textbf{Ⅰ．插入元素到链表}
+
+我们可以声明一个 \texttt{list\_head} 对象，可以通过宏 \texttt{LIST\_HEAD()} 引用链表头。
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+static LIST_HEAD(color_list);
+\end{Verbatim}
+\noindent 这个宏定义并初始化一个名为 \texttt{color\_list} 的变量，其类型为 \texttt{struct list\_head}。
+
+我们创建并初始化 \texttt{struct color} 的实例：
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+struct color *violet;
+
+violet=kmalloc(sizeof(*violet),GFP_KERNEL);
+violet->red=138;
+violet->blue=43;
+violet->green=226;
+INIT_LIST_HEAD(&violet->list);
+\end{Verbatim}
+\noindent \texttt{kmalloc()} 函数用于分配内核内存，它在内核中相当于用户级的 \texttt{malloc()} 函数。\texttt{GFP\_KERNEL} 表示常规的内核内存分配。宏 \texttt{INIT\_LIST\_HEAD()} 初始化结构 \texttt{struct color} 的 \texttt{list} 成员。通过宏 \texttt{list\_add\_tail()}，我们可以将这个实例添加到链表中。
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+list_add_tail(&violet->list,&color_list);
+\end{Verbatim}
+\textbf{Ⅱ．遍历链表}
+
+遍历列表可采用宏 \texttt{list\_for\_each\_entry()}，它接受以下三个参数：
+\begin{OSBullets}
+\item 一个指针，指向被迭代的结构。
+\item 一个指针，指向被迭代结构的头。
+\item 包含 \texttt{list\_head} 结构的变量名称。
+\end{OSBullets}
+\noindent 下面代码说明了这个宏：
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+struct color *ptr;
+
+list_for_each_entry(ptr,&color_list,list){
+    /*on each iteration ptr points */
+    /*to the next struct color */
+}
+\end{Verbatim}
+\textbf{Ⅲ．从链表中移除元素}
+
+从链表中删除元素可使用宏 \texttt{list\_del()}，它需要一个指向 \texttt{struct list\_head} 的指针：
+\begin{Verbatim}[fontsize=\small,xleftmargin=2em]
+list_del(struct list_head *element);
+\end{Verbatim}
+\noindent 这可从链表中删除元素，并保持该链表其余部分的结构不变。

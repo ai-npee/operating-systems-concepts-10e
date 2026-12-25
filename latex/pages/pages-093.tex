@@ -1,0 +1,7 @@
+\OSPage{93}
+图3.23和图3.24演示了一个父进程创建一个匿名管道，以便与子进程通信。对于 UNIX 系统，
+\noindent\begin{minipage}[t]{.39\linewidth}\vspace{0pt}\sloppy 子进程自动继承由父进程创建的管道；对于 Windows 系统，程序员需要指定子进程继承的属性。首先，初始化结构 \texttt{SECURITY\_ATTRIBUTES}，以便允许句柄继承。然后，重定向子进程的句柄，以便标准输入或输出为管道的读出或写入。由于子进程从管道上读出，父进程应将子进程的标准输入重定向为管道的读出句柄。另外，由于管道为半双工，需要禁止子进程继承管道的写入端。创建子进程的程序类似于图3.10所示的程序，这里第五个参数设置为 \texttt{TRUE}，表示子进程会从父进程那里
+\end{minipage}\hfill\begin{minipage}[t]{.59\linewidth}\vspace{0pt}
+\input{pages/figures/p117-fig23.tex}\OSFigCaption{3.23}{采用 Windows 匿名管道的父进程}\end{minipage}\par
+\noindent 继承指定的句柄。父进程向管道写入时，应先关闭未使用的管道读出端。从管道读出的子进程如图3.25所示。从管道读出之前，这个程序应通过调用 \texttt{GetStdHandle()}，以得到管道的读出句柄。请注意，对于 UNIX 和 Windows 系统，采用普通管道的进程通信需要有父子关系。这意味着，这些管道只可用于同一机器的进程间通信。
+\input{pages/figures/p117-fig24.tex}\OSFigCaption{3.24}{续图3.23}

@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=7mm,y=7mm,>=stealth,font=\scriptsize]
+\draw(0,0)rectangle(2.3,3);\filldraw[fill=black!22](0,2.45)rectangle(2.3,3);\node at(1.15,2.72){MBR};
+\foreach\y/\n in{2.45/1,1.83/2,1.21/3,.59/4}{\draw(0,\y)--(2.3,\y);\node[left]at(0,\y-.29){分区\n};}
+\draw[fill=black!25](3.4,1.7)rectangle(5.0,3.07);\draw(3.4,2.4)--(5,2.4);\node at(4.2,2.73){引导代码};\node at(4.2,2.05){分区表};
+\draw[dashed](2.3,3)--(3.4,3.07)(2.3,2.45)--(3.4,1.7);\draw[->](5,2.02)--(5.22,2.02)|-(2.41,.91);\node[above]at(3.86,.94){引导分区};
+\end{tikzpicture}

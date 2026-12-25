@@ -1,0 +1,6 @@
+\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[>=stealth,font=\small]
+\node[ellipse,draw,fill=black!18,minimum width=1.55cm] (a) at(0,0){非触发};
+\node[ellipse,draw,fill=black!18,minimum width=1.55cm] (b) at(4.2,0){触发};
+\draw[->,thick] (a.25) to[bend left=28] node[above]{所有者线程释放互斥锁} (b.155);
+\draw[->,thick] (b.205) to[bend left=28] node[below]{线程获得互斥锁} (a.-25);
+\end{tikzpicture}}\OSFigCaption{7.8}{互斥锁调度对象的状态转换}

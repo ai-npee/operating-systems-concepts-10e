@@ -1,0 +1,12 @@
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,>=stealth]
+\node[draw,ellipse,fill=black!10] (i) at (-3,0) {Internet};
+\node[draw,rectangle,fill=black!22] (f) at (0,0) {防火墙};
+\node[draw,ellipse,fill=black!10] (c) at (3,0) {公司计算机};
+\node[draw,ellipse,fill=black!10] (z) at (0,-1.5) {DMZ};
+\draw(i)--(f)--(c); \draw(f)--(z);
+\draw[->] (2.7,.45)--node[above]{从公司计算机访问Internet}(-2.7,.45);
+\draw[->](-2.8,-.4)-|node[pos=.3,below]{从Internet访问DMZ}(-.5,-1.12);
+\draw[->](2.8,-.4)-|node[pos=.23,below]{DMZ和公司计算机之间的访问}(.5,-1.12);
+\end{tikzpicture}\end{center}
+\OSFigCaption{16.10}{通过防火墙进行域分离}

@@ -1,0 +1,6 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\draw[fill=gray!18](0,0) rectangle(5.62,3.08);\node[align=center] at (2.81,2.68){物理处理器域\\（NUMA 节点）};
+\foreach \x/\n/\a/\b in {.2/0/0/1,3.08/1/2/3}{\draw (\x,.74) rectangle (\x+2.3,2.37);\node at(\x+.93,2.17){域$_{\n}$};
+\foreach \y/\lab in {1.48/\a,.80/\b}{\draw[fill=gray!48](\x+.09,\y) rectangle(\x+1.6,\y+.51);\node at(\x+.84,\y+.26){核$_{\lab}$};}
+\draw[fill=gray!46](\x+1.75,1.19) rectangle(\x+2.16,1.70);\node at(\x+1.955,1.44){L2};}
+\draw[fill=gray!48](2.08,.06) rectangle(3.60,.57);\node at(2.84,.31){L3};\end{tikzpicture}}

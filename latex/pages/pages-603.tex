@@ -1,0 +1,17 @@
+\OSPage{603}
+\par\OSMark{4}{os.sss.21.7.3.8}{21.7.3.8　Winsock}\textbf{21.7.3.8　Winsock}\par
+\textbf{Winsock} 是 Windows 套接字 API。Winsock 是会话层接口，大部分兼容 BSD 的套接字，但也添加了一些 Windows 的扩展。它为可能具有不同寻址方案的许多传输协议提供一个标准接口，以便任何 Winsock 应用程序可以运行于任何 Winsock 兼容协议栈。Winsock 在 Windows Vista 中进行了重大更新，添加了跟踪、IPv6 支持、伪装、新的安全 API 和许多其他功能。
+
+Winsock 遵循 Windows 开放系统架构（Windows Open System Architecture，WOSA）模型，提供一个标准的服务提供者接口（Service Provider Interface，SPI），用于应用程序和网络协议。应用程序可以加载和卸载分层协议，以便在传输协议层之上构建额外的功能，如额外的安全性。Winsock 支持异步操作与通知、可靠多播、安全套接字和内核模式套接字，还支持更简单的使用模型，如函数 \texttt{WSAConnectByName()}——该函数接受字符串，这些字符串表示服务器的名称或 IP 地址，以及目的端口的服务或端口号。
+\OSSubsection{21.7.4}{使用 Windows 消息传递的进程间通信}
+Win32 应用程序通过多种方法来处理进程间通信。典型的高性能方式是使用本地 RPC 或命名管道。另一种方法是使用共享内核对象（例如命名区段对象）以及同步对象（例如事件）。还有一种方法是使用 Windows 消息传递功能，这种方法很受 Win32 GUI 应用程序的欢迎。一个线程可以通过 \texttt{PostMessage()}、\texttt{PostThreadMessage()}、\texttt{SendMessage()}、\texttt{SendThreadMessage()} 或 \texttt{SendMessageCallback()} 将消息发送到另一个线程或窗口。\textit{邮寄}（post）消息与发送消息的方式不同：邮寄程序是异步的，它会立即返回，而且调用线程并不知道何时实际传递消息；发送程序是同步的，它会阻塞调用者，直到消息已经交付与处理。
+
+除了发送消息之外，线程可以通过消息发送数据。因为进程具有单独的地址空间，所以数据必须复制。系统调用 \texttt{SendMessage()} 复制数据，通过数据结构 \texttt{COPYDATA\allowbreak STRUCT} 发送 \texttt{WM\_\allowbreak COPYDATA} 类型的消息，\texttt{COPYDATA\allowbreak STRUCT} 包含所传输数据的长度和地址。在发送消息时，Windows 将数据复制到新的内存块，并将新块的虚拟地址传递到接收进程。
+
+每个 Win32 线程都有自己的输入队列，以便从中接收消息。如果 Win32 应用程序没有调用 \texttt{GetMessage()} 来处理输入队列的事件，则队列会填满；大约 5 秒之后，任务管理器将应用程序标记为“Not Responding”（无响应）。请注意，消息传递受到之前介绍的完整性级别机制的约束。因此，进程不可向具有更高完整性级别的进程发送诸如 \texttt{WM\_\allowbreak COPYDATA} 之类的消息。\textit{（原文此处涉及取消消息安全限制的方法，未转写具体接口。）}
+\OSSubsection{21.7.5}{内存管理}
+Win32 API 提供多种方式供应用程序使用内存，包括虚拟内存、内存映射文件、堆、线程本地存储和 AWE 物理内存等。
+\par\OSMark{4}{os.sss.21.7.5.1}{21.7.5.1　虚拟内存}\textbf{21.7.5.1　虚拟内存}\par
+应用程序调用 \texttt{VirtualAlloc()} 来保留或提交虚拟内存，调用 \texttt{VirtualFree()} 来取消提交或释放内存。这些函数使应用程序能够指定分配内存的虚拟地址。（否则，选择随机地址，出于安全原因，建议这样做。）这些函数对内存页面大小的倍数进行操作，但是，由于历史原因，始终返回分配在 64KB 边界上的内存。这些函数的示例如图 21.11 所示。函数 \texttt{VirtualAllocEx()} 和 \texttt{VirtualFreeEx()} 可用于在单独的进程中分配和释放内存，而函数 \texttt{VirtualAllocExNuma()} 可用于利用 NUMA 系统上的内存局部性。
+\par\OSMark{4}{os.sss.21.7.5.2}{21.7.5.2　内存映射文件}\textbf{21.7.5.2　内存映射文件}\par
+应用程序使用内存的另一种方式是，内存映射一个文件到其地址空间中。内存映射也是两个进程共享内存的一种方便的方式：两个进程将相同的文件映射到其虚拟内存。内存映射是个多级过程，如图 21.12 的示例所示。

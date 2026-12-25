@@ -1,0 +1,27 @@
+\OSPage{206}
+\begingroup\emergencystretch=5em\relax
+当一个进程需要返回若干资源时，它调用函数 \texttt{increase\_count()}：
+\begin{OSCode}
+    /*increase available_resources by count */
+    int increase_count(int count) {
+      available_resources += count;
+      return 0;
+    }
+\end{OSCode}
+以上片段会出现竞争条件。请：
+\begin{enumerate}[nosep,leftmargin=3em,label=\alph*.]
+\item 指出与竞争条件有关的数据。
+\item 指出与竞争条件有关的代码位置。
+\item 采用信号量或互斥锁，解决竞争条件。允许修改函数 \texttt{decrease\_count()}，以便阻塞调用进程，直到有足够的可用资源。
+\end{enumerate}
+\OSExercise{6.34}{前一编程题的函数 \texttt{decrease\_count()} 在有足够资源时返回 0，否则返回 $-1$。这会导致一个需要获取若干资源的进程按如下笨方法来进行：}
+\begin{OSCode}
+    while(decrease_count(count)==-1)
+    ;
+\end{OSCode}
+采用管程与条件变量重写资源管理器代码，以便函数 \texttt{decrease\_count()} 阻塞进程，直到有足够可用资源为止。这允许进程按如下方式调用函数 \texttt{decrease\_count()}：
+\begin{OSCode}
+    decrease_count(count);
+\end{OSCode}
+只有当资源足够时，该进程才从本函数的调用返回。
+\par\endgroup

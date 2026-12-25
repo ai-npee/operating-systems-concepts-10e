@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small,box/.style={draw,fill=white,minimum width=2.05cm,minimum height=.72cm,inner sep=1pt}]
+\foreach \o in {0,7.55}{
+\fill[gray!40] (\o,2.6) rectangle ++(7,1.2);
+\draw[thick] (\o,-2.65) rectangle ++(7,6.45);
+\draw[thick] (\o,2.6)--++(7,0);
+\foreach \i/\lab in {0/代码,1/数据,2/文件}
+  \node[box] at ({\o+1.2+2.3*\i},3.2){\lab};
+}
+\fill[gray!40] (0,1.4) rectangle (7,2.6);
+\draw (0,1.4)--(7,1.4);
+\foreach \i/\lab in {0/寄存器,1/程序计数器,2/堆栈}
+ \node[box] at ({1.2+2.3*\i},2){\lab};
+\draw[thick] (0,-2.65) rectangle (7,3.8);
+\fill[gray!40] (7.55,-.7) rectangle (14.55,2.6);
+\draw (7.55,-.7)--(14.55,-.7);
+\foreach \x in {8.80,11.05,13.30}{
+ \node[box] at (\x,2){寄存器}; \node[box] at (\x,1){堆栈};
+ \node[box] at (\x,0){程序计数器};
+ \draw[thick] (\x,-.85) sin ++(-.25,-.2) cos ++(.25,-.2) sin ++(.25,-.2) cos ++(-.25,-.2) sin ++(-.25,-.2) cos ++(.25,-.2) sin ++(.25,-.2) cos ++(-.25,-.2);
+}
+\foreach \x in {9.98,12.22}\draw (\x,2.6)--(\x,-2.65);
+\draw[thick] (7.55,-2.65) rectangle (14.55,3.8);
+\draw[thick] (3.5,.15) sin ++(-.25,-.2) cos ++(.25,-.2) sin ++(.25,-.2) cos ++(-.25,-.2) sin ++(-.25,-.2) cos ++(.25,-.2) sin ++(.25,-.2) cos ++(-.25,-.2);
+\draw[->] (1.75,-.5) node[left]{线程}--(2.75,-.5);
+\draw[->] (15,-1.45) node[right]{线程} -- (14.05,-1.45);
+\node at (3.5,-3){单线程进程};\node at (11.05,-3){多线程进程};
+\end{tikzpicture}

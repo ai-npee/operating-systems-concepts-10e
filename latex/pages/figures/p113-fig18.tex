@@ -1,0 +1,44 @@
+\begin{Verbatim}[frame=single,framesep=3pt,fontsize=\scriptsize]
+#include<mach/mach.h>
+
+struct message {
+    mach_msg_header_t header;
+    int data;
+};
+
+mach_port_t client;
+mach_port_t server;
+
+        /* Client Code */
+
+struct message message;
+
+//construct the header
+message.header.msgh_size = sizeof(message);
+message.header.msgh_remote_port = server;
+message.header.msgh_local_port = client;
+
+//send the message
+mach_msg(&message.header, //message header
+    MACH_SEND_MSG, //sending a message
+    sizeof(message), //size of message sent
+    0, //maximum size of received message - unnecessary
+    MACH_PORT_NULL, //name of receive port - unnecessary
+    MACH_MSG_TIMEOUT_NONE, //no time outs
+    MACH_PORT_NULL //no notify port
+);
+
+        /* Server Code */
+
+struct message message;
+
+//receive the message
+mach_msg(&message.header, //message header
+    MACH_RCV_MSG, //receiving a message
+    0, //size of message sent
+    sizeof(message), //maximum size of received message
+    server, //name of receive port
+    MACH_MSG_TIMEOUT_NONE, //no time outs
+    MACH_PORT_NULL //no notify port
+);
+\end{Verbatim}

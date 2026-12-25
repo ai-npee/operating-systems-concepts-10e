@@ -1,0 +1,38 @@
+\OSPage{80}
+父进程终止子进程的原因有很多，例如：
+\begin{OSBullets}
+\item 子进程使用了超过它所分配的资源。（为判定是否发生这种情况，父进程应有一个检查子进程状态的机制。）
+\item 分配给子进程的任务不再需要。
+\item 父进程正在退出，而且操作系统不允许无父进程的子进程继续执行。
+\end{OSBullets}
+有些系统不允许子进程在父进程已终止的情况下存在。对于这类系统，如果一个进程（正常或不正常）终止，那么它的所有子进程也应终止。这种现象被称为\textbf{级联终止}（cascade termination），通常由操作系统来启动。
+
+为了说明进程执行和终止，下面以 Linux 和 UNIX 系统为例，我们可以通过系统调用 \texttt{exit()} 来终止进程，还可以将退出状态作为参数来提供：
+\begin{Verbatim}[fontsize=\footnotesize,xleftmargin=2em]
+/*exit with status 1 */
+exit(1);
+\end{Verbatim}
+\noindent 事实上，在正常终止时，\texttt{exit()} 可以直接调用（如上所示），也可以间接调用（因为 C 运行时库（将被添加到 UNIX 可执行文件）会默认调用 \texttt{exit()}）。
+
+父进程可以通过系统调用 \texttt{wait()}，等待子进程的终止。系统调用 \texttt{wait()} 可以通过参数，令父进程获得子进程的退出状态，这个系统调用也返回终止子进程的标识符，这样父进程能够知道哪个子进程已经终止了：
+\begin{Verbatim}[fontsize=\footnotesize,xleftmargin=2em]
+pid_t pid;
+int status;
+
+pid=wait(&status);
+\end{Verbatim}
+\noindent 当一个进程终止时，操作系统会释放其资源。不过，它位于进程表中的条目仍然存在，直到它的父进程调用 \texttt{wait()}，这是因为进程表包含了进程的退出状态。如果进程已经终止，但是其父进程尚未调用 \texttt{wait()}，这样的进程称为\textbf{僵尸进程}（zombie process）。所有进程终止时都会过渡到这种状态，但是一般而言僵尸进程只是短暂存在。一旦父进程调用了 \texttt{wait()}，僵尸进程的进程标识符及其进程表的条目就会被释放。
+
+如果父进程没有调用 \texttt{wait()} 就终止，导致子进程成为\textbf{孤儿进程}（orphan process），那么将会发生什么？传统 UNIX 对这种情况的处理是：将 \texttt{init} 进程作为孤儿进程的父进程。（回想一下3.3.1节，\texttt{init} 进程是 UNIX 和 Linux 系统内进程树的根进程。）进程 \texttt{init} 定期调用 \texttt{wait()}，以便收集任何孤儿进程的退出状态，并释放孤儿进程标识符和进程表条目。
+
+尽管大多数 Linux 系统已经将 \texttt{init} 替换为 \texttt{systemd}，\texttt{systemd} 仍然可以起到同样的作用（Linux 还允许 \texttt{systemd} 以外的进程继承孤儿进程并管理它们的终止）。
+\OSMark{4}{os.sss.3.3.2.1}{3.3.2.1　Android 进程的层次结构}\par\noindent\hspace*{2em}\textbf{3.3.2.1　Android 进程的层次结构}\par
+由于内存有限等资源限制，移动操作系统可能不得不终止现有进程以回收有限的系统资源。Android 没有随意终止进程，而是建立了进程的重要性层次结构，当系统必须终止进程以使资源可用于新的或更重要的进程时，它会按照重要性增加的顺序终止进程。从最重要到最不重要，进程分类的层次结构如下：
+\begin{OSBullets}
+\item 前台进程。屏幕上可见的当前进程，代表用户当前正在与之交互的应用程序。
+\item 可见进程。在前台不直接可见但正在执行前台进程所指的活动的进程（即执行状态显示在前台的活动的进程）。
+\item 服务进程。类似于后台进程的进程，但正在执行对用户来说显而易见的活动（例如流媒体音乐）。
+\item 后台进程。可能正在执行活动但对用户并不明显的进程。
+\item 空进程。不包含与任何应用程序关联的活动组件的进程。
+\end{OSBullets}
+如果必须回收系统资源，Android 将首先终止空进程，然后是后台进程，以此类推。进程被分配了一个重要性等级，Android 尝试为一个进程分配尽可能高的等级。例如，如果一个进

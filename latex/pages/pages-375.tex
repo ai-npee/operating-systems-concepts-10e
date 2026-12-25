@@ -1,0 +1,21 @@
+\OSPage{375}\noindent\hspace*{3.4em}最后关闭时为0。然后，系统可以删除这个条目。
+\begin{OSBullets}
+\item \textbf{文件位置：}大多数文件操作都需要系统在文件中读取或写入数据。定位文件所需的信息（无论位于何处，不管是在大容量存储器上，在网络文件服务器上，还是在 RAM 驱动器上）都保存在内存中，这样系统就不必为每个操作从目录结构中读取信息。
+\item \textbf{访问权限：}每个进程采用访问模式打开文件。这种信息保存在进程的打开文件表中，操作系统据此可以允许或拒绝后续的 I/O 请求。
+\end{OSBullets}
+有的操作系统提供锁定打开文件（或文件的部分）的功能。文件锁（file lock）允许进程锁定文件，以防止其他进程访问该文件。文件锁对于多个进程共享的文件很有用，例如，系统中的多个进程可以访问和修改的系统日志文件。
+
+文件锁提供类似于7.1.2节所述的读者-作者锁。\textbf{共享锁}（shared lock）类似于读者锁，以便多个进程可以并发获取。\textbf{独占锁}（exclusive lock）类似于作者锁，一次只有一个进程可以获取。请注意，并非所有操作系统都提供这两种类型的锁，有些系统仅提供独占文件锁。
+
+另外，操作系统可以提供\textbf{强制}（mandatory）或\textbf{建议}（advisory）文件锁定机制。采用强制锁定时，一旦进程获取独占锁，操作系统就阻止任何其他进程访问锁定的文件。例如，假设有一个进程获取了文件 \texttt{system.log} 的独占锁。如果另一进程（如文本编辑器）尝试打开 \texttt{system.log}，则操作系统将阻止访问，直到独占锁被释放。或者，如果锁是建议性的，则操作系统不会阻止文本编辑器获取对 \texttt{system.log} 的访问。相反，必须编写文本编辑器，以便在访问文件之前手动获取锁。换句话说，如果锁定方案是强制性的，则操作系统确保锁定完整性。对于建议锁定，软件开发人员应确保适当地获取和释放锁。通常，Windows 操作系统采用强制锁定，UNIX 系统采用建议锁定。
+
+与普通进程同步一样，需要谨慎使用文件锁定。例如，程序员在具有强制锁定的系统上进行开发时，应小心地确保只有在访问文件时才锁定独占文件。否则，将阻止其他进程对文件的访问。此外，必须采取一些措施来确保两个或更多进程在尝试获取文件锁时不会卷入死锁。
+
+\noindent\colorbox{black!7}{\begin{minipage}{.975\linewidth}\centering\textbf{Java 的文件锁定}\par\raggedright
+获取锁的 Java API 需要首先获得所要访问文件的 \texttt{FileChannel}。\texttt{FileChannel} 的方法 \texttt{lock()} 用于获取锁。\texttt{lock()} 方法的 API 为\par
+\quad {\small\texttt{FileLock lock(long begin,long end,boolean shared)}}\par
+其中 \texttt{begin} 和 \texttt{end} 是锁定区域的开始和结束位置。对于共享锁，将 \texttt{shared} 设为 \texttt{true}；对于独占锁，将 \texttt{shared} 设为 \texttt{false}。通过调用由操作 \texttt{lock()} 返回的 \texttt{FileLock} 的方法 \texttt{release()} 来释放锁。
+\end{minipage}}\par
+图13.2中的程序演示了 Java 的文件锁定。这个程序获取文件 \texttt{file.txt} 的两个锁。文件的前半部分获取独占锁，后半部分的锁为共享锁。
+\input{pages/figures/p399-fig01}
+\OSFigCaption{13.2}{Java 的文件锁定示例}

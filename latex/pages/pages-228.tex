@@ -1,0 +1,23 @@
+\OSPage{228}
+\begingroup\emergencystretch=5em\relax
+\noindent 将睡眠一段时间，当唤醒时终止应用程序。函数 \texttt{main()} 有三个命令行参数：
+\begin{enumerate}[nosep,leftmargin=3em]\item 终止前要睡多长时间。\item 生产者线程的数量。\item 消费者线程的数量。\end{enumerate}
+这个函数的框架如图 7.15 所示。
+\input{pages/figures/p252-fig01}
+\par\noindent\begin{minipage}[t]{.365\linewidth}
+\textbf{生产者和消费者线程}
+\par\hspace*{2em}生产者线程不断交替执行如下两个动作：睡眠一段随机时间，向缓冲区插入一个随机数。随机数由函数 \texttt{rand()} 生成，它的值位于 0 与 \texttt{RAND\_MAX} 之间。消费者也睡眠一段随机时间，当唤醒时会试图从缓冲区内取出一项。生产者与消费者线程的框架如图 7.16 所示。
+\par\hspace*{2em}如前所述，解决这个问题可以采用 Pthreads 或者 Windows API。下面我们讨论这两者的更多信息。
+\par\textbf{Pthreads 线程的创建与同步}
+\par\hspace*{2em}Pthreads API 的线程创建已在 4.4.1 节讨论过。Pthreads 的互斥锁和信号量已在 7.3 节讨论过。有关 Pthreads 的线程创建和同步的特定说明，请参阅这些部分。
+\par\textbf{Windows 线程}
+\par\hspace*{2em}4.4.2 节讨论了采用 Windows API 来创建线程。有关创建线程的特定说明，请参考该部分。
+\end{minipage}\hfill\begin{minipage}[t]{.615\linewidth}\input{pages/figures/p252-fig02}\end{minipage}\par
+\noindent\textbf{Windows 互斥锁}
+\par 互斥锁是一种调度对象，如 7.2.1 节所述。下面说明如何通过函数 \texttt{CreateMutex()} 来创建互斥锁：
+\begin{OSCode}
+                       #include <windows.h>
+                       HANDLE Mutex;
+                       Mutex = CreateMutex(NULL,FALSE,NULL);
+\end{OSCode}
+\par\endgroup

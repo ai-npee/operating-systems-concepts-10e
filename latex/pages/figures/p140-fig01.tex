@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=.34cm,y=.24cm,font=\small]
+\foreach \x in {0,2,...,16}{\draw[dashed,gray] (\x,0)--(\x,16);\node[below]at(\x,0){\x};}
+\foreach \y in {0,2,...,16}{\draw[dashed,gray] (0,\y)--(16,\y);\node[left]at(0,\y){\y};}
+\draw[thick] (0,0) rectangle (16,16);
+\draw[thick]plot[domain=1:16,samples=2](\x,\x);
+\draw[thick,gray!70!black]plot[domain=1:16,samples=70](\x,{1/(.05+.95/\x)});
+\draw[gray!75!black]plot[domain=1:16,samples=70](\x,{1/(.1+.9/\x)});
+\draw[gray!50!black]plot[domain=1:16,samples=70](\x,{1/(.5+.5/\x)});
+\node[above]at(8,-3.0){处理核数量};
+\node[rotate=90]at(-1.6,8){加速比};
+\foreach \y/\s in {15.2/{理想加速比},14.2/{S=0.05},13.3/{S=0.10},12.3/{S=0.50}}{\node[anchor=east]at(14.2,\y){\s};\draw(14.4,\y)--(15.7,\y);}
+\end{tikzpicture}

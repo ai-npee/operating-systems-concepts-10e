@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=.93cm,y=.30cm,font=\footnotesize]
+\fill[gray!28] (0,0) rectangle (8.8,14);
+\foreach \x in {1,...,8}{\draw[gray] (\x,0)--(\x,14);}
+\foreach \y in {2,4,...,12}{\draw[gray] (0,\y)--(8.8,\y);\node[left] at (0,\y){\y};}
+\draw (0,0) rectangle (8.8,14);\node[left] at (-.35,10){$\tau_i$};\node[left] at (-.35,6){$t_i$};
+\draw[thick](0,6)--(1,6)--(1,4)--(2,4)--(2,6)--(3,6)--(3,4)--(4,4)--(4,13)--(8.2,13);
+\draw[thick] (0,10) --(2,6) .. controls (2.55,5.15) and (2.55,5.18) .. (2.83,5.76) .. controls (3.1,6.2) and (3.25,5.8) .. (3.50,5.5) .. controls (4.1,4.8) and (4.15,5) .. (4.42,6.2) .. controls (5.2,10.5) and (6.2,12.5) .. (8.45,12.55);
+\node[below] at (3.85,-.25){时间};\draw[->] (4.25,-.95)--(5.05,-.95);
+\end{tikzpicture}\par
+{\footnotesize\begin{tabular}{r*{9}{c}}CPU 突发（$t_i$）&&6&4&6&4&13&13&13&$\cdots$\\
+“预测”（$\tau_i$）&10&8&6&6&5&9&11&12&$\cdots$\end{tabular}}

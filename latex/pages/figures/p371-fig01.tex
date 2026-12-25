@@ -1,0 +1,14 @@
+\begin{center}\resizebox{.85\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=.85cm,every node/.style={font=\small},b/.style={draw,minimum width=2.1cm,minimum height=.48cm,align=center},wire/.style={line width=.58pt}]
+\node[b](mon) at(0,4.1){监视器};\node[b](gra) at(0,2.75){图形控制器};
+\node[b](cpu) at(3,4.1){处理器};\node[b](ctl) at(3,2.75){桥接器/内存\\控制器};\node[b,minimum width=1.45cm](cache) at(5.7,3.55){缓存};\node[b,minimum width=1.45cm](ram) at(5.7,2.75){内存};
+\draw[wire](mon)--(gra) (cpu)--(ctl) (3,3.55)--(cache) (ctl)--(ram);
+\draw[fill=black!15](-1.4,1.64)rectangle(9.3,1.96);\draw[fill=black!13](-1.4,1.8)ellipse(.055 and .16);\node[fill=white,inner sep=.5pt] at(3.8,1.80){PCIe总线};
+\draw[wire](gra.south)--(0,1.8)--(3.12,1.8) (ctl.south)--(3,1.8);
+\node[b,minimum width=3cm](sas) at(1.5,1.01){SAS控制器};\draw[wire](sas.north)--(1.5,1.8);
+\foreach \x in {.28,1.09,1.90,2.71}{\node[circle,draw,fill=black!12,inner sep=1.1pt,minimum size=.56cm,font=\scriptsize](d) at(\x,0){磁盘};\draw[wire](d.north)--(\x,.73);}
+\node[b,minimum width=2.9cm](ext) at(5.65,1.01){扩展总线接口};\draw[wire](ext.north)--(5.65,1.8);
+\node[b,minimum width=1.38cm](key) at(8.65,1.01){键盘};
+\draw[fill=black!15](5,-.04)rectangle(9.3,.28);\draw[fill=black!13](5,.12)ellipse(.055 and .16);\node[fill=white,inner sep=.5pt] at(7.1,.12){扩展总线};
+\draw[wire](ext.south)--(5.65,.12)--(6.2,.12) (key.south)--(8.65,.12)--(8.08,.12);
+\foreach \x in {6.0,8.2}{\node[b,minimum width=1.45cm](usb) at(\x,-.82){USB\\端口};\draw[wire](usb.north)--(\x,.12);}
+\end{tikzpicture}}\OSFigCaption{12.1}{典型的 PC 总线结构}\end{center}

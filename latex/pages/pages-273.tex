@@ -1,0 +1,20 @@
+\OSPage{273}
+［Hennessy and Patterson（2012）］解释了 TLB、缓存和 MMU 的硬件知识。［Jacob and Mudge（2001）］描述了管理 TLB 的技术。［Fang et al.（2001）］评估对大页面的支持。
+
+有关 Windows 系统的 PAE 支持的讨论，可参见 \nolinkurl{http://msdn.microsoft.com/en-us/library/windows/hardware/gg487512.aspx}。有关 ARM 架构的概述，可参见 \nolinkurl{http://www.arm.com/products/processors/cortexa/cortex-a9.php}。
+\OSSection{9.10}{参考文献}
+{\small\setlength{\parindent}{-1.9em}\leftskip=1.9em
+［Fang et al.（2001）］ Z. Fang, L. Zhang, J. B. Carter, W. C. Hsieh, and S. A. McKee, “Reevaluating Online Superpage Promotion with Hardware Support”, \textit{Proceedings of the International Symposium on High-Performance Computer Architecture}, Volume 50, Number 5 (2001).\par
+［Hennessy and Patterson（2012）］ J. Hennessy and D. Patterson, \textit{Computer Architecture: A Quantitative Approach}, Fifth Edition, Morgan Kaufmann (2012).\par
+［Howarth et al.（1961）］ D. J. Howarth, R. B. Payne, and F. H. Sumner, “The Manchester University Atlas Operating System, Part II: User’s Description”, \textit{Computer Journal}, Volume 4, Number 3 (1961), pages 226--229.\par
+［Jacob and Mudge（2001）］ B. Jacob and T. Mudge, “Uniprocessor Virtual Memory Without TLBs”, \textit{IEEE Transactions on Computers}, Volume 50, Number 5 (2001).\par
+［Kilburn et al.（1961）］ T. Kilburn, D. J. Howarth, R. B. Payne, and F. H. Sumner, “The Manchester University Atlas Operating System, Part I: Internal Organization”, \textit{Computer Journal}, Volume 4, Number 3 (1961), pages 222--225.\par}
+\OSSection{9.11}{练习}
+\OSExercise{9.1}{请说出逻辑地址和物理地址之间的两个不同之处。}
+\OSExercise{9.2}{为什么页面大小总是2的幂？}
+\OSExercise{9.3}{考虑一个系统，其中程序可以分为代码和数据两部分。CPU 知道它需要的是指令（指令提取）还是数据（数据提取或存储）。因此，提供了两对基址和界限地址寄存器：一对用于指令，另一对用于数据。用于指令的基址和界限地址寄存器是自动只读的，因此程序可以在不同用户之间共享。讨论该方案的优缺点。}
+\OSExercise{9.4}{考虑一个64页的逻辑地址空间，每页有1024个字，映射到32帧的物理内存。\\a. 逻辑地址有多少位？\\b. 物理地址有多少位？}
+\OSExercise{9.5}{如果允许页表的两个条目指向内存的同一个页帧会有什么影响？解释如何使用这种效果以减少将大量内存从一个位置复制到另一位置的所需时间。更新一页上的某个字节会对另一页产生什么影响？}
+\OSExercise{9.6}{给定六个内存分区，分别为300 KB、600 KB、350 KB、200 KB、750 KB和125 KB（按顺序），请说明首次适应、最优适应和最差适应算法如何放置大小为115 KB、500 KB、358 KB、200 KB和375 KB（按顺序）的进程？}
+\OSExercise{9.7}{假设页面大小为1 KB，以下地址引用的页码和偏移分别是多少（以十进制数提供）：\\a. 3085\\b. 42095\\c. 215201\\d. 650000\\e. 2000001}
+\OSExercise{9.8}{BTV 操作系统有一个21位的虚拟地址，但在某些嵌入式设备上，只有一个16位的物理地址。它还有一个2 KB页面大小。以下页表各有多少个条目？}

@@ -1,0 +1,8 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1.15cm,font=\small,>=stealth,b/.style={draw,fill=white,minimum width=2.4cm,minimum height=7mm}]
+\draw[fill=black!18](4,-.4)rectangle(8,2.25);\node[anchor=south east]at(8,2.25){I/O 管理器};
+\node[b](p)at(6,3.35){进程};\node[b](fs)at(6,1.85){文件系统};\node[b](disk)at(6,.15){磁盘驱动程序};
+\node[b](cache)at(1.2,1.85){缓存管理器};\node[b](mem)at(1.2,.15){MM内存管理器};
+\draw[<->](p)--node[left]{I/O}(fs);\draw[<->](fs)--node[right]{非缓存I/O}(disk);
+\draw[<->](fs)--node[above]{缓存 I/O}(cache);\draw[<->](cache)--node[right]{数据拷贝}(mem);
+\draw[<->](mem.east)--node[above,font=\scriptsize,inner sep=1pt]{页面错误}(3.4,.15)--(3.4,1.55)--(fs.south west);
+\end{tikzpicture}}

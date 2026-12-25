@@ -1,0 +1,48 @@
+\OSPage{234}
+\begingroup\fontsize{9.65bp}{12.65bp}\selectfont\setlength\abovedisplayskip{3pt}\setlength\belowdisplayskip{3pt}
+图8.4的资源分配图表示了如下情况。
+\begin{itemize}[nosep,leftmargin=2em]
+\item 集合 $T$，$R$ 和 $E$：
+  \begin{itemize}[nosep,leftmargin=1em,label=$\circ$]
+  \item $T=\{T_1,T_2,T_3\}$
+  \item $R=\{R_1,R_2,R_3,R_4\}$
+  \item $E=\{T_1\to R_1,\ T_2\to R_3,\ R_1\to T_2,\ R_2\to T_2,\ R_2\to T_1,\ R_3\to T_3\}$
+  \end{itemize}
+\item 资源实例：
+  \begin{itemize}[nosep,leftmargin=1em,label=$\circ$]
+  \item 资源类型 $R_1$ 有1个实例。
+  \item 资源类型 $R_2$ 有2个实例。
+  \item 资源类型 $R_3$ 有1个实例。
+  \item 资源类型 $R_4$ 有3个实例。
+  \end{itemize}
+\item 线程状态：
+  \begin{itemize}[nosep,leftmargin=1em,label=$\circ$]
+  \item 线程 $T_1$ 占有资源类型 $R_2$ 的1个实例，等待资源类型 $R_1$ 的1个实例。
+  \item 线程 $T_2$ 占有资源类型 $R_1$ 的1个实例和资源类型 $R_2$ 的1个实例，等待资源类型 $R_3$ 的1个实例。
+  \item 线程 $T_3$ 占有资源类型 $R_3$ 的1个实例。
+  \end{itemize}
+\end{itemize}
+根据资源分配图的定义，可以证明如果分配图没有环，那么系统就没有线程死锁。如果分配图有环，那么可能存在死锁。
+
+如果每个资源类型刚好有一个实例，那么有环就意味着已经出现死锁。如果环上只涉及一组资源类型，且环上的每个类型只有一个实例，那么就已经出现了死锁。环上的每个线程都死锁。在这种情况下，图中的环就是死锁存在的充分且必要条件。
+
+如果每个资源类型有多个实例，那么有环并不意味着已经出现了死锁。在这种情况下，图中的环就是死锁存在的必要条件而不是充分条件。
+
+为了说明这点，我们回到图8.4所示资源分配图。假设线程 $T_3$ 申请了资源类型 $R_2$ 的一个资源。由于现在没有资源实例可用，所以就增加了有向边 $T_3\to R_2$（见图8.5）。这时，系统有两个最小环：
+\[
+\begin{gathered}
+T_1\to R_1\to T_2\to R_3\to T_3\to R_2\to T_1\\
+T_2\to R_3\to T_3\to R_2\to T_2
+\end{gathered}
+\]
+线程 $T_1$、$T_2$ 和 $T_3$ 死锁了。线程 $T_2$ 等待资源类型 $R_3$，而它又被线程 $T_3$ 占有。线程 $T_3$ 等待线程 $T_1$ 或线程 $T_2$ 以释放资源类型 $R_2$。另外，线程 $T_1$ 等待线程 $T_2$ 释放资源 $R_1$。
+
+现在考虑图8.6所示的资源分配图。在这个例子中，也有一个环：
+\[T_1\to R_1\to T_3\to R_2\to T_1\]
+然而，并没有死锁。注意，线程 $T_4$ 可能释放资源类型 $R_2$ 的实例。这个资源可分配给线程 $T_3$，从而打破环。
+
+\par\noindent\begin{minipage}[t]{.29\linewidth}\vspace{0pt}\centering\input{pages/figures/p258-fig04.tex}\OSFigCaption{8.4}{资源分配图}\end{minipage}\hfill
+\begin{minipage}[t]{.33\linewidth}\vspace{0pt}\centering\input{pages/figures/p258-fig05.tex}\OSFigCaption{8.5}{带有死锁的资源分配图}\end{minipage}\hfill
+\begin{minipage}[t]{.36\linewidth}\vspace{0pt}\centering\input{pages/figures/p258-fig06.tex}\OSFigCaption{8.6}{有循环但无死锁的资源分配图}\end{minipage}
+
+\par\endgroup

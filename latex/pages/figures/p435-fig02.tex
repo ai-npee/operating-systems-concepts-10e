@@ -1,0 +1,5 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[>=stealth,font=\small,b/.style={draw,minimum height=5mm,inner sep=2pt},x=7mm,y=8mm]
+\foreach \n/\y in {1/0,2/-3.8,3/-7.6}{\begin{scope}[yshift=\y cm]\node[b,minimum width=1.25cm] (r\n)at(.7,0){根 inode};\ifnum\n>1\node[b,minimum width=1.6cm](s\n) at(3.8,0){新快照};\fi
+\foreach \k/\t/\x in {1/块 A/.1,2/B/1.6,3/C/2.55,4/D/3.5,5/E/4.45}{\node[b] (p\n-\k)at(\x,-1.65){\t};\ifnum\n=3\ifnum\k=4\relax\else\draw[->](r\n.south)--(p\n-\k.north);\fi\else\draw[->](r\n.south)--(p\n-\k.north);\fi\ifnum\n>1\draw[->](s\n.south)--(p\n-\k.north);\fi}
+\ifnum\n=3\node[b,fill=black!24](q) at(5.72,-1.65){D$'$};\draw[->](r3.south)--(q.north);\fi
+\ifnum\n=1\node at(2.5,-2.45){a）快照之前};\else\ifnum\n=2\node at(2.5,-2.45){b）快照之后，任何块更改之前};\else\node at(2.5,-2.45){c）块D变为块D$'$后};\fi\fi\end{scope}}\end{tikzpicture}}

@@ -1,0 +1,32 @@
+\OSPage{180}
+\begingroup\emergencystretch=5em\relax
+\begin{OSCode}
+    //Implementation of scheduling algorithm
+    public void schedule ();
+
+    //Selects the next task to be scheduled
+    public Task pickNetTask ();
+}
+\end{OSCode}
+\noindent\texttt{schedule()} 方法通过调用 \texttt{pickNextTask()} 方法，获得下一个要在 CPU 上运行的任务，然后通过调用 \texttt{CPU.java} 类中的静态 \texttt{run()} 方法来执行这个 \texttt{Task}。
+
+程序运行如下：
+\begin{OSCode}
+java Driver fcfs schedule.txt
+\end{OSCode}
+\noindent 有关详细信息，请参阅所下载源代码中的 \texttt{README} 文件。在继续之前，请务必熟悉可下载源代码中提供的所有 Java 源文件。
+
+\textbf{Ⅳ．更高挑战}\par
+该项目还提出了两个额外的挑战：
+\begin{enumerate}[nosep,leftmargin=3.5em]
+\item 提供给调度器的每个任务都被分配了一个唯一的任务（\texttt{tid}）。如果调度程序在每个 CPU 单独运行自己的调度程序的 SMP 环境中运行，则用于分配任务标识符的变量可能存在竞争条件。使用原子整数修复此竞争条件。
+
+在 Linux 和 macOS 系统上，函数 \texttt{\_sync\_fetch\_and\_add()} 可用于原子地递增整数值。例如，以下代码示例以原子方式将 \texttt{value} 增加1：
+\begin{OSCode}
+int value = 0;
+_sync_fetch_and_add (&value,1);
+\end{OSCode}
+有关如何将类 \texttt{AtomicInteger} 用于 Java 程序的详细信息，请参阅 Java API。
+\item 计算每个调度算法的平均周转时间、等待时间和响应时间。
+\end{enumerate}
+\par\endgroup

@@ -1,0 +1,22 @@
+\OSPage{14}
+\noindent\colorbox{black!10}{\parbox{\dimexpr\linewidth-2\fboxsep}{\bfseries\raggedright\hspace*{2em}Hadoop 包括以下三个组件：\par
+\hspace*{2em}1. 通过分布式计算节点来管理数据和文件的分布式文件系统。\par
+\hspace*{2em}2. YARN（Yet Another Resource Negotiator）框架，它管理集群内的资源以及在集群节点上调度任务。\par
+\hspace*{2em}3. MapReduce 系统，它允许跨集群节点来并行处理数据。\par
+\hspace*{2em}Hadoop 设计成运行于 Linux 系统上，Hadoop 应用程序可以使用多种编程语言编写，包括脚本语言，如 PHP、Perl 和 Python 等。Java 是开发 Hadoop 应用程序的流行选择，因为 Hadoop 有多个支持 MapReduce 的 Java 库。有关 MapReduce 和 Hadoop 的更多信息，请访问 \url{https://hadoop.apache.org/docs/r1.2.1/mapred_tutorial.html} 和 \url{https://hadoop.apache.org}。}}\par
+\OSSubsection{1.4.1}{多道程序与多任务}
+操作系统最重要的一点是具有多道程序能力，因为一般来说，单个程序并不能让 CPU 和 I/O 设备一直忙碌。此外，用户通常也希望一次运行多个程序。\textbf{多道程序设计}（multiprogramming）通过组织程序使得 CPU 总有一个执行作业，从而提高 CPU 利用率，并让用户满意。在多程序系统中，正在执行的程序称为\textbf{进程}（process）。\par
+\noindent\begin{minipage}[t]{.755\linewidth}\vspace{0pt}\setlength{\parindent}{2em}
+操作系统同时在内存中保存多个进程（见图1.12）。操作系统选择并开始执行这些进程之一。最终，该进程可能需要等待某个任务，如 I/O 操作的完成。对于非多道程序系统，CPU 会空闲；而对于多道程序系统，CPU 会简单切换到另一个进程，以便执行。当该进程需要等待时，CPU 会切换到另一个进程，依此类推。最终，第一个进程完成等待并重新获得 CPU。在这个过程中，只要有一个进程可以执行，CPU 就永远不会空闲。
+
+这种做法在日常生活中也常见。例如，一个律师在一段时间内不只为一个客户工作。当一个案件需要等待审判或需要准备文件时，该律师可以处理另一个案件。如果有足够多的客户，那么他就不会因没有工作要做而空闲。
+
+\textbf{多任务}（multitasking）是多道程序设计的逻辑扩展。在多任务系统中，CPU 通过在多个进程之间的切换来执行多个进程。但当切换频繁发生时为用户提供了快速的\textbf{响应时间}。
+\end{minipage}\hfill\begin{minipage}[t]{.21\linewidth}\vspace{0pt}\centering\input{pages/figures/p038-fig12.tex}\OSFigCaption{1.12}{多道程序系统的内存布局}\end{minipage}\par
+\noindent 试想一下，当一个进程执行时，它通常只执行很短的时间，然后就会完成或需要执行 I/O。I/O 可能是交互式的，也就是说，输出到用户的显示器，输入来自用户的键盘、鼠标或触摸屏。由于交互 I/O 通常以“人的速度”运行，因此可能需要很长时间才能完成。例如，输入可能受用户打字速度的限制，每秒7个字符对人来说很快，但对计算机来说却非常慢。操作系统不会在交互输入发生时让 CPU 闲置，而是将 CPU 快速切换到另一个进程。
+
+在内存中同时拥有多个进程需要某种形式的内存管理，这将在第9章和第10章中讨论。此外，如果多个进程准备同时运行，系统必须选择接下来运行哪个进程。做出这个决定的是\textbf{CPU 调度}（CPU scheduling），这将在第5章中讨论。最后，并发运行多个进程需要在操作系统的所有阶段限制它们相互影响的能力，包括进程调度、磁盘存储和内存管理。本书讨论了这些因素。
+
+在多任务系统中，操作系统必须保证合理的响应时间。常用方法是采用虚拟内存，这种技术允许执行不完全在内存中的进程（第10章）。这种方案的主要优点在于能使用户运行比实际\textbf{物理内存}大的程序。此外，它将主存抽象为一个大的、统一的存储阵列，以将用户查看的\textbf{逻辑内存}与物理内存分开。这种安排使程序员不必担心内存存储限制。
+
+多道程序和多任务系统还必须提供文件系统（第13～15章）。文件系统驻留在外存上，因此，必须提供存储管理（第11章）。此外，系统必须保护资源免遭不当使用（第17章）。

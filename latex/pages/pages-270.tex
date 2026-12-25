@@ -1,0 +1,10 @@
+\OSPage{270}
+\noindent 目通过一个有效位，以表示该条目所指的页表是在内存里还是在磁盘里。如果页表在磁盘里，则操作系统可通过其他31位来表示页表的磁盘位置。之后，可根据需要将页表调入内存。
+
+\noindent\begin{minipage}[b]{.49\linewidth}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p294-fig22.tex}}\OSFigCaption{9.22}{IA-32 分段}\end{minipage}\hfill\begin{minipage}[b]{.49\linewidth}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p294-fig23.tex}}\OSFigCaption{9.23}{IA-32 架构的分页}\end{minipage}\par\medskip
+随着软件开发人员逐渐发现32位架构的4GB内存限制，Intel 通过\textbf{页地址扩展}（Page Address Extension，PAE）来允许访问大于4GB的物理地址空间。引入 PAE 支持的特点是，从两层的分页方案（如图9.23所示）变成了三层方案，后者的最高两位用于指向\textbf{页目录指针表}（page directory pointer table）。图9.24为4KB页的PAE系统（PAE还支持2MB的页）。
+{\centering\resizebox{.73\linewidth}{!}{\input{pages/figures/p294-fig24.tex}}\OSFigCaption{9.24}{页面地址扩展}\par}\medskip
+PAE 将页目录和页表的条目大小从32位增大到64位。这让页表和页帧的基址从20位增大到24位。结合12位的偏移，加上了 IA-32 PAE 的支持可增加地址空间到36位，最多可支持64GB的物理内存。注意，我们需要操作系统的支持才可使用 PAE。Linux 和 macOS 都支持 PAE。不过，Windows 32位的桌面操作系统即使在 PAE 启用时，仍然只能支持4GB的物理内存。
+
+\OSSubsection{9.6.2}{x86-64}
+Intel 开发64位架构的过程很有趣。最初的架构为 IA-64（后来被称为安腾（Itanium）），但并没有被广泛采用。同时，另一家芯片制造商 AMD 也开始开发称为 x86-64 的64位架构，它扩展了当时的 IA-32 指令集。x86-64 支持更大的逻辑和物理的地址空间，也具有一些其他优点。过去，AMD 根据 Intel 架构来开发芯片，但现在角色互换了，Intel 采用了 AMD 的 x86-64 架构。当讨论这个架构时，我们不采用商业名称 AMD64 和 Intel 64，而采用更一般的术语%

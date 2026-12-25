@@ -1,0 +1,7 @@
+{\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=8mm,y=8mm,font=\small,arr/.style={-{Stealth}},entry/.style={draw,minimum width=8mm,minimum height=5mm,inner sep=.3pt},leaf/.style={circle,draw,minimum size=4mm,inner sep=0pt}]
+\foreach \n/\x/\y/\t in {r1/3.3/5/avi,r2/4.3/5/tc,r3/5.3/5/jim,a1/.5/3.4/text,a2/1.5/3.4/mail,a3/2.5/3.4/count,a4/3.5/3.4/book,b1/5.5/3.4/book,b2/6.5/3.4/mail,b3/7.5/3.4/unhex,b4/8.5/3.4/hyp,c1/4.55/1.4/avi,c2/5.55/1.4/count,d1/8.05/1.4/unhex,d2/9.05/1.4/hex}{\node[entry](\n)at(\x,\y){\t};}
+\node[above=.4cm](rt)at(r2.north){根};\draw[arr](rt)--(r2);
+\foreach \n/\x/\y in {lt/4.3/4,la1/.2/2.4,la2/1.5/2.4,lb2/6.5/2.4,lc2/5.55/.35,ld1/7.8/.35,ld2/9.55/.35}{\node[leaf](\n)at(\x,\y){};}
+\foreach \a/\b in {r1/a3,r3/b2,r2/lt,a1/la1,a2/la2,a4/c1,b1/c1,b2/lb2,b3/ld1,b4/d1,c2/lc2,d1/ld1,d2/ld2}{\draw[arr](\a.south)--(\b.north);}
+\draw[arr](a3.south)|-(lc2.west);\draw[arr](c1.south)--++(0,-.27)-|(a4.south);
+\end{tikzpicture}}\par}

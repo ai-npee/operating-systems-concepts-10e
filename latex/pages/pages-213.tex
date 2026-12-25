@@ -1,0 +1,33 @@
+\OSPage{213}
+\begingroup\emergencystretch=5em\relax
+\noindent 当获得一个锁时，\texttt{preempt\_count} 会增加，当释放一个锁时，\texttt{preempt\_count} 会减少。如果一个运行任务的 \texttt{preempt\_count} 值大于 0，那么由于占有锁，抢占内核就不安全。如果计数为零，那么可以被安全地中断（假设没有对 \texttt{preempt\_disable()} 的未完成的调用）。
+\par 自旋锁（与内核抢占的禁用和启用一样）只有短时占用锁（或禁用内核抢占）时，才用于内核。当一个锁需要长时间使用时，采用信号量或互斥锁更加适合。
+\OSSection{7.3}{POSIX 的同步}
+上一节讨论的同步方法与内核内的同步有关，因此仅适用于内核开发人员。相比之下，POSIX API 可供用户级别的程序员使用，而不是任何特定操作系统内核的一部分。（当然，它最终必须使用主机操作系统提供的工具来实现。）
+\par 本节介绍 Pthreads 和 POSIX API 中可用的互斥锁、信号量和条件变量。这些 API 被 UNIX、Linux 和 macOS 系统的开发人员广泛用于线程创建和同步。
+\OSSubsection{7.3.1}{POSIX 互斥锁}
+互斥锁是 Pthreads 使用的基本同步技术。互斥锁用于保护代码的临界区，也就是说，线程在进入临界区之前获取锁，在退出临界区之后释放。Pthreads 互斥锁采用数据类型 \texttt{pthread\_mutex\_t}。通过函数 \texttt{pthread\_mutex\_init()} 创建互斥锁。它的第一个参数为互斥锁的指针。通过传递 NULL 作为第二个参数，我们采用默认属性来初始化互斥锁。如下所示：
+\begin{OSCode}[commandchars=\\\{\}]
+    #include <pthread.h>
+    pthread_mutex_t mutex;
+    /* create and initialize the mutex lock */
+    \textbf{pthread_mutex_init}(&mutex,NULL);
+\end{OSCode}
+通过函数 \texttt{pthread\_mutex\_lock()} 或 \texttt{pthread\_mutex\_unlock()}，可获取或释放互斥锁。当调用 \texttt{pthread\_mutex\_lock()} 时，如果互斥锁不可用，那么调用线程会被阻塞，直到所有者调用 \texttt{pthread\_mutex\_unlock()} 为止。以下代码展示了采用互斥锁来保护临界区：
+\begin{OSCode}[commandchars=\\\{\}]
+    /* acquire the mutex lock */
+    \textbf{pthread_mutex_lock}(&mutex);
+    /* critical section */
+    /* release the mutex lock */
+    \textbf{pthread_mutex_unlock}(&mutex);
+\end{OSCode}
+所有互斥函数在操作正确时，返回值为 0，当发生错误时，返回一个非零的错误代码。条件变量和读写锁的行为类似于 6.8 节和 6.7.2 节描述的方式。
+\OSSubsection{7.3.2}{POSIX 信号量}
+实现 Pthreads 的许多系统也提供信号量，虽然信号量不是 POSIX 标准的一部分，而是属于 POSIX SEM 扩展。POSIX SEM 包括两种类型的信号量：\textbf{命名信号量}（named semaphore）和\textbf{无名信号量}（unnamed semaphore）。从根本上说，两者非常相似，但不同之处在于它们如何在进程之间创建和共享。因为这两种技术都是通用的，所以这里对两者都加以讨论。从内核的 2.6 版本开始，Linux 系统提供对命名信号量和无名信号量的支持。
+\par\OSMark{4}{os.sss.7.3.2.1}{7.3.2.1　POSIX 命名信号量}\textbf{7.3.2.1\quad POSIX 命名信号量}
+\par 函数 \texttt{sem\_open()} 用于创建和打开一个 POSIX 命名信号量：
+\begin{OSCode}
+    #include <semaphore.h>
+    sem_t *sem;
+\end{OSCode}
+\par\endgroup

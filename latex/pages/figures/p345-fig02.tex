@@ -1,0 +1,14 @@
+% 卸下外壳的3.5英寸机械硬盘：据原图用分层机械部件重建（原图为照片，非照片复制）。
+\begin{tikzpicture}[x=6mm,y=6mm]
+\fill[black!43](0,0)rectangle(6.7,4.9);
+\begin{scope}[shift={(.11,.51)},rotate=13]
+\filldraw[fill=gray!75,rounded corners=2pt](0,0)rectangle(5.93,3.69);
+\filldraw[fill=black!72,rounded corners=3pt](.12,.13)rectangle(5.80,3.55);
+\foreach\x/\y in{.10/.14,.12/3.5,5.70/.14,5.74/3.49,3.04/3.47,3.01/.17}\filldraw[fill=white,draw=gray](\x,\y)circle(.056);
+\shade[inner color=white,outer color=gray!38,draw=gray!30](2.01,1.83)ellipse(1.82 and 1.67);
+\filldraw[fill=gray!25](2.01,1.83)ellipse(.54 and .51);\filldraw[fill=white](2.01,1.83)ellipse(.41 and .38);\filldraw[fill=black!65](2.01,1.83)circle(.15);
+\foreach\a in{0,60,...,300}\fill[black!58]({2.01+.33*cos(\a)},{1.83+.31*sin(\a)})circle(.04);
+\draw[fill=gray!18,line width=.65pt](4.3,1.10)--(4.52,1.28)--(4.04,1.92)--(3.05,2.76)--(2.9,2.81)--(3.01,2.56)--(3.66,1.48)--cycle;
+\draw[fill=gray!56](4.22,1.42)circle(.29);\fill[gray!16](4.22,1.42)circle(.15);
+\draw[fill=gray!62](4.19,1.78)--(4.08,2.69)--(4.93,2.81)--(5.15,2.56)--(5.08,1.72)--cycle;\foreach\y in{2.02,2.19,2.4}\draw[white,line width=1.1pt](4.27,\y)--(4.91,\y+.1);
+\end{scope}\end{tikzpicture}

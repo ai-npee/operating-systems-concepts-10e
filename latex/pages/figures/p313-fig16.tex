@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=5.4mm,y=5mm,font=\scriptsize,>=Stealth]
+\node[anchor=west]at(-1,1.8){引用串};\foreach\t[count=\i from 0]in{4,7,0,7,1,0,1,2,1,2,7,1,2}\node at(\i,1){\t};
+\foreach\x/\v/\id in{1.55/{2,1,0,7,4}/a,6.74/{7,2,1,0,4}/b}{\foreach\t[count=\j from 0]in\v{\filldraw[fill=gray!45](\x-.56,.20-\j*.88)rectangle++(1.12,-.88);\node at(\x,-.24-\j*.88){\t};}\node[below,align=center]at(\x,-4.20){在\id 之前的\\堆栈};}
+\foreach\x/\t in{9.54/a,10.65/b}{\draw[->,thick](\x,-.53)--(\x,.58);\node[below]at(\x,-.54){\t};}
+\end{tikzpicture}

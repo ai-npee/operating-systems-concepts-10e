@@ -1,0 +1,70 @@
+\OSPage{188}
+\begingroup\emergencystretch=5em\relax
+指令 \texttt{compare\_and\_swap()}（CAS）就像指令 \texttt{test\_and\_set()} 一样，以原子方式对两个字进行操作，但使用不同机制，即基于交换两个字的内容。
+
+指令 CAS 需要三个操作数，其定义如图6.7所示。只有当表达式（\texttt{*value == expected}）为真时，操作数 \texttt{value} 才被设置成 \texttt{new\_value}。不管怎样，指令 CAS 总是返回变量 \texttt{value} 的原始值。该指令的重要特征是它是原子执行的。因此，如果同时执行两个 CAS 指令（每个在不同的 CPU 核上），它们将按任意顺序依次执行。
+
+可以这样实现互斥：声明一个全局布尔变量 \texttt{lock}，并初始化为0。调用 \texttt{compare\_\allowbreak{}and\_\allowbreak{}swap()} 的第一个进程将 \texttt{lock} 设置为1。然后，它会进入其临界区，因为 \texttt{lock} 的原始值等于\par
+\noindent\begin{minipage}[t]{.39\linewidth}\parindent=2em\noindent 所期待的值。随后的调用 \texttt{compare\_\allowbreak{}and\_\allowbreak{}swap()} 是不会成功的，因为现在 \texttt{lock} 不等于预期值0。当一个进程退出临界区时，会将 \texttt{lock} 设回到0，以允许另一个进程进入临界区。进程 $P_i$ 的结构如图6.8所示。
+
+虽然这些算法满足互斥要求，但是并未满足有限等待要求。在图6.9中，我们提出另一种基于 \texttt{compare\_\allowbreak{}and\_\allowbreak{}swap()} 的算法，以便满足所有临界区的要求。共用的数据结构如下：
+\begin{OSCode}[fontsize=\fontsize{7.8bp}{9bp}\selectfont]
+boolean waiting[n];
+int lock;
+\end{OSCode}
+\noindent 数组 \texttt{waiting} 的元素初始化为 \texttt{false}，\texttt{lock} 初始化为0。为了证明满足互斥要求，注意，只有 \texttt{waiting[i]==false} 或者 \texttt{key==0} 时，进程 $P_i$ 才能进入临界区。只有当执行 \texttt{compare\_\allowbreak{}and\_\allowbreak{}swap()} 时，\texttt{key} 的值才变成0。执行 \texttt{compare\_\allowbreak{}and\_\allowbreak{}swap()} 的第一个进程会发现 \texttt{key==0}，所有其他进程必须等待。只有另一进程离开临界区时，变量 \texttt{waiting[i]} 的值才能变成 \texttt{false}。每次只有一个 \texttt{waiting[i]} 被设置为 \texttt{false}，以满足互斥要求。
+
+为了证明满足进步要求，注意，以上有关互斥的论证也适用，因为进程在退出临界区时或将 \texttt{lock} 设为0，或将 \texttt{waiting[j]} 设为 \texttt{false}。这两种情况都允许等待进程进入临界区。
+
+为了证明满足有限等待，注意，当一个进程退出临界区时，它会循环扫描数组（$i+1,\ i+2,\ \cdots,\ n-1,\ 0,\ \cdots,\ i-1$），并根据这一顺序而指
+\end{minipage}\hfill\begin{minipage}[t]{.58\linewidth}\vspace{0pt}
+\begin{OSCode}[frame=single,framesep=3bp,fontsize=\fontsize{7.8bp}{9.1bp}\selectfont]
+int compare_and_swap(int *value,
+    int expected, int new_value) {
+    int temp = *value;
+
+    if (*value == expected)
+        *value = new_value;
+
+    return temp;
+}
+\end{OSCode}
+\OSFigCaption{6.7}{原子指令 \texttt{compare\_and\_swap()} 的定义}
+\begin{OSCode}[frame=single,framesep=3bp,fontsize=\fontsize{7.8bp}{9.1bp}\selectfont]
+while (true) {
+    while (compare_and_swap(&lock,0,1) != 0)
+        ; /* do nothing */
+
+        /* critical section */
+
+    lock = 0;
+
+        /* remainder section */
+}
+\end{OSCode}
+\OSFigCaption{6.8}{采用指令 \texttt{compare\_and\_swap()} 的互斥}
+\begin{OSCode}[frame=single,framesep=3bp,fontsize=\fontsize{7.8bp}{9.1bp}\selectfont]
+while (true) {
+    waiting[i] = true;
+    key = 1;
+    while (waiting[i] && key == 1)
+        key = compare_and_swap(&lock,0,1);
+    waiting[i] = false;
+
+        /* critical section */
+
+    j = (i + 1) % n;
+    while ((j != i) && !waiting[j])
+        j = (j + 1) % n;
+
+    if (j == i)
+        lock = 0;
+    else
+        waiting[j] = false;
+
+        /* remainder section */
+}
+\end{OSCode}
+\OSFigCaption{6.9}{采用 \texttt{compare\_and\_swap()} 的有界等待互斥}
+\end{minipage}
+\par\endgroup

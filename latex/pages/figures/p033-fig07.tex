@@ -1,0 +1,7 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=.81cm,y=.78cm,font=\small,>=stealth]
+\draw[fill=black!21](0,2.32)rectangle(2.4,4.58);\draw(2.10,2.32)--(2.10,4.58);\node[rotate=90]at(2.25,3.44){缓存};\node at (1.05,3.20){线程执行};\node at (1.04,2.61){CPU（*N）};\draw[thick] (1,4.45)..controls(.62,4.35)and(1.35,4.31)..(1.03,4.14)..controls(.72,4.01)and(1.45,4)..(1.04,3.84)..controls(.75,3.7)and(1.32,3.62)..(.99,3.49);
+\draw[fill=black!21](4.85,.53)rectangle(6.82,4.58);\node at (5.83,3.45){指令和数据};\node at (5.83,.83){内存};
+\draw[fill=black!8] (.98,.18)--(1.22,-.06)--(1.54,.06)--(1.47,-.29)--(1.76,-.50)--(1.42,-.59)--(1.42,-.97)--(1.05,-.79)--(.76,-1.00)--(.70,-.65)--(.35,-.54)--(.58,-.25)--(.46,.06)--(.81,-.03)--cycle;\node[align=center,font=\scriptsize]at(1.05,-.42){设备\\（*M）};
+\draw[<->](2.4,3.80)--node[fill=white,inner sep=2pt]{指令执行周期}(4.85,3.80);\draw[<->](2.4,3.05)--node[fill=white,inner sep=2pt]{数据移动}(4.85,3.05);
+\draw[->](.49,2.32)--node[fill=white,rotate=-90,inner sep=1pt]{I/O请求}(.49,.08);\draw[<->](1.12,2.32)--node[fill=white,rotate=-90,inner sep=1pt]{数据}(1.12,.12);\draw[<-](1.78,2.32)--node[fill=white,rotate=-90,inner sep=1pt]{中断}(1.78,.04);\draw[<->](1.75,0)--node[fill=white,inner sep=1pt]{DMA}(4.85,2.59);
+\end{tikzpicture}}

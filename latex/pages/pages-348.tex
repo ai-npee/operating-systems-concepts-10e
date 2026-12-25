@@ -1,0 +1,26 @@
+\OSPage{348}\noindent 空间。处理器通过标准数据传输指令来读写映射到物理内存的设备控制器，以便执行 I/O 请求。
+
+\begin{wrapfigure}[12]{r}{.51\linewidth}\vspace{-\baselineskip}\centering\input{pages/figures/p372-fig01.tex}\OSFigCaption{12.2}{PC 上的设备 I/O 端口位置（部分）}\end{wrapfigure}
+过去，PC 经常使用 I/O 指令来控制某些设备，并使用内存映射 I/O 来控制其他设备。图12.2显示了 PC 的常用 I/O 端口地址。图形控制器具有用于基本控制操作的 I/O 端口，但是它有一个很大的内存映射区域来保存屏幕内容。线程通过将数据写入内存映射区域来将输出发送到屏幕。图形控制器根据内存内容生成屏幕图像。这种技术使用起来很简单。此外，将数百万字节写入图形内存比发出数百万条 I/O 指令更快。因此，随着时间的推移，系统已经转向内存映射 I/O。如今，大多数 I/O 是由使用内存映射 I/O 的设备控制器执行的。
+
+I/O 设备控制通常由四种寄存器组成：状态、控制、数据输入和数据输出寄存器。
+\begin{OSBullets}
+\item \textbf{数据输入寄存器}（data-in register）被主机读出以获取数据。
+\item \textbf{数据输出寄存器}（data-out register）被主机写入以发送数据。
+\item \textbf{状态寄存器}（status register）包含一些主机可以读取的位。这些状态可以表示当前命令是否完成、数据输入寄存器中是否有数据可以读取、是否出现设备故障等。
+\item \textbf{控制寄存器}（control register）可由主机写入，以便启动命令或更改设备模式。例如，串口控制寄存器中的一位选择全工通信或单工通信，另一位控制启动奇偶校验检查，第三位设置字长为7位或8位，其他位选择串口通信支持的速度等。
+\end{OSBullets}
+数据寄存器的大小通常为1～4字节。有些控制器有 FIFO 芯片，可以保留多个输入或输出字节，以便在数据寄存器大小的基础上扩展控制器的容量。FIFO 芯片可以保留少量突发数据，直到设备或主机可以接收数据。
+\OSSubsection{12.2.2}{轮询}
+主机与控制器之间交互的完整协议很复杂，但基本握手概念则比较简单。握手概念可以通过例子来解释。假设采用两个位协调控制器与主机之间的生产者与消费者的关系。控制器通过 \texttt{status}（状态）寄存器的 \texttt{busy}（忙）位来显示状态。（记住，置（set）位就是将1写到位中，而清（clear）位就是将0写到位中。）控制器工作忙时就置 \texttt{busy} 位，而可以接收下一命令时就清 \texttt{busy} 位。主机通过 \texttt{command}（命令）寄存器的 \texttt{command-ready}（命令就绪）位来表示意愿。当主机有命令需要控制器执行时，就置 \texttt{command-ready} 位。例如，当主机需要通过端口来输出数据时，主机与控制器之间握手的协调如下：
+\begin{enumerate}[leftmargin=3.5em,nosep]
+\item 主机重复读取 \texttt{busy} 位，直到该位清零。
+\item 主机设置 \texttt{command} 寄存器的 \texttt{write}（写）位，并写出一个字节到 \texttt{data-out}（数据输出）寄存器。
+\item 主机设置 \texttt{command-ready} 位。
+\item 控制器注意到 \texttt{command-ready} 位已设置，则设置 \texttt{busy} 位。
+\item 控制器读取 \texttt{command} 寄存器，并看到 \texttt{write} 命令。它从 \texttt{data-out} 寄存器中读取一个字节，并向设备执行 I/O 操作。
+\item 控制器清除 \texttt{command-ready} 位，清除状态寄存器的 \texttt{error}（故障）位表示设备 I/O 成功，清除 \texttt{busy} 位表示完成。
+\end{enumerate}
+\noindent 对于每个字节，都要重复这个循环。
+
+在步骤1中，主机处于忙等待（busy-waiting）或轮询（polling）：在该循环中，一直读取 \texttt{status} 寄存器，直到 \texttt{busy} 位被清除。如果控制器和设备都比较快，这种方法比较合理。

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=stealth,font=\small]
+\node[left] at(0,.4){单核};
+\foreach \x/\j/\g in {0/1/20,1/2/60,2/3/35,3/4/60,4/1/20,5/2/60,6/3/35,7/4/60,8/1/20}{
+ \draw[fill=gray!\g] (\x,0) rectangle ++(1,.7);
+ \node at (\x+.5,.35){$T_{\j}$};
+}
+\draw[fill=gray!60] (9,0) rectangle (10,.7);
+\node at (9.5,.35){$\cdots$};
+\draw[->] (.5,-.45)--node[above]{时间}(9,-.45);
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+\OSPage{177}
+\begingroup\emergencystretch=5em\relax\fontsize{9.6bp}{12.5bp}\selectfont
+\noindent\hspace*{2.4em}10ms并且它的优先级会提升。（进程的时间配额可以增加到最多100ms。）如果一个进程在用完整个时间配额之前阻塞，那么它的时间配额会降低5ms而优先级不变。回归轮转调度程序会偏爱哪类进程（CPU 密集型的或 I/O 密集型的）？请解释。\par
+\noindent\begin{minipage}[t]{.72\linewidth}
+\OSExercise{5.17}{假设有如下一组进程，它们的 CPU 突发时间以毫秒来计算：假设进程按 $P_1$、$P_2$、$P_3$、$P_4$、$P_5$ 顺序在时刻0到达。}
+\noindent\hspace*{2.4em}a. 画出4个 Gantt 图，分别演示采用每种调度算法（FCFS、SJF、非抢占优先级（一个较大优先级数值意味着更高优先级）和 RR（时间额=2））的进程执行。\end{minipage}\hfill\begin{minipage}[t]{.25\linewidth}\centering\small\setlength{\tabcolsep}{2.5pt}\begin{tabular}{ccc}进程&突发时长&优先级\\\hline $P_1$&5&4\\$P_2$&3&1\\$P_3$&1&2\\$P_4$&7&2\\$P_5$&4&3\end{tabular}\end{minipage}\par
+\noindent\hspace*{2.4em}b. 每个进程在 a 里的每种调度算法下的周转时间是多少？\par
+\noindent\hspace*{2.4em}c. 每个进程在 a 里的每种调度算法下的等待时间是多少？\par
+\noindent\hspace*{2.4em}d. 哪一种调度算法的平均等待时间（对所有进程）最小？\par
+\OSExercise{5.18}{以下进程使用抢占式、基于优先级的循环调度算法进行调度。}
+\noindent\hspace*{2.4em}\begin{minipage}[t]{.55\linewidth}每个进程都分配有一个数字优先级，数字越大表示相对优先级越高。调度程序将执行最高优先级的进程。对于具有相同优先级的进程，将使用循环调度程序，时间配额为10个单位。如果一个进程被更高优先级的进程抢占，则被抢占的进程被放置在队列的末尾。\end{minipage}\hfill\begin{minipage}[t]{.36\linewidth}\centering\small\setlength{\tabcolsep}{2pt}\begin{tabular}{cccc}进程&优先级&突发时长&到达时间\\\hline $P_1$&8&15&0\\$P_2$&3&20&0\\$P_3$&4&20&20\\$P_4$&4&20&25\\$P_5$&5&5&45\\$P_6$&5&15&55\end{tabular}\end{minipage}\par
+\noindent\hspace*{2.4em}a. 使用 Gantt 图显示进程的调度顺序。\par
+\noindent\hspace*{2.4em}b. 每个进程的周转时间是多少？\par
+\noindent\hspace*{2.4em}c. 每个进程的等待时间是多少？\par
+\OSExercise{5.19}{在 Linux 或其他 UNIX 系统上，命令 \texttt{nice} 用于设置进程的友好值。请解释为什么有些系统仅允许任何用户分配一个大于或等于0的友好值，而仅允许根用户（或管理员）分配小于0的友好值。}
+\OSExercise{5.20}{下面哪种调度算法可能导致闲置？}
+\begin{enumerate}[label=\alph*.,nosep,leftmargin=3.6em]\item 先来先服务\item 最短作业优先\item 轮转\item 优先级\end{enumerate}
+\OSExercise{5.21}{假设有一个 RR 调度算法的变体，它的就绪队列里的条目为 PCB 的指针。}
+\begin{enumerate}[label=\alph*.,nosep,leftmargin=3.6em]\item 将同一进程的两个指针添加到就绪队列，有什么效果？\item 这个方案的两个主要优点和两个缺点是什么？\item 在不采用重复指针的情况下，如何修改基本的 RR 调度算法以达到同样的效果？\end{enumerate}
+\OSExercise{5.22}{现有运行10个 I/O 密集型任务和1个 CPU 密集型任务的一个系统。假设 I/O 密集型任务在1ms的 CPU 计算中进行一次 I/O 操作，并且每个 I/O 操作需要10ms来完成。另假设上下文切换开销是0.1ms，所有进程都是长时间运行的任务。请讨论在下列条件下 RR 调度程序的 CPU 利用率：}
+\begin{enumerate}[label=\alph*.,nosep,leftmargin=3.6em]\item 时间额为1ms\item 时间额为10ms\end{enumerate}
+\OSExercise{5.23}{现有一个系统采用了多级队列调度。计算机用户可以采用何种策略来最大化用户进程分得的 CPU 时间？}
+\OSExercise{5.24}{现有一个基于动态改变优先级的抢占式优先级调度算法。优先级的数值越大意味着优先级越高。当一个进程等待 CPU 时（在就绪队列中，但未执行），优先级以 $\alpha$ 速率改变；当它运行时，优先级以 $\beta$ 速率改变。在进入等待队列时，所有进程优先级设为0。通过参数 $\alpha$ 和 $\beta$ 的设置，可以得到许多不同调度算法。}
+\noindent\hspace*{2.4em}a. 当 $\beta>\alpha>0$ 时，是什么算法？
+\par\endgroup

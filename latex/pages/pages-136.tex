@@ -1,0 +1,26 @@
+\OSPage{136}
+\begingroup\emergencystretch=5em\relax
+\noindent\texttt{\_FS}、\texttt{CLONE\_VM}、\texttt{CLONE\_SIGHAND} 和 \texttt{CLONE\_FILES} 标志传递给 \texttt{clone()}，那么父任务和子任务将共享相同的文件系统信息（如当前工作目录）、相同的内存空间、相同的信号处理程序和相同的打开文件集。采用这种方式使用 \texttt{clone()} 相当于本章所述的线程创建，因为父任务和子任务共享大部分的资源。不过，如果当调用 \texttt{clone()} 时没有设置这些标志，那么不会发生任何共享，进而类似于系统调用 \texttt{fork()} 的功能。
+
+\medskip\noindent{\fontsize{8.5bp}{12bp}\selectfont\begin{tabularx}{\linewidth}{|l|X||l|X|}\hline
+\multicolumn{1}{|c|}{标志}&\multicolumn{1}{c||}{意义}&\multicolumn{1}{c|}{标志}&\multicolumn{1}{c|}{意义}\\\hline
+\texttt{CLONE\_FS}&共享文件系统信息&\texttt{CLONE\_SIGHAND}&共享信号处理程序\\\hline
+\texttt{CLONE\_VM}&共享相同的内存空间&\texttt{CLONE\_FILES}&共享打开文件集\\\hline
+\end{tabularx}}\par
+\OSFigCaption{4.22}{调用 \texttt{clone()} 时传递的一些标志}\medskip
+由于 Linux 内核的任务表达方式可以有不同的共享层次。系统内的每个任务都有一个唯一内核数据结构（\texttt{struct task\_struct}），这个数据结构并不保存任务数据，而是包含指向其他存储这些数据的数据结构的指针，例如：打开文件列表的数据结构、信号处理的信息和虚拟内存等。当调用 \texttt{fork()} 时，创建的新任务具有父任务的所有相关数据结构的副本。当调用 \texttt{clone()} 系统调用时，也创建了新任务。不过，新任务并不具有所有数据结构的副本，而是根据传递给 \texttt{clone()} 的标志组，指向父任务的数据结构。
+
+最后，\texttt{clone()} 系统调用的灵活性可以扩展到容器的概念，这是第18章中介绍的虚拟化主题。回想一下，容器是操作系统提供的一种虚拟化技术，它允许在单个 Linux 内核下创建多个彼此隔离运行的 Linux 系统（容器）。正如传递给 \texttt{clone()} 的某些标志可以根据父任务和子任务之间的共享量来区分创建行为更像进程或线程的任务一样，还有其他可以传递给 \texttt{clone()} 的标志允许创建 Linux 容器。第18章将更全面地介绍容器。
+\OSSection{4.8}{本章小结}
+\begin{OSBullets}
+\item 线程代表 CPU 使用的一个基本单位，属于同一个进程的线程共享进程的很多资源，包括代码和数据。
+\item 多线程应用程序有四个主要好处：响应能力、资源共享、经济性和可扩展性。
+\item 并发存在于多个线程执行时，而并行存在于多个线程同时执行时。在具有单个 CPU 的系统上，只能实现并发；实现并行需要提供多个 CPU 的多核系统。
+\item 设计多线程应用程序有多个挑战，包括划分和平衡工作，在不同线程之间划分数据，以及识别任何数据依赖关系。最后，多线程程序的测试和调试尤其具有挑战性。
+\item 数据并行将相同数据的子集分布在不同的计算核上，并在每个核上执行相同的操作。任务并行不是将数据而是将任务跨多个核分配。每个任务都运行一个独特的操作。
+\item 用户应用程序创建用户级线程，这些线程最终必须映射到内核线程才能在 CPU 上执行。多对一模型将许多用户级线程映射到一个内核线程。其他方法包括一对一和多对多模型。
+\item 线程库提供了用于创建和管理线程的 API。三个常见的线程库包括 Windows、Pthreads 和 Java 线程。Windows 仅适用于 Windows 系统，而 Pthreads 可用于与 POSIX 兼容的系统，例如 UNIX、Linux 和 macOS。Java 线程可在任何支持 Java 虚拟机的系统上运行。
+\item 隐式线程涉及识别任务而不是线程，并允许语言或 API 框架创建和管理线程。隐式线程有多种方法，包括线程池、fork-join 框架和大中央调度。隐式线程正在成为程序员在开发并发和并行应用程序时越来越常用的技术。
+\item 线程可以使用异步或延迟撤销来终止。异步撤销会立即停止线程，即使正在执行更新。延迟撤销通知线程应该终止，但允许线程以有序的方式终止。在大多数情况下，延迟撤销优于异步撤销。
+\end{OSBullets}
+\par\endgroup
