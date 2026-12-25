@@ -5,10 +5,10 @@
 }
 \begin{scope}[shift={(144:.30)}]\draw[fill=black!22,draw=black!70] (0,0)--(126:\r) arc(126:162:\r)--cycle;
 \node[font=\scriptsize] at (146:1.88){CAP\_NET\_RAW};\end{scope}
-\foreach \a/\b in {72/CAP\_CHOWN,0/CAP\_SETUID,-37/{$\cdots$},-72/CAP\_NET\_ADMIN,-105/{$\cdots$},-145/CAP\_KILL} {
+\foreach \a/\b in {72/CAP\_CHOWN,0/CAP\_SETUID,-37/{$\cdots$},-145/CAP\_KILL} {
   \node[font=\scriptsize] at (\a:1.75){\b};
 }
-\node[fill=white,draw=black!70,font=\scriptsize] at (-2.25,0){图表区};
+\node[font=\fontsize{6bp}{6.7bp}\selectfont,align=center] at(-72:1.78){CAP\_NET\_\\ADMIN};\node[font=\scriptsize] at(-116:1.90){$\cdots$};\node[fill=white,draw=black!70,font=\scriptsize] at (-2.25,0){图表区};
 \node[anchor=south east,align=left,text width=3.18cm] at (-.01,2.59){在旧模型中，即使是简单的\texttt{ping}实用程序也需要root权限，因为它会打开原始（ICMP）网络套接字};
 \node[anchor=south west,align=left,text width=3.35cm] at (.10,2.59){能力可以被认为是“切分root的权力”，这样各个应用程序就可以“剪切和选择”实际需要的权限};
 \node[anchor=east,align=left,text width=2.9cm] at (-2.60,1.74){使用能力，\texttt{ping}可以作为普通用户运行，设置CAP\_NET\_RAW，允许使用ICMP但不能使用其他额外权限};

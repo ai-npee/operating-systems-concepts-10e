@@ -11,7 +11,7 @@ Web 分布式创作与版本控制协议（Web-Distributed Authoring and Version
 \par\OSMark{4}{os.sss.21.6.2.6}{21.6.2.6　命名管道}\textbf{21.6.2.6　命名管道}\par
 \textbf{命名管道}（named pipe）是面向连接的消息传递机制。一个进程可以使用命名管道与同一机器的其他进程通信。由于命名管道可以通过文件系统接口来访问，用于文件对象的安全机制也适用于命名管道。SMB 协议支持命名管道，所以命名管道也可以用于不同系统的进程间通信。
 
-管道名称的格式遵循\textbf{通用命名约定}（Universal Naming Convention，UNC）。UNC 名称看起来像一个典型的远程文件名称。它的格式为\linebreak[4]\verb|\\server_name|\allowbreak\verb|\share_name|\allowbreak\verb|\x\y\z|，其中 \texttt{server\_name} 标识网络服务器，\texttt{share\_name} 标识网络用户可用的任何网络资源，如目录、文件、命名管道和打印机等，\verb|\x\y\z| 表示普通文件路径名。
+管道名称的格式遵循\textbf{通用命名约定}（Universal Naming Convention，UNC）。UNC 名称看起来像一个典型的远程文件名称。它的格式为\newline\verb|\\server_name|\allowbreak\verb|\share_name|\allowbreak\verb|\x\y\z|，其中 \texttt{server\_name} 标识网络服务器，\texttt{share\_name} 标识网络用户可用的任何网络资源，如目录、文件、命名管道和打印机等，\verb|\x\y\z| 表示普通文件路径名。
 \par\OSMark{4}{os.sss.21.6.2.7}{21.6.2.7　远程过程调用}\textbf{21.6.2.7　远程过程调用}\par
 前面提到的远程过程调用（RPC）是客户端-服务器机制，允许一台机器的一个应用程序远程调用另一台机器的代码。客户端调用本地过程，即存根程序，以将参数打包成一个消息，并通过网络发送到特定的服务器进程。该客户端存根程序然后阻塞。同时，服务器解包消息，调用过程，将返回结果打包成消息，并将其发送回客户端存根。客户端存根解除阻塞，接收消息，解包 RPC 的结果，并将其返回给调用者。这种参数打包有时称为\textbf{封送}（marshaling）。客户端的存根代码和打包/解包 RPC 参数的描述符，是根据 \textbf{Microsoft 接口定义语言}（Microsoft Interface Definition Language）编写的规范来编译的。
 

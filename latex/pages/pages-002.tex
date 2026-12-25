@@ -15,15 +15,20 @@
 \end{OSBullets}
 \OSSection{1.1}{操作系统的功能}
 我们首先讨论操作系统在整个计算机系统中的作用。计算机系统可以粗分为四个组件：硬件、操作系统、应用程序和用户（见图1.1）。
-\begin{wrapfigure}[12]{r}{.426\linewidth}
-\vspace*{-\baselineskip}\centering
-\input{pages/figures/p026-fig01.tex}
-\OSFigCaption{1.1}{计算机系统组件的抽象视图}
-\end{wrapfigure}
+\par\noindent
+\begin{minipage}[t]{.55\linewidth}
+\vspace{0pt}\setlength{\parindent}{2em}\setlength{\parskip}{0pt}
 \textbf{硬件}（hardware）——如中央处理单元（Central Processing Unit，CPU）、内存（memory）、输入/输出设备（Input/Output device，I/O device）——为系统提供基本的计算资源。\textbf{应用程序}（application program）——如字处理程序、电子制表软件、编译器、网络浏览器——确定了用户为解决计算问题而使用这些资源的方式。操作系统控制硬件，并协调各个用户应用程序的硬件使用。
 
 计算机系统可以分为硬件、软件及数据。当计算机系统运行时，操作系统提供正确手段以便使用这些资源。操作系统本身不能实现任何有用功能，而是提供一个便于其他程序执行有用工作的环境。
 
 为了更全面地理解操作系统的作用，接下来从两个视角探讨操作系统：用户视角和系统视角。
+\end{minipage}\hfill
+\begin{minipage}[t]{.426\linewidth}
+\vspace{0pt}\centering
+\input{pages/figures/p026-fig01.tex}
+\OSFigCaption{1.1}{计算机系统组件的抽象视图}
+\end{minipage}
+\par
 \OSSubsection{1.1.1}{用户视角}
 用户对计算机的看法因所使用的界面而异。许多计算机用户坐在 PC 前，PC 由显示器、

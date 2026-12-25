@@ -1,12 +1,12 @@
 \resizebox{\linewidth}{!}{\begin{tikzpicture}[x=.68cm,y=.67cm,font=\tiny,>=stealth,align=left]
 \foreach \x/\t in {0/客户端,2.34/服务器}{\draw[->](\x,8.19)--(\x,-.05);\node at(\x,-.29){\t};}
 \draw[->](-1.85,8.16)--(-1.85,6.27);\node[anchor=west] at(-1.84,6.80){时间};\node at(-.33,8.32){开始请求\\数据};
-\def\pkt#1#2#3#4#5{\draw[->](#1,#2)--(#3,#4) node[midway,above,sloped,inner sep=.3pt,scale=.86]{#5};}
+\def\pkt#1#2#3#4#5{\draw[->](#1,#2)--(#3,#4) node[midway,above,sloped,inner sep=.2pt,scale=.76]{#5};}
 \pkt{0}{7.90}{2.34}{7.42}{Data, seq = 904}
-\pkt{2.34}{7.19}{0}{6.61}{ACK for 904}
-\pkt{2.34}{6.84}{0}{6.28}{Data, seq = 126}
+\pkt{2.34}{7.26}{0}{6.80}{ACK for 904}
+\pkt{2.34}{6.80}{0}{6.23}{Data, seq = 126}
 \pkt{0}{6.06}{2.34}{5.64}{ACK for 126}
-\draw[->](2.34,5.42)--(1.40,5.17);\node at (1.28,5.14){X};\node[sloped,rotate=13] at(1.22,5.48){Data, seq = 127};
+\draw[->](2.34,5.42)--(1.40,5.17);\node at (1.28,5.14){X};\node[rotate=13,scale=.76] at(.90,5.43){Data, seq = 127};
 \pkt{2.34}{4.25}{0}{3.66}{Data, seq = 127}
 \pkt{0}{3.44}{2.34}{2.99}{ACK for 127}
 \pkt{2.34}{2.73}{0}{2.16}{Data, seq = 128}

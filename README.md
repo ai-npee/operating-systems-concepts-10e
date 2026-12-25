@@ -4,7 +4,8 @@ Abraham Silberschatz、Peter Baer Galvin、Greg Gagne 著；郑扣根、唐杰�
 
 ## 下载
 
-- [PDF v1.0.0](https://github.com/ai-npee/operating-systems-concepts-10e/releases/tag/v1.0.0)
+- [PDF v1.0.1（版面修订）](https://github.com/ai-npee/operating-systems-concepts-10e/releases/tag/v1.0.1)
+- [历史 PDF v1.0.0](https://github.com/ai-npee/operating-systems-concepts-10e/releases/tag/v1.0.0)
 
 ## 编译
 
@@ -24,6 +25,10 @@ Windows 安装 TeX Live（含 XeLaTeX、ctex、TikZ、fontspec、bookmark、fanc
 - `latex/pages/`：印页 1–607，每页对应一个 TeX，`pages/figures/` 为可编辑图表和必要历史界面插图。
 - `latex/back/cover.tex`：真实封底。
 - `dist/`：本地编译输出（不提交Git）。
+
+## v1.0.1 版面修订
+
+对全书632页进行图题与正文、环绕图、图内标签、坐标轴和断行的专项检查。修订16个原印页（2、5、116、260、285、350、387、466、472、487、490、493、498、511、549、596），消除发现的图文叠压、标签碰撞和异常字距，不改变教材内容、原印页映射及书签。全书双遍重新编译，程序核验无图题碰撞、越纸、缺字或超框。旧发布版保留。
 
 ## 版本范围与说明
 

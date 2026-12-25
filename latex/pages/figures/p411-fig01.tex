@@ -1,7 +1,7 @@
 {\centering\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\sffamily\fontsize{7}{8.6}\selectfont]
 \draw (0,0) rectangle(6.2,8.15);\node[anchor=west]at(.14,7.91){java Properties};\node at(5.92,7.92){$\times$};
 \foreach \x/\y/\t in {1.1/7.35/General,2.9/7.35/Compatibility,4.95/7.35/{Digital Signatures},1.1/7.07/Security,2.9/7.07/Details,4.95/7.07/{Previous Versions}}{\node at(\x,\y){\t};}
-\node[anchor=west]at(.22,6.58){Object name:\quad C:\textbackslash Program Files\textbackslash Java\textbackslash jre1.8.0\_92\textbackslash bin\textbackslash java.exe};
+\node[anchor=west,align=left,font=\sffamily\fontsize{6.0bp}{7.1bp}\selectfont]at(.22,6.57){Object name:\\C:\textbackslash Program Files\textbackslash Java\textbackslash jre1.8.0\_92\textbackslash bin\textbackslash java.exe};
 \node[anchor=west]at(.22,6.02){Group or user names:};\draw (.27,4.64)rectangle(5.9,5.87);\fill[gray!55](.29,5.04)rectangle(5.87,5.3);
 \foreach \y/\t in {5.7/{ALL APPLICATION PACKAGES},5.43/{SYSTEM},5.17/{Administrators (LL11-SXIAO\textbackslash Administrators)},4.88/{Users (LL11-SXIAO\textbackslash Users)}}{\node[anchor=west]at(.45,\y){\t};}
 \node[anchor=west]at(.22,4.4){To change permissions, click Edit.};\node[draw,minimum width=1.3cm]at(5.22,4.35){Edit\ldots};
@@ -9,5 +9,5 @@
 \draw(.27,1.72)rectangle(5.9,3.7);
 \foreach \y/\t in {3.5/{Full control},3.2/{Modify},2.9/{Read \& execute},2.6/Read,2.3/Write,2/{Special permissions}}{\node[anchor=west]at(.45,\y){\t};}
 \foreach \y in {3.5,3.2,2.9,2.6,2.3}{\node at(4.38,\y){$\checkmark$};}
-\node[anchor=west,align=left]at(.25,1.38){For special permissions or advanced settings, click\\Advanced.};\node[draw]at(5.23,1.47){Advanced};
+\node[anchor=west,align=left]at(.25,1.38){For special permissions or advanced\\settings, click Advanced.};\node[draw]at(5.23,1.47){Advanced};
 \foreach \x/\t in {3/OK,4.23/Cancel,5.46/Apply}{\node[draw,minimum width=1.1cm] at(\x,.27){\t};}\end{tikzpicture}}\par}

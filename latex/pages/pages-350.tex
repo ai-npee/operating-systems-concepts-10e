@@ -9,7 +9,8 @@
 
 中断机制接受一个\textbf{地址}（address），根据这个数字从一个小集合可以选择一个特定中断处理程序。对于大多数体系结构，这个地址称为\textbf{中断向量}（interrupt vector）的表中的一个偏移量。这个向量包含了专门的中断处理程序的内存地址。向量中断机制的目的是，单个中断处理不再需要搜索所有可能的中断源，以便决定哪个中断需要服务。然而实际上，计算机设备（以及相应的中断处理程序）常常多于中断向量内的地址数量。解决这个问题的常见方法是采用\textbf{中断链}（interrupt chaining）技术，其中中断向量内的每个元素指向中断处理程序列表的头。当有一个中断发生时，相应链表上的所有中断处理程序都将一一调用，直到发现可以处理请求的那个为止。这种结构是在大的中断向量表的开销与分派到单个中断处理程序的低效之间的一种折中。
 
-\begin{wrapfigure}[24]{r}{.45\linewidth}\vspace{-\baselineskip}\centering\input{pages/figures/p374-fig01.tex}\OSFigCaption{12.5}{Intel 奔腾处理器事件向量表}\end{wrapfigure}
+
+\begin{wrapfigure}[26]{r}{.45\linewidth}\vspace{-\baselineskip}\centering\input{pages/figures/p374-fig01.tex}\OSFigCaption{12.5}{Intel 奔腾处理器事件向量表}\end{wrapfigure}
 图12.5说明了 Intel 奔腾处理器的中断向量的设计。事件0～31为非屏蔽中断，用于表示各种错误条件（导致系统崩溃）、页面错误（需要立即采取行动）和调试请求（停止正常操作并跳转到调试器应用程序）。事件32～255为可屏蔽中断，用于设备产生的中断。
 
 中断机制还实现了一个\textbf{中断优先级}（interrupt priority level）系统。这些级别能使 CPU 延迟处理低优先级中断而不屏蔽所有中断，并且可以让高优先级中断抢占低优先级中断而先执行。

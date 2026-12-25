@@ -12,7 +12,8 @@ Android 为每个应用程序提供不同的用户 ID。在安装应用程序时
 通用保护模型可以抽象为一个矩阵，称为\textbf{访问矩阵}（access matrix）。访问矩阵的行表示域，列表示对象。每个矩阵条目包括访问权限的一个集合。因为列明确定义对象，所以我们可以从访问权限中省略对象名称。访问条目 access $(i,j)$ 定义了执行在域 $D_i$ 中的进程可以针对对象 $O_j$ 调用的操作集合。
 
 为了说明这些概念，考虑图17.5所示的访问矩阵。有4个域和4个对象，即3个文件（$F_1$，$F_2$，$F_3$）和1台激光打印机。执行在域 $D_1$ 中的进程可以读取文件 $F_1$ 和 $F_3$。执行在域 $D_4$ 中的进程与执行在域 $D_1$ 中的进程具有同样的特权，但也可以写入文件 $F_1$ 和 $F_3$。
-\begin{wrapfigure}[9]{r}{.56\linewidth}\centering
+
+\begin{wrapfigure}[11]{r}{.56\linewidth}\centering
 \input{pages/figures/p490-fig01.tex}
 \OSFigCaption{17.5}{访问矩阵}
 \end{wrapfigure}

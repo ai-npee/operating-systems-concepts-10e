@@ -6,7 +6,7 @@
 \draw[thick,gray!70!black]plot[domain=1:16,samples=70](\x,{1/(.05+.95/\x)});
 \draw[gray!75!black]plot[domain=1:16,samples=70](\x,{1/(.1+.9/\x)});
 \draw[gray!50!black]plot[domain=1:16,samples=70](\x,{1/(.5+.5/\x)});
-\node[above]at(8,-3.0){处理核数量};
-\node[rotate=90]at(-1.6,8){加速比};
-\foreach \y/\s in {15.2/{理想加速比},14.2/{S=0.05},13.3/{S=0.10},12.3/{S=0.50}}{\node[anchor=east]at(14.2,\y){\s};\draw(14.4,\y)--(15.7,\y);}
+\node[below]at(8,-2.35){处理核数量};
+\node[rotate=90]at(-2.35,8){加速比};
+\foreach \y/\s in {15.0/{理想加速比},13.55/{S=0.05},12.10/{S=0.10},10.65/{S=0.50}}{\node[anchor=east,font=\scriptsize]at(8.25,\y){\s};\draw(8.45,\y)--(9.75,\y);}
 \end{tikzpicture}
